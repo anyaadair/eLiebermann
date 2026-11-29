@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="BH_11">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>BH 11</title>
+        <respStmt><resp>Old English text</resp><name ref="#flower">Flower</name></respStmt>
+        <respStmt><resp>Translation</resp><name ref="#adair">Adair</name></respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <publisher>eLiebermann: An Online Dictionary of Pre-Conquest English Law</publisher>
+        <idno type="slug">BH_11</idno>
+        <idno type="citation">BH 11</idno>
+        <idno type="lawCode">BH</idno>
+        <idno type="clause">11</idno>
+        <idno type="citationKey">BH 11</idno>
+      </publicationStmt>
+      <sourceDesc>
+        <bibl type="legalText"><title>Burghal Hidage</title></bibl>
+        <listBibl type="sources">
+          <bibl xml:id="flower" type="edition">Robin Flower, ‘The Text of the Burghal Hidage’, <title>London Mediaeval Studies</title> 1 (1937), 60–64, pp. <biblScope unit="page">63–4</biblScope></bibl>
+          <bibl xml:id="adair" type="translation">Anya Adair, English translation made for this edition (eLiebermann, 2026)</bibl>
+        </listBibl>
+        <listWit>
+          <witness xml:id="wit-nowell"><abbr>Nowell</abbr> <note type="manuscript">London, British Library, Add. MS 43703, f. 255: Laurence Nowell’s transcript (1562) of London, British Library, Cotton MS Otho B.xi, which was badly damaged by fire in 1731. In Otho the Burghal Hidage followed Ymb æwbricas, after Alfred–Ine (Flower, pp. 62–3)</note></witness>
+        </listWit>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <listPrefixDef>
+        <prefixDef ident="law" matchPattern="(.+)" replacementPattern="lawAbb.html#$1"/>
+        <prefixDef ident="gram" matchPattern="(.+)" replacementPattern="gramAbb.html#$1"/>
+        <prefixDef ident="entry" matchPattern="(.+)" replacementPattern="entry.html?id=$1"/>
+      </listPrefixDef>
+    </encodingDesc>
+    <profileDesc>
+      <creation><date source="#flower" n="p. 63">first half of the eleventh century (this text, from Otho B.xi)</date><note type="promulgation">first half of the eleventh century (this text, from Otho B.xi) (Flower, p. 63)</note></creation>
+      <textClass>
+        <keywords n="offence-legal-event"><term>Military operations</term><term>Taxes</term><term>Land</term></keywords>
+        <keywords n="locations"><term>Named towns</term><term>Towns</term><term>Fortified premises</term></keywords>
+      </textClass>
+    </profileDesc>
+    <revisionDesc>
+      <change when="2026-11-29">Old English text from Robin Flower’s edition (London Mediaeval Studies 1 (1937), pp. 63–4), from a copy sent to Anya Adair by the Dictionary of Old English; divided into one part for each burh and a last part for the calculation of wall-lengths; English translation drafted for Anya Adair.</change>
+    </revisionDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div type="clause" n="11">
+        <head>BH 11</head>
+        <ab type="editionText" xml:lang="ang" source="#flower" corresp="#wit-nowell">⁊ to Tweonea<hi rend="italic">m</hi> hyrþ.v. hund hida butan.xxx. hidan</ab>
+        <ab type="translation" xml:lang="en" source="#adair" corresp="#wit-nowell">and to Twynham [Christchurch] belong five hundred hides less thirty hides,</ab>
+      </div>
+    </body>
+  </text>
+</TEI>
