@@ -6,6 +6,7 @@
         <title>BH 31</title>
         <respStmt><resp>Old English text</resp><name ref="#flower">Flower</name></respStmt>
         <respStmt><resp>Translation</resp><name ref="#adair">Adair</name></respStmt>
+        <respStmt><resp>Dates and notes</resp><name ref="#hill-rumble">Hill and Rumble</name></respStmt>
       </titleStmt>
       <publicationStmt>
         <publisher>eLiebermann: An Online Dictionary of Pre-Conquest English Law</publisher>
@@ -20,9 +21,10 @@
         <listBibl type="sources">
           <bibl xml:id="flower" type="edition">Robin Flower, ‘The Text of the Burghal Hidage’, <title>London Mediaeval Studies</title> 1 (1937), 60–64, pp. <biblScope unit="page">63–4</biblScope></bibl>
           <bibl xml:id="adair" type="translation">Anya Adair, English translation made for this edition (eLiebermann, 2026)</bibl>
+          <bibl xml:id="hill-rumble" type="study">David Hill and Alexander R. Rumble, eds, <title>The Defence of Wessex: The Burghal Hidage and Anglo-Saxon Fortifications</title> (Manchester: Manchester University Press, 1996)</bibl>
         </listBibl>
         <listWit>
-          <witness xml:id="wit-nowell"><abbr>Nowell</abbr> <note type="manuscript">London, British Library, Add. MS 43703, ff. 255–256: Laurence Nowell’s transcript (1562) of London, British Library, Cotton MS Otho B.xi, which was badly damaged by fire in 1731. In Otho the Burghal Hidage followed Ymb æwbricas, after Alfred–Ine (Flower, pp. 62–3)</note></witness>
+          <witness xml:id="wit-nowell"><abbr>Nowell</abbr> <note type="manuscript">London, British Library, Add. MS 43703, ff. 255–256: Laurence Nowell’s transcript (1562) of London, British Library, Cotton MS Otho B.xi (s. xi¹, Winchester), which was badly damaged by fire in 1731. In Otho the Burghal Hidage followed Ymb æwbricas, after Alfred–Ine (Flower, pp. 62–3; Hill and Rumble, pp. 38–40). Version B is in six medieval manuscripts and a copy by Simonds D’Ewes (Hill and Rumble, pp. 15, 37)</note></witness>
         </listWit>
       </sourceDesc>
     </fileDesc>
@@ -34,14 +36,14 @@
       </listPrefixDef>
     </encodingDesc>
     <profileDesc>
-      <creation><date source="#flower" n="p. 63">first half of the eleventh century (this text, from Otho B.xi)</date><note type="promulgation">first half of the eleventh century (this text, from Otho B.xi) (Flower, p. 63)</note></creation>
+      <creation><date source="#hill-rumble" n="pp. 2, 37">914 × 919 (the list), the usual date; Hill argues for 919 or later</date><date source="#flower" n="p. 63">first half of the eleventh century (this copy, in Otho B.xi)</date><note type="promulgation">914 × 919 (the list), the usual date; Hill argues for 919 or later (Hill and Rumble, pp. 2, 37); first half of the eleventh century (this copy, in Otho B.xi) (Flower, p. 63)</note></creation>
       <textClass>
         <keywords n="offence-legal-event"><term>Military operations</term><term>Taxes</term><term>Land</term></keywords>
         <keywords n="locations"><term>Fortified premises</term><term>Towns</term></keywords>
       </textClass>
     </profileDesc>
     <revisionDesc>
-      <change when="2026-11-29">Old English text from Robin Flower’s edition (London Mediaeval Studies 1 (1937), pp. 63–4), from a copy sent to Anya Adair by the Dictionary of Old English; divided into one part for each burh and a last part for the calculation of wall-lengths; English translation drafted for Anya Adair.</change>
+      <change when="2026-11-29">Old English text from Robin Flower’s edition (London Mediaeval Studies 1 (1937), pp. 63–4), from a copy sent to Anya Adair by the Dictionary of Old English; divided into one part for each burh and a last part for the calculation of wall-lengths; English translation drafted for Anya Adair; dates, notes and the reading of Watchet (xiii) from Hill and Rumble, The Defence of Wessex (1996), and Nowell’s pages reproduced there.</change>
     </revisionDesc>
   </teiHeader>
   <text>
@@ -50,7 +52,7 @@
         <head>BH 31</head>
         <ab type="editionText" xml:lang="ang" source="#flower" corresp="#wit-nowell">To anes æceres bræde on wealstilling<hi rend="italic">e</hi> ⁊ to þære wære <hi rend="italic">ge</hi>birig<hi rend="italic">e</hi>að.xvi. hida gif ælc hid byþ be anum m<hi rend="italic">en</hi> gemannod þon<hi rend="italic">ne</hi> mæg man <hi rend="italic">ge</hi>settan ælce gyrde mid feower mannu<hi rend="italic">m</hi> þon <hi rend="italic">ge</hi>byred (<hi rend="italic">sic</hi>) to twentigan gyrdan on wealstilling<hi rend="italic">e</hi> <gap reason="blank"/>hund eahtatig hida ⁊ to þa<hi rend="italic">m</hi> furlang<hi rend="italic">e</hi> <hi rend="italic">ge</hi>birg<hi rend="italic">e</hi>að oþer healf hund hida ⁊ x hida be þa<hi rend="italic">m</hi> ilcan <hi rend="italic">ge</hi>tæle þe ic her bebufan tealde. to twa<hi rend="italic">m</hi> furlangu<hi rend="italic">m</hi> <hi rend="italic">ge</hi>hyrað xx. hida ⁊ þreo hund hida. to þri<hi rend="italic">m</hi> furlangu<hi rend="italic">m</hi> hund eahtatig hida ⁊ cccc hida þon<hi rend="italic">ne</hi> <hi rend="italic">ge</hi>byrigeað to.iiii. furlangu<hi rend="italic">m</hi>.xl hida ⁊.vi. hund hida. to fif furlangu<hi rend="italic">m</hi> <hi rend="italic">ge</hi>byreð ymbgang<hi rend="italic">e</hi>s eahta hund hida on wealstillinge. to six furlangu<hi rend="italic">m</hi> <hi rend="italic">ge</hi>byreð sixtig hida ⁊ nigan hund hida. to vii. furla<hi rend="italic">n</hi>gu<hi rend="italic">m</hi> .xx hida ⁊ xi hund hida. to eahta furlangu<hi rend="italic">m</hi> ymbegang<hi rend="italic">e</hi>s wealstilling<hi rend="italic">e</hi> hund eahtatig hida ⁊ xii. hund hida. to nigan furlangu<hi rend="italic">m</hi> .xl. hida ⁊ xiiii. hund hida. to x furlangu<hi rend="italic">m</hi> <hi rend="italic">ge</hi>byreþ xvi. hund hida. to xi furlangu<hi rend="italic">m</hi> <hi rend="italic">ge</hi>byreþ.lx. hida ⁊ xvii hund hida. to xii. furlangu<hi rend="italic">m</hi> ymbegang<hi rend="italic">e</hi>s wealstilli[n]g<hi rend="italic">e</hi> <hi rend="italic">ge</hi>byreð.xx. hida ⁊ nigantyn hund hida. gif se ymbegang mara biþ þon mæg man eaþe þone ofereacan <hi rend="italic">ge</hi>þencan of þisse tale forþon ealning to anu<hi rend="italic">m</hi> furlang<hi rend="italic">e</hi> <hi rend="italic">ge</hi>byreð sixtig manna ⁊.c. þon<hi rend="italic">ne</hi> biþ ælc gyrd mid feower mannu<hi rend="italic">m</hi> geset.</ab>
         <ab type="translation" xml:lang="en" source="#adair" corresp="#wit-nowell">For the maintenance of one acre’s breadth of wall, and for its defence, sixteen hides are needed. If each hide is represented by one man, then every pole [of wall] can be manned with four men. Then for twenty poles of wall [a blank in Nowell’s copy] eighty hides are needed; and for a furlong one hundred and sixty hides are needed, by the same reckoning as I have set out above. For two furlongs twenty hides and three hundred hides are needed. For three furlongs eighty hides and four hundred hides; then for four furlongs forty hides and six hundred hides are needed. For five furlongs of circuit eight hundred hides are needed for the wall. For six furlongs sixty hides and nine hundred hides are needed. For seven furlongs twenty hides and eleven hundred hides. For eight furlongs of circuit of wall eighty hides and twelve hundred hides. For nine furlongs forty hides and fourteen hundred hides. For ten furlongs sixteen hundred hides are needed. For eleven furlongs sixty hides and seventeen hundred hides are needed. For twelve furlongs of circuit of wall twenty hides and nineteen hundred hides are needed. If the circuit is greater, one can easily work out the excess from this reckoning, for to one furlong there always belong a hundred and sixty men; then every pole will be manned with four men.</ab>
-        <note type="editorial">A blank space is left in Nowell’s copy before <hi rend="italic">hund eahtatig hida</hi> (Flower, p. 64 n. 4). Flower marks <hi rend="italic">gebyred</hi> <hi rend="italic">sic</hi> and supplies the <hi rend="italic">n</hi> of <hi rend="italic">wealstillinge</hi> in brackets. <hi rend="italic">Wealstilling</hi> (Bosworth–Toller s.v. <hi rend="italic">weallstellung</hi>) is the upkeep of a wall; a pole (<hi rend="italic">gyrd</hi>) is 16½ feet, a furlong 40 poles.</note>
+        <note type="editorial">A blank space is left in Nowell’s copy before <hi rend="italic">hund eahtatig hida</hi> (Flower, p. 64 n. 4). Flower marks <hi rend="italic">gebyred</hi> <hi rend="italic">sic</hi> and supplies the <hi rend="italic">n</hi> of <hi rend="italic">wealstillinge</hi> in brackets. <hi rend="italic">Wealstilling</hi> (Bosworth–Toller s.v. <hi rend="italic">weallstellung</hi>) is the upkeep of a wall; a pole (<hi rend="italic">gyrd</hi>) is 5½ yards, a furlong 40 poles. On <hi rend="italic">wealstilling</hi> and <hi rend="italic">waru</hi> see Hill and Rumble, appendices I and II (pp. 176–81).</note>
       </div>
     </body>
   </text>

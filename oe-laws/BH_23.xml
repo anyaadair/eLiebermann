@@ -6,6 +6,7 @@
         <title>BH 23</title>
         <respStmt><resp>Old English text</resp><name ref="#flower">Flower</name></respStmt>
         <respStmt><resp>Translation</resp><name ref="#adair">Adair</name></respStmt>
+        <respStmt><resp>Dates and notes</resp><name ref="#hill-rumble">Hill and Rumble</name></respStmt>
       </titleStmt>
       <publicationStmt>
         <publisher>eLiebermann: An Online Dictionary of Pre-Conquest English Law</publisher>
@@ -20,9 +21,10 @@
         <listBibl type="sources">
           <bibl xml:id="flower" type="edition">Robin Flower, ‘The Text of the Burghal Hidage’, <title>London Mediaeval Studies</title> 1 (1937), 60–64, pp. <biblScope unit="page">63–4</biblScope></bibl>
           <bibl xml:id="adair" type="translation">Anya Adair, English translation made for this edition (eLiebermann, 2026)</bibl>
+          <bibl xml:id="hill-rumble" type="study">David Hill and Alexander R. Rumble, eds, <title>The Defence of Wessex: The Burghal Hidage and Anglo-Saxon Fortifications</title> (Manchester: Manchester University Press, 1996)</bibl>
         </listBibl>
         <listWit>
-          <witness xml:id="wit-nowell"><abbr>Nowell</abbr> <note type="manuscript">London, British Library, Add. MS 43703, f. 255: Laurence Nowell’s transcript (1562) of London, British Library, Cotton MS Otho B.xi, which was badly damaged by fire in 1731. In Otho the Burghal Hidage followed Ymb æwbricas, after Alfred–Ine (Flower, pp. 62–3)</note></witness>
+          <witness xml:id="wit-nowell"><abbr>Nowell</abbr> <note type="manuscript">London, British Library, Add. MS 43703, f. 255: Laurence Nowell’s transcript (1562) of London, British Library, Cotton MS Otho B.xi (s. xi¹, Winchester), which was badly damaged by fire in 1731. In Otho the Burghal Hidage followed Ymb æwbricas, after Alfred–Ine (Flower, pp. 62–3; Hill and Rumble, pp. 38–40). Version B is in six medieval manuscripts and a copy by Simonds D’Ewes (Hill and Rumble, pp. 15, 37)</note></witness>
         </listWit>
       </sourceDesc>
     </fileDesc>
@@ -34,14 +36,14 @@
       </listPrefixDef>
     </encodingDesc>
     <profileDesc>
-      <creation><date source="#flower" n="p. 63">first half of the eleventh century (this text, from Otho B.xi)</date><note type="promulgation">first half of the eleventh century (this text, from Otho B.xi) (Flower, p. 63)</note></creation>
+      <creation><date source="#hill-rumble" n="pp. 2, 37">914 × 919 (the list), the usual date; Hill argues for 919 or later</date><date source="#flower" n="p. 63">first half of the eleventh century (this copy, in Otho B.xi)</date><note type="promulgation">914 × 919 (the list), the usual date; Hill argues for 919 or later (Hill and Rumble, pp. 2, 37); first half of the eleventh century (this copy, in Otho B.xi) (Flower, p. 63)</note></creation>
       <textClass>
         <keywords n="offence-legal-event"><term>Military operations</term><term>Taxes</term><term>Land</term></keywords>
         <keywords n="locations"><term>Named towns</term><term>Towns</term><term>Fortified premises</term></keywords>
       </textClass>
     </profileDesc>
     <revisionDesc>
-      <change when="2026-11-29">Old English text from Robin Flower’s edition (London Mediaeval Studies 1 (1937), pp. 63–4), from a copy sent to Anya Adair by the Dictionary of Old English; divided into one part for each burh and a last part for the calculation of wall-lengths; English translation drafted for Anya Adair.</change>
+      <change when="2026-11-29">Old English text from Robin Flower’s edition (London Mediaeval Studies 1 (1937), pp. 63–4), from a copy sent to Anya Adair by the Dictionary of Old English; divided into one part for each burh and a last part for the calculation of wall-lengths; English translation drafted for Anya Adair; dates, notes and the reading of Watchet (xiii) from Hill and Rumble, The Defence of Wessex (1996), and Nowell’s pages reproduced there.</change>
     </revisionDesc>
   </teiHeader>
   <text>
@@ -50,6 +52,7 @@
         <head>BH 23</head>
         <ab type="editionText" xml:lang="ang" source="#flower" corresp="#wit-nowell">⁊ twelf hund hida hyrþ to Maldmesbyring.</ab>
         <ab type="translation" xml:lang="en" source="#adair" corresp="#wit-nowell">and twelve hundred hides belong to Malmesbury,</ab>
+        <note type="editorial">Rumble reads <hi rend="italic">Mealdmesbyring</hi>, altered from <hi rend="italic">Mealm-</hi> (Hill and Rumble, p. 26 n. 16).</note>
       </div>
     </body>
   </text>
