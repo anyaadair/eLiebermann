@@ -1494,3 +1494,13 @@ ruby.gloss-pair rt.gloss-word { font-size: 0.68em; line-height: 1.1; color: #4a4
 
 /* a citation form to copy (About, Citing eLiebermann) */
 .cite-form { padding: 0.55rem 0.85rem; border-left: 3px solid var(--rule); background: var(--surface, #f6f4ef); overflow-wrap: anywhere; }
+
+/* "Cite this page" at the foot of entries and clauses: a small box, heading and buttons on one line */
+.cite-this { margin: 1.5rem 0 0; padding: 0.55rem 1rem 0.65rem; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); }
+.cite-this__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; }
+.cite-this h2 { font-size: 1rem; margin: 0; }
+.cite-this__tools { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.9rem; font-family: var(--sans); font-size: 0.8rem; }
+.cite-this__copy { font: inherit; font-weight: 600; color: #fff; background: var(--navy); border: 0; border-radius: 4px; padding: 0.2rem 0.6rem; cursor: pointer; }
+.cite-this__copy:hover, .cite-this__copy:focus-visible { background: var(--navy-dark, var(--navy)); }
+.cite-this__text { margin: 0.35rem 0 0; font-size: 0.85rem; line-height: 1.45; color: var(--muted); overflow-wrap: anywhere; }
+.cite-this + .suggest-change { margin-top: 0.75rem; }
