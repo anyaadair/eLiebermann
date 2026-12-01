@@ -25,6 +25,7 @@
     </encodingDesc>
     <revisionDesc>
       <change when="2026-10-13">Transcribed by Claude from the page scan; not yet checked against the print.</change>
+      <change when="2026-11-26">gel~ linked to geleafan and geleaffula (~fful) (MD, #118).</change>
     </revisionDesc>
   </teiHeader>
   <text>
@@ -33,7 +34,9 @@
         <form type="lemma">
           <orth>[-leafa]</orth>
         </form>
-        <dictScrap type="liebermann"><hi rend="bold">[-leafa, ~fful]</hi> <hi rend="italic"><ref type="abbreviation" target="gram:siehe"><abbr>s.</abbr></ref></hi> gel~</dictScrap>
+        <dictScrap type="liebermann"><hi rend="bold">[-leafa, ~fful]</hi> <hi rend="italic"><ref type="abbreviation" target="gram:siehe"><abbr>s.</abbr></ref></hi> <ref type="entry" target="entry:geleafan">gel~</ref></dictScrap>
+        <xr type="see"><ref target="entry:geleaffula">geleaffula</ref></xr>
+        <xr type="see"><ref target="entry:geleafan">geleafan</ref></xr>
       </entry>
     </body>
   </text>

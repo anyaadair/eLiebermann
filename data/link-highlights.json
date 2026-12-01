@@ -1,5 +1,33 @@
 {
   "_about": "Words to highlight on a dictionary entry's clause links, added by hand where the rules can't tell. Keyed by entry id, then by the citation as listed under the entry. 'find' replaces the form the rules choose; every word in 'mark' is marked too, wherever it is found in the clause (other manuscripts' spellings). 'only': true marks just these words, with no other spellings guessed on the clause page (for a look-alike word wrongly marked). Read by entry.html; law.html marks them (its mark= parameter). An entry may also have '_forms': the forms of a verb that do not look like its headword (beon: bið, is, sie, wæs), in groups that stand for one another; any of them before a citation is the form cited, and its link looks for its whole group (scripts/eliebermann.js).",
+  "latrocinium": {
+    "V As 3,1": {
+      "find": "gestale"
+    }
+  },
+  "landfyrde": {
+    "II Cn 79": {
+      "find": "landfyrde,lanf"
+    }
+  },
+  "l-a-ndstr-eo-n": {
+    "Ine Rb 25": {
+      "find": "stryne",
+      "mark": [
+        "lond"
+      ]
+    }
+  },
+  "le-a-dgeota": {
+    "Ger 16": {
+      "find": "leodgotan"
+    }
+  },
+  "landhaebbende": {
+    "Ine Rb 64": {
+      "find": "hæbbendum*,*hæbbendum"
+    }
+  },
   "lagu": {
     "Ine Pro": {
       "find": "lage,lagu"

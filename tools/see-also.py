@@ -602,6 +602,18 @@ def resolve(word, index, lang, numeral, heads, entry_id=''):
                 got = [i for i in got if i != entry_id] or [i for i in index.lookup(cand) if i != entry_id]
                 ids += [i for i in got if i not in ids]
             return ids, '~ read as ' + ', '.join(picked), ' / '.join(picked)
+        if not seen:
+            # No reading is a headword, but one entry's headword is the reading with an ending (Liebermann's
+            # headword is often an inflected form): under [-last], gel~ = gelast, the entry gelaste; under
+            # [-laðung], gel~ = gelaðunge; under laxlite, lahsl~ = lahslite, the entry lahslit (a final
+            # letter fewer, an -e only). Only one entry, in the entry's own language, and not a pointer (MD, Nov. 2026).
+            key = lambda h: re.sub(r'[̀-ͯ]', '', unicodedata.normalize('NFD', re.sub(r'[\[\]()\-~]', '', h))).lower().replace('æ', 'ae').replace('ð', 'þ')
+            reads = {key(c) for c in tried if len(key(c)) >= 5}
+            near = sorted({i for i, h in index.hw.items() if i != entry_id and i not in index.pointer and index.lang.get(i) == lang
+                           for k in [key(h.split(',')[0])] for r in reads
+                           if (k.startswith(r) and 0 < len(k) - len(r) <= 3) or (r.startswith(k) and len(r) - len(k) == 1 and r.endswith('e') and len(k) >= 5)})
+            if len(near) == 1:
+                return near, '~ read as ' + index.hw[near[0]] + ' (an inflected headword)', word
         if seen:
             return [], 'only the start or end of a word: ~ could be ' + ', '.join(seen), word
         return [], 'only the start or end of a word: no entry for it', word

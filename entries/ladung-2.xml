@@ -25,6 +25,7 @@
     </encodingDesc>
     <revisionDesc>
       <change when="2026-10-13">Transcribed by Claude from the page scan; not yet checked against the print.</change>
+      <change when="2026-11-26">gel~ linked to gelaðunge (MD, #113).</change>
     </revisionDesc>
   </teiHeader>
   <text>
@@ -33,7 +34,8 @@
         <form type="lemma">
           <orth>[-laðung]</orth>
         </form>
-        <dictScrap type="liebermann"><hi rend="bold">[-laðung]</hi> <hi rend="italic"><ref type="abbreviation" target="gram:Derivativ"><abbr>Der.</abbr></ref>:</hi> gel~</dictScrap>
+        <dictScrap type="liebermann"><hi rend="bold">[-laðung]</hi> <hi rend="italic"><ref type="abbreviation" target="gram:Derivativ"><abbr>Der.</abbr></ref>:</hi> <ref type="entry" target="entry:geladunge">gel~</ref></dictScrap>
+        <xr type="derivative"><ref target="entry:geladunge">gelaðunge</ref></xr>
       </entry>
     </body>
   </text>

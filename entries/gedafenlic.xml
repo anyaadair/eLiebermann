@@ -33,7 +33,8 @@
         <form type="lemma">
           <orth>[-gedafenlic]</orth>
         </form>
-        <dictScrap type="liebermann"><hi rend="bold">[-gedafenlic]</hi> <hi rend="italic"><ref type="abbreviation" target="gram:Derivativ"><abbr>Der.</abbr></ref>:</hi> ung~</dictScrap>
+        <dictScrap type="liebermann"><hi rend="bold">[-gedafenlic]</hi> <hi rend="italic"><ref type="abbreviation" target="gram:Derivativ"><abbr>Der.</abbr></ref>:</hi> <ref type="entry" target="entry:ungedafenlice">ung~</ref></dictScrap>
+        <xr type="derivative"><ref target="entry:ungedafenlice">ungedafenlice</ref></xr>
       </entry>
     </body>
   </text>
