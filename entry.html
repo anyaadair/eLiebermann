@@ -539,9 +539,9 @@ scripts:
         ${/* Editors' notes at the foot, above the previous / next links; the "note" bubbles in the text jump here. */ ''}
         ${e.editorNotes.length ? `<section class="entry-section editor-notes">${e.editorNotes.map(editorNote).join('')}</section>` : ''}
 
-        ${ELieb.citeThis('entry', e.headword, e.page ? 'II.1, p. ' + e.page : 'II.1')}
-
         <nav class="entry-nav" aria-label="Previous and next entries" hidden></nav>
+
+        ${ELieb.citeThis('entry', e.headword, e.page ? 'II.1, p. ' + e.page : 'II.1')}
 
         <div class="suggest-change" id="suggest-change">
             <p>Spotted a mistake, a missing link, or a link to Bosworth–Toller or the DOE to add?</p>

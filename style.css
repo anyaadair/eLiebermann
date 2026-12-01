@@ -1494,3 +1494,15 @@ ruby.gloss-pair rt.gloss-word { font-size: 0.68em; line-height: 1.1; color: #4a4
 
 /* a citation form to copy (About, Citing eLiebermann) */
 .cite-form { padding: 0.55rem 0.85rem; border-left: 3px solid var(--rule); background: var(--surface, #f6f4ef); overflow-wrap: anywhere; }
+
+/* "Cite this page" at the foot of entries and clauses: a small, quiet box of its own,
+   heading and buttons on one line, the citation below in smaller type */
+.cite-this { margin: 1.75rem 0 0; padding: 0.6rem 0.9rem 0.7rem; background: transparent; border: 1px solid var(--rule); border-radius: var(--radius); }
+.cite-this__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.3rem 1rem; padding-bottom: 0.4rem; border-bottom: 1px dotted var(--rule); }
+.cite-this h2 { font-family: var(--sans); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.cite-this__tools { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.8rem; font-family: var(--sans); font-size: 0.75rem; }
+.cite-this__tools a { color: var(--muted); }
+.cite-this__copy { font: inherit; color: var(--link); background: transparent; border: 1px solid var(--rule); border-radius: 4px; padding: 0.15rem 0.55rem; cursor: pointer; }
+.cite-this__copy:hover, .cite-this__copy:focus-visible { border-color: var(--link); background: var(--surface); }
+.cite-this__text { margin: 0.45rem 0 0; font-size: 0.82rem; line-height: 1.45; color: var(--muted); overflow-wrap: anywhere; }
+.cite-this + .suggest-change { margin-top: 0.75rem; }

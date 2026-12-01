@@ -1872,8 +1872,10 @@ ${translation}
         const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
         const text = `“${label}”, in ${work}, ed. Anya Adair, version ${SITE.version}, ${here} (accessed ${today})` + (after ? `; after Felix Liebermann, Die Gesetze der Angelsachsen, ${after}.` : '.');
         const html = `“${escapeXml(label)}”, in <i>${work}</i>, ed. Anya Adair, version ${SITE.version}, ${escapeXml(here)} (accessed ${today})` + (after ? `; after Felix Liebermann, <i>Die Gesetze der Angelsachsen</i>, ${escapeXml(after)}.` : '.');
-        return `<section class="entry-section cite-this"><h2>Cite this page</h2><p class="cite-form" data-cite="${escapeXml(text)}">${html}</p>`
-            + `<p class="small muted"><button type="button" class="button button--small" data-copy-cite>Copy the citation</button> <a href="${(window.SITE_ROOT || '')}about.html#citing">More on citing eLiebermann</a></p></section>`;
+        return `<section class="cite-this"><div class="cite-this__head"><h2>Cite this page</h2>`
+            + `<span class="cite-this__tools"><button type="button" class="cite-this__copy" data-copy-cite>Copy the citation</button> `
+            + `<a href="${(window.SITE_ROOT || '')}about.html#citing">More on citing eLiebermann</a></span></div>`
+            + `<p class="cite-this__text" data-cite="${escapeXml(text)}">${html}</p></section>`;
     }
     document.addEventListener('click', ev => {
         const btn = ev.target.closest && ev.target.closest('[data-copy-cite]');
