@@ -34,7 +34,8 @@
         <form type="lemma">
           <orth>[-cnosl]</orth>
         </form>
-        <dictScrap type="liebermann"><hi rend="bold">[-cnosl]</hi> <hi rend="italic"><ref type="abbreviation" target="gram:Derivativ"><abbr>Der.</abbr></ref>:</hi> fædrenc~</dictScrap>
+        <dictScrap type="liebermann"><hi rend="bold">[-cnosl]</hi> <hi rend="italic"><ref type="abbreviation" target="gram:Derivativ"><abbr>Der.</abbr></ref>:</hi> <ref type="entry" target="entry:faedrencnosles">fædrenc~</ref></dictScrap>
+        <xr type="derivative"><ref target="entry:faedrencnosles">fædrencnosles</ref></xr>
       </entry>
     </body>
   </text>

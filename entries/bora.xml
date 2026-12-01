@@ -33,7 +33,9 @@
         <form type="lemma">
           <orth>[-bora]</orth>
         </form>
-        <dictScrap type="liebermann"><hi rend="bold">[-bora]</hi> <hi rend="italic"><ref type="abbreviation" target="gram:siehe"><abbr>s.</abbr></ref></hi> mundb~, rædb~</dictScrap>
+        <dictScrap type="liebermann"><hi rend="bold">[-bora]</hi> <hi rend="italic"><ref type="abbreviation" target="gram:siehe"><abbr>s.</abbr></ref></hi> <ref type="entry" target="entry:mundboran">mundb~</ref>, <ref type="entry" target="entry:raedboran">rædb~</ref></dictScrap>
+        <xr type="see"><ref target="entry:mundboran">mundboran</ref></xr>
+        <xr type="see"><ref target="entry:raedboran">rædboran</ref></xr>
       </entry>
     </body>
   </text>

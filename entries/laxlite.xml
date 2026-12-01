@@ -25,6 +25,7 @@
     </encodingDesc>
     <revisionDesc>
       <change when="2026-10-13">Transcribed by Claude from the page scan; not yet checked against the print.</change>
+      <change when="2026-11-26">lahsl~ linked to lahslit (MD, #114).</change>
     </revisionDesc>
   </teiHeader>
   <text>
@@ -33,7 +34,8 @@
         <form type="lemma">
           <orth>laxlite</orth>
         </form>
-        <dictScrap type="liebermann"><hi rend="bold">laxlite</hi> <hi rend="italic"><ref type="abbreviation" target="gram:siehe"><abbr>s.</abbr></ref></hi> lahsl~</dictScrap>
+        <dictScrap type="liebermann"><hi rend="bold">laxlite</hi> <hi rend="italic"><ref type="abbreviation" target="gram:siehe"><abbr>s.</abbr></ref></hi> <ref type="entry" target="entry:lahslit">lahsl~</ref></dictScrap>
+        <xr type="see"><ref target="entry:lahslit">lahslit</ref></xr>
       </entry>
     </body>
   </text>

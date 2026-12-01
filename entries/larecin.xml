@@ -26,6 +26,7 @@
     </encodingDesc>
     <revisionDesc>
       <change when="2026-10-13">Transcribed by Claude from the page scan; not yet checked against the print.</change>
+      <change when="2026-11-26">Leis Wl 3, 14 and 15,3 linked; “Wl art Frz” read as one law code, so its 6 links (MD, #107).</change>
     </revisionDesc>
   </teiHeader>
   <text>
@@ -34,12 +35,16 @@
         <form type="lemma">
           <orth>larecin</orth>
         </form>
-        <dictScrap type="liebermann"><lbl type="language">F</lbl> <hi rend="bold">larecin</hi> <hi rend="italic">Diebstahl</hi> <hi rend="bold">1</hi>) <hi rend="italic">Gestohlenes; <ref type="abbreviation" target="gram:Nominativ"><abbr>no</abbr></ref>:</hi> ~ <ref type="lawCode" target="law:LeisWl">Leis Wl</ref> 27 <ref type="lawCode" target="law:I">I</ref>; larr~ <ref type="lawCode" target="law:Hk">Hk</ref> <hi rend="bold">2</hi>) <hi rend="italic">Diebstahlverbrechen; <ref type="abbreviation" target="gram:accusativus"><abbr>ac</abbr></ref>:</hi> ~ 3 <ref type="lawCode" target="law:I">I</ref>; larcim <ref type="lawCode" target="law:Io">Io</ref>; larr~ <ref type="lawCode" target="law:Hk">Hk</ref>; larcin <ref type="lawCode" target="law:I">I</ref>: 14. 15,3 (larrecin <ref type="lawCode" target="law:Hk">Hk</ref>). <ref type="lawCode" target="law:WlArt">Wl art</ref> Frz 6. [<hi rend="italic">Doppelbed. eignet <ref type="abbreviation" target="gram:auch"><abbr>auch</abbr></ref></hi> þiefð, <hi rend="italic"><ref type="abbreviation" target="gram:Lateinisch"><abbr>lat.</abbr></ref></hi> furtum, latrocinium]</dictScrap>
+        <dictScrap type="liebermann"><lbl type="language">F</lbl> <hi rend="bold">larecin</hi> <hi rend="italic">Diebstahl</hi> <hi rend="bold">1</hi>) <hi rend="italic">Gestohlenes; <ref type="abbreviation" target="gram:Nominativ"><abbr>no</abbr></ref>:</hi> ~ <ref type="lawCode" target="law:LeisWl">Leis Wl</ref> 27 <ref type="lawCode" target="law:I">I</ref>; larr~ <ref type="lawCode" target="law:Hk">Hk</ref> <hi rend="bold">2</hi>) <hi rend="italic">Diebstahlverbrechen; <ref type="abbreviation" target="gram:accusativus"><abbr>ac</abbr></ref>:</hi> ~ <ref type="clause" target="clause:LeisWl_3" n="Leis Wl 3">3</ref> <ref type="lawCode" target="law:I">I</ref>; larcim <ref type="lawCode" target="law:Io">Io</ref>; larr~ <ref type="lawCode" target="law:Hk">Hk</ref>; larcin <ref type="lawCode" target="law:I">I</ref>: <ref type="clause" target="clause:LeisWl_14" n="Leis Wl 14">14</ref>. <ref type="clause" target="clause:LeisWl_15-3" n="Leis Wl 15,3">15,3</ref> (larrecin <ref type="lawCode" target="law:Hk">Hk</ref>). <ref type="lawCode" target="law:WlArtFz">Wl art Frz</ref> 6. [<hi rend="italic">Doppelbed. eignet <ref type="abbreviation" target="gram:auch"><abbr>auch</abbr></ref></hi> þiefð, <hi rend="italic"><ref type="abbreviation" target="gram:Lateinisch"><abbr>lat.</abbr></ref></hi> furtum, latrocinium]</dictScrap>
         <dictScrap type="senses">
           <sense n="1"><hi rend="italic">Gestohlenes; <ref type="abbreviation" target="gram:Nominativ"><abbr>no</abbr></ref>:</hi> ~ <ref type="lawCode" target="law:LeisWl">Leis Wl</ref> 27 <ref type="lawCode" target="law:I">I</ref>; larr~ <ref type="lawCode" target="law:Hk">Hk</ref></sense>
-          <sense n="2"><hi rend="italic">Diebstahlverbrechen; <ref type="abbreviation" target="gram:accusativus"><abbr>ac</abbr></ref>:</hi> ~ 3 <ref type="lawCode" target="law:I">I</ref>; larcim <ref type="lawCode" target="law:Io">Io</ref>; larr~ <ref type="lawCode" target="law:Hk">Hk</ref>; larcin <ref type="lawCode" target="law:I">I</ref>: 14. 15,3 (larrecin <ref type="lawCode" target="law:Hk">Hk</ref>). <ref type="lawCode" target="law:WlArt">Wl art</ref> Frz 6. [<hi rend="italic">Doppelbed. eignet <ref type="abbreviation" target="gram:auch"><abbr>auch</abbr></ref></hi> þiefð, <hi rend="italic"><ref type="abbreviation" target="gram:Lateinisch"><abbr>lat.</abbr></ref></hi> furtum, latrocinium]</sense>
+          <sense n="2"><hi rend="italic">Diebstahlverbrechen; <ref type="abbreviation" target="gram:accusativus"><abbr>ac</abbr></ref>:</hi> ~ <ref type="clause" target="clause:LeisWl_3" n="Leis Wl 3">3</ref> <ref type="lawCode" target="law:I">I</ref>; larcim <ref type="lawCode" target="law:Io">Io</ref>; larr~ <ref type="lawCode" target="law:Hk">Hk</ref>; larcin <ref type="lawCode" target="law:I">I</ref>: <ref type="clause" target="clause:LeisWl_14" n="Leis Wl 14">14</ref>. <ref type="clause" target="clause:LeisWl_15-3" n="Leis Wl 15,3">15,3</ref> (larrecin <ref type="lawCode" target="law:Hk">Hk</ref>). <ref type="lawCode" target="law:WlArtFz">Wl art Frz</ref> 6. [<hi rend="italic">Doppelbed. eignet <ref type="abbreviation" target="gram:auch"><abbr>auch</abbr></ref></hi> þiefð, <hi rend="italic"><ref type="abbreviation" target="gram:Lateinisch"><abbr>lat.</abbr></ref></hi> furtum, latrocinium]</sense>
         </dictScrap>
         <xr type="lawCode"><ref target="clause:LeisWl_27">Leis Wl 27</ref></xr>
+        <xr type="lawCode"><ref target="clause:Wl-art-Frz_6">Wl art Frz 6</ref></xr>
+        <xr type="lawCode"><ref target="clause:LeisWl_3">Leis Wl 3</ref></xr>
+        <xr type="lawCode"><ref target="clause:LeisWl_14">Leis Wl 14</ref></xr>
+        <xr type="lawCode"><ref target="clause:LeisWl_15-3">Leis Wl 15,3</ref></xr>
       </entry>
     </body>
   </text>
