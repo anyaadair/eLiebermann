@@ -38,11 +38,8 @@ scripts:
     </div>
 </aside>
 <div class="laws-main">
-    <h1>Bibliography</h1>
+    <h1>Bibliography <span class="status-pill" title="More works will be added">In progress</span></h1>
     <p class="lede">The works cited in eLiebermann, and further reading on the Anglo-Saxon laws.</p>
-    <div class="notice warn">
-        <p><span class="wip-badge">In progress</span> More works will be added.</p>
-    </div>
     <p class="bib-status" id="status" aria-live="polite"></p>
     <div id="bib"><p class="loading">Loading…</p></div>
     <section class="entry-section bib-abbr" id="abbr" hidden>
@@ -189,7 +186,7 @@ scripts:
             data.sections.forEach(s => {
                 const inSec = list.filter(it => it.section === s.id);
                 if (!inSec.length) return;
-                html += `<section class="bib-section" id="s-${s.id}"><h2>${esc(s.title)} <span class="bib-count">${inSec.length}</span></h2>${s.intro ? `<p class="bib-intro">${s.intro}</p>` : ''}`;
+                html += `<section class="bib-section" id="s-${s.id}"><h2>${esc(s.title)} <span class="bib-count">${inSec.length}</span>${s.status ? ` <span class="status-pill">${esc(s.status)}</span>` : ''}</h2>${s.intro ? `<p class="bib-intro">${s.intro}</p>` : ''}`;
                 const sub = [];
                 s.groups.forEach(g => {
                     // Liebermann's volumes in order, and his other writings by date
