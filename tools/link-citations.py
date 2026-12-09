@@ -114,6 +114,7 @@ class Clauses:
     def __init__(self, catalogue_path, mark_law_path):
         self.dir = os.path.dirname(catalogue_path) or '.'
         self.by_anchor = defaultdict(dict)       # anchor -> {clause key: clause id}
+        self.raw = {}                            # (anchor, clause key) -> the key as the catalogue writes it
         self.ids = defaultdict(list)             # anchor -> clause ids in the database's order
         self.citation = {}                       # clause id -> its citation ("Rect 4.2")
         self.order = defaultdict(list)           # anchor -> clause keys in file order
@@ -164,8 +165,19 @@ class Clauses:
             keys = [re.sub(r'^' + re.escape(c['anchor']) + r' (?=Prol)', '', k) for k in keys]
             for k in keys:
                 key = norm_clause(k)
+                # The London collection's sections of ECf ("35,1 A", Lond ECf) and ECf's own lettered
+                # paragraphs ("35,1a") read the same once capitals are ignored: the section is also kept
+                # under a key of its own, and the paragraph has the plain key (Limisei, Radulfus: ECf 35,1a)
+                lond = re.search(r'\d\s+[A-E](?:\s|$)', k)
+                if lond:
+                    self.by_anchor[c['anchor']].setdefault('lond:' + key, c['id'])
+                if key and key in self.by_anchor[c['anchor']] and not lond and re.search(r'\d[a-z]$', k.strip()) \
+                        and self.raw.get((c['anchor'], key), '') and re.search(r'\d\s+[A-E](?:\s|$)', self.raw[(c['anchor'], key)]):
+                    self.by_anchor[c['anchor']][key] = c['id']
+                    self.raw[(c['anchor'], key)] = k
                 if key and key not in self.by_anchor[c['anchor']]:
                     self.by_anchor[c['anchor']][key] = c['id']
+                    self.raw[(c['anchor'], key)] = k
                     self.order[c['anchor']].append(key)
         self.spellings = defaultdict(list)       # anchor -> its printed spellings
         self.sigla = set()
@@ -197,6 +209,9 @@ class Clauses:
                 return 'the text\'s only clause', list(files.values())[0]
             return 'no clause number', None
         key = norm_clause(rest)
+        # "Lond ECf 35,1 A": a section of the London collection, not ECf's paragraph 35,1a
+        if re.search(r'\d\s+[A-E](?:\s|$)', rest) and 'lond:' + key in files:
+            return 'exact', files['lond:' + key]
         # "In Cn III 31": a chapter printed as a column beside the law it translates (Alfred …):
         # to that clause, where the Latin is, rather than to the pointer in the Instituta's own list
         if anchor == 'InCn' and key in self.incn_columns:
