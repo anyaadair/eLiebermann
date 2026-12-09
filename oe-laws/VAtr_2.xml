@@ -14,6 +14,7 @@
         <respStmt><resp>Translation</resp><name ref="#rabin-doml">Rabin</name></respStmt>
         <respStmt><resp>Cross-references to other clauses</resp><name ref="#wormald-mel">Wormald, MEL</name></respStmt>
         <respStmt><resp>Cross-references to other clauses</resp><name ref="#jurasinski-and-oliver">Jurasinski and Oliver</name></respStmt>
+        <respStmt><resp>Cross-references to other clauses</resp><name ref="#whitelock-1941">Whitelock, ‘Wulfstan and EGu’</name></respStmt>
         <respStmt><resp>Transcription and English translation of Liebermann’s notes</resp><name ref="#claude">Claude</name></respStmt>
         <respStmt><resp>Transcription of Robertson’s notes</resp><name ref="#claude">Claude</name></respStmt>
         <respStmt><resp>Transcription of Whitelock’s notes</resp><name ref="#claude">Claude</name></respStmt>
@@ -38,6 +39,7 @@
           <bibl xml:id="wormald-mel" type="study">Patrick Wormald, <title>The Making of English Law: King Alfred to the Twelfth Century, I: Legislation and its Limits</title> (Oxford: Blackwell, 1999)</bibl>
           <bibl xml:id="jurasinski-and-oliver" type="study">Stefan Jurasinski and Lisi Oliver, <title>The Laws of Alfred: The Domboc and the Making of Anglo-Saxon Law</title> (Cambridge: Cambridge University Press, 2021)</bibl>
           <bibl xml:id="liebermann-erkl" type="commentary"><author>Felix Liebermann</author>, <title>Die Gesetze der Angelsachsen</title>, vol. <biblScope unit="volume">3</biblScope>: <title>Einleitung zu jedem Stück; Erklärungen zu einzelnen Stellen</title> (Halle: Niemeyer, 1916)</bibl>
+          <bibl xml:id="whitelock-1941" type="study">Dorothy Whitelock, ‘Wulfstan and the So-Called Laws of Edward and Guthrum’, <title>The English Historical Review</title> 56 (1941), 1–21</bibl>
         </listBibl>
         <listWit>
           <witness xml:id="wit-d" rend="bold"><abbr>D</abbr> <note type="manuscript">Cambridge, Corpus Christi College, MS 201</note></witness>
@@ -91,6 +93,8 @@
         <note type="comparedBy" source="#wormald-mel" n="331"><label>cf.</label> <ref target="clause:VIIAtr_5">VII Atr 5</ref> <quote>traffic in Christian souls was one of the archbishop's constant anxieties (n. 309: VII Atr 5; cf. V Atr 2, VI Atr 9, etc.)</quote></note>
         <note type="comparedBy" source="#whitelock" n="454"><label>cf.</label> <ref target="clause:VIIaAtr_Epil">VIIa Atr Epil.</ref> <quote>a prohibition against selling men abroad (cf. V Ethelred 2)</quote></note>
         <note type="comparedBy" source="#whitelock" n="462"><label>repeats</label> <ref target="clause:IICn_Prol">II Cn Prol.</ref> <quote>prohibitions of too ready application of the death-penalty, and of the sale of men abroad, see V Ethelred, 2, 3. Then VI Ethelred, 7 … is repeated.</quote></note>
+        <note type="comparison" source="#whitelock-1941" n="10"><label>=</label> <ref target="clause:VIAtr_9">VI Atr 9</ref> <quote>V Atr 2 = VI Atr 9 = II Cn 3 (forfaran, p. 10 n. 9)</quote></note>
+        <note type="comparison" source="#whitelock-1941" n="10"><label>=</label> <ref target="clause:IICn_3">II Cn 3</ref> <quote>V Atr 2 = VI Atr 9 = II Cn 3 (forfaran, p. 10 n. 9)</quote></note>
         <note type="editorial">Liebermann compares Ine 11.</note>
         <note type="textual" source="#rabin-doml">ures . . . his: omitted G2</note>
         <note type="textual" source="#rabin-doml">leode: þeode D</note>

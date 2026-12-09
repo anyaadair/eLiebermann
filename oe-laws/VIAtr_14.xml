@@ -13,6 +13,7 @@
         <respStmt><resp>Translation</resp><name ref="#rabin-doml">Rabin</name></respStmt>
         <respStmt><resp>Cross-references to other clauses</resp><name ref="#kennedy">Kennedy</name></respStmt>
         <respStmt><resp>Cross-references to other clauses</resp><name ref="#wormald-mel">Wormald, MEL</name></respStmt>
+        <respStmt><resp>Cross-references to other clauses</resp><name ref="#whitelock-1941">Whitelock, ‘Wulfstan and EGu’</name></respStmt>
         <respStmt><resp>Transcription and English translation of Liebermann’s notes</resp><name ref="#claude">Claude</name></respStmt>
         <respStmt><resp>Transcription of Robertson’s notes</resp><name ref="#claude">Claude</name></respStmt>
       </titleStmt>
@@ -35,6 +36,7 @@
           <bibl xml:id="kennedy" type="study">A. G. Kennedy, ‘Cnut’s Law Code of 1018’, <title>Anglo-Saxon England</title> 11 (1983), 57–81</bibl>
           <bibl xml:id="wormald-mel" type="study">Patrick Wormald, <title>The Making of English Law: King Alfred to the Twelfth Century, I: Legislation and its Limits</title> (Oxford: Blackwell, 1999)</bibl>
           <bibl xml:id="liebermann-erkl" type="commentary"><author>Felix Liebermann</author>, <title>Die Gesetze der Angelsachsen</title>, vol. <biblScope unit="volume">3</biblScope>: <title>Einleitung zu jedem Stück; Erklärungen zu einzelnen Stellen</title> (Halle: Niemeyer, 1916)</bibl>
+          <bibl xml:id="whitelock-1941" type="study">Dorothy Whitelock, ‘Wulfstan and the So-Called Laws of Edward and Guthrum’, <title>The English Historical Review</title> 56 (1941), 1–21</bibl>
         </listBibl>
         <listWit>
           <witness xml:id="wit-k" rend="bold" n="K1"><abbr>K</abbr> <note type="manuscript">London, British Library, Cotton MS Claudius A.iii (Liebermann’s K, also K1)</note></witness>
@@ -82,6 +84,9 @@
         <note type="comparedBy" source="#liebermann"><ref target="clause:VIIIAtr_1-1">VIII Atr 1.1</ref>; <ref target="clause:VIIIAtr_3">VIII Atr 3</ref>; <ref target="clause:ICn_2-2">I Cn 2.2</ref></note>
         <note type="comparedBy" source="#kennedy" n="59"><label>source in V–VIII Æthelred</label> <ref target="clause:Cn-1018_part-007">Cn 1018 2.1–2.2</ref> <quote>Kennedy’s table: VI Æthelred 13, VI Æthelred 14 | D 2.1–2.2 | I Cnut 2.1, I Cnut 2.2</quote></note>
         <note type="comparedBy" source="#wormald-mel" n="356"><label>source (roman)</label> <ref target="clause:ICn_2-2">I Cn 2.2</ref> <quote>Table 5.4, I Cn 2:2: Cn 1018 2:2 (HomN L) Grið 2, Pol. I 100, VI Atr 14, EGu 1</quote></note>
+        <note type="comparison" source="#whitelock-1941" n="2"><label>parallel</label> <ref target="clause:EGu_1">EGu 1</ref> <quote>the extraordinarily strong influence exercised by this code on legislation from the time of Ethelred’s fifth and sixth codes … The following parallels will make this clear</quote> <note type="editorial">Whitelock’s point is that Wulfstan wrote EGu himself, in 1002–8, and then reused it in the later codes. The editor’s own argument suggests that the order of composition between EGu and some of these codes might be challenged: Wulfstan may have composed them all himself, with a good deal of circulation between them.</note></note>
+        <note type="comparison" source="#whitelock-1941" n="2"><label>cf.</label> <ref target="clause:Grith_2">Grið 2</ref> <quote>cf. (in her parallel to EGu 1)</quote></note>
+        <note type="comparison" source="#whitelock-1941" n="2"><label>cf.</label> <ref target="clause:ICn_2-2">I Cn 2.2</ref> <quote>cf. (in her parallel to EGu 1)</quote></note>
         <note type="editorial">14 is missing from the Latin paraphrase and the source, so perhaps interpolated by K (Liebermann).</note>
         <note type="liebermannNote" subtype="textual" xml:id="VIAtr_14.lnote.oe.star" n="*" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">250</biblScope></bibl><seg type="original" xml:lang="de">14 <hi rend="italic">fehlt der Lateinischen Paraphrase und der Quelle, also vielleicht von K interpolirt.</hi></seg><seg type="translation" xml:lang="en" source="#claude">14 is missing from the Latin Paraphrase and from the source, and was therefore perhaps interpolated by K.</seg></note>
         <note type="liebermannNote" subtype="erklaerung" xml:id="VIAtr_14.lnote.de.1" n="1" source="#liebermann-erkl"><bibl><biblScope unit="volume">3</biblScope><biblScope unit="page">175</biblScope><biblScope unit="column">3</biblScope></bibl><seg type="original" xml:lang="de">Da der Satz in V Atr und Paraphrase fehlt, ist er vermutlich nicht authentisch, sondern später hier eingeführt; doch wird er von I Cn 2, 2 = Grið 2 benutzt</seg><seg type="translation" xml:lang="en" source="#claude">Since the sentence is missing in V Atr and in the Paraphrase, it is presumably not authentic but was introduced here later; it is, however, used by I Cn 2, 2 = Grið 2</seg></note>

@@ -12,6 +12,7 @@
         <respStmt><resp>Translation</resp><name ref="#rabin-doml">Rabin</name></respStmt>
         <respStmt><resp>Date and place</resp><name ref="#wormald-mel">Wormald, MEL</name></respStmt>
         <respStmt><resp>Transcription and English translation of Liebermann’s notes</resp><name ref="#claude">Claude</name></respStmt>
+        <respStmt><resp>Cross-references to other clauses</resp><name ref="#whitelock-1941">Whitelock, ‘Wulfstan and EGu’</name></respStmt>
       </titleStmt>
       <publicationStmt>
         <publisher>eLiebermann: An Online Dictionary of Pre-Conquest English Law</publisher>
@@ -31,6 +32,7 @@
           <bibl xml:id="claude" type="translation">A semi-literal English rendering of Liebermann’s German, created for this database in 2026 with Claude, a large language model made by Anthropic. It is a crib to help the reader with Liebermann’s German, and should not be treated as a separate translation</bibl>
           <bibl xml:id="wormald-mel" type="study">Patrick Wormald, <title>The Making of English Law: King Alfred to the Twelfth Century, I: Legislation and its Limits</title> (Oxford: Blackwell, 1999)</bibl>
           <bibl xml:id="liebermann-erkl" type="commentary"><author>Felix Liebermann</author>, <title>Die Gesetze der Angelsachsen</title>, vol. <biblScope unit="volume">3</biblScope>: <title>Einleitung zu jedem Stück; Erklärungen zu einzelnen Stellen</title> (Halle: Niemeyer, 1916)</bibl>
+          <bibl xml:id="whitelock-1941" type="study">Dorothy Whitelock, ‘Wulfstan and the So-Called Laws of Edward and Guthrum’, <title>The English Historical Review</title> 56 (1941), 1–21</bibl>
         </listBibl>
         <listWit>
           <witness xml:id="wit-d"><abbr>D</abbr> <note type="manuscript">Cambridge, Corpus Christi College, MS 201</note></witness>
@@ -69,6 +71,7 @@
         <note type="comparison" source="#liebermann" n="380"><ref target="clause:EGu_3-2">EGu 3.2</ref></note>
         <note type="comparisonPrinted" source="#liebermann">ebd.</note>
         <note type="comparisonIncomplete">Some of Liebermann’s notes here are cut off in the gutter of the scan used, and are still to be completed.</note>
+        <note type="comparison" source="#whitelock-1941" n="4"><label>parallel</label> <ref target="clause:EGu_3-2">EGu 3.2</ref> <quote>Parallels with other codes are as follows</quote> <note type="editorial">Whitelock’s point is that Wulfstan wrote EGu himself, in 1002–8, and then reused it in the later codes. The editor’s own argument suggests that the order of composition between EGu and some of these codes might be challenged: Wulfstan may have composed them all himself, with a good deal of circulation between them.</note></note>
         <note type="liebermannNote" subtype="erklaerung" xml:id="Northu_9.lnote.de.1" n="1" source="#liebermann-erkl"><bibl><biblScope unit="volume">3</biblScope><biblScope unit="page">223</biblScope><biblScope unit="column">2</biblScope></bibl><seg type="original" xml:lang="de">Die Quelle las <hi rend="italic">andaga</hi>, welches Wort auch I As 1 in jüngerer Hs. durch ein ‘Zeit’ bedeutendes ersetzt wird.—<hi rend="italic">S. Gl</hi> Salböl</seg><seg type="translation" xml:lang="en" source="#claude">The source read <hi rend="italic">andaga</hi>, a word which in I As 1 too is replaced in a later MS by one meaning ‘time’. — See <hi rend="italic">Gl</hi> Salböl</seg></note>
         <note type="liebermannNote" subtype="erklaerung" xml:id="Northu_9.lnote.de.2" n="2" source="#liebermann-erkl"><bibl><biblScope unit="volume">3</biblScope><biblScope unit="page">223</biblScope><biblScope unit="column">2</biblScope></bibl><seg type="original" xml:lang="de">‘bereitet’ Schmid falsch</seg><seg type="translation" xml:lang="en" source="#claude">‘prepares’ Schmid, wrongly</seg></note>
       </div>

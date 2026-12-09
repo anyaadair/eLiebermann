@@ -11,6 +11,7 @@
         <respStmt><resp>Translation</resp><name ref="#attenborough">Attenborough</name></respStmt>
         <respStmt><resp>Translation</resp><name ref="#whitelock">Whitelock</name></respStmt>
         <respStmt><resp>Cross-references to other clauses</resp><name ref="#wormald-mel">Wormald, MEL</name></respStmt>
+        <respStmt><resp>Cross-references to other clauses</resp><name ref="#whitelock-1941">Whitelock, ‘Wulfstan and EGu’</name></respStmt>
         <respStmt><resp>Transcription and English translation of Liebermann’s notes</resp><name ref="#claude">Claude</name></respStmt>
         <respStmt><resp>Transcription of Attenborough’s notes</resp><name ref="#claude">Claude</name></respStmt>
         <respStmt><resp>Transcription of Whitelock’s notes</resp><name ref="#claude">Claude</name></respStmt>
@@ -33,6 +34,7 @@
           <bibl xml:id="claude" type="translation">A semi-literal English rendering of Liebermann’s German, created for this database in 2026 with Claude, a large language model made by Anthropic. It is a crib to help the reader with Liebermann’s German, and should not be treated as a separate translation</bibl>
           <bibl xml:id="wormald-mel" type="study">Patrick Wormald, <title>The Making of English Law: King Alfred to the Twelfth Century, I: Legislation and its Limits</title> (Oxford: Blackwell, 1999)</bibl>
           <bibl xml:id="liebermann-erkl" type="commentary"><author>Felix Liebermann</author>, <title>Die Gesetze der Angelsachsen</title>, vol. <biblScope unit="volume">3</biblScope>: <title>Einleitung zu jedem Stück; Erklärungen zu einzelnen Stellen</title> (Halle: Niemeyer, 1916)</bibl>
+          <bibl xml:id="whitelock-1941" type="study">Dorothy Whitelock, ‘Wulfstan and the So-Called Laws of Edward and Guthrum’, <title>The English Historical Review</title> 56 (1941), 1–21</bibl>
         </listBibl>
         <listWit>
           <witness xml:id="wit-h" rend="bold"><abbr>H</abbr> <note type="manuscript">Strood, Medway Archive and Local Studies Centre, MS DRc/R1 (Textus Roffensis; formerly Rochester, Cathedral Library, A.3.5), c. 1120–25</note></witness>
@@ -87,6 +89,7 @@
         <note type="comparedBy" source="#wormald-mel" n="367"><label>verbal parallels</label> <ref target="clause:Blas_Inscr">Blas</ref> <quote>the very topics of underhand killing and arson were covered in successive Grately laws, and just when verbal parallels to Be Blaserum were closest [n. II As 6, 6:2]</quote></note>
         <note type="comparedBy" source="#liebermann-notes" n="590"><label>perhaps from</label> <ref target="clause:Hn_71-1">Hn 71.1</ref> <quote>… quis ueneno uel sortilegio: perhaps partly from II As. 6; 6, 1</quote></note>
         <note type="comparedBy" source="#liebermann-notes" n="590"><label>perhaps from</label> <ref target="clause:Hn_71-1c">Hn 71.1c</ref> <quote>… omnibus rite paccatis, plegios: perhaps partly from II As. 6; 6, 1</quote></note>
+        <note type="comparedBy" source="#whitelock-1941" n="5"><label>quite different</label> <ref target="clause:EGu_11">EGu 11</ref> <quote>It is true that II As 6, like EGu 11, deals with witchcraft, but in completely different terms</quote></note>
         <note type="editorial">B breaks off after ‘ætsacan’ at the end of a quire (the following leaves are lost; Af 3 follows in B); Liebermann continues with Ld. Liebermann compares EGu 11.</note>
         <note type="liebermannNote" subtype="textual" xml:id="IIAs_6.lnote.oe.24" n="24" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">152</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">so Ld; Raum für Rubrik B</hi></seg><seg type="translation" xml:lang="en" source="#claude">so Ld; space for a rubric B</seg></note>
         <note type="liebermannNote" subtype="textual" xml:id="IIAs_6.lnote.oe.29" n="29" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">152</biblScope></bibl><seg type="original" xml:lang="de">cwædon <hi rend="italic">Ld</hi></seg><seg type="translation" xml:lang="en" source="#claude">cwædon Ld</seg></note>

@@ -14,6 +14,7 @@
         <respStmt><resp>Date and place</resp><name ref="#wormald-mel">Wormald, MEL</name></respStmt>
         <respStmt><resp>Transcription and English translation of Liebermann’s notes</resp><name ref="#claude">Claude</name></respStmt>
         <respStmt><resp>Transcription of Attenborough’s notes</resp><name ref="#claude">Claude</name></respStmt>
+        <respStmt><resp>Cross-references to other clauses</resp><name ref="#whitelock-1941">Whitelock, ‘Wulfstan and EGu’</name></respStmt>
       </titleStmt>
       <publicationStmt>
         <publisher>eLiebermann: An Online Dictionary of Pre-Conquest English Law</publisher>
@@ -33,6 +34,7 @@
           <bibl xml:id="claude" type="translation">A semi-literal English rendering of Liebermann’s German, created for this database in 2026 with Claude, a large language model made by Anthropic. It is a crib to help the reader with Liebermann’s German, and should not be treated as a separate translation</bibl>
           <bibl xml:id="wormald-mel" type="study">Patrick Wormald, <title>The Making of English Law: King Alfred to the Twelfth Century, I: Legislation and its Limits</title> (Oxford: Blackwell, 1999)</bibl>
           <bibl xml:id="liebermann-erkl" type="commentary"><author>Felix Liebermann</author>, <title>Die Gesetze der Angelsachsen</title>, vol. <biblScope unit="volume">3</biblScope>: <title>Einleitung zu jedem Stück; Erklärungen zu einzelnen Stellen</title> (Halle: Niemeyer, 1916)</bibl>
+          <bibl xml:id="whitelock-1941" type="study">Dorothy Whitelock, ‘Wulfstan and the So-Called Laws of Edward and Guthrum’, <title>The English Historical Review</title> 56 (1941), 1–21</bibl>
         </listBibl>
         <listWit>
           <witness xml:id="wit-h" rend="bold"><abbr>H</abbr> <note type="manuscript">Strood, Medway Archive and Local Studies Centre, MS DRc/R1 (Textus Roffensis; formerly Rochester, Cathedral Library, A.3.5), c. 1120–25</note></witness>
@@ -76,6 +78,10 @@
         <ab type="translation" xml:lang="en" source="#attenborough" corresp="#wit-h"><pb n="105" ed="#attenborough"/>If anyone withholds tithe, he shall pay <hi rend="italic">lahslit</hi> in a Danish district, and a fine in an English district.</ab>
         <ab type="translation" xml:lang="en" source="#rabin-doml" corresp="#wit-h"><pb n="5" ed="#rabin-doml"/>If anyone withholds his tithe, he shall pay lahslit among the Danes or a penalty among the English.</ab>
         <note type="comparedBy" source="#liebermann"><ref target="clause:IEm_2">I Em 2</ref>; <ref target="clause:Northu_60">Northu 60</ref></note>
+        <note type="comparison" source="#whitelock-1941" n="16"><label>supported in part by</label> <ref target="clause:Northu_58">Northu 58</ref> <quote>In EGu 6–6.4 it is given as lahslit among the Danes, wite among the English, and this is supported in part by the Norðhymbra Preosta Lagu</quote></note>
+        <note type="comparison" source="#whitelock-1941" n="16"><label>supported in part by</label> <ref target="clause:Northu_59">Northu 59</ref> <quote>In EGu 6–6.4 it is given as lahslit among the Danes, wite among the English, and this is supported in part by the Norðhymbra Preosta Lagu</quote></note>
+        <note type="comparison" source="#whitelock-1941" n="16"><label>contrary to</label> <ref target="clause:IIEg_4-1">II Eg 4.1</ref> <quote>Contrary to these injunctions, II Eg 4. 1 enjoins a fine of 120 shillings to the king for failure to pay Peter’s pence</quote></note>
+        <note type="comparison" source="#whitelock-1941" n="17"><label>contrary to</label> <ref target="clause:IIEg_3-1">II Eg 3.1</ref> <quote>while II Eg 3. 1 punishes refusal to render tithe with loss of nine-tenths of one’s harvest</quote></note>
         <note type="textual" source="#rabin-doml">Gif: And B</note>
         <note type="liebermannNote" subtype="textual" xml:id="EGu_6.lnote.oe.35" n="35" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">130</biblScope></bibl><seg type="original" xml:lang="de">-heolde <hi rend="italic">Ld</hi></seg><seg type="translation" xml:lang="en" source="#claude">-heolde Ld</seg></note>
         <note type="liebermannNote" subtype="textual" xml:id="EGu_6.lnote.oe.18" n="18" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">130</biblScope></bibl><seg type="original" xml:lang="de">-ite <hi rend="italic">Ld</hi></seg><seg type="translation" xml:lang="en" source="#claude">-ite Ld</seg></note>

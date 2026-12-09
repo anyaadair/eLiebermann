@@ -12,6 +12,7 @@
         <respStmt><resp>Translation</resp><name ref="#rabin-doml">Rabin</name></respStmt>
         <respStmt><resp>Date and place</resp><name ref="#wormald-mel">Wormald, MEL</name></respStmt>
         <respStmt><resp>Transcription of Whitelock’s notes</resp><name ref="#claude">Claude</name></respStmt>
+        <respStmt><resp>Cross-references to other clauses</resp><name ref="#whitelock-1941">Whitelock, ‘Wulfstan and EGu’</name></respStmt>
       </titleStmt>
       <publicationStmt>
         <publisher>eLiebermann: An Online Dictionary of Pre-Conquest English Law</publisher>
@@ -30,6 +31,7 @@
           <bibl xml:id="whitelock" type="translation">Dorothy Whitelock, ed., <title>English Historical Documents, I: c. 500–1042</title> (London: Eyre &amp; Spottiswoode, 1955; 2nd edn, London: Eyre Methuen, 1979); page numbers are those of the Taylor &amp; Francis e-Library edition (2007), p. <biblScope unit="page">484</biblScope></bibl>
           <bibl xml:id="claude" type="translation">A semi-literal English rendering of Liebermann’s German, created for this database in 2026 with Claude, a large language model made by Anthropic. It is a crib to help the reader with Liebermann’s German, and should not be treated as a separate translation</bibl>
           <bibl xml:id="wormald-mel" type="study">Patrick Wormald, <title>The Making of English Law: King Alfred to the Twelfth Century, I: Legislation and its Limits</title> (Oxford: Blackwell, 1999)</bibl>
+          <bibl xml:id="whitelock-1941" type="study">Dorothy Whitelock, ‘Wulfstan and the So-Called Laws of Edward and Guthrum’, <title>The English Historical Review</title> 56 (1941), 1–21</bibl>
         </listBibl>
         <listWit>
           <witness xml:id="wit-d"><abbr>D</abbr> <note type="manuscript">Cambridge, Corpus Christi College, MS 201</note></witness>
@@ -68,6 +70,7 @@
         <note type="comparison" source="#liebermann" n="384"><ref target="clause:Northu_47">Northu 47</ref></note>
         <note type="comparisonPrinted" source="#liebermann">ebd. 47</note>
         <note type="comparedBy" source="#liebermann"><ref target="clause:Northu_47">Northu 47</ref>; <ref target="clause:Northu_67-1">Northu 67.1</ref></note>
+        <note type="comparedBy" source="#whitelock-1941" n="2"><label>=</label> <ref target="clause:VAtr_34">V Atr 34</ref> <quote>V Atr 34 = Northu 47, 67</quote></note>
         <note type="editorial">A repetition of 47.</note>
         <note type="editorNote" subtype="translationFootnote" xml:id="Northu_67.whinote.n.1" n="1" source="#whitelock"><bibl><biblScope unit="page">484</biblScope></bibl><label>67</label><seg type="original" xml:lang="en">cf. chap. 47</seg></note>
       </div>

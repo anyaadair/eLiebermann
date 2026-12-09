@@ -13,6 +13,7 @@
         <respStmt><resp>Translation</resp><name ref="#whitelock">Whitelock</name></respStmt>
         <respStmt><resp>Translation</resp><name ref="#rabin-doml">Rabin</name></respStmt>
         <respStmt><resp>Cross-references to other clauses</resp><name ref="#wormald-mel">Wormald, MEL</name></respStmt>
+        <respStmt><resp>Cross-references to other clauses</resp><name ref="#whitelock-1941">Whitelock, ‘Wulfstan and EGu’</name></respStmt>
         <respStmt><resp>Transcription and English translation of Liebermann’s notes</resp><name ref="#claude">Claude</name></respStmt>
         <respStmt><resp>Transcription of Robertson’s notes</resp><name ref="#claude">Claude</name></respStmt>
       </titleStmt>
@@ -35,6 +36,7 @@
           <bibl xml:id="claude" type="translation">A semi-literal English rendering of Liebermann’s German, created for this database in 2026 with Claude, a large language model made by Anthropic. It is a crib to help the reader with Liebermann’s German, and should not be treated as a separate translation</bibl>
           <bibl xml:id="wormald-mel" type="study">Patrick Wormald, <title>The Making of English Law: King Alfred to the Twelfth Century, I: Legislation and its Limits</title> (Oxford: Blackwell, 1999)</bibl>
           <bibl xml:id="liebermann-erkl" type="commentary"><author>Felix Liebermann</author>, <title>Die Gesetze der Angelsachsen</title>, vol. <biblScope unit="volume">3</biblScope>: <title>Einleitung zu jedem Stück; Erklärungen zu einzelnen Stellen</title> (Halle: Niemeyer, 1916)</bibl>
+          <bibl xml:id="whitelock-1941" type="study">Dorothy Whitelock, ‘Wulfstan and the So-Called Laws of Edward and Guthrum’, <title>The English Historical Review</title> 56 (1941), 1–21</bibl>
         </listBibl>
         <listWit>
           <witness xml:id="wit-d" rend="bold"><abbr>D</abbr> <note type="manuscript">Cambridge, Corpus Christi College, MS 201</note></witness>
@@ -85,6 +87,10 @@
         <note type="comparedBy" source="#whitelock" n="468"><label>from</label> <ref target="clause:IICn_40">II Cn 40</ref> <quote>40, 40.1, 40.2, are from VIII Ethelred, 33, 34, 35, with omissions.</quote></note>
         <note type="comparedBy" source="#wormald-mel" n="359"><label>source (roman)</label> <ref target="clause:IICn_42">II Cn 42</ref> <quote>Table 5.4, II Cn 42: VIII Atr 33-34</quote></note>
         <note type="comparedBy" source="#whitelock" n="468"><label>expanded from</label> <ref target="clause:IICn_42">II Cn 42</ref> <quote>Expanded from VIII Ethelred 33</quote></note>
+        <note type="comparison" source="#whitelock-1941" n="3"><label>parallel</label> <ref target="clause:EGu_12">EGu 12</ref> <quote>Parallels with other codes are as follows</quote> <note type="editorial">Whitelock’s point is that Wulfstan wrote EGu himself, in 1002–8, and then reused it in the later codes. The editor’s own argument suggests that the order of composition between EGu and some of these codes might be challenged: Wulfstan may have composed them all himself, with a good deal of circulation between them.</note></note>
+        <note type="comparison" source="#whitelock-1941" n="3"><label>cf.</label> <ref target="clause:IICn_40">II Cn 40</ref> <quote>cf. (in her parallel to EGu 12)</quote></note>
+        <note type="comparison" source="#whitelock-1941" n="3"><label>cf.</label> <ref target="clause:IICn_42">II Cn 42</ref> <quote>cf. (in her parallel to EGu 12)</quote></note>
+        <note type="comparison" source="#whitelock-1941" n="3"><label>cf.</label> <ref target="clause:Gethyn_8">Geþyncðo 8</ref> <quote>cf. (in her parallel to EGu 12)</quote></note>
         <note type="editorial">Liebermann compares EGu 12.</note>
         <note type="liebermannNote" subtype="textual" xml:id="VIIIAtr_33.lnote.oe.2" n="2" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">267</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">so</hi></seg><seg type="translation" xml:lang="en" source="#claude">sic</seg></note>
         <note type="liebermannNote" subtype="erklaerung" xml:id="VIIIAtr_33.lnote.de.1" n="1" source="#liebermann-erkl"><bibl><biblScope unit="volume">3</biblScope><biblScope unit="page">184</biblScope><biblScope unit="column">3</biblScope></bibl><seg type="original" xml:lang="de">Wiederholt durch II Cn 40—40, 2. 42 = teilweise Geþyncðo 8</seg><seg type="translation" xml:lang="en" source="#claude">Repeated in II Cn 40—40, 2. 42 = partly Geþyncðo 8</seg><note type="remark" resp="#claude">On several rubrics: VIII Atr 33—35</note></note>

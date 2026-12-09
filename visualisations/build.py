@@ -24,7 +24,7 @@ REPO = os.path.dirname(HERE)
 SCHOLARS = {
     'liebermann': 'Liebermann', 'liebermann-erkl': 'Liebermann', 'liebermann-notes': 'Liebermann (notes)',
     'wormald-mel': 'Wormald', 'wormald-ppmel': 'Wormald',
-    'rabin-doml': 'Rabin', 'whitelock': 'Whitelock', 'whitelock-cs': 'Whitelock',
+    'rabin-doml': 'Rabin', 'whitelock': 'Whitelock', 'whitelock-cs': 'Whitelock', 'whitelock-1941': 'Whitelock',
     'jurasinski-and-oliver': 'Jurasinski and Oliver', 'robertson': 'Robertson',
     'attenborough': 'Attenborough', 'kennedy': 'Kennedy', 'oliver': 'Oliver',
     'jurasinski-sanctuary': 'Jurasinski',

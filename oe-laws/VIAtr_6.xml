@@ -14,6 +14,7 @@
         <respStmt><resp>Date and place</resp><name ref="#wormald-mel">Wormald, MEL</name></respStmt>
         <respStmt><resp>Transcription and English translation of Liebermann’s notes</resp><name ref="#claude">Claude</name></respStmt>
         <respStmt><resp>Transcription of Robertson’s notes</resp><name ref="#claude">Claude</name></respStmt>
+        <respStmt><resp>Cross-references to other clauses</resp><name ref="#whitelock-1941">Whitelock, ‘Wulfstan and EGu’</name></respStmt>
       </titleStmt>
       <publicationStmt>
         <publisher>eLiebermann: An Online Dictionary of Pre-Conquest English Law</publisher>
@@ -33,6 +34,7 @@
           <bibl xml:id="claude" type="translation">A semi-literal English rendering of Liebermann’s German, created for this database in 2026 with Claude, a large language model made by Anthropic. It is a crib to help the reader with Liebermann’s German, and should not be treated as a separate translation</bibl>
           <bibl xml:id="wormald-mel" type="study">Patrick Wormald, <title>The Making of English Law: King Alfred to the Twelfth Century, I: Legislation and its Limits</title> (Oxford: Blackwell, 1999)</bibl>
           <bibl xml:id="liebermann-erkl" type="commentary"><author>Felix Liebermann</author>, <title>Die Gesetze der Angelsachsen</title>, vol. <biblScope unit="volume">3</biblScope>: <title>Einleitung zu jedem Stück; Erklärungen zu einzelnen Stellen</title> (Halle: Niemeyer, 1916)</bibl>
+          <bibl xml:id="whitelock-1941" type="study">Dorothy Whitelock, ‘Wulfstan and the So-Called Laws of Edward and Guthrum’, <title>The English Historical Review</title> 56 (1941), 1–21</bibl>
         </listBibl>
         <listWit>
           <witness xml:id="wit-k" rend="bold" n="K1"><abbr>K</abbr> <note type="manuscript">London, British Library, Cotton MS Claudius A.iii (Liebermann’s K, also K1)</note></witness>
@@ -75,6 +77,7 @@
         <ab type="translation" xml:lang="en" source="#rabin-doml" corresp="#wit-k"><pb n="165" ed="#rabin-doml"/>And indeed, we entreat all our friends and likewise zealously instruct all the people that they love the one God with their innermost hearts and vehemently renounce all heathen practices.</ab>
         <note type="comparison" source="#liebermann" n="248"><ref target="clause:VAtr_34">V Atr 34f.</ref></note>
         <note type="comparisonPrinted" source="#liebermann">ebd. 34 f.</note>
+        <note type="comparedBy" source="#whitelock-1941" n="2"><label>cf.</label> <ref target="clause:VAtr_1">V Atr 1</ref> <quote>cf. (in her parallel to EGu Prol. 1)</quote></note>
         <note type="liebermannNote" subtype="erklaerung" xml:id="VIAtr_6.lnote.de.1" n="1" source="#liebermann-erkl"><bibl><biblScope unit="volume">3</biblScope><biblScope unit="page">175</biblScope><biblScope unit="column">2</biblScope></bibl><seg type="original" xml:lang="de">Hier ‘lieber Landsmann’; <hi rend="italic">s. Gl freond</hi> 5</seg><seg type="translation" xml:lang="en" source="#claude">Here ‘dear fellow-countryman’; <hi rend="italic">see Gl freond</hi> 5</seg></note>
         <note type="liebermannNote" subtype="erklaerung" xml:id="VIAtr_6.lnote.de.2" n="2" source="#liebermann-erkl"><bibl><biblScope unit="volume">3</biblScope><biblScope unit="page">175</biblScope><biblScope unit="column">2</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">S. o</hi>. 1. Auch aus EGu Pro 1?</seg><seg type="translation" xml:lang="en" source="#claude"><hi rend="italic">See above</hi> 1. Also from EGu Pro 1?</seg></note>
         <note type="liebermannNote" subtype="erklaerung" xml:id="VIAtr_6.lnote.de.0" n="0" source="#liebermann-erkl" rend="wholeClause"><bibl><biblScope unit="volume">3</biblScope><biblScope unit="page">175</biblScope><biblScope unit="column">2</biblScope></bibl><seg type="original" xml:lang="de">Bis 10, 3 Zusatz; <hi rend="italic">s</hi> Einl. 2 C. 4.</seg><seg type="translation" xml:lang="en" source="#claude">Addition as far as 10, 3; <hi rend="italic">see</hi> Introduction 2 C. 4.</seg></note>

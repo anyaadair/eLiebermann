@@ -13,6 +13,7 @@
         <respStmt><resp>Translation</resp><name ref="#whitelock">Whitelock</name></respStmt>
         <respStmt><resp>Translation</resp><name ref="#rabin-doml">Rabin</name></respStmt>
         <respStmt><resp>Cross-references to other clauses</resp><name ref="#wormald-mel">Wormald, MEL</name></respStmt>
+        <respStmt><resp>Cross-references to other clauses</resp><name ref="#whitelock-1941">Whitelock, ‘Wulfstan and EGu’</name></respStmt>
         <respStmt><resp>Transcription and English translation of Liebermann’s notes</resp><name ref="#claude">Claude</name></respStmt>
         <respStmt><resp>Transcription of Robertson’s notes</resp><name ref="#claude">Claude</name></respStmt>
         <respStmt><resp>Transcription of Whitelock’s notes</resp><name ref="#claude">Claude</name></respStmt>
@@ -36,6 +37,7 @@
           <bibl xml:id="claude" type="translation">A semi-literal English rendering of Liebermann’s German, created for this database in 2026 with Claude, a large language model made by Anthropic. It is a crib to help the reader with Liebermann’s German, and should not be treated as a separate translation</bibl>
           <bibl xml:id="wormald-mel" type="study">Patrick Wormald, <title>The Making of English Law: King Alfred to the Twelfth Century, I: Legislation and its Limits</title> (Oxford: Blackwell, 1999)</bibl>
           <bibl xml:id="liebermann-erkl" type="commentary"><author>Felix Liebermann</author>, <title>Die Gesetze der Angelsachsen</title>, vol. <biblScope unit="volume">3</biblScope>: <title>Einleitung zu jedem Stück; Erklärungen zu einzelnen Stellen</title> (Halle: Niemeyer, 1916)</bibl>
+          <bibl xml:id="whitelock-1941" type="study">Dorothy Whitelock, ‘Wulfstan and the So-Called Laws of Edward and Guthrum’, <title>The English Historical Review</title> 56 (1941), 1–21</bibl>
         </listBibl>
         <listWit>
           <witness xml:id="wit-d" rend="bold"><abbr>D</abbr> <note type="manuscript">Cambridge, Corpus Christi College, MS 201</note></witness>
@@ -86,6 +88,13 @@
         <note type="comparedBy" source="#liebermann"><ref target="clause:VAtr_22">V Atr 22</ref>; <ref target="clause:VIAtr_1">VI Atr 1</ref>; <ref target="clause:VIAtr_1-1">VI Atr 1.1</ref>; <ref target="clause:IXAtr_1">IX Atr 1</ref>; <ref target="clause:XAtr_1">X Atr 1</ref>; <ref target="clause:IICn_1">II Cn 1</ref></note>
         <note type="comparedBy" source="#wormald-mel" n="334"><label>lines up with (G2 version)</label> <ref target="clause:VIAtr_1">VI Atr 1</ref> <quote>This text also lined up with the second G statement of 'V' in nearly every way that it varied from the first (n. 333: VI 1, V 1)</quote></note>
         <note type="comparedBy" source="#wormald-mel" n="331"><label>compare</label> <ref target="clause:VIIAtr_1">VII Atr 1</ref> <quote>Compare the first clause with phrases from 'V' and 'VI' (n. 307: VII Atr 1, V Atr 1, 35)</quote></note>
+        <note type="comparison" source="#whitelock-1941" n="2"><label>parallel</label> <ref target="clause:EGu_Prol-to-1">EGu Prol., 1</ref> <quote>the extraordinarily strong influence exercised by this code on legislation from the time of Ethelred’s fifth and sixth codes … The following parallels will make this clear</quote> <note type="editorial">Whitelock’s point is that Wulfstan wrote EGu himself, in 1002–8, and then reused it in the later codes. The editor’s own argument suggests that the order of composition between EGu and some of these codes might be challenged: Wulfstan may have composed them all himself, with a good deal of circulation between them.</note></note>
+        <note type="comparison" source="#whitelock-1941" n="2"><label>cf.</label> <ref target="clause:VAtr_34">V Atr 34</ref> <quote>cf. (in her parallel to EGu Prol. 1)</quote></note>
+        <note type="comparison" source="#whitelock-1941" n="2"><label>cf.</label> <ref target="clause:VIAtr_1">VI Atr 1</ref> <quote>cf. (in her parallel to EGu Prol. 1)</quote></note>
+        <note type="comparison" source="#whitelock-1941" n="2"><label>cf.</label> <ref target="clause:VIAtr_6">VI Atr 6</ref> <quote>cf. (in her parallel to EGu Prol. 1)</quote></note>
+        <note type="comparison" source="#whitelock-1941" n="2"><label>cf.</label> <ref target="clause:VIIIAtr_44">VIII Atr 44</ref> <quote>cf. (in her parallel to EGu Prol. 1)</quote></note>
+        <note type="comparison" source="#whitelock-1941" n="2"><label>cf.</label> <ref target="clause:XAtr_1">X Atr 1</ref> <quote>cf. (in her parallel to EGu Prol. 1)</quote></note>
+        <note type="comparison" source="#whitelock-1941" n="2"><label>cf.</label> <ref target="clause:ICn_1">I Cn 1</ref> <quote>cf. (in her parallel to EGu Prol. 1)</quote></note>
         <note type="editorial">Liebermann compares EGu Prol. 1.; AY: corrected against Rabin p. 146 / 147, October 2026 (was “Đæt”, now “Ðæt”)</note>
         <note type="textual" source="#rabin-doml">Ðæt is: Þis D</note>
         <note type="textual" source="#rabin-doml">we ealle: G2 adds fram synnan georne gecyrran and ure misdæde geornlice betan and</note>

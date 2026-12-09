@@ -13,6 +13,7 @@
         <respStmt><resp>Translation</resp><name ref="#whitelock">Whitelock</name></respStmt>
         <respStmt><resp>Translation</resp><name ref="#rabin-doml">Rabin</name></respStmt>
         <respStmt><resp>Cross-references to other clauses</resp><name ref="#wormald-ppmel">Wormald, Papers Preparatory</name></respStmt>
+        <respStmt><resp>Cross-references to other clauses</resp><name ref="#whitelock-1941">Whitelock, ‘Wulfstan and EGu’</name></respStmt>
         <respStmt><resp>Date and place</resp><name ref="#wormald-mel">Wormald, MEL</name></respStmt>
         <respStmt><resp>Transcription and English translation of Liebermann’s notes</resp><name ref="#claude">Claude</name></respStmt>
         <respStmt><resp>Transcription of Robertson’s notes</resp><name ref="#claude">Claude</name></respStmt>
@@ -37,6 +38,7 @@
           <bibl xml:id="wormald-ppmel" type="study">Patrick Wormald, <title>Papers Preparatory to The Making of English Law: King Alfred to the Twelfth Century, II: From God’s Law to Common Law</title>, ed. Stephen Baxter and John Hudson (London: University of London, 2014)</bibl>
           <bibl xml:id="wormald-mel" type="study">Patrick Wormald, <title>The Making of English Law: King Alfred to the Twelfth Century, I: Legislation and its Limits</title> (Oxford: Blackwell, 1999)</bibl>
           <bibl xml:id="liebermann-erkl" type="commentary"><author>Felix Liebermann</author>, <title>Die Gesetze der Angelsachsen</title>, vol. <biblScope unit="volume">3</biblScope>: <title>Einleitung zu jedem Stück; Erklärungen zu einzelnen Stellen</title> (Halle: Niemeyer, 1916)</bibl>
+          <bibl xml:id="whitelock-1941" type="study">Dorothy Whitelock, ‘Wulfstan and the So-Called Laws of Edward and Guthrum’, <title>The English Historical Review</title> 56 (1941), 1–21</bibl>
         </listBibl>
         <listWit>
           <witness xml:id="wit-d" rend="bold"><abbr>D</abbr> <note type="manuscript">Cambridge, Corpus Christi College, MS 201</note></witness>
@@ -87,6 +89,8 @@
         <note type="comparedBy" source="#liebermann"><ref target="clause:VIAtr_38">VI Atr 38</ref></note>
         <note type="comparison" source="#wormald-ppmel" n="124"><label>parallel</label> <ref target="clause:VIAtr_38">VI Atr 38</ref> <quote>V Atr. 31:1/VI Atr. 38</quote></note>
         <note type="comparedBy" source="#wormald-ppmel" n="124"><label>cf.</label> <ref target="clause:Af_1-5">Af 1.5</ref> <quote>Alfred’s pledge-breaker, who ‘lies unpaid for’, may face the same fate. [n.] Cf. II Atr. 3:4 ... ungylde; V Atr. 31:1/VI Atr. 38 ... ægylde</quote></note>
+        <note type="comparison" source="#whitelock-1941" n="2"><label>parallel</label> <ref target="clause:EGu_6-7">EGu 6.7</ref> <quote>the extraordinarily strong influence exercised by this code on legislation from the time of Ethelred’s fifth and sixth codes … The following parallels will make this clear; V Atr 31.1 shows the influence of EGu 6.7. It is, however, further removed from it than is II Cn 48.3 (p. 4 n. 3)</quote> <note type="editorial">Whitelock’s point is that Wulfstan wrote EGu himself, in 1002–8, and then reused it in the later codes. The editor’s own argument suggests that the order of composition between EGu and some of these codes might be challenged: Wulfstan may have composed them all himself, with a good deal of circulation between them.</note></note>
+        <note type="comparison" source="#whitelock-1941" n="2"><label>=</label> <ref target="clause:VIAtr_38">VI Atr 38</ref> <quote>cf. VI Atr 38; V Atr 31.1 = VI Atr 38 (p. 10 n. 7)</quote></note>
         <note type="editorial">Liebermann compares EGu 6.7.</note>
         <note type="textual" source="#rabin-doml">þæt hine man: and hine man þonne þurh þæt D</note>
         <note type="liebermannNote" subtype="erklaerung" xml:id="VAtr_31-1.lnote.de.1" n="1" source="#liebermann-erkl"><bibl><biblScope unit="volume">3</biblScope><biblScope unit="page">174</biblScope><biblScope unit="column">2</biblScope></bibl><seg type="original" xml:lang="de">In VI 38, dem authentischeren Texte, bleiben beide Einfügungen zu EGu fort: vielleicht also nur verdeutlichende, überflüssige Randglossen; oder aber VI Atr steht EGu hier, wie nachweislich öfter, näher</seg><seg type="translation" xml:lang="en" source="#claude">In VI 38, the more authentic text, both insertions corresponding to EGu are absent: so perhaps they are merely explanatory, superfluous marginal glosses; or else VI Atr stands closer to EGu here, as it demonstrably does more often</seg></note>

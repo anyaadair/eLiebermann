@@ -13,6 +13,7 @@
         <respStmt><resp>Translation</resp><name ref="#whitelock">Whitelock</name></respStmt>
         <respStmt><resp>Translation</resp><name ref="#rabin-doml">Rabin</name></respStmt>
         <respStmt><resp>Cross-references to other clauses</resp><name ref="#wormald-mel">Wormald, MEL</name></respStmt>
+        <respStmt><resp>Cross-references to other clauses</resp><name ref="#whitelock-1941">Whitelock, ‘Wulfstan and EGu’</name></respStmt>
         <respStmt><resp>Transcription and English translation of Liebermann’s notes</resp><name ref="#claude">Claude</name></respStmt>
         <respStmt><resp>Transcription of Robertson’s notes</resp><name ref="#claude">Claude</name></respStmt>
         <respStmt><resp>Transcription of Whitelock’s notes</resp><name ref="#claude">Claude</name></respStmt>
@@ -36,6 +37,7 @@
           <bibl xml:id="claude" type="translation">A semi-literal English rendering of Liebermann’s German, created for this database in 2026 with Claude, a large language model made by Anthropic. It is a crib to help the reader with Liebermann’s German, and should not be treated as a separate translation</bibl>
           <bibl xml:id="wormald-mel" type="study">Patrick Wormald, <title>The Making of English Law: King Alfred to the Twelfth Century, I: Legislation and its Limits</title> (Oxford: Blackwell, 1999)</bibl>
           <bibl xml:id="liebermann-erkl" type="commentary"><author>Felix Liebermann</author>, <title>Die Gesetze der Angelsachsen</title>, vol. <biblScope unit="volume">3</biblScope>: <title>Einleitung zu jedem Stück; Erklärungen zu einzelnen Stellen</title> (Halle: Niemeyer, 1916)</bibl>
+          <bibl xml:id="whitelock-1941" type="study">Dorothy Whitelock, ‘Wulfstan and the So-Called Laws of Edward and Guthrum’, <title>The English Historical Review</title> 56 (1941), 1–21</bibl>
         </listBibl>
         <listWit>
           <witness xml:id="wit-d" rend="bold"><abbr>D</abbr> <note type="manuscript">Cambridge, Corpus Christi College, MS 201</note></witness>
@@ -82,6 +84,7 @@
         <ab type="translation" xml:lang="en" source="#rabin-doml" corresp="#wit-g"><pb n="149" ed="#rabin-doml"/>Instead, merciful penalties are to be established for the good of the people, and so that God’s handiwork, which he paid for himself at a high cost, not be destroyed.</ab>
         <note type="comparedBy" source="#liebermann"><ref target="clause:VIAtr_10-1">VI Atr 10.1</ref></note>
         <note type="comparison" source="#wormald-mel" n="340"><label>parallel (VI version)</label> <ref target="clause:VIAtr_10-1">VI Atr 10.1</ref> <quote>n. 350: V Atr 3.1 (VI 10.1)</quote></note>
+        <note type="comparison" source="#whitelock-1941" n="10"><label>=</label> <ref target="clause:VIAtr_10-1">VI Atr 10.1</ref> <quote>the friðlice steora of V Atr 3. 1 (= VI Atr 10. 1)</quote></note>
         <note type="editorial">G2's ‘stepra’ should be corrected to ‘steora’.</note>
         <note type="textual" source="#rabin-doml">steora: stepra G2</note>
         <note type="liebermannNote" subtype="textual" xml:id="VAtr_3-1.lnote.oe.2" n="2" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">238</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">bessere</hi> steora</seg><seg type="translation" xml:lang="en" source="#claude">read steora</seg></note>

@@ -13,6 +13,7 @@
         <respStmt><resp>Translation</resp><name ref="#whitelock">Whitelock</name></respStmt>
         <respStmt><resp>Translation</resp><name ref="#rabin-doml">Rabin</name></respStmt>
         <respStmt><resp>Cross-references to other clauses</resp><name ref="#wormald-mel">Wormald, MEL</name></respStmt>
+        <respStmt><resp>Cross-references to other clauses</resp><name ref="#whitelock-1941">Whitelock, ‘Wulfstan and EGu’</name></respStmt>
         <respStmt><resp>Transcription and English translation of Liebermann’s notes</resp><name ref="#claude">Claude</name></respStmt>
         <respStmt><resp>Transcription of Robertson’s notes</resp><name ref="#claude">Claude</name></respStmt>
       </titleStmt>
@@ -35,6 +36,7 @@
           <bibl xml:id="claude" type="translation">A semi-literal English rendering of Liebermann’s German, created for this database in 2026 with Claude, a large language model made by Anthropic. It is a crib to help the reader with Liebermann’s German, and should not be treated as a separate translation</bibl>
           <bibl xml:id="wormald-mel" type="study">Patrick Wormald, <title>The Making of English Law: King Alfred to the Twelfth Century, I: Legislation and its Limits</title> (Oxford: Blackwell, 1999)</bibl>
           <bibl xml:id="liebermann-erkl" type="commentary"><author>Felix Liebermann</author>, <title>Die Gesetze der Angelsachsen</title>, vol. <biblScope unit="volume">3</biblScope>: <title>Einleitung zu jedem Stück; Erklärungen zu einzelnen Stellen</title> (Halle: Niemeyer, 1916)</bibl>
+          <bibl xml:id="whitelock-1941" type="study">Dorothy Whitelock, ‘Wulfstan and the So-Called Laws of Edward and Guthrum’, <title>The English Historical Review</title> 56 (1941), 1–21</bibl>
         </listBibl>
         <listWit>
           <witness xml:id="wit-d" rend="bold"><abbr>D</abbr> <note type="manuscript">Cambridge, Corpus Christi College, MS 201</note></witness>
@@ -81,6 +83,7 @@
         <note type="comparedBy" source="#wormald-mel" n="390"><label>cf.</label> <ref target="clause:EGu_Prol-to-2">EGu Prol.2</ref> <quote>Wulfstan said this sort of thing in other contexts [n. EGu Pr.:2; cf. VIII Atr 36–8]</quote></note>
         <note type="comparedBy" source="#wormald-mel" n="404"><label>reminiscent of</label> <ref target="clause:InCn_III-45-4">In Cn III 45.4–5</ref> <quote>three clauses are reminiscent of Wulfstan's oft-quoted principle on the division of fines for breach of church-peace</quote></note>
         <note type="comparedBy" source="#wormald-mel" n="404"><label>reminiscent of</label> <ref target="clause:InCn_III-58">In Cn III 58</ref> <quote>three clauses are reminiscent of Wulfstan's oft-quoted principle on the division of fines for breach of church-peace</quote></note>
+        <note type="comparedBy" source="#whitelock-1941" n="13"><label>cf.</label> <ref target="clause:EGu_Prol-to-2">EGu Prol., 2</ref> <quote>As VIII Atr 36–37 regard the division between ‘Christ and king’ a wise arrangement of the past … It may, however, equally well be part of legislation of Ethelred’s reign re-enforcing this arrangement</quote></note>
         <note type="editorial">D gives c. 36 a second time (after Wulfstan ed. Napier p. 169). Liebermann corrects ‘gerihtan’ to ‘gerehtan’ from that second copy. Liebermann compares EGu Prol. and VIII Atr 15.</note>
         <note type="textual" source="#rabin-doml">gerehtan: gerihtan D</note>
         <note type="liebermannNote" subtype="textual" xml:id="VIIIAtr_36.lnote.oe.3" n="3" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">267</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">D bringt c.</hi> 36 <hi rend="italic">nochmals</hi> [<hi rend="italic">nämlich hinter</hi> Wulfstan <hi rend="italic">ed. Napier p.</hi> 169], <hi rend="italic">verglichen als D</hi> 2</seg><seg type="translation" xml:lang="en" source="#claude">D gives c. 36 a second time [namely after Wulfstan ed. Napier p. 169], collated as D 2</seg></note>

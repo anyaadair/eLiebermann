@@ -15,6 +15,7 @@
         <respStmt><resp>Cross-references to other clauses</resp><name ref="#whitelock">Whitelock</name></respStmt>
         <respStmt><resp>Cross-references to other clauses</resp><name ref="#kennedy">Kennedy</name></respStmt>
         <respStmt><resp>Cross-references to other clauses</resp><name ref="#wormald-mel">Wormald, MEL</name></respStmt>
+        <respStmt><resp>Cross-references to other clauses</resp><name ref="#whitelock-1941">Whitelock, ‘Wulfstan and EGu’</name></respStmt>
         <respStmt><resp>Transcription and English translation of Liebermann’s notes</resp><name ref="#claude">Claude</name></respStmt>
         <respStmt><resp>Transcription of Robertson’s notes</resp><name ref="#claude">Claude</name></respStmt>
       </titleStmt>
@@ -39,6 +40,7 @@
           <bibl xml:id="kennedy" type="study">A. G. Kennedy, ‘Cnut’s Law Code of 1018’, <title>Anglo-Saxon England</title> 11 (1983), 57–81</bibl>
           <bibl xml:id="wormald-mel" type="study">Patrick Wormald, <title>The Making of English Law: King Alfred to the Twelfth Century, I: Legislation and its Limits</title> (Oxford: Blackwell, 1999)</bibl>
           <bibl xml:id="liebermann-erkl" type="commentary"><author>Felix Liebermann</author>, <title>Die Gesetze der Angelsachsen</title>, vol. <biblScope unit="volume">3</biblScope>: <title>Einleitung zu jedem Stück; Erklärungen zu einzelnen Stellen</title> (Halle: Niemeyer, 1916)</bibl>
+          <bibl xml:id="whitelock-1941" type="study">Dorothy Whitelock, ‘Wulfstan and the So-Called Laws of Edward and Guthrum’, <title>The English Historical Review</title> 56 (1941), 1–21</bibl>
         </listBibl>
         <listWit>
           <witness xml:id="wit-k" rend="bold" n="K1"><abbr>K</abbr> <note type="manuscript">London, British Library, Cotton MS Claudius A.iii (Liebermann’s K, also K1)</note></witness>
@@ -86,6 +88,7 @@
         <note type="comparedBy" source="#whitelock" n="450"><label>expanded in</label> <ref target="clause:VAtr_18">V Atr 18</ref> <quote>VI Ethelred 25 adds “and weddings”</quote></note>
         <note type="comparedBy" source="#kennedy" n="59"><label>source in V–VIII Æthelred</label> <ref target="clause:Cn-1018_part-046">Cn 1018 15–15.2</ref> <quote>Kennedy’s table: VI Æthelred 25–25.2 | D 15–15.2 | I Cnut 17, I Cnut 17.2, I Cnut 17.3</quote></note>
         <note type="comparedBy" source="#wormald-mel" n="357"><label>source (roman)</label> <ref target="clause:ICn_17">I Cn 17</ref> <quote>Table 5.4, I Cn 17: Cn 1018 15  VI Atr 25, EGu 9 (Can.Eg. 24)</quote></note>
+        <note type="comparedBy" source="#whitelock-1941" n="3"><label>cf.</label> <ref target="clause:VAtr_18">V Atr 18</ref> <quote>cf. VI Atr 25, where MS. K adds 7 wifunga after aðas</quote></note>
         <note type="editorial">K's ‘wifunga’ (weddings) is interpolated, also in the so-called Wulfstan homily, ed. Napier p. 117.; AY: corrected against Rabin p. 168 / 169, October 2026 (was “heahadded”, now “heah- added”)</note>
         <note type="textual" source="#rabin-doml">heahfreolsdagum: heah- added in Wulfstan’s handwriting K</note>
         <note type="translator" source="#rabin-doml">Epiphany: Although Epiphany now occupies only one day, January 6, prior to 1955 it was an eight-day festival beginning on January 19.</note>

@@ -15,6 +15,7 @@
         <respStmt><resp>Date and place</resp><name ref="#wormald-mel">Wormald, MEL</name></respStmt>
         <respStmt><resp>Transcription and English translation of Liebermann’s notes</resp><name ref="#claude">Claude</name></respStmt>
         <respStmt><resp>Transcription of Robertson’s notes</resp><name ref="#claude">Claude</name></respStmt>
+        <respStmt><resp>Cross-references to other clauses</resp><name ref="#whitelock-1941">Whitelock, ‘Wulfstan and EGu’</name></respStmt>
       </titleStmt>
       <publicationStmt>
         <publisher>eLiebermann: An Online Dictionary of Pre-Conquest English Law</publisher>
@@ -35,6 +36,7 @@
           <bibl xml:id="claude" type="translation">A semi-literal English rendering of Liebermann’s German, created for this database in 2026 with Claude, a large language model made by Anthropic. It is a crib to help the reader with Liebermann’s German, and should not be treated as a separate translation</bibl>
           <bibl xml:id="wormald-mel" type="study">Patrick Wormald, <title>The Making of English Law: King Alfred to the Twelfth Century, I: Legislation and its Limits</title> (Oxford: Blackwell, 1999)</bibl>
           <bibl xml:id="liebermann-erkl" type="commentary"><author>Felix Liebermann</author>, <title>Die Gesetze der Angelsachsen</title>, vol. <biblScope unit="volume">3</biblScope>: <title>Einleitung zu jedem Stück; Erklärungen zu einzelnen Stellen</title> (Halle: Niemeyer, 1916)</bibl>
+          <bibl xml:id="whitelock-1941" type="study">Dorothy Whitelock, ‘Wulfstan and the So-Called Laws of Edward and Guthrum’, <title>The English Historical Review</title> 56 (1941), 1–21</bibl>
         </listBibl>
         <listWit>
           <witness xml:id="wit-b" rend="bold"><abbr>B</abbr> <note type="manuscript">Cambridge, Corpus Christi College, MS 383</note></witness>
@@ -89,6 +91,7 @@
         <ab type="translation" xml:lang="en" source="#rabin-doml" corresp="#wit-g-a"><pb n="283" ed="#rabin-doml"/>If anyone commits incest, the penalty shall be assessed according to the degree of kinship, either by the payment of wergild, a fine, or by the confiscation of all of the offender’s property.</ab>
         <note type="comparison" source="#liebermann" n="347"><ref target="clause:EGu_4">EGu 4</ref></note>
         <note type="comparisonPrinted" source="#liebermann">Vgl. E Gu. 4</note>
+        <note type="comparedBy" source="#whitelock-1941" n="5"><label>cf. (incest; no penalty)</label> <ref target="clause:EGu_4">EGu 4</ref> <quote>Ethelred’s codes and Cnut’s refer to incest, but do not specify the penalties (see VI Atr 12 = I Cn 7, and Cn 1020. 15, II Cn 51)</quote></note>
         <note type="editorial">Liebermann compares EGu 4.; BR: added from Gesetze I p. 347, October 2026 (MS Cons)</note>
         <note type="textual" source="#rabin-doml">B adds rubric Be siblegere</note>
         <note type="liebermannNote" subtype="textual" xml:id="IICn_51.lnote.oe.4" n="4" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">346</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">verb. aus</hi> he</seg><seg type="translation" xml:lang="en" source="#claude">corrected from he</seg></note>
