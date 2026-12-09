@@ -1810,7 +1810,12 @@ ${translation}
             // Liebermann's mark "FL" (or "LF"): the word is French and Latin; the second language's code
             alsoLang: (() => { const l = entry.getElementsByTagNameNS(TEI_NS, 'lbl')[0];
                 const t = l && l.getAttribute('type') === 'language' ? l.textContent.trim() : '';
-                return t.length === 2 ? (t[1] === 'L' ? 'la' : t[1] === 'F' ? 'fro' : '') : ''; })(),
+                if (t.length === 2) return t[1] === 'L' ? 'la' : t[1] === 'F' ? 'fro' : '';
+                // or a second marker inside the headword line ("F li., ᴸlib.": French li., Latin lib.)
+                const sup = Array.from(entry.getElementsByTagNameNS(TEI_NS, 'hi')).find(h => h.getAttribute('rend') === 'superscript' && /^[LF]$/.test(h.textContent.trim())
+                    && h.nextSibling && h.nextSibling.nodeType === 1 && h.nextSibling.getAttribute('rend') === 'bold');
+                const code = sup ? (sup.textContent.trim() === 'L' ? 'la' : 'fro') : '';
+                return code && code !== lang ? code : ''; })(),
             // a grammatical entry: the language(s) it is about (<usg type="lang" n="ang">, or several: n="ang la fro");
             // Liebermann marks French (F) and Latin (L); the others are about Old English
             grammarLang: (childrenNamed(entry, 'usg').find(u => u.getAttribute('type') === 'lang') || { getAttribute: () => '' }).getAttribute('n') || '',
