@@ -22,6 +22,7 @@
       <change when="2026-10-19">The descriptions of the three parts now give a brief list of contents for each.</change>
       <change when="2026-11-21">Revised for the public beta: current figures; a section on the release and how to report errors; a fuller section on citing, with a form for the whole resource and the version; acknowledgement of the use of a large language model; people and rights brought up to date.</change>
       <change when="2026-12-09">Revised by Anya Adair: shorter opening; the list of contents revised; the figures removed; release, people, the use of a large language model, and rights revised.</change>
+      <change when="2026-12-09">Release and corrections moved to the end; the use of a large language model joined to Rights, code and data; no link to GitHub.</change>
     </revisionDesc>
   </teiHeader>
   <text>
@@ -56,11 +57,6 @@
         </list>
         <p>The principles on which the texts have been edited, and the methods by which they have been transcribed, checked and encoded, are set out under <ref target="editorial.html">Editorial Principles</ref>.</p>
       </div>
-      <div type="section" xml:id="version">
-        <head>Release and corrections</head>
-        <p>eLiebermann is in public beta (version 0.9, November 2026). All of Liebermann’s laws and the whole of the <title>Wörterbuch</title> are on the site, but the checking of transcriptions and links is still under way, and material is added and corrected continuously.</p>
-        <p>Corrections are welcome. Every dictionary entry and clause page has a button for suggesting a change or reporting a problem, which sends a note to the editor.</p>
-      </div>
       <div type="section">
         <head>Felix Liebermann and <title>Die Gesetze der Angelsachsen</title></head>
         <p>Felix Liebermann (born Berlin, 20 July 1851; died Berlin, 7 October 1925) was a German historian of medieval England, and the foremost authority of his generation on Anglo-Saxon and Anglo-Norman law. He came from a prosperous Jewish family in Berlin; the painter Max Liebermann was his elder brother. He began in business, in banking and the textile trade, and it was while he was living in Manchester that he became interested in English history. In 1873 he went to Göttingen to study under Georg Waitz and Reinhold Pauli, and took his doctorate in 1875 with a study of the <title>Dialogus de Scaccario</title>. From 1877 to 1885 he worked as an editor for the <title>Monumenta Germaniae Historica</title>, for which he edited extracts from thirteenth-century English historians.</p>
@@ -90,20 +86,22 @@
         <p><hi rend="bold">Anya Adair</hi>, Editor. School of English and Department of Law, The University of Hong Kong. Anya Adair directs the project, and is responsible for the creation and editing of the database and website.</p>
         <p><hi rend="bold">Mitchell Harrop</hi>, Website and Technical Development. Mitchell Harrop designed the core of the eLiebermann website and its data infrastructure.</p>
         <p><hi rend="bold">Allan Adair</hi>, Research Assistant and Data Entry. Allan Adair undertook a major portion of the work of keying and correcting dictionary and Old English lawcode entries against the print editions.</p>
-        <p><hi rend="bold">Wai Leuk Chung</hi>, Research Assistant and Data Entry. Wai Leuk Cheung (Midas) assisted in correcting dictionary entries and their links.</p>
-      </div>
-      <div type="section" xml:id="ai">
-        <head>Use of a large language model</head>
-        <p>Parts of the work of building this database were done with the assistance of Claude, a large language model developed by Anthropic: this included a second, independent transcription of the <title>Wörterbuch</title> from page images, collated word by word with the project team’s own manual transcriptions; the English cribs of Liebermann’s German and of some Latin texts (these are labelled as LLM cribs everywhere they appear); and some automated work of creating links. All of this work was directed and reviewed by the editor.</p>
+        <p><hi rend="bold">Wai Leuk Cheung</hi>, Research Assistant and Data Entry. Wai Leuk Cheung (Midas) assisted in correcting dictionary entries and their links.</p>
       </div>
       <div type="section">
         <head>Funding</head>
         <p>The work described here was supported by a grant from the Research Grants Council of Hong Kong (General Research Fund, Project No. HKU 17604022), for the project <hi rend="italic">The Language and Style of the Earliest English Law Codes</hi> (PI: Anya Adair).</p>
       </div>
       <div type="section" xml:id="rights">
-        <head>Rights, code and data</head>
+        <head>Rights, code and data, and the use of a large language model</head>
         <p>Liebermann’s text, translation and apparatus are in the public domain. The texts and translations of later editors are reproduced (where these are in the public domain in Hong Kong) for research and teaching, with full references to the editions from which they come.</p>
-        <p>The site’s code and data are on <ref target="https://github.com/anyaadair/eLiebermann">GitHub</ref>: the dictionary entries and clauses as TEI XML, the authority lists of law codes, manuscripts, abbreviations and works cited, the scripts that build the site, and the reports of collation and checking.</p>
+        <p>The site’s code and data are on GitHub: the dictionary entries and clauses as TEI XML, the authority lists of law codes, manuscripts, abbreviations and works cited, the scripts that build the site, and the reports of collation and checking.</p>
+        <p>Parts of the work of building this database were done with the assistance of Claude, a large language model developed by Anthropic: this included a second, independent transcription of the <title>Wörterbuch</title> from page images, collated word by word with the project team’s own manual transcriptions; the English cribs of Liebermann’s German and of some Latin texts (these are labelled as LLM cribs everywhere they appear); and some automated work of creating links. All of this work was directed and reviewed by the editor.</p>
+      </div>
+      <div type="section" xml:id="version">
+        <head>Release and corrections</head>
+        <p>eLiebermann is in public beta (version 0.9, November 2026). All of Liebermann’s laws and the whole of the <title>Wörterbuch</title> are on the site, but the checking of transcriptions and links is still under way, and material is added and corrected continuously.</p>
+        <p>Corrections are welcome. Every dictionary entry and clause page has a button for suggesting a change or reporting a problem, which sends a note to the editor.</p>
       </div>
     </body>
   </text>

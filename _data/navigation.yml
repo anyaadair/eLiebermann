@@ -16,9 +16,6 @@ main:
   - title: Bibliography
     url: bibliography.html
     section: bibliography
-  - title: Editorial Principles
-    url: editorial.html
-    section: editorial
   - title: Visualisation Tools
     url: visualisations/index.html
     section: visualisations
@@ -48,6 +45,11 @@ sections:
       url: bibAbb.html
     - title: Liebermann's Forewords
       url: forewords.html
+  about:
+    - title: General
+      url: about.html
+    - title: Editorial Principles
+      url: editorial.html
   visualisations:
     - title: Borrowing
       url: visualisations/law-code-borrowing.html
