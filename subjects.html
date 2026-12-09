@@ -20,6 +20,11 @@ scripts:
     const clauseUrl = id => root + 'law.html?id=' + encodeURIComponent(id);
     const codeUrl = code => root + 'lawcode.html?code=' + encodeURIComponent(code);
     const FIELDS = ['offences', 'people', 'places'];
+    // data/subject-thesaurus.json: other names a reader may search for, see-also links, scope notes
+    let THES = {};
+    const plainName = x => x.replace(/\*/g, '');
+    const italics = x => esc(x).replace(/\*([^*]+)\*/g, '<i>$1</i>');
+    const alsoOf = k => (THES[k] && THES[k].also) || [];
     const OTHER = 'Anonymous laws, legal tracts and fragments';
     let SORT = 'count';
     try { SORT = localStorage.getItem('subjects-sort') || 'count'; } catch (e) { /* no storage */ }
@@ -50,7 +55,7 @@ scripts:
         const tagged = clauses.filter(c => FIELDS.some(f => c[f].length)).length;
         const total = Object.keys(n).length;
 
-        const term = (k, n) => `<li data-k="${esc(fold(k))}"><a href="${subjectUrl(k)}">${esc(k)}</a> <span class="subject-n">${n}</span></li>`;
+        const term = (k, n) => `<li data-k="${esc([k].concat(alsoOf(k).map(plainName)).map(fold).join('|'))}"${alsoOf(k).length ? ` title="Also: ${esc(alsoOf(k).map(plainName).join(', '))}"` : ''}><a href="${subjectUrl(k)}">${esc(k)}</a> <span class="subject-n">${n}</span></li>`;
         const sorted = (terms, f) => terms.filter(k => count[f][k])
             .sort(SORT === 'az' ? (a, b) => a.localeCompare(b) : (a, b) => count[f][b] - count[f][a] || a.localeCompare(b));
 
@@ -84,7 +89,7 @@ scripts:
             <p class="lede">The clauses of the laws have been read and indexed by hand, for this database: the legal matters it deals with, the people it concerns, and the places it names. Browse the subjects below to find every clause on a subject, and to see how it runs through the law codes from Æthelberht to Cnut.</p>
             <p class="small muted">${plural(total, 'subject', 'subjects')} on ${plural(tagged, 'clause', 'clauses')}. The number after each subject is the number of clauses indexed with it.</p>
             <div class="subject-tools">
-                <input type="search" id="find" placeholder="Find a subject, e.g. Theft, Widow, Churches" aria-label="Find a subject">
+                <input type="search" id="find" placeholder="Find a subject, e.g. Theft, Widow, murder, thrall" aria-label="Find a subject (other names and Old English words find it too)">
                 <div class="subject-sort" role="group" aria-label="Order of subjects">
                     <button type="button" class="hide-lang" data-sort="count" aria-pressed="${SORT !== 'az'}">Most clauses first</button>
                     <button type="button" class="hide-lang" data-sort="az" aria-pressed="${SORT === 'az'}">A–Z</button>
@@ -194,15 +199,19 @@ scripts:
                 </ol>
             </section>`).join('');
 
+        const seeAlso = ((THES[k] && THES[k].see) || []).filter(x => clauses.some(c => FIELDS.some(f => c[f].includes(x))));
         const crumbs = places.map(p => `<a href="${root}subjects.html#${esc(p.sec.id)}">${esc(p.sec.title)}</a>${p.g ? ' › ' + esc(p.g.name) : ''}`).join(' · ');
         target.innerHTML = `
             <p class="breadcrumb small"><a href="${root}subjects.html">Subjects</a>${crumbs ? ' › ' + crumbs : ''}</p>
             <header class="entry-header">
                 <h1>${esc(k)}</h1>
                 <div class="meta"><span>${plural(mine.length, 'clause', 'clauses')} in ${plural(inCodes, 'law code', 'law codes')}</span></div>
+                ${THES[k] && THES[k].note ? `<p class="subject-note">${italics(THES[k].note)}</p>` : ''}
+                ${alsoOf(k).length ? `<p class="subject-also small muted">Also: ${alsoOf(k).map(italics).join(', ')}</p>` : ''}
             </header>
             ${strip}
             <dl class="kw-groups subject-related">
+                ${seeAlso.length ? `<dt>See also</dt><dd>${chipList(seeAlso)}</dd>` : ''}
                 ${broader ? `<dt>Broader</dt><dd>${chipList([broader])}</dd>` : ''}
                 ${narrower.length ? `<dt>Narrower</dt><dd>${chipList(narrower.filter(x => clauses.some(c => FIELDS.some(f => c[f].includes(x)))))}</dd>` : ''}
                 ${related.length ? `<dt>Often with</dt><dd>${chipList(related)}</dd>` : ''}
@@ -230,12 +239,15 @@ scripts:
     Promise.all([
         fetch(root + 'data/subject-groups.json').then(r => r.json()),
         fetch(root + 'data/laws.json').then(r => r.json()),
-        fetch(root + 'oe-laws/codes.json').then(r => r.json())
-    ]).then(([data, clauses, codes]) => {
+        fetch(root + 'oe-laws/codes.json').then(r => r.json()),
+        fetch(root + 'data/subject-thesaurus.json').then(r => r.ok ? r.json() : { terms: {} }).catch(() => ({ terms: {} }))
+    ]).then(([data, clauses, codes, thes]) => {
+        THES = thes.terms || {};
         codes = codes.filter(c => clauses.some(x => x.code === c.code));
         if (!wanted) return drawIndex(data, clauses);
         const all = new Set(clauses.flatMap(c => FIELDS.flatMap(f => c[f])));
-        const k = all.has(wanted) ? wanted : [...all].find(x => fold(x) === fold(wanted));
+        const k = all.has(wanted) ? wanted : [...all].find(x => fold(x) === fold(wanted))
+            || [...all].find(x => alsoOf(x).some(a => fold(plainName(a)) === fold(wanted)));
         if (!k) {
             target.innerHTML = `<h1>Subject not found</h1><p>No clause is indexed with “${esc(wanted)}”. <a href="${root}subjects.html">See all the subjects.</a></p>`;
             return;
