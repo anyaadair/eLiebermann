@@ -387,7 +387,10 @@ def chains():
             clauses[cid] = [cit.get(cid, cid), code,
                             snippet(xml, 'liebermannText|editionText'),
                             snippet(xml, 'translation', 'en')]
-    return {'codes': b['codes'], 'groups': b['groups'], 'clauses': clauses,
+    # the chains run forward in time: codes in order of their modern date (Liebermann's where there is
+    # none), not in Liebermann's order of the codes, which puts Ine after Alfred (Anya, 9 December 2026)
+    codes = sorted(b['codes'], key=lambda c: (c.get('modernYear') or c['year'], c['order']))
+    return {'codes': codes, 'groups': b['groups'], 'clauses': clauses,
             'pairs': [[p[7], p[8], p[4], p[5], p[6]] for p in b['pairs']]}
 
 
