@@ -11,7 +11,7 @@
     },
     {
      "id": "other",
-     "title": "Other works by Liebermann on the laws"
+     "title": "Selected other works by Liebermann on the laws"
     },
     {
      "id": "about",
@@ -33,18 +33,7 @@
   {
    "id": "editions",
    "title": "Editions & Translations",
-   "intro": "The editions and translations shown on the law clause pages.",
-   "groups": [
-    {
-     "id": "used",
-     "title": ""
-    }
-   ]
-  },
-  {
-   "id": "studies",
-   "title": "Studies",
-   "intro": "The studies cited on the law clause pages.",
+   "intro": "The editions and translations used on the law clause pages.",
    "groups": [
     {
      "id": "used",
@@ -55,7 +44,7 @@
   {
    "id": "further",
    "title": "Further Works",
-   "intro": "A wider reading list on the laws, chosen from the bibliography of Anya Adair’s work on the law-code prefaces, by subject.",
+   "intro": "A wider reading list on the laws: in progress. New items added on an ongoing basis.",
    "groups": [
     {
      "id": "general",
@@ -218,6 +207,15 @@
    "year": 1994
   },
   {
+   "id": "adair-elieb",
+   "section": "editions",
+   "group": "used",
+   "citation": "Adair, Anya, trans., English translations made for this edition, <i>eLiebermann</i> (2026), &lt;https://anyaadair.github.io/eLiebermann/&gt;",
+   "kind": "translation",
+   "sort": "adair, anya, trans., english translations made for this edition, eliebermann (2026)",
+   "year": 2026
+  },
+  {
    "id": "w51",
    "section": "editions",
    "group": "used",
@@ -299,27 +297,9 @@
    "year": 2013
   },
   {
-   "id": "llm-crib",
-   "section": "editions",
-   "group": "used",
-   "citation": "English crib of Liebermann’s German translation, made for eLiebermann with Claude, a large language model (LLM) made by Anthropic (2026)",
-   "kind": "translation",
-   "sort": "zz llm",
-   "year": 2026
-  },
-  {
-   "id": "unattributed",
-   "section": "editions",
-   "group": "used",
-   "citation": "Translations from the original OE Laws Database spreadsheet (translator not recorded)",
-   "kind": "translation",
-   "sort": "zz unattributed",
-   "year": null
-  },
-  {
    "id": "w470",
-   "section": "studies",
-   "group": "used",
+   "section": "further",
+   "group": "general",
    "citation": "Wormald, Patrick, <i>The Making of English Law: King Alfred to the Twelfth Century</i> (Oxford: Blackwell, 1999)",
    "kind": "study",
    "sort": "wormald, patrick, the making of english law: king alfred to the twelfth century (oxford: blackwell, 1999)",
@@ -327,8 +307,8 @@
   },
   {
    "id": "w478",
-   "section": "studies",
-   "group": "used",
+   "section": "further",
+   "group": "general",
    "citation": "Wormald, Patrick, <i>Papers Preparatory to</i> The Making of English Law: King Alfred to the Twelfth Century, ed. by Stephen Baxter and John Hudson, II: <i>From God’s Law to Common Law</i> (London: University of London, 2014)",
    "kind": "study",
    "sort": "wormald, patrick, papers preparatory to the making of english law: king alfred to the twelfth century, ed. by stephen baxter and john hudson, ii: from god’s law to common law (london: university of london, 2014)",
@@ -945,8 +925,8 @@
   },
   {
    "id": "w262",
-   "section": "studies",
-   "group": "used",
+   "section": "further",
+   "group": "alfred",
    "kind": "study",
    "citation": "Jurasinski, Stefan, ‘Sanctuary, House-Peace, and the Traditionalism of Alfred’s Laws’, <i>The Journal of Legal History</i>, 31 (2010), 129–47",
    "sort": "jurasinski, stefan, ‘sanctuary, house-peace, and the traditionalism of alfred’s laws’, the journal of legal history, 31 (2010), 129–47",
@@ -3010,8 +2990,8 @@
   },
   {
    "id": "bh-hill-rumble-1996",
-   "section": "further",
-   "group": "tenth",
+   "section": "editions",
+   "group": "used",
    "citation": "Hill, David, and Alexander R. Rumble, eds, <i>The Defence of Wessex: The Burghal Hidage and Anglo-Saxon Fortifications</i> (Manchester: Manchester University Press, 1996)",
    "kind": "edition",
    "sort": "hill, david, and alexander r. rumble, eds, the defence of wessex: the burghal hidage and anglo-saxon fortifications (manchester: manchester university press, 1996)",
@@ -3019,8 +2999,8 @@
   },
   {
    "id": "bh-flower-1937",
-   "section": "further",
-   "group": "editions",
+   "section": "editions",
+   "group": "used",
    "citation": "Flower, Robin, ‘The Text of the Burghal Hidage’, <i>London Mediaeval Studies</i>, 1 (1937), 60–64",
    "kind": "edition",
    "sort": "flower, robin, ‘the text of the burghal hidage’, london mediaeval studies, 1 (1937), 60–64",
