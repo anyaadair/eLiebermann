@@ -26,15 +26,17 @@
     <revisionDesc>
       <change when="2026-10-13">Transcribed by Claude from the page scan; not yet checked against the print.</change>
       <change when="2026-11-22">Cross-reference linked (reported by Allan Adair, list C).</change>
+      <change when="2026-12-09">See link added and marked as a cross-reference entry (it only points to another headword) (Dad’s list C, part 1).</change>
     </revisionDesc>
   </teiHeader>
   <text>
     <body>
-      <entry xml:lang="la">
+      <entry xml:lang="la" type="xref">
         <form type="lemma">
           <orth>Cicestria</orth>
         </form>
         <dictScrap type="liebermann"><lbl type="language">L</lbl> <hi rend="bold">Cicestria</hi> <hi rend="italic"><ref type="abbreviation" target="gram:siehe"><abbr>s.</abbr></ref></hi> <ref type="entry" target="entry:Cisseceastre">Cisseceaster</ref></dictScrap>
+        <xr type="see"><ref target="entry:Cisseceastre">Cisseceastre</ref></xr>
       </entry>
     </body>
   </text>
