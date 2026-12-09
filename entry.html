@@ -532,7 +532,7 @@ scripts:
         <header class="entry-header">
             <h1>${esc(e.headword)}${e.n ? ` <sup>${esc(e.n)}</sup>` : ''}</h1>
             <div class="meta">
-                <span class="lang-badge ${esc(e.lang)}">${esc(e.language)}</span>${e.alsoLang ? ` <span class="lang-badge ${esc(e.alsoLang)}">${esc(ELieb.LANGUAGES[e.alsoLang] || e.alsoLang)}</span>` : ''}${e.grammarLang ? ELieb.grammarLangBadge(e.grammarLang) : ''}${e.spelling ? '<span class="lang-badge spelling" title="A spelling, not a word">Spelling</span>' : ELieb.isProperNoun(e.headword, e.lang) ? ELieb.properNounBadge() : ''}${e.xref ? ' <span class="lang-badge xref" title="This entry only sends you to another headword (Liebermann’s “s.”): a variant spelling or a form entered elsewhere">Cross-reference entry</span>' : ''}
+                <span class="lang-badge ${esc(e.lang)}">${esc(e.language)}</span>${e.alsoLang ? ` <span class="lang-badge ${esc(e.alsoLang)}">${esc(ELieb.LANGUAGES[e.alsoLang] || e.alsoLang)}</span>` : ''}${e.grammarLang ? ELieb.grammarLangBadge(e.grammarLang) : ''}${e.spelling ? '<span class="lang-badge spelling" title="A spelling, not a word">Spelling</span>' : ELieb.isProperNoun(e.headword, e.lang) ? ELieb.properNounBadge() : ''}${e.xref ? ' <span class="lang-badge xref" title="This entry only sends you to another headword (Liebermann’s “s.”): a variant spelling or a form entered elsewhere">Cross-reference entry</span>' : ''}${e.notInLiebermann ? ' <span class="lang-badge not-lieb" title="Liebermann has no entry for this word: this one was written for eLiebermann">Not in Liebermann’s <i>Wörterbuch</i>: entry by the editor</span>' : ''}
                 ${page ? `<span>${page}</span>` : ''}${scanEmbed(e.facsimile) ? `<button type="button" class="scan-toggle" data-scan-toggle aria-expanded="false" aria-controls="entry-scan">Show page scan</button>` : ''}
             </div>
         </header>
@@ -563,7 +563,7 @@ scripts:
 
         <nav class="entry-nav" aria-label="Previous and next entries" hidden></nav>
 
-        ${ELieb.citeThis('entry', e.headword, e.page ? 'II.1, p. ' + e.page : 'II.1')}
+        ${ELieb.citeThis('entry', e.headword, e.notInLiebermann ? '' : e.page ? 'II.1, p. ' + e.page : 'II.1')}
 
         <div class="suggest-change" id="suggest-change">
             <p>Spotted a mistake, a missing link, or a link to Bosworth–Toller or the DOE to add?</p>

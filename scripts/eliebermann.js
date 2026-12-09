@@ -1828,6 +1828,8 @@ ${translation}
             xref: entry.getAttribute('type') === 'xref',
             // A spelling entry: a letter or letters, not a word (<usg type="dom">spelling</usg>).
             spelling: childrenNamed(entry, 'usg').some(u => u.getAttribute('type') === 'dom' && u.textContent.trim() === 'spelling'),
+            // An entry written for eLiebermann, not in Liebermann's Wörterbuch (<usg type="notInLiebermann"/>)
+            notInLiebermann: childrenNamed(entry, 'usg').some(u => u.getAttribute('type') === 'notInLiebermann'),
             // Notes by the eLiebermann editors (<note type="editorial">), e.g. where Liebermann's pointer needs correcting.
             editorNotes: childrenNamed(entry, 'note').filter(n => n.getAttribute('type') === 'editorial'),
             slug: idno ? idno.textContent.trim() : '',

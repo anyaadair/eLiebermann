@@ -51,6 +51,8 @@ const entries = fs.readdirSync(dir)
             spelling: /<usg type="dom">spelling<\/usg>/.test(xml) || undefined,
             // an entry that only sends the reader to another headword (type="xref"): badged too
             xref: /<entry[^>]*type="xref"/.test(xml) || undefined,
+            // an entry written for eLiebermann, not in Liebermann's Wörterbuch: badged too
+            ed: /<usg type="notInLiebermann"\/>/.test(xml) || undefined,
             // other spellings to search under (data/headword-variants.json)
             also: Array.isArray(variants[f.replace(/\.xml$/, '')]) ? variants[f.replace(/\.xml$/, '')] : undefined,
             text
