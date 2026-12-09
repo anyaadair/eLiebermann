@@ -593,6 +593,11 @@ def creation_xml(dated):
 SAME_KEYWORD = {'Kings': 'King'}
 
 
+# Keywords added by the editor to clauses the spreadsheet left without them (offence-legal-event):
+# "Church festivals" where a clause on fasts also names the festivals, freols (Dad's list B, Batch 3; Anya, Dec 2026)
+ADD_KEYWORDS = {'IIEg_5-1': ['Church festivals'], 'VIAtr_24': ['Church festivals'], 'VIAtr_43-1': ['Church festivals']}
+
+
 def keywords(terms):
     """A cell's keywords, with SAME_KEYWORD applied and nothing listed twice."""
     out = []
@@ -960,6 +965,8 @@ def build(row, today, source_name, refs):
     w(old.PREFIX_DEFS)
     w('    </encodingDesc>')
     kws = [('offence-legal-event', row['offence']), ('people', row['people']), ('locations', row['locations'])]
+    if ADD_KEYWORDS.get(row['id']):
+        kws[0] = ('offence-legal-event', '; '.join([kws[0][1]] + ADD_KEYWORDS[row['id']]) if kws[0][1] else '; '.join(ADD_KEYWORDS[row['id']]))
     w('    <profileDesc>')
     if row['promulgation']:
         w('      <creation>%s<note type="promulgation">%s</note></creation>' % (creation_xml(dated), esc(NO_DATE_IN_TEXT.sub('', row['promulgation']))))
