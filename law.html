@@ -1370,7 +1370,7 @@ scripts:
         const wits = tei(doc, 'witness');
         if (wits.length) {
             const s = el('section', 'entry-section clause-section');
-            s.appendChild(el('h2', null, 'Manuscripts'));
+            s.appendChild(el('h2', null, 'Witnesses'));
             const named = wits.some(w => tei(w, 'abbr').length);
             if (named) {
                 const ul = el('ul', 'ms-list');
