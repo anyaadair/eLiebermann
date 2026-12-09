@@ -447,6 +447,12 @@ scripts:
             if (rule.only) { url.searchParams.set('only', '1'); url.searchParams.delete('also'); }
             a.setAttribute('href', url.pathname.split('/').pop() + url.search);
         });
+        // an entry with a list of its forms (beon: is, si, sy …): every link looks for them in the Old English
+        // only, the links made by hand and with hand rules too (Latin Si is not beon's si)
+        if (extra._forms) target.querySelectorAll('.liebermann-text a.ref-clause').forEach(a => {
+            const href = a.getAttribute('href');
+            if (/[?&]find=/.test(href) && !/[?&]in=/.test(href)) a.setAttribute('href', href + '&in=ang');
+        });
         // "Pax": a text the laws database keeps as one clause, cited by name alone. The name keeps
         // its link to the list of law codes; a small arrow after it goes to the clause.
         target.querySelectorAll('.liebermann-text a[href*="lawAbb.html#"]').forEach(a => {
