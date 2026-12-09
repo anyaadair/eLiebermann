@@ -28,6 +28,7 @@
       <change when="2026-10-13">Transcribed by Claude from the page scan; not yet checked against the print.</change>
       <change when="2026-10-17">Ordinary German words in Liebermann’s definitions unlinked from the abbreviations list (reviewed list, October 2026).</change>
       <change when="2026-11-01">Editor’s note on a misprinted citation (unlinked citations, November 2026).</change>
+      <change when="2026-12-09">Marked Latin as well as Old English: the English læðgerefa with a Latin plural ending, in the Leges Henrici (suggestion #134; the editor's decision).</change>
     </revisionDesc>
   </teiHeader>
   <text>
@@ -36,6 +37,7 @@
         <form type="lemma">
           <orth>leidgrevei!</orth>
         </form>
+        <usg type="alsoLang" n="la"/>
         <dictScrap type="liebermann"><hi rend="bold">leidgrevei<ref type="abbreviation" target="gram:sic"><abbr>!</abbr></ref></hi> <hi rend="italic">Amtsvögte über je</hi> 1 <hi rend="italic">Lathe</hi> <ref type="lawCode" target="law:Hn">Hn</ref> 7,28<ptr type="editorNote" target="#edn-1"/> [<hi rend="italic"><ref type="abbreviation" target="gram:vergleiche"><abbr>vgl</abbr></ref>.</hi> <ref type="entry" target="entry:laedes">læðes</ref>]</dictScrap>
         <note type="editorial" xml:id="edn-1">“Hn 7,28” appears to be a misprint for Hn 7,2, where <hi rend="italic">leidgrevei</hi> occurs (<ref target="clause:Hn_7-2">Hn 7,2</ref>); the link follows 7,2.</note>
         <xr type="compare"><ref target="entry:laedes">læðes</ref></xr>

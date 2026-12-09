@@ -119,6 +119,26 @@ FORMS = {
     ('ae-4', 'unliegne'): 'unl-ie-gen',
     ('ae-4', 'healm'): 'healme', ('haelm', 'healm'): 'healme',   # no entry healm: the phrase to healme ⁊ to heorðe (editor's notes)
     ('aefen', 'freolsæ~'): 'freolsaefenan',
+    # suggestions #120-#172 (MD, Dec 2026): derivatives entered under an inflected or other form
+    ('leah', 'Greatanl~'): 'Greatanleage',
+    ('lean', 'endel~'): 'endlean', ('lean', 'fostorl~'): 'fosterlean',
+    ('leas', 'borgl~'): 'borhleas', ('leas', '-least'): 'g-ie-meleast',
+    ('leasunga', 'folcl~'): 'folcleasung',
+    ('leaus', 'leal~'): 'leals',
+    ('lecgan', 'tol~'): 'toledan',
+    ('lefed', '-liefed'): 'unaliefed',
+    ('leogan', 'gel~'): 'geleogad',
+    ('lestis', 'læð'): 'laedes', ('led', 'læð'): 'laedes',
+    ('Lewis', 'Læwes'): 'Laewe',
+    ('libban', 'al~'): 'alibbe',
+    ('lician', 'misl~'): 'mislicie',
+    ('licning', 'ling'): 'ling',
+    ('lic', 'deofollic'): 'deofollice', ('lic', 'eorðlic'): 'eordlicum', ('lic', 'fracodlic'): 'fracodlice',
+    ('lic', 'frymðelic'): 'frymdelicum', ('lic', 'gecyndelic'): 'gekyndelice', ('lic', 'gemænelic'): 'gemaenelicre',
+    ('lic', 'gemahlic'): 'gemahlice', ('lic', 'hwilwendelic'): 'hwilwendlicum', ('lic', 'inweardlic'): 'inweardlice',
+    ('lic', 'lahlic'): 'lahlicne', ('lic', 'laðlic'): 'ladlice', ('lic', 'mænelic'): 'maenelicre',
+    ('lic', 'untodælendlic'): 'untodaeledlican',
+    ('lice', 'anmodl~'): 'anmodlice', ('lice', 'anrædl~'): 'anraedlice', ('lice', 'dæghwaml~'): 'daeghwamlice', ('lice', 'deopl~'): 'deoplice', ('lice', 'freondl~'): 'freondlice', ('lice', 'full~'): 'fullice', ('lice', 'gecweml~'): 'gecwemlice', ('lice', 'gedreohl~'): 'gedreohlice', ('lice', 'gel~'): 'gelice', ('lice', 'geornl~'): 'geornlice', ('lice', 'gesceadl~'): 'gesceadlice', ('lice', 'gewunel~'): 'gewunelice', ('lice', 'glædl~'): 'glaedlice', ('lice', 'godcundl~'): 'godcundlice', ('lice', 'holdl~'): 'holdlice', ('lice', 'hrædl~'): 'hraedlice', ('lice', 'inl~'): 'inlice', ('lice', 'liðel~'): 'lidelicor', ('lice', 'lufl~'): 'luflice', ('lice', 'lustl~'): 'lustlice', ('lice', 'munucl~'): 'munuclice', ('lice', 'openl~'): 'openlice', ('lice', 'rædl~'): 'raedlice', ('lice', 'regoll~'): 'regollice', ('lice', 'snotorl~'): 'snotorlice', ('lice', 'soðl~'): 'sodlice', ('lice', 'stiðl~'): 'stidlice', ('lice', 'swicoll~'): 'swicollice', ('lice', 'þrifealdl~'): 'thrifealdlice', ('lice', 'uncuðl~'): 'uncudlice', ('lice', 'unforwandodl~'): 'unforwandodlice', ('lice', 'ungedafenl~'): 'ungedafenlice', ('lice', 'wærl~'): 'waerlice', ('lice', 'witodl~'): 'witodlice',
 }
 
 # "habban (erhalten) s. d.": Liebermann's translation in brackets between the word and its s. d.

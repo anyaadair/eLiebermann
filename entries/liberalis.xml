@@ -36,7 +36,8 @@
         <form type="lemma">
           <orth>liberalis</orth>
         </form>
-        <dictScrap type="liebermann"><lbl type="language">L</lbl> <hi rend="bold">liberalis</hi> <hi rend="italic">setzen</hi> <ref type="lawCode" target="law:InCn">In Cn</ref> <hi rend="italic">regelmässig <ref type="abbreviation" target="gram:fur"><abbr>für</abbr></ref></hi> þegn: <ref type="lawCode" target="law:Af">Af</ref> 31. 39,2. <ref type="lawCode" target="law:IIEg">II Eg</ref> 1,1. <ref type="lawCode" target="law:ICn">I Cn</ref> 8,2. 11. <ref type="lawCode" target="law:IICn">II</ref> 15,1b. 22,2. 31,1a. 71,1. <ref type="lawCode" target="law:Gethinctho">Geþyncðo</ref> 1. 3. <ref type="lawCode" target="law:InCn">In Cn</ref> III 45. 55. — <hi rend="italic">Dorther</hi> <ref type="lawCode" target="law:PsCnFor">Ps Cn for</ref> 1. 3,1 (<hi rend="italic">getrennt von</hi> liber 5). 12: <hi rend="italic">überfrei, adlig, vornehm;</hi> liberalior 1 [<hi rend="italic"><ref type="abbreviation" target="gram:vergleiche"><abbr>vgl</abbr></ref>.</hi> plegium liberale <hi rend="italic">und</hi>:]</dictScrap>
+        <dictScrap type="liebermann"><lbl type="language">L</lbl> <hi rend="bold">liberalis</hi> <hi rend="italic">setzen</hi> <ref type="lawCode" target="law:InCn">In Cn</ref> <hi rend="italic">regelmässig <ref type="abbreviation" target="gram:fur"><abbr>für</abbr></ref></hi> þegn: <ref type="lawCode" target="law:Af">Af</ref> 31. 39,2. <ref type="lawCode" target="law:IIEg">II Eg</ref> 1,1. <ref type="lawCode" target="law:ICn">I Cn</ref> 8,2. 11. <ref type="lawCode" target="law:IICn">II</ref> 15,1b. 22,2. 31,1a. 71,1<ptr type="editorNote" target="#edn-1"/>. <ref type="lawCode" target="law:Gethinctho">Geþyncðo</ref> 1. 3. <ref type="lawCode" target="law:InCn">In Cn</ref> III 45. 55. — <hi rend="italic">Dorther</hi> <ref type="lawCode" target="law:PsCnFor">Ps Cn for</ref> 1. 3,1 (<hi rend="italic">getrennt von</hi> liber <ref type="clause" target="clause:PsCnFor_5" n="Ps Cn for 5">5</ref>). 12: <hi rend="italic">überfrei, adlig, vornehm;</hi> liberalior <ref type="clause" target="clause:PsCnFor_1" n="Ps Cn for 1">1</ref> [<hi rend="italic"><ref type="abbreviation" target="gram:vergleiche"><abbr>vgl</abbr></ref>.</hi> plegium liberale <hi rend="italic">und</hi>:]</dictScrap>
+        <note type="editorial" xml:id="edn-1">No Instituta Cnuti text is printed at II Cn 71,1; the Instituta’s <hi rend="italic">liberalis</hi> for <hi rend="italic">þegn</hi> in this chapter is at <ref target="clause:IICn_71-3">II Cn 71,3</ref> (<hi rend="italic">Liberalis hominis … quem Angli dicunt kinges þegen</hi>), and the link goes there.</note>
         <xr type="lawCode"><ref target="clause:Af_31">Af 31</ref></xr>
         <xr type="lawCode"><ref target="clause:Af_39-2">Af 39,2</ref></xr>
         <xr type="lawCode"><ref target="clause:IIEg_1-1">II Eg 1,1</ref></xr>
@@ -45,7 +46,7 @@
         <xr type="lawCode"><ref target="clause:InCn_II-15-1b">II Cn 15,1b</ref></xr>
         <xr type="lawCode"><ref target="clause:IICn_22-2">II Cn 22,2</ref></xr>
         <xr type="lawCode"><ref target="clause:IICn_31-1a">II Cn 31,1a</ref></xr>
-        <xr type="lawCode"><ref target="clause:IICn_71-1">II Cn 71,1</ref></xr>
+        <xr type="lawCode"><ref target="clause:IICn_71-3">II Cn 71,1</ref></xr>
         <xr type="lawCode"><ref target="clause:Gethyn_1">Geþyncðo 1</ref></xr>
         <xr type="lawCode"><ref target="clause:Gethyn_3">Geþyncðo 3</ref></xr>
         <xr type="lawCode"><ref target="clause:InCn_III-45">In Cn III 45</ref></xr>
@@ -53,6 +54,7 @@
         <xr type="lawCode"><ref target="clause:PsCnFor_1">Ps Cn for 1</ref></xr>
         <xr type="lawCode"><ref target="clause:PsCnFor_3-1">Ps Cn for 3,1</ref></xr>
         <xr type="lawCode"><ref target="clause:PsCnFor_12">Ps Cn for 12</ref></xr>
+        <xr type="lawCode"><ref target="clause:PsCnFor_5">Ps Cn for 5</ref></xr>
       </entry>
     </body>
   </text>

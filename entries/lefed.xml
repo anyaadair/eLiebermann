@@ -33,7 +33,9 @@
         <form type="lemma">
           <orth>[-lefed]</orth>
         </form>
-        <dictScrap type="liebermann"><hi rend="bold">[-lefed]</hi> <hi rend="italic"><ref type="abbreviation" target="gram:siehe"><abbr>s.</abbr></ref></hi> -liefed</dictScrap>
+        <dictScrap type="liebermann"><hi rend="bold">[-lefed]</hi> <hi rend="italic"><ref type="abbreviation" target="gram:siehe"><abbr>s.</abbr></ref></hi> <ref type="entry" target="entry:unaliefed">-liefed</ref></dictScrap>
+        <xr type="see"><ref target="entry:unaliefed">unaliefed</ref></xr>
+        <xr type="see"><ref target="entry:unagelyfed">unagelyfed</ref></xr>
       </entry>
     </body>
   </text>
