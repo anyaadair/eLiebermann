@@ -26,6 +26,7 @@
     </encodingDesc>
     <revisionDesc>
       <change when="2026-10-13">Transcribed by Claude from the page scan; not yet checked against the print.</change>
+      <change when="2026-12-09">Editor’s note on the raised 12 (Dad’s list C, part 2).</change>
     </revisionDesc>
   </teiHeader>
   <text>
@@ -34,7 +35,8 @@
         <form type="lemma">
           <orth>crux</orth>
         </form>
-        <dictScrap type="liebermann"><lbl type="language">L</lbl> <hi rend="bold">crux</hi> sancta <hi rend="italic">Kreuz Christi</hi> <ref type="lawCode" target="law:ExcomVIII">Excom VIII</ref> 8; <hi rend="bold">+</hi> <hi rend="italic">im Texte, Zeichen, dass sich der Priester hier bekreuzigte</hi> <ref type="lawCode" target="law:IudDeiIV">Iud Dei IV</ref> 3<hi rend="superscript">12</hi></dictScrap>
+        <dictScrap type="liebermann"><lbl type="language">L</lbl> <hi rend="bold">crux</hi> sancta <hi rend="italic">Kreuz Christi</hi> <ref type="lawCode" target="law:ExcomVIII">Excom VIII</ref> 8; <hi rend="bold">+</hi> <hi rend="italic">im Texte, Zeichen, dass sich der Priester hier bekreuzigte</hi> <ref type="lawCode" target="law:IudDeiIV">Iud Dei IV</ref> 3<hi rend="superscript">12</hi><ptr type="editorNote" target="#edn-1"/></dictScrap>
+        <note type="editorial" xml:id="edn-1">The cross is the small + printed in the text of <ref target="clause:IudDeiIV_3">Iud Dei IV 3</ref>. Liebermann’s notes to Iud Dei IV 3 are numbered 29–41; his note 12 on that page (“+ roth H”) belongs to Iud Dei III, printed on the same page, so the raised 12 here is probably a slip.</note>
         <xr type="lawCode"><ref target="clause:ExcomVIII_8">Excom VIII 8</ref></xr>
         <xr type="lawCode" n="12"><ref target="clause:IudDeiIV_3">Iud Dei IV 3</ref></xr>
       </entry>

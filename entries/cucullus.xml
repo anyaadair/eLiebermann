@@ -27,6 +27,7 @@
     <revisionDesc>
       <change when="2026-10-13">Transcribed by Claude from the page scan; not yet checked against the print.</change>
       <change when="2026-10-17">“Quadr Arg” and “Quadr Ded” (Quadripartitus, Argumentum and Dedicatio) linked as codes.</change>
+      <change when="2026-12-09">Editor’s note on the raised 10 (Dad’s list C, part 2).</change>
     </revisionDesc>
   </teiHeader>
   <text>
@@ -35,7 +36,8 @@
         <form type="lemma">
           <orth>cucullus</orth>
         </form>
-        <dictScrap type="liebermann"><lbl type="language">L</lbl> <hi rend="bold">cucullus</hi> <hi rend="italic">Mönchskutte</hi> [<hi rend="italic"><ref type="abbreviation" target="gram:oder"><abbr>oder</abbr></ref> allgemein: Kleiderkappe?</hi>] <ref type="lawCode" target="law:QuadrDed">Quadr Ded</ref> 16<hi rend="superscript">10</hi></dictScrap>
+        <dictScrap type="liebermann"><lbl type="language">L</lbl> <hi rend="bold">cucullus</hi> <hi rend="italic">Mönchskutte</hi> [<hi rend="italic"><ref type="abbreviation" target="gram:oder"><abbr>oder</abbr></ref> allgemein: Kleiderkappe?</hi>] <ref type="lawCode" target="law:QuadrDed">Quadr Ded</ref> 16<hi rend="superscript">10</hi><ptr type="editorNote" target="#edn-1"/></dictScrap>
+        <note type="editorial" xml:id="edn-1">The raised 10 is printed in the <hi rend="italic">Wörterbuch</hi>, but Liebermann’s notes to <ref target="clause:QuadrDed_16">Quadr Ded 16</ref> run only to 7; his note 10 on that page is on <hi rend="italic">felicitat(i)s</hi>, elsewhere in the Dedication. The figure is probably a slip.</note>
         <xr type="lawCode" n="10"><ref target="clause:QuadrDed_16">Quadr Ded 16</ref></xr>
       </entry>
     </body>
