@@ -928,6 +928,7 @@ scripts:
                     } else if (x.label && !PLAIN.test(x.label)) {
                         p.appendChild(el('span', 'muted', ' [' + x.label + ']'));
                     }
+                    if (x.ednote) p.appendChild(el('span', 'clause-compare__ednote', ' [Editor’s note: ' + x.ednote + ']'));
                 });
                 return p;
             };
@@ -949,12 +950,13 @@ scripts:
                     list.forEach(n => {
                         const label = childOf(n, 'label') ? plainText(childOf(n, 'label')) : '';
                         const quote = childOf(n, 'quote') ? plainText(childOf(n, 'quote')) : '';
+                        const ednote = childOf(n, 'note') ? plainText(childOf(n, 'note')) : '';   // an editor's note on the link
                         const term = termOf(label, isBack);
                         let k = kinds.find(x => x.term === term);
                         if (!k) kinds.push(k = { term, parts: [] });
-                        const key = [PLAIN.test(label) ? '' : label, n.getAttribute('n') || '', usefulQuote(quote) ? quote : ''].join('|');
+                        const key = [PLAIN.test(label) ? '' : label, n.getAttribute('n') || '', usefulQuote(quote) ? quote : '', ednote].join('|');
                         let g = k.parts.find(x => x.key === key);
-                        if (!g) k.parts.push(g = { key, label, quote, page: n.getAttribute('n'), refs: [] });
+                        if (!g) k.parts.push(g = { key, label, quote, ednote, page: n.getAttribute('n'), refs: [] });
                         g.refs.push(refNode(n));
                     });
                     kinds.forEach(k => out.push(line(id, k.term, k.parts)));

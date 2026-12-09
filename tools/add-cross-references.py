@@ -2,7 +2,8 @@
 """
 Adds a scholar's cross-references to the clause files from a CSV in the layout of the laws
 spreadsheet's sheet "Cross-references" (Scholar, Work, Page, Clause, Linked clause, Relation,
-Words, Remark), for links gathered after the files were built:
+Words, Remark), for links gathered after the files were built. A Remark beginning
+"Editor’s note:" is written into the note and shown on the clause page; other remarks stay in the CSV:
 
     python3 tools/add-cross-references.py data/cross-references/jurasinski-sanctuary.csv [--dry-run]
 
@@ -92,6 +93,11 @@ def main():
         page = (' n="%s"' % escape(row['Page'], {'"': '&quot;'})) if row['Page'] else ''
         label = ('<label>%s</label> ' % escape(row['Relation'])) if row['Relation'] else ''
         quote = (' <quote>%s</quote>' % escape(row['Words'])) if row['Words'] else ''
+        # a Remark that begins "Editor’s note:" is shown on the clause page after the scholar's words;
+        # other remarks stay in the CSV only
+        rem = (row.get('Remark') or '').strip()
+        if rem.startswith('Editor’s note:'):
+            quote += ' <note type="editorial">%s</note>' % escape(rem[len('Editor’s note:'):].strip())
         target = ('<ref target="clause:%s">%s</ref>' % (tid, escape(row['Linked clause']))) if tid else escape(row['Linked clause'])
         add_source(fid, sid, name, ref)
         added += add_note(fid, '        <note type="comparison" source="#%s"%s>%s%s%s</note>\n' % (sid, page, label, target, quote))
