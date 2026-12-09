@@ -673,8 +673,9 @@
         // A clause linked by hand where Liebermann's order defeats the rules ("23,5 Hn", consecutio):
         // <ref type="clause" target="clause:Hn_23-5" n="Hn 23,5">23,5</ref>; n is the citation as listed
         const byHand = [];
-        teiText = String(teiText || '').replace(/<ref type="clause" target="clause:([^"]+)" n="([^"]+)">([\s\S]*?)<\/ref>/g, (m, id, n, inner) => {
-            byHand.push({ text: unescape(n), anchor: id.split('_')[0] });
+        // The end of a range linked by hand carries rend="range-from:Iudex 9,1": the clauses between are filled in
+        teiText = String(teiText || '').replace(/<ref type="clause" target="clause:([^"]+)" n="([^"]+)"(?: rend="range-from:([^"]+)")?>([\s\S]*?)<\/ref>/g, (m, id, n, from, inner) => {
+            byHand.push(Object.assign({ text: unescape(n), anchor: id.split('_')[0] }, from ? { rangeFrom: unescape(from) } : {}));
             return inner.replace(/<[^>]*>/g, '').replace(/./g, ' ');
         });
         const flat = String(teiText || '')
@@ -1306,7 +1307,7 @@
             const prev = hits[hits.length - 1];
             if (rangeFrom && prev && prev.text === rangeFrom) {
                 const b0 = from[end - 1];
-                if (b0 && b0[0] === prev.node) { prev.end = b0[1] + 1; prev.flatEnd = end; prev.range = true; return; }
+                if (b0 && b0[0] === prev.node) { prev.end = b0[1] + 1; prev.flatEnd = end; prev.range = text; return; }
             }
             const href = clauses[text];
             // "Z. 6" (line 6): "Z." keeps its own link; the number is linked.
@@ -1380,6 +1381,8 @@
             link.className = 'ref-clause';
             link.href = h.href;
             link.title = h.text + ' in the laws database';
+            // a range opens its first clause; the entry page's tooltip says so (the clauses in it are listed under the entry)
+            if (h.range) link.dataset.rangeEnd = h.range;
             tail.parentNode.replaceChild(link, tail);
             link.appendChild(tail);
         });

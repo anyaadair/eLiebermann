@@ -480,6 +480,8 @@ scripts:
             // Liebermann's "Prot" (Protokoll): the opening of a charter or writ, the king's greeting and address
             rest = rest.replace(/^ Prot\.?$/, ' Prot (the opening address)');
             if (code) a.title = codeTitle(code) + rest + ' in the laws database';
+            // a range ("Swer 1—6") opens its first clause; every clause of it is in the list of citations
+            if (a.dataset.rangeEnd) a.title += ': the first clause of the range to ' + a.dataset.rangeEnd + ', whose clauses are all listed under Law code citations';
         });
     }
 

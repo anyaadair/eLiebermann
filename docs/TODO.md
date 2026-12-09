@@ -92,3 +92,33 @@ Waiting for Anya's go-ahead (see the comment on suggestion #31).
 ## Leges Henrici: manuscript list
 
 - [ ] The Hn clause files list only "Lat" as a witness, so the law-code page shows no Leges Henrici manuscripts, though Liebermann's notes cite many. Add his Hn manuscripts (Gesetze I p. 547 and his notes) to the files' witness lists, so they appear on the page (pull request #189 shows only manuscripts the files list).
+
+## Letter D: editor's decisions to review (D review, Dec 2026)
+
+Made from the reviewer's queries on the D entries (pull request "D review"). Each is marked on the entry with an editor's note or a change note; check them against the scans.
+
+- [ ] **decimatio, denarius**: Liebermann's "II Eg Insc Q" is the Quadripartitus headings of II Eg in his notes (a list of rubrics in M, Hk, Br), which the laws database does not yet have. *decimatio* now links to II Eg 1,1 (where the Quadripartitus has *decimatio*); *denarius* still links to II Eg Insc. Both have an editor's note. Revisit if the notes are added.
+- [ ] **dedenz**: "6,1 (5,2); 3,4" read as Leis Wl (the words are there; Wl art Fz has no 3,4), with an editor's note. Check the print: does Liebermann's text name Leis Wl again before 6,1?
+- [ ] **dom**: "III Eg 3 Insc Ld" listed as III Eg 3 (Lambarde's rubric there, in Liebermann's note); "Af Rb Einl" linked to the heading before Alfred's rubrics.
+- [ ] **decanus**: "retr 27" linked to ECf retr 27,2.
+- [ ] **Dene**: "Danorum lex ECf 10,33" is not linked: ECf 10 has no 33. Check the print (perhaps ECf 30,3 or 33).
+- [ ] **dæghwamlice**: "Iud Dei VII 2" — the reviewer could not find the word there (Latin only); left as printed.
+- [ ] **II Cn 55**: Liebermann's text has "driuc" once and "driue" three times; check p. 348 for "driuc".
+- [ ] Hand links made for citations the rules miss (Leis Wl after a siglum in French entries, In Cn cited by book, numbers after a German-only meaning): dedenz, departir, derainer, dudzime, despectus, defendere, defendre, duellum, dominium, divisa, dema, dominicatus, decimare. A rule for each pattern would catch the same thing in other letters.
+
+## Highlighting: every form of a word, or only the form cited? (D review, Dec 2026)
+
+Anya's decision (9 Dec 2026): **stay conservative for now**: a link marks the form Liebermann cites and close spellings of it, as before. Reconsider later.
+
+What has been done so far:
+- *beon* is the only word whose link marks every form (*is, wæs, sind, bið* …): a list of its forms in `data/link-highlights.json` ("_forms"), marked only in the Old English text (Dad's B list, PR #252).
+- The spelling tolerance for dictionary links is kept cautious: rules are added only when certain (i/y/ie; e/æ/ea/eo/io; c/k; single/double consonants; u = v).
+- Short words are matched strictly (*beo* does not catch *be*); German notes are searched strictly, and the German translation is not marked from links.
+- The Latin word Liebermann gives as a translation is marked as well (PR #163); French entries have no highlighting for now.
+
+What the D review found (about 95 of its 169 queries), for when this is reconsidered:
+- [ ] **Forms that don't look like the headword are not marked**: *don* (dyde, dydon, deð, doð, dest, gedo), *dearr* (durran, durron, dorste), *dæd* (deda), *dæg* (daga), *Deus* (Dei, deos), *dux* (ducis, ducem), *dos* (dotem, dotibus), *dies* (diem), *Dene* in Latin texts (Dani, Danorum, Danis, Danos), the *deofol* words in the glosses. A "_forms" list for each, as for *beon*, would mark them all. This would also end the cases where the same clause has *do* marked from one citation and not from another (the form marked depends on the word before each citation).
+- [ ] **Compounds are not marked**: *freolsdægum*, *mæssedæg*, *Domesdæg*, *undeoror*.
+- [ ] **Wrong words are marked**: the guessed spellings are too loose for short words and cross languages: *dominus/domino* for *dom*, *ducis* for *Dacus*, *dieselbe* (German note) for *dies*, *demi* for *dominicus*, *deope* for *deore*, *dear* for *deorne*, *discedant* for *dyscolus*, *decimationes* for *decarii*, *dederit* for *deducat*, *lage* for *Dena lagu*. Proposed: guess spellings only in the texts of the entry's own language, and a stricter rule for short words, tested over the whole dictionary.
+- [ ] **Special texts**: the glosses written above the line in Iud Dei IV and V (*diobul, doest, divoles*), Gobbitt's line-break mark inside a word (*dra|gan*), and words in Liebermann's footnotes (*Danelaga*, *dunt*, *dehorh*).
+- [ ] A name supplied only in Liebermann's German (*David* for Grið 22, "sceaphyrde to cynge"): mark the German?

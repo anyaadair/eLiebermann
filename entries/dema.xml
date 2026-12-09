@@ -27,6 +27,7 @@
     <revisionDesc>
       <change when="2026-10-13">Transcribed by Claude from the page scan; not yet checked against the print.</change>
       <change when="2026-11-20">Link to the Dictionary of Old English added (E05932; guessed from the DOE headword list, same spelling).</change>
+      <change when="2026-12-09">Iudex 9,1—12 (a range) and 16 linked by hand (D review).</change>
     </revisionDesc>
   </teiHeader>
   <text>
@@ -35,7 +36,7 @@
         <form type="lemma">
           <orth>dema</orth>
         </form>
-        <dictScrap type="liebermann"><hi rend="bold">dema</hi> <hi rend="italic">Richter</hi> <ref type="lawCode" target="law:IIIEg">III Eg</ref> 3. <ref type="lawCode" target="law:Iudex">Iudex</ref> 9. 14; <hi rend="italic"><ref type="abbreviation" target="gram:vocativus"><abbr>voc</abbr></ref>:</hi> dœme soðfæst <ref type="lawCode" target="law:IudDeiIV">Iud Dei IV</ref> 3 <ref type="abbreviation" target="gram:folgende"><abbr>f.</abbr></ref>, <hi rend="italic">‘Gott’ meinend</hi> | <hi rend="italic"><ref type="abbreviation" target="gram:Dativ"><abbr>dt</abbr></ref>:</hi> ~an <ref type="lawCode" target="law:Iudex">Iudex</ref> 2. 7. 9; beforan hwelcum scírmen oððe oðrum ~an <ref type="lawCode" target="law:Ine">Ine</ref> 8 | <hi rend="italic"><ref type="abbreviation" target="gram:accusativus"><abbr>ac</abbr></ref>:</hi> ~an <ref type="lawCode" target="law:Iudex">Iudex</ref> 6 ‖ <hi rend="italic"><ref type="abbreviation" target="gram:Plural"><abbr>pl</abbr></ref>:</hi> ~an 9,1—12. 16; Cantwara ~an <ref type="lawCode" target="law:Hl">Hl</ref> 8 | <hi rend="italic"><ref type="abbreviation" target="gram:accusativus"><abbr>ac</abbr></ref>:</hi> ~an <ref type="lawCode" target="law:Iudex">Iudex</ref> 8. 9,1 [<hi rend="italic">Amtsname häufiger:</hi> gerefa]. — <hi rend="italic"><ref type="abbreviation" target="gram:Derivativ"><abbr>Der.</abbr></ref>:</hi> <ref type="entry" target="entry:worulddeman">woruldd~</ref></dictScrap>
+        <dictScrap type="liebermann"><hi rend="bold">dema</hi> <hi rend="italic">Richter</hi> <ref type="lawCode" target="law:IIIEg">III Eg</ref> 3. <ref type="lawCode" target="law:Iudex">Iudex</ref> 9. 14; <hi rend="italic"><ref type="abbreviation" target="gram:vocativus"><abbr>voc</abbr></ref>:</hi> dœme soðfæst <ref type="lawCode" target="law:IudDeiIV">Iud Dei IV</ref> 3 <ref type="abbreviation" target="gram:folgende"><abbr>f.</abbr></ref>, <hi rend="italic">‘Gott’ meinend</hi> | <hi rend="italic"><ref type="abbreviation" target="gram:Dativ"><abbr>dt</abbr></ref>:</hi> ~an <ref type="lawCode" target="law:Iudex">Iudex</ref> 2. 7. 9; beforan hwelcum scírmen oððe oðrum ~an <ref type="lawCode" target="law:Ine">Ine</ref> 8 | <hi rend="italic"><ref type="abbreviation" target="gram:accusativus"><abbr>ac</abbr></ref>:</hi> ~an <ref type="lawCode" target="law:Iudex">Iudex</ref> 6 ‖ <hi rend="italic"><ref type="abbreviation" target="gram:Plural"><abbr>pl</abbr></ref>:</hi> ~an <ref type="clause" target="clause:Iudex_9-1" n="Iudex 9,1">9,1</ref>—<ref type="clause" target="clause:Iudex_12" n="Iudex 12" rend="range-from:Iudex 9,1">12</ref>. <ref type="clause" target="clause:Iudex_16" n="Iudex 16">16</ref>; Cantwara ~an <ref type="lawCode" target="law:Hl">Hl</ref> 8 | <hi rend="italic"><ref type="abbreviation" target="gram:accusativus"><abbr>ac</abbr></ref>:</hi> ~an <ref type="lawCode" target="law:Iudex">Iudex</ref> 8. 9,1 [<hi rend="italic">Amtsname häufiger:</hi> gerefa]. — <hi rend="italic"><ref type="abbreviation" target="gram:Derivativ"><abbr>Der.</abbr></ref>:</hi> <ref type="entry" target="entry:worulddeman">woruldd~</ref></dictScrap>
         <xr type="derivative"><ref target="entry:worulddeman">worulddeman</ref></xr>
         <xr type="bosworthToller"><ref target="https://bosworthtoller.com/7553">déma</ref></xr>
         <xr type="bosworthToller"><ref target="https://bosworthtoller.com/42665">déma (Supplement)</ref></xr>
@@ -53,6 +54,11 @@
         <xr type="lawCode"><ref target="clause:Hl_8">Hl 8</ref></xr>
         <xr type="lawCode"><ref target="clause:Iudex_8">Iudex 8</ref></xr>
         <xr type="lawCode"><ref target="clause:Iudex_9-1">Iudex 9,1</ref></xr>
+        <xr type="lawCode" subtype="range"><ref target="clause:Iudex_10">Iudex 10</ref></xr>
+        <xr type="lawCode" subtype="range"><ref target="clause:Iudex_10-1">Iudex 10,1</ref></xr>
+        <xr type="lawCode" subtype="range"><ref target="clause:Iudex_11">Iudex 11</ref></xr>
+        <xr type="lawCode" rend="range-from:Iudex 9,1"><ref target="clause:Iudex_12">Iudex 12</ref></xr>
+        <xr type="lawCode"><ref target="clause:Iudex_16">Iudex 16</ref></xr>
       </entry>
     </body>
   </text>

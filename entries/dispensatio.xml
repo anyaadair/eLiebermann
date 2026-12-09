@@ -27,6 +27,7 @@
     <revisionDesc>
       <change when="2026-10-13">Transcribed by Claude from the page scan; not yet checked against the print.</change>
       <change when="2026-10-17">“Quadr Arg” and “Quadr Ded” (Quadripartitus, Argumentum and Dedicatio) linked as codes.</change>
+      <change when="2026-12-09">Liebermann’s “Quadr Ded 28” linked to Quadr Ded 38, with an editor’s note (D review).</change>
     </revisionDesc>
   </teiHeader>
   <text>
@@ -35,8 +36,9 @@
         <form type="lemma">
           <orth>dispensatio</orth>
         </form>
-        <dictScrap type="liebermann"><lbl type="language">L</lbl> <hi rend="bold">dispensatio</hi> <hi rend="italic">Arbeitsauftrag</hi> <ref type="lawCode" target="law:QuadrDed">Quadr Ded</ref> 28</dictScrap>
-        <xr type="lawCode"><ref target="clause:QuadrDed_28">Quadr Ded 28</ref></xr>
+        <dictScrap type="liebermann"><lbl type="language">L</lbl> <hi rend="bold">dispensatio</hi> <hi rend="italic">Arbeitsauftrag</hi> <ref type="lawCode" target="law:QuadrDed">Quadr Ded</ref> 28<ptr type="editorNote" target="#edn-1"/></dictScrap>
+        <note type="editorial" xml:id="edn-1">“Quadr Ded 28” should be Quadr Ded 38 (<ref target="clause:QuadrDed_38">Quadr Ded 38</ref>), where <hi rend="italic">dispensationis</hi> occurs. The link goes to Quadr Ded 38.</note>
+        <xr type="lawCode"><ref target="clause:QuadrDed_38">Quadr Ded 28</ref></xr>
       </entry>
     </body>
   </text>
