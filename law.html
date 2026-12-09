@@ -204,10 +204,10 @@ scripts:
                 if (t && !srcs.includes(t) && !compared.includes(norm(t))) srcs.push(t); }));
         const src = srcs.length === 2 ? srcs.join(' and ') : srcs.join('; ');
         const note = el('p', 'type-note');
-        let t = 'This site gives Liebermann’s German in plain type. ';
+        let t = '';
         if (hasSmall) t += 'In print, Liebermann sets this translation in two sizes of type: smaller for the wording taken word for word from '
-            + (src || 'the earlier law') + ' (named in his margin), normal for the places where this text differs from ' + (srcs.length > 1 ? 'them' : 'it') + '. ';
-        if (hasQ2) t += 'Words in round brackets labelled “Qu. II” or “Quadr.-Ausg. II” are the different wording of the second edition of Quadripartitus. ';
+            + (src || 'the earlier law') + ' (named in his margin), larger for the places where this text differs from ' + (srcs.length > 1 ? 'them' : 'it') + '. ';
+        if (hasQ2) t += 'Text in round brackets labelled “Qu. II” or “Quadr.-Ausg. II” is the different wording of the second version of Quadripartitus. ';
         note.appendChild(document.createTextNode(t + 'To see his setting, open the '));
         const page = String(pageOf(a) || '').split(/[–-]/)[0];
         const at = SCAN_ID && page ? scanPage(page) : '';
