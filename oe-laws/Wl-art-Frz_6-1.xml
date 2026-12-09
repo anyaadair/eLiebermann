@@ -3,18 +3,18 @@
   <teiHeader>
     <fileDesc>
       <titleStmt>
-        <title>Wl art Frz 6.1</title>
+        <title>Wl art Fz 6.1</title>
         <respStmt><resp>Edition of the text</resp><name ref="#liebermann">Liebermann</name></respStmt>
         <respStmt><resp>English crib of the text</resp><name ref="#claude-crib">LLM (French)</name></respStmt>
       </titleStmt>
       <publicationStmt>
         <publisher>eLiebermann: An Online Dictionary of Pre-Conquest English Law</publisher>
         <idno type="slug">Wl-art-Frz_6-1</idno>
-        <idno type="citation">Wl art Frz 6.1</idno>
-        <idno type="lawCode">Wl art Frz</idno>
+        <idno type="citation">Wl art Fz 6.1</idno>
+        <idno type="lawCode">Wl art Fz</idno>
         <idno type="lawCodeAnchor">WlArtFz</idno>
         <idno type="clause">6.1</idno>
-        <idno type="citationKey">Wl art Frz 6.1</idno>
+        <idno type="citationKey">Wl art Fz 6.1</idno>
       </publicationStmt>
       <sourceDesc>
         <bibl type="legalText"><title>The Ten Articles of William I: French translation</title> <note type="reign">Attributed to William I, r. 1066–1087</note></bibl>
@@ -44,7 +44,7 @@
   <text>
     <body>
       <div type="clause" n="6.1">
-        <head>Wl art Frz 6.1</head>
+        <head>Wl art Fz 6.1</head>
         <ab type="liebermannText" xml:lang="xno" source="#liebermann" corresp="#wit-cu"><pb n="489" ed="#liebermann"/>E si li Engleis seit febles, met autre en sun liu, ke il conbate p<hi rend="italic">ur</hi> lui.</ab>
         <note type="editorial">New row (October 2026): Liebermann’s text transcribed from Gesetze I p. 489 (two independent readings of the page images, differences settled against the page)</note>
         <ab type="translation" xml:lang="en" source="#claude-crib" ana="#fromFrench" corresp="#wit-cu">And if the Englishman is weak, let him put another in his place to fight for him.</ab>

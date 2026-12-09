@@ -319,7 +319,15 @@ scripts:
     // column, 4–6 in at most two, 7 or more in at most three (fewer if the space is narrow).
     const columnClass = (n, base) => n <= 3 ? '' : base + (n <= 6 ? ' cols-2' : ' cols-3');
     function citationList(e) {
-        const items = e.xr.filter(x => x.getAttribute('type') === 'lawCode').map((x, n) => {
+        // a citation Liebermann gives twice (li: Leis Wl 2,4) is listed once
+        const seenCite = new Set();
+        const items = e.xr.filter(x => x.getAttribute('type') === 'lawCode').filter(x => {
+            const r = [...x.children].find(c => c.localName === 'ref') || x;
+            const k = (r.getAttribute('target') || '') + '|' + r.textContent.replace(/\s+/g, ' ').trim() + '|' + (x.getAttribute('n') || '');
+            if (seenCite.has(k)) return false;
+            seenCite.add(k);
+            return true;
+        }).map((x, n) => {
             const ref = [...x.children].find(c => c.localName === 'ref') || x;
             const raw = ref.textContent.replace(/\s+/g, ' ').trim();
             const m = /^(clause|law):(.+)$/.exec(ref.getAttribute('target') || '');
@@ -452,9 +460,15 @@ scripts:
         // The tooltip names the code in full: "Wihtred 6 in the laws database".
         target.querySelectorAll('.liebermann-text a.ref-clause').forEach(a => {
             const text = (a.title || '').replace(/ in the laws database$/, '');
-            let code = codeList.filter(c => text.startsWith(c.code + ' ') || text.startsWith(c.code + ','))
-                .sort((x, y) => y.code.length - x.code.length)[0];
-            let rest = code ? text.slice(code.code.length) : '';
+            // the code's abbreviation, or another form Liebermann prints ("Wl art Fr 5" is Wl art Fz, not Wl art):
+            // the longest that the citation starts with
+            const hits = [];
+            codeList.forEach(c => [c.code].concat(c.aliases || []).forEach(name => {
+                if (text.startsWith(name + ' ') || text.startsWith(name + ',')) hits.push({ c, name });
+            }));
+            const hit = hits.sort((x, y) => y.name.length - x.name.length)[0];
+            let code = hit ? hit.c : undefined;
+            let rest = hit ? text.slice(hit.name.length) : '';
             if (!code) {
                 // spelled otherwise in the dictionary ("Norðleod 7,1", "Sacr cor Pro"):
                 // the code from the clause's address, the passage from the citation

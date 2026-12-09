@@ -69,6 +69,8 @@
             if (m) { add(ROMAN[m[1]] + ' ' + m[2]); add(m[2] + ' ' + m[1]); }
         };
         withNumber(c.code);
+        // other forms Liebermann prints for the code ("Wl art Frz", "Wl art Fr" for Wl art Fz: oe-laws/codes.json aliases)
+        (c.aliases || []).forEach(withNumber);
         if (c.anchor) add(c.anchor);
         const name = String(c.name || '');
         const main = name.replace(/\s*\(([^)]*)\)/g, '').trim();

@@ -1891,7 +1891,8 @@ ${translation}
             + `<a href="${(window.SITE_ROOT || '')}about.html#citing">More on citing eLiebermann</a></span></div>`
             + `<p class="cite-this__text" data-cite="${escapeXml(text)}">${html}</p></section>`;
     }
-    document.addEventListener('click', ev => {
+    // (only in a browser: the tools load this file in Node, where there is no page)
+    if (typeof document !== 'undefined') document.addEventListener('click', ev => {
         const btn = ev.target.closest && ev.target.closest('[data-copy-cite]');
         if (!btn) return;
         const box = btn.closest('.cite-this').querySelector('[data-cite]');

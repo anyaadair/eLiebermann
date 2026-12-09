@@ -147,7 +147,7 @@ class Clauses:
                 self.ids[c['anchor']].append(c['id'])
                 self.citation[c['id']] = c['citation']
             # a key begins with the anchor ("IAs 2"), or with the code as the database spells it
-            # ("Wl art Frz 1", where Liebermann's abbreviation is Wl art Fz, anchor WlArtFz)
+            # ("Wl art Fz 1"; Liebermann also prints Wl art Frz and Wl art Fr; anchor WlArtFz)
             keys = [k[len(c['code']) + 1:] if c.get('code') and k.startswith(c['code'] + ' ') and not k.startswith(c['anchor'] + ' ')
                     else k[len(c['anchor']) + 1:] for k in c['citationKeys']]
             if re.match(r'^[A-Za-z]', c['clause']) and not c['clause'].startswith('Rb '):

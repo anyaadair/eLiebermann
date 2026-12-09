@@ -451,7 +451,9 @@ scripts:
         window.__works = {};
         (Array.isArray(works) ? works : works.works || []).forEach(w => { window.__works[w.id] = w; });
         codes = codeList.filter(c => c.clauses > 0 && c.first);
-        code = codes.find(c => c.code === wanted) || codes.find(c => fold(c.code) === fold(wanted));
+        // also by another form of its abbreviation (an old link to ?code=Wl art Frz: now Wl art Fz)
+        code = codes.find(c => c.code === wanted) || codes.find(c => fold(c.code) === fold(wanted))
+            || codes.find(c => (c.aliases || []).some(a => fold(a) === fold(wanted)));
         if (!code) throw new Error('missing');
         prefix = code.first.split('_')[0];
         return getJson(root + 'data/laws/' + encodeURIComponent(prefix) + '.json');
