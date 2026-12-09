@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>wæpned</title>
+      </titleStmt>
+      <publicationStmt>
+        <publisher>eLiebermann: An Online Dictionary of Pre-Conquest English Law</publisher>
+        <idno type="slug">waepned</idno>
+      </publicationStmt>
+      <sourceDesc>
+        <bibl>Not in Liebermann’s <title>Wörterbuch</title>: entry by the editor, Anya Adair, for eLiebermann. The word occurs only in <title>Ymb Æwbricas</title>, a text Liebermann did not know.</bibl>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <listPrefixDef>
+        <prefixDef ident="law" matchPattern="(.+)" replacementPattern="lawAbb.html#$1"/>
+        <prefixDef ident="clause" matchPattern="(.+)" replacementPattern="law.html?id=$1"/>
+        <prefixDef ident="gram" matchPattern="(.+)" replacementPattern="gramAbb.html#$1"/>
+        <prefixDef ident="entry" matchPattern="(.+)" replacementPattern="entry.html?id=$1"/>
+      </listPrefixDef>
+    </encodingDesc>
+    <revisionDesc>
+      <change when="2026-12-10">Entry written for eLiebermann (not in Liebermann’s Wörterbuch), at the editor’s request.</change>
+    </revisionDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <entry xml:lang="ang">
+        <form type="lemma">
+          <orth>wæpned</orth>
+        </form>
+        <usg type="notInLiebermann"/>
+        <dictScrap type="editor"><hi rend="bold">wæpned</hi> <hi rend="italic">adj. male; as a noun, a male, man:</hi> se ~ to þam hlaforde <ref type="clause" target="clause:Ymb-Aewbricas_1" n="Æwb">Ymb Æwbricas</ref> (<hi rend="italic">the man, as against</hi> se wifmon, <hi rend="italic">the woman, who goes to the bishop’s see</hi>)</dictScrap>
+        <xr type="see"><ref target="entry:wif">wif</ref></xr>
+        <xr type="see"><ref target="entry:wifman">wifman</ref></xr>
+        <xr type="see"><ref target="entry:mann">mann</ref></xr>
+        <xr type="see"><ref target="clause:Hl_6">wæpnedbearn ‘male child’, in Liebermann’s note to Hl 6</ref></xr>
+        <xr type="bosworthToller"><ref target="https://bosworthtoller.com/34399">wǽpned</ref></xr>
+        <xr type="lawCode"><ref target="clause:Ymb-Aewbricas_1">Æwb</ref></xr>
+      </entry>
+    </body>
+  </text>
+</TEI>

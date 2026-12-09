@@ -1337,7 +1337,11 @@ scripts:
         target.appendChild(dictSec);
         (codeData && codeData.dict ? Promise.resolve((codeData.dict[row.id] || []).map(([id, hw, lang]) => ({ id, hw, lang })))
             : fetch(root + 'data/dict-citations.json').then(r => r.ok ? r.json() : {})
-                .then(map => Object.entries(map).filter(([, v]) => v[2].includes(row.id)).map(([id, v]) => ({ id, hw: v[0], lang: v[1] })))).then(hits => {
+                .then(map => Object.entries(map).filter(([, v]) => v[2].includes(row.id)).map(([id, v]) => ({ id, hw: v[0], lang: v[1] }))))
+            // a text Liebermann did not know keeps its hand-made list even when an entry written for eLiebermann (wæpned) cites it
+            .then(hits => fetch(root + 'data/constructed-headwords.json').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(cmap => [hits, cmap]))
+            .then(([hits, cmap]) => {
+            if (cmap[row.id] && (cmap[row.id].words || []).length) return constructedWords();
             hits = hits
                 .sort((a, b) => { const x = ELieb.alphaKey(a.hw), y = ELieb.alphaKey(b.hw); return x < y ? -1 : x > y ? 1 : 0; });
             if (!hits.length) return constructedWords();
@@ -1355,7 +1359,7 @@ scripts:
             dictSec.appendChild(ul);
             dictSec.hidden = false;
         }).catch(() => {});
-        // A text Liebermann did not know (Ymb æwbricas): no entry cites it, so its words are listed
+        // A text Liebermann did not know (Ymb æwbricas): none of his entries cites it, so its words are listed
         // under the entries where he treats them, matched by hand (data/constructed-headwords.json).
         function constructedWords() {
             return fetch(root + 'data/constructed-headwords.json').then(r => r.ok ? r.json() : {}).then(map => {

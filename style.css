@@ -428,6 +428,7 @@ td.term { font-weight: 600; color: var(--navy-dark); white-space: nowrap; }
 .lang-badge.prop { background: #f7e0e5; }
 .lang-badge.spelling { background: #f4eccd; }
 .lang-badge.xref { background: #e4e8ef; }
+.lang-badge.not-lieb { background: #dcefe6; color: #1f6a4c; }
 /* Wulfstan's part in a law code or clause (scripts/wulfstan.js, data/wulfstan.json) */
 .wulf-badges { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: flex-start; margin: -0.75rem 0 1.25rem; }
 .wulf-badge { font-family: var(--sans); font-size: 0.8rem; }
