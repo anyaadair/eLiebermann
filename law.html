@@ -142,7 +142,7 @@ scripts:
         p.querySelectorAll('em, i').forEach(e => { if (!e.textContent) e.remove(); });
     }
 
-    // Liebermann's kinds of type in the Instituta Cnuti (Vorrede pp. V–VI), shown quietly against plain
+    // Liebermann's kinds of type in the Instituta Cnuti and App AGu (Vorrede pp. V–VI), shown quietly against plain
     // black roman (style.css, class "lt"): a one- or two-word reminder on hover, and a key above the text
     // listing only the kinds that occur in it. The fuller account is in Editorial Principles.
     const TYPE_MEANING = {
@@ -151,7 +151,7 @@ scripts:
         source: ['.small-type', 'From source', 'lt-sample--source', 'word for word', 'from Old English source'],
         alt: ['.recension', 'Alternative version', 'lt-sample--alt', 'also the author’s', '(alternative version)']
     };
-    function typeKeyHtml(kinds) {
+    function typeKeyHtml(kinds, plainMeaning) {
         const k = el('p', 'lt-key');
         kinds.forEach(name => {
             const [, word, cls, meaning] = TYPE_MEANING[name];
@@ -161,11 +161,13 @@ scripts:
             k.appendChild(item);
             k.appendChild(document.createTextNode(' '));   // a place to wrap: without it the key is one unbreakable line that widens its column
         });
-        const plain = el('span', 'lt-key__item');
-        plain.appendChild(el('span', 'lt-sample--plain', 'plain'));
-        plain.appendChild(document.createTextNode(': faithful translation'));
-        k.appendChild(plain);
-        k.appendChild(document.createTextNode(' '));
+        if (plainMeaning) {
+            const plain = el('span', 'lt-key__item');
+            plain.appendChild(el('span', 'lt-sample--plain', 'plain'));
+            plain.appendChild(document.createTextNode(': ' + plainMeaning));
+            k.appendChild(plain);
+            k.appendChild(document.createTextNode(' '));
+        }
         const more = el('a', null, 'About Liebermann’s marks');
         more.href = (window.SITE_ROOT || '') + 'editorial.html#liebermann-type';
         k.appendChild(more);
@@ -173,14 +175,20 @@ scripts:
     }
     function typeKey(a, p, box) {
         const code = (tei(a.ownerDocument, 'idno').find(x => x.getAttribute('type') === 'lawCode') || {}).textContent || '';
-        if (!/^#wit-in(st-cn)?$/.test(a.getAttribute('corresp') || '') && code !== 'In Cn') return;
+        // the Instituta Cnuti; and the Appendix to Ælfred–Guthrum, where Liebermann marks the borrowed wording in his
+        // German (and the English crib), the Latin being the translation of a lost Old English text
+        if (!/^#wit-in(st-cn)?$/.test(a.getAttribute('corresp') || '') && code !== 'In Cn' && !(code === 'App AGu' && a.getAttribute('type') === 'translation')) return;
         p.classList.add('lt');
         const kinds = Object.keys(TYPE_MEANING).filter(name => {
             const found = p.querySelectorAll(TYPE_MEANING[name][0]);
             found.forEach(x => { x.title = TYPE_MEANING[name][1]; });
             return found.length;
         });
-        if (kinds.length) box.insertBefore(typeKeyHtml(kinds), p);
+        // App AGu: plain type in Liebermann's German is the text's own wording (not from the source); the English crib
+        // marks only the second-edition readings
+        const appAGu = code === 'App AGu';
+        const plainMeaning = !appAGu ? 'faithful translation' : a.getAttribute('xml:lang') === 'de' ? 'the text’s own wording' : '';
+        if (kinds.length) box.insertBefore(typeKeyHtml(kinds, plainMeaning), p);
     }
 
     function inline(node, opts) {
