@@ -1510,6 +1510,18 @@ scripts:
                     const p = new URLSearchParams(location.search);
                     p.set('all', '1');
                     history.replaceState(null, '', '?' + p + '#' + encodeURIComponent(row.id));
+                    // "Cite this page" now cites the whole code: its name, the address with &all=1,
+                    // and the pages of Gesetze I that its clauses run over.
+                    const oldCite = target.querySelector('.cite-this');
+                    if (oldCite) {
+                        const pages = sameCode.map(c => parseInt(c.page, 10)).filter(n => !isNaN(n));
+                        const lo = pages.length ? Math.min(...pages) : 0, hi = pages.length ? Math.max(...pages) : 0;
+                        const name = (row.legalText && row.legalText !== row.code ? row.code + ', ' + row.legalText : row.code) + ': the whole text';
+                        const holder = el('div');
+                        holder.innerHTML = ELieb.citeThis('clause', name, lo ? 'I, ' + (hi > lo ? 'pp. ' + lo + '–' + hi : 'p. ' + lo) : 'I',
+                            ELieb.SITE_URL + 'law.html?id=' + encodeURIComponent(row.id) + '&all=1');
+                        oldCite.replaceWith(holder.firstElementChild);
+                    }
                     const cur = document.getElementById(row.id);
                     if (cur) cur.scrollIntoView();
                     document.dispatchEvent(new CustomEvent('wholecode'));
