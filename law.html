@@ -142,7 +142,7 @@ scripts:
         p.querySelectorAll('em, i').forEach(e => { if (!e.textContent) e.remove(); });
     }
 
-    // Liebermann's kinds of type in the Instituta Cnuti and App AGu (Vorrede pp. V–VI), shown quietly against plain
+    // Liebermann's kinds of type in the Instituta Cnuti (Vorrede pp. V–VI), shown quietly against plain
     // black roman (style.css, class "lt"): a one- or two-word reminder on hover, and a key above the text
     // listing only the kinds that occur in it. The fuller account is in Editorial Principles.
     const TYPE_MEANING = {
@@ -175,9 +175,9 @@ scripts:
     }
     function typeKey(a, p, box) {
         const code = (tei(a.ownerDocument, 'idno').find(x => x.getAttribute('type') === 'lawCode') || {}).textContent || '';
-        // the Instituta Cnuti; and the Appendix to Ælfred–Guthrum, where Liebermann marks the borrowed wording in his
-        // German (and the English crib), the Latin being the translation of a lost Old English text
-        if (!/^#wit-in(st-cn)?$/.test(a.getAttribute('corresp') || '') && code !== 'In Cn' && !(code === 'App AGu' && a.getAttribute('type') === 'translation')) return;
+        // App AGu: the text is given in plain type; a note above Liebermann's German says what his type sizes mean
+        if (code === 'App AGu') { if (a.getAttribute('type') === 'translation' && a.getAttribute('xml:lang') === 'de') appAGuNote(a, box, p); return; }
+        if (!/^#wit-in(st-cn)?$/.test(a.getAttribute('corresp') || '') && code !== 'In Cn') return;
         p.classList.add('lt');
         const kinds = Object.keys(TYPE_MEANING).filter(name => {
             const found = p.querySelectorAll(TYPE_MEANING[name][0]);
@@ -185,17 +185,16 @@ scripts:
             return found.length;
         });
         if (!kinds.length) return;
-        if (code === 'App AGu') {
-            p.querySelectorAll('.small-type').forEach(x => { x.title = 'Taken over unchanged from the source law (Liebermann’s smaller type)'; });
-            p.querySelectorAll('.recension').forEach(x => { x.title = 'Wording of the second edition of Quadripartitus'; });
-            box.insertBefore(appAGuKey(a, kinds), p); return;
-        }
         box.insertBefore(typeKeyHtml(kinds, 'faithful translation'), p);
     }
-    // App AGu: a key in sentences, naming the source law(s) Liebermann gives in his margin for this clause
-    function appAGuKey(a, kinds) {
+    // App AGu: Liebermann sets his German in two sizes of type (smaller = taken word for word from the law in his
+    // margin) and gives the second edition of Quadripartitus in round brackets ("Qu. II"). The site prints the text
+    // plainly and says so here, naming the clause's source law(s); the print is a click away (page scan, page header).
+    function appAGuNote(a, box, p) {
         const div = a.parentNode;
-        // the margin's sources, leaving out those it only compares ("vgl. V As 1")
+        const hasSmall = tei(div, 'note').some(n => n.getAttribute('type') === 'editorial' && /Liebermann prints in smaller type/.test(n.textContent));
+        const hasQ2 = /Qu\. II|Quadr\.-Ausg\. II/.test(a.textContent);
+        if (!hasSmall && !hasQ2) return;
         const norm = t => t.replace(/[\s.,*]/g, '');
         const compared = tei(div, 'note').filter(n => n.getAttribute('type') === 'comparisonPrinted')
             .flatMap(n => n.textContent.split(';')).map(t => t.trim()).filter(t => /^\*?vgl\b/i.test(t)).map(t => norm(t.replace(/^\*?vgl\.?/i, '')));
@@ -203,27 +202,21 @@ scripts:
         tei(div, 'note').filter(n => n.getAttribute('type') === 'comparison' && n.getAttribute('source') === '#liebermann')
             .forEach(n => tei(n, 'ref').forEach(r => { const t = r.textContent.trim().replace(/(\d)\.(\d)/g, '$1,$2');
                 if (t && !srcs.includes(t) && !compared.includes(norm(t))) srcs.push(t); }));
-        const src = srcs.length === 2 ? srcs.join(' and ') : srcs.length ? srcs.join('; ') : 'the earlier law';
-        const k = el('div', 'lt-key lt-key--lines');
-        const line = (sampleCls, sample, text) => {
-            const item = el('p', 'lt-key__line');
-            item.appendChild(el('span', sampleCls, sample));
-            item.appendChild(document.createTextNode(' ' + text));
-            k.appendChild(item);
-        };
-        if (kinds.includes('source')) {
-            line('lt-sample--source', 'Grey', `(Liebermann’s smaller type): wording taken over unchanged from ${src}, named in his margin.`);
-            line('lt-sample--plain', 'Black', `(his normal type): where this text’s wording differs from ${srcs.length > 1 ? 'those laws' : srcs.length ? src : 'its source'}.`);
-        }
-        if (kinds.includes('alt')) line('lt-sample--alt', 'Dotted underline:',
-            a.getAttribute('xml:lang') === 'de' ? 'the different wording of the second edition of Quadripartitus, which Liebermann gives in round brackets, labelled “Qu. II” or “Quadr.-Ausg. II”.'
-                : 'the different wording of the second edition of Quadripartitus (“Q, 2nd ed.”), which Liebermann gives in round brackets.');
-        const more = el('p', 'lt-key__line');
-        const aa = el('a', null, 'How Liebermann sets out this text');
-        aa.href = (window.SITE_ROOT || '') + 'lawcode.html?code=' + encodeURIComponent('App AGu') + '#code-intro';
-        more.appendChild(aa);
-        k.appendChild(more);
-        return k;
+        const src = srcs.length === 2 ? srcs.join(' and ') : srcs.join('; ');
+        const note = el('p', 'type-note');
+        let t = 'This site gives Liebermann’s German in plain type. ';
+        if (hasSmall) t += 'In print, Liebermann sets this translation in two sizes of type: smaller for the wording taken word for word from '
+            + (src || 'the earlier law') + ' (named in his margin), normal for the places where this text differs from ' + (srcs.length > 1 ? 'them' : 'it') + '. ';
+        if (hasQ2) t += 'Words in round brackets labelled “Qu. II” or “Quadr.-Ausg. II” are the different wording of the second edition of Quadripartitus. ';
+        note.appendChild(document.createTextNode(t + 'To see his setting, open the '));
+        const page = String(pageOf(a) || '').split(/[–-]/)[0];
+        const at = SCAN_ID && page ? scanPage(page) : '';
+        if (at) { const l = el('a', null, 'page scan'); l.href = scanLink(at); l.target = '_blank'; l.rel = 'noopener'; note.appendChild(l); note.appendChild(document.createTextNode(' (also linked at the top of this page). ')); }
+        else note.appendChild(document.createTextNode('page scan at the top of this page. '));
+        const more = el('a', null, 'More about this text');
+        more.href = (window.SITE_ROOT || '') + 'lawcode.html?code=' + encodeURIComponent('App AGu') + '#code-intro';
+        note.appendChild(more);
+        box.insertBefore(note, p);
     }
 
     function inline(node, opts) {
