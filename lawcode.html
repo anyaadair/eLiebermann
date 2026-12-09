@@ -115,9 +115,10 @@ scripts:
         mine = clauses.filter(c => c.code === code.code);
         document.title = code.name + ' · eLiebermann';
         const lawAbb = code.anchor ? `<a href="${root}lawAbb.html#${encodeURIComponent(code.anchor)}" title="On the list of law codes and manuscripts">${esc(code.code)}</a>` : esc(code.code);
+        // under the title: the reign, then the abbreviation by which the code is cited (AGu 2 …)
         const bits = [
-            `<span class="code-abbr">${lawAbb}</span>`,
-            code.reign ? esc(code.reign.replace(/^\[|\]$/g, '')) : ''
+            code.reign ? esc(code.reign.replace(/^\[|\]$/g, '')) : '',
+            `<span class="code-cited">Cited as <span class="code-abbr">${lawAbb}</span></span>`
         ].filter(Boolean);
         // "Suggested dates: 601–4 (Liebermann) · 597–616, perhaps 602–3 (Whitelock) · …": Liebermann's first, then the
         // others in order of publication (as the database gives them); then the places, as on the clause pages.
@@ -141,16 +142,15 @@ scripts:
             return esc(abbr);
         };
         const who = names => names.length ? ' (' + names.map(scholar).join(names.some(n => n.includes(',')) ? '; ' : ', ') + ')' : '';   // "Wormald, MEL p. 337" carries its page
-        const dateLine = (label, items) => items && items.length ? `<p><span class="clause-dates__label">${label}: </span>${
-            items.map(([text, names]) => esc(text) + who(names))
-                .join('<span class="clause-dates__sep"> · </span>')}</p>` : '';
+        // Titles, dates and places: one row each in the box at the top ("About this code"), label beside the text.
+        // (The manuscripts, editions and studies are in the list behind the button in the same box.)
+        const factRow = (label, html) => html ? `<div class="code-facts__row"><dt>${label}</dt><dd>${html}</dd></div>` : '';
+        const dateLine = (label, items) => items && items.length ? factRow(label,
+            items.map(([text, names]) => esc(text) + who(names)).join('<span class="clause-dates__sep"> · </span>')) : '';
         const dates = code.dates ? dateLine('Suggested dates', code.dates) + dateLine('Place', code.places)
-            : (code.date ? `<p><span class="clause-dates__label">Suggested dates: </span>${esc(code.date)}</p>` : '');
-        // Manuscripts, editions and the number of clauses go under the dates, in the same "Label: …" style.
-        const plainLine = (label, html) => `<p><span class="clause-dates__label">${label}: </span>${html}</p>`;
-        // Liebermann first, except for a text he did not edit (Ymb æwbricas: no Liebermann source in its files)
+            : (code.date ? factRow('Suggested dates', esc(code.date)) : '');
+        // a text Liebermann did not edit (Ymb æwbricas: no Liebermann source in its files)
         const notLiebermann = cs.sources.length > 0 && !cs.sources.some(s => s.id === 'liebermann');
-        const sources = [...new Set((notLiebermann ? [] : ['Liebermann']).concat(code.editors || []))];
         // Column headings name the source most of this code's clauses use;
         // a clause from another source carries its own small label.
         const commonest = key => {
@@ -180,9 +180,6 @@ scripts:
         // The manuscripts: those with a text on these pages, then those cited only in Liebermann's notes
         // (data/laws: role "text" / "notes"); the same in the header line and in the list behind the button.
         const msText = cs.mss.filter(m => m.role !== 'notes'), msNotes = cs.mss.filter(m => m.role === 'notes');
-        const msLine = cs.mss.length
-            ? plainLine('Manuscripts', [...new Set(msText.flatMap(m => m.abbr.split(/,\s*/)))].map(siglum).join(', ') + (msNotes.length ? `${msText.length ? '; ' : ''}<span class="muted">cited in Liebermann’s notes or translation:</span> ${msNotes.map(m => siglum(m.abbr)).join(', ')}` : ''))
-            : (code.manuscripts && code.manuscripts.length ? plainLine('Manuscripts', code.manuscripts.map(siglum).join(', ')) : '');
         // a web address in a manuscript's description ("see the facsimile at Parker on the Web: https://…") as a link
         const linkUrls = h => h.replace(/https?:\/\/[^\s<)]+[^\s<).,;:]/g, u => `<a href="${u}">${u}</a>`);
         const msItems = list => list.map(m =>
@@ -205,7 +202,7 @@ scripts:
         const studiesList = studies.length || cited.length ? `<section class="clause-sources"><h2>Studies</h2><ul class="src-list">${studies.map(x =>
             `<li id="src-${esc(x.id)}"><strong class="src-name">${esc(x.name)}</strong><span class="src-text">${biblHtml(x)}</span></li>`).join('')}${cited.map(w =>
             `<li><strong class="src-name">${esc(citedName(w.citation))}</strong><span class="src-text">${w.citation}</span></li>`).join('')}</ul></section>` : '';
-        const sourcesBox = msList || works.length || studies.length || cited.length ? `<details class="code-intro code-sources" id="code-sources"><summary>Manuscripts, editions and translations</summary>
+        const sourcesBox = msList || works.length || studies.length || cited.length ? `<details class="code-intro code-sources" id="code-sources"><summary>Manuscripts, editions, translations, cited studies</summary>
                 <div class="code-intro__body">${msList}${srcList('Editions and translations', works)}${studiesList}</div></details>` : '';
         // "About the numbering" and the like, behind a button (data/clause-order.json codeIntros; written for the site)
         const intro = ((window.__clauseOrder || {}).codeIntros || {})[code.code];
@@ -218,33 +215,24 @@ scripts:
         if (goSec) goSec.hidden = whole;
         target.innerHTML = `
             <p class="breadcrumb small"><a href="${root}laws.html">Laws</a> › ${esc(code.group)}</p>
-            <header class="entry-header">
+            <header class="entry-header code-header">
                 <h1>${esc(code.name)}</h1>
                 <div class="meta">${bits.map(b => `<span>${b}</span>`).join('')}</div>
                 ${Wulfstan.badges(code.code, '')}
-                <div class="clause-dates">${dateLine('Titles', code.titles)}${dates}${
-                    msLine}${
-                    plainLine('Editions and translations', sources.map(scholar).join(', '))}${
-                    (whole || (mine.length === 1 && !mine[0].clause) ? '' : plainLine('Clauses', String(mine.length)))}</div>
             </header>
             ${(() => { const r = (ELieb.RECONSTRUCTED || {})[code.code]; return r ? `<p class="reconstructed-callout"><span class="reconstructed-badge">Reconstructed text</span> <a href="${root}${r.href}">${esc(r.title)}</a>: ${esc(r.note)} The list below follows Liebermann, who prints only what he has not printed beside its source.</p>` : ''; })()}
-            ${introduction ? `<div class="code-introduction is-collapsed"><h2 class="code-introduction__head">Editor’s introduction</h2>
+            <section class="code-about" aria-label="About this law code">
+                <dl class="code-facts">${dateLine('Titles', code.titles)}${dates}</dl>
+                ${introduction ? `<div class="code-introduction is-collapsed"><h2 class="code-introduction__head">Editor’s introduction</h2>
                 <div class="code-introduction__text" id="code-introduction-text">${introduction}</div>
                 <button type="button" class="code-introduction__toggle" aria-expanded="false" aria-controls="code-introduction-text"><span class="ci-more">Show more</span><span class="ci-less">Show less</span></button></div>` : ''}
-            ${sourcesBox}
-            ${intro ? `<details class="code-intro" id="code-intro"${location.hash === '#code-intro' ? ' open' : ''}><summary>${esc(intro.title)}</summary><div class="code-intro__body">${intro.html}</div></details>` : ''}
-            ${whole ? `<div class="code-callout">
-                <p>This short text is not divided into clauses. Below is the whole text, set out line by line as Liebermann prints it from its only manuscript, with one translation (an English crib of Liebermann’s German).</p>
-                <p>Its own page has every text and translation (Rabin’s too), Liebermann’s notes, cross-references and keywords: <a href="${clauseUrl(mine[0].id)}">all texts and translations</a>.</p>
-            </div>` : code.code === 'Ymb Æwbricas' ? `<div class="code-callout">
-                <p>Click the clause, or <em>All texts and translations</em> under the clause, to open this text in its own page with all editions, translations, notes, cross-references, and keywords.</p>
-            </div>` : notLiebermann ? `<div class="code-callout">
-                <p>Liebermann did not edit this text. Below is its text and translation as given here (see <em>Editions and translations</em> above).</p>
-                <p>Each clause has its own page with all texts, editions, translations, notes, cross-references, and keywords. Click a clause number, or <em>All texts and translations</em> under any clause, to open it.</p>
-            </div>` : `<div class="code-callout">
-                <p>Below is a single text of the code (the first in Liebermann’s edition) and one translation (an English crib of Liebermann’s German). Where an alternative is shown, its source is labelled.</p>
-                <p>Each clause has its own page with all texts, editions, translations, notes, cross-references, and keywords. Click a clause number, or <em>All texts and translations</em>, to open it.</p>
-            </div>`}
+                ${sourcesBox || intro ? `<div class="code-about__more">${sourcesBox}
+                ${intro ? `<details class="code-intro" id="code-intro"${location.hash === '#code-intro' ? ' open' : ''}><summary>${esc(intro.title)}</summary><div class="code-intro__body">${intro.html}</div></details>` : ''}</div>` : ''}
+            </section>
+            ${whole ? `<p class="code-callout">This short text is not divided into clauses. Below is the whole text, line by line as Liebermann prints it from its only manuscript, with an English crib of his German translation. <a href="${clauseUrl(mine[0].id)}">All texts and translations</a> opens its own page, with every text and translation (Rabin’s too), Liebermann’s notes, cross-references and keywords.</p>`
+            : code.code === 'Ymb Æwbricas' ? `<p class="code-callout">Click the clause, or <em>All texts and translations</em>, to open this text on its own page, with every edition, translation, note, cross-reference and keyword.</p>`
+            : notLiebermann ? `<p class="code-callout">Liebermann did not edit this text: below are its text and translation as given here (see <em>Manuscripts, editions, translations, cited studies</em> above). Click a clause number, or <em>All texts and translations</em>, to open that clause’s own page, with every text, edition, translation, note, cross-reference and keyword.</p>`
+            : `<p class="code-callout">Below are the first text in Liebermann’s edition and an English crib of his German translation; where another source is used instead, it is labelled. Click a clause number, or <em>All texts and translations</em>, to open that clause’s own page, with every text, edition, translation, note, cross-reference and keyword.</p>`}
             <p id="list-count" class="muted small" aria-live="polite"></p>
             <div class="code-clauses-head">
                 <span></span>
