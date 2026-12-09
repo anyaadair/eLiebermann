@@ -112,7 +112,10 @@ scripts:
 
     function render(clauses) {
         const i = codes.indexOf(code);
-        mine = clauses.filter(c => c.code === code.code);
+        // the code's clauses, also under an earlier abbreviation (a browser may still hold the clause list from before
+        // a code was renamed, e.g. Ymb Æb → Æwb, while codes.json is already new)
+        const names = [code.code].concat(code.aliases || []);
+        mine = clauses.filter(c => names.includes(c.code));
         document.title = code.name + ' · eLiebermann';
         const lawAbb = code.anchor ? `<a href="${root}lawAbb.html#${encodeURIComponent(code.anchor)}" title="On the list of law codes and manuscripts">${esc(code.code)}</a>` : esc(code.code);
         // under the title: the reign, then the abbreviation by which the code is cited (AGu 2 …)
