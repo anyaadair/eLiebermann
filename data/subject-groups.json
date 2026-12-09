@@ -21,8 +21,7 @@
             "Vendetta",
             "Marauding",
             "Breaking and entering",
-            "Weapons",
-            "Thief-avenging"
+            "Weapons"
           ]
         },
         {
@@ -43,10 +42,8 @@
             "Lending/leasing",
             "Hunting",
             "Logging",
-            "Tree-felling",
             "Eviction",
-            "Posterity",
-            "Ancestors"
+            "Ancestors and descendants"
           ]
         },
         {
@@ -109,6 +106,7 @@
             "Law enforcement",
             "Informing",
             "Legal responsibility",
+            "Age of responsibility",
             "Complicity",
             "Negligence",
             "Custodial responsibility",
@@ -133,13 +131,10 @@
             "Desertion",
             "Military operations",
             "Treaty",
-            "Danelaw",
             "Hostage-giving",
             "Public security",
-            "Security",
             "Protections",
-            "Sanctuary",
-            "Asylum"
+            "Sanctuary"
           ]
         },
         {
@@ -154,7 +149,6 @@
             "Church dues",
             "Tithes",
             "Church festivals",
-            "Religious festivals",
             "Fasts",
             "Abstinence",
             "Dietary proscriptions",
@@ -167,7 +161,6 @@
             "Synod",
             "Clerical misconduct",
             "Laicization",
-            "Expulsion from Orders",
             "Heathen practices",
             "Witchcraft",
             "Apostasy",
@@ -197,11 +190,8 @@
           "terms": [
             "Written laws/decisions",
             "Legal principles",
-            "Legal directives",
-            "Legal obligations",
             "Public law",
             "Administrative directives",
-            "Hundred",
             "Tithing",
             "Association"
           ]
@@ -212,8 +202,7 @@
           "terms": [
             "Slavery",
             "Manumission",
-            "Freedom of movement",
-            "Foreigners/strangers"
+            "Freedom of movement"
           ]
         }
       ]
@@ -223,14 +212,26 @@
       "title": "People",
       "field": "people",
       "intro": "Kinds of people, and people named in the laws.",
-      "general": [
-        "All people",
-        "Rank"
-      ],
+      "general": [],
       "groups": [
         {
           "name": "The Church",
           "broad": "Ecclesiastical orders",
+          "auto": [
+            "Bishops",
+            "Priest",
+            "Deacons",
+            "Cleric",
+            "Canons",
+            "Monk",
+            "Nun",
+            "Abbot",
+            "Abbess",
+            "Confessor",
+            "Tonsured man",
+            "Pope",
+            "Pilgrim"
+          ],
           "terms": [
             "Bishops",
             "Priest",
@@ -251,6 +252,24 @@
         {
           "name": "Lay ranks",
           "broad": "Secular classes",
+          "auto": [
+            "Nobles",
+            "Thegns",
+            "Ealdormen",
+            "Earl",
+            "Freemen",
+            "Ceorl",
+            "Gebur",
+            "Esne",
+            "Slave",
+            "Hold",
+            "Lord's men",
+            "1200-wer man",
+            "1200-wer woman",
+            "600-wer man",
+            "600-wer woman",
+            "200-wer man"
+          ],
           "terms": [
             "King",
             "Nobles",
@@ -306,6 +325,44 @@
         {
           "name": "Working people",
           "broad": "Weorcmen",
+          "auto": [
+            "Traders",
+            "Moneyers",
+            "Die-makers",
+            "Smith",
+            "Shield-maker",
+            "Sword-furbisher",
+            "Leadsmith",
+            "Shoemaker",
+            "Miller",
+            "Cheese-wright",
+            "Dairy sellers",
+            "Herders",
+            "Shepherd",
+            "Swineherd",
+            "Cowherd",
+            "Goatherd",
+            "Bee-keeper",
+            "Sower",
+            "Forester",
+            "Hedge-warden",
+            "Granary-warden",
+            "Tree-feller",
+            "Trackers",
+            "Guards",
+            "Sailors",
+            "Ship's captain",
+            "Fishermen",
+            "Doctor",
+            "Wet-nurse",
+            "Cupbearer",
+            "Færbena",
+            "Tavernminstrel",
+            "Gleeman",
+            "Prostitutes",
+            "Tenant",
+            "Guides"
+          ],
           "terms": [
             "Traders",
             "Moneyers",
@@ -352,7 +409,6 @@
           "terms": [
             "Owner of land",
             "Owner of cattle",
-            "Owner of livestock",
             "Owner of goods",
             "Owner of slave",
             "Owner of esne",
@@ -480,7 +536,6 @@
           "broad": null,
           "terms": [
             "Englishmen",
-            "the English",
             "Danes",
             "Welshmen",
             "Britons",
@@ -518,6 +573,36 @@
         {
           "name": "Kings and rulers",
           "broad": "Named individuals",
+          "auto": [
+            "Æthelberht",
+            "Hloþhere",
+            "Eadric",
+            "Wihtred",
+            "Ine",
+            "Offa",
+            "Alfred",
+            "Guthrum",
+            "Edward",
+            "Æthelstan",
+            "Edmund",
+            "Edgar",
+            "Æthelred",
+            "Cnut",
+            "Thurkil",
+            "Olaf",
+            "Justin",
+            "Guðmund",
+            "Stegita",
+            "Earl Oslac",
+            "Ælfhere",
+            "Æthelwine",
+            "Brihtnoth",
+            "Odda",
+            "Æthelweard",
+            "Emperor",
+            "Conrad",
+            "Rudolph"
+          ],
           "terms": [
             "Æthelberht",
             "Hloþhere",
@@ -627,6 +712,31 @@
         {
           "name": "Buildings and premises",
           "broad": "Buildings",
+          "auto": [
+            "House",
+            "Hut",
+            "Tent",
+            "King's premises",
+            "King's hall",
+            "Bishop's premises",
+            "Archbishop's premises",
+            "Ealdorman's premises",
+            "Nobleman's house",
+            "Nobleman's residence",
+            "1200-wer man's premises",
+            "600-wer man's premises",
+            "Commoner's premises",
+            "Host's premises",
+            "Primary residence",
+            "Fortresses",
+            "Prison",
+            "Mints",
+            "Ale-house",
+            "Cattle-shed",
+            "Pigsty",
+            "Sheep-fold",
+            "Unconsecrated building"
+          ],
           "terms": [
             "House",
             "Hut",
@@ -679,6 +789,41 @@
         {
           "name": "Towns, boroughs and markets",
           "broad": "Named towns",
+          "auto": [
+            "London",
+            "Billingsgate",
+            "Aldersgate",
+            "Cripplegate",
+            "Old London Bridge",
+            "Canterbury",
+            "Rochester",
+            "Faversham",
+            "Winchester",
+            "Exeter",
+            "Bath",
+            "Oxford",
+            "Bedford",
+            "York",
+            "Andover",
+            "Wantage",
+            "Woodstock",
+            "Kingston",
+            "Enham",
+            "Grately",
+            "Colyton",
+            "Lewes",
+            "Hastings",
+            "Chichester",
+            "Southampton",
+            "Wareham",
+            "Dorchester",
+            "Shaftesbury",
+            "Ðunresfeld",
+            "Witlanbyrig",
+            "Bromdun",
+            "Berghamstyde",
+            "Wihtbordesstane"
+          ],
           "terms": [
             "Towns",
             "Boroughs",
@@ -723,6 +868,17 @@
         {
           "name": "Kingdoms and regions",
           "broad": "Named kingdoms",
+          "auto": [
+            "England",
+            "Britain",
+            "Kent",
+            "Wessex",
+            "Mercia",
+            "East Anglia",
+            "Northumbria",
+            "Dunsæte",
+            "Gwent"
+          ],
           "terms": [
             "Kingdoms",
             "England",

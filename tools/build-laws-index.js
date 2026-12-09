@@ -142,6 +142,22 @@ const clauses = catalogue.map(c => {
     };
 });   // in the order of oe-laws/index.json, which is the order of the spreadsheets
 
+// Broad subjects given automatically (data/subject-groups.json: "auto" on a group lists the keywords
+// that imply its broad keyword): a clause indexed with one of them also counts under the broad
+// keyword (Secular classes, Ecclesiastical orders, Weorcmen …) on the Subjects page and in the
+// keyword search, without the broad keyword being written on every clause file.
+{
+    let groups = { sections: [] };
+    try { groups = JSON.parse(fs.readFileSync(path.join(repo, 'data', 'subject-groups.json'), 'utf8')); } catch (e) { /* none */ }
+    groups.sections.forEach(sec => sec.groups.filter(g => Array.isArray(g.auto) && g.broad).forEach(g => {
+        const narrower = new Set(g.auto);
+        clauses.forEach(c => {
+            const list = c[sec.field];
+            if (list && !list.includes(g.broad) && list.some(t => narrower.has(t))) list.push(g.broad);
+        });
+    }));
+}
+
 // The lists leave out the full texts (text) and all the English (en), which only the
 // word search needs, and it reads data/laws-text.json: they kept only the English of a
 // clause with no crib (gloss), shortened, for the line under its citation.
