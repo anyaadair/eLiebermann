@@ -95,7 +95,12 @@ scripts:
     // The printed page a text or translation begins on: <pb n="5"/> at its start (tools/laws-from-database.py);
     // older files have only the edition's page, in its <bibl>.
     function pageOf(a, src) {
-        const pb = a.getElementsByTagNameNS('*', 'pb')[0];      // the first, also inside a part (Abt, merge-parts.py)
+        const pbs = Array.from(a.getElementsByTagNameNS('*', 'pb'));
+        const pb = pbs[0];      // the first, also inside a part (Abt, merge-parts.py)
+        // A modern edition's text running over several pages (Rumble's List of the Burghal Hidage, BH 1):
+        // its first and last page. Liebermann's texts keep the page they begin on, as before.
+        const pages = [...new Set(pbs.map(p => p.getAttribute('n')))];
+        if (pages.length > 1 && pb.getAttribute('ed') !== '#liebermann') return pages[0] + '–' + pages[pages.length - 1];
         return pb ? pb.getAttribute('n') : (src && src.page) || '';
     }
 
