@@ -33,7 +33,7 @@
   {
    "id": "editions",
    "title": "Editions & Translations",
-   "intro": "The editions and translations used on the law clause pages.",
+   "intro": "The editions and translations reproduced or cited on the law clause pages.",
    "groups": [
     {
      "id": "used",
@@ -49,11 +49,7 @@
    "groups": [
     {
      "id": "general",
-     "title": "General"
-    },
-    {
-     "id": "crime",
-     "title": "Crime, punishment and the Church"
+     "title": "Early English law and legal history"
     },
     {
      "id": "kent",
@@ -280,6 +276,15 @@
    "year": 2015
   },
   {
+   "id": "wormald-mel-trans",
+   "section": "editions",
+   "group": "used",
+   "citation": "Wormald, Patrick, <i>The Making of English Law: King Alfred to the Twelfth Century</i>, I: <i>Legislation and its Limits</i> (Oxford: Blackwell, 1999): his translations of <i>Ymb æwbricas</i> (p. 372), Blas, Wer, Becwæð and the Latin VI Atr (p. 191)",
+   "kind": "translation",
+   "sort": "wormald, patrick, the making of english law: king alfred to the twelfth century, i: legislation and its limits (oxford: blackwell, 1999)",
+   "year": 1999
+  },
+  {
    "id": "w272",
    "section": "editions",
    "group": "used",
@@ -414,7 +419,7 @@
   {
    "id": "w266",
    "section": "further",
-   "group": "general",
+   "group": "litlaw",
    "citation": "Jurasinski, Stefan, ‘English Law before the Conquest’, in <i>The Cambridge Companion to Medieval English Law and Literature</i>, ed. by Candace Barrington and Sebastian Sobecki (Cambridge: Cambridge University Press, 2019), pp. 3–16",
    "sort": "jurasinski, stefan, ‘english law before the conquest’, in the cambridge companion to medieval english law and literature, ed. by candace barrington and sebastian sobecki (cambridge: cambridge university press, 2019), pp. 3–16",
    "year": 2019
@@ -606,7 +611,7 @@
   {
    "id": "w216",
    "section": "further",
-   "group": "general",
+   "group": "litlaw",
    "citation": "Grimm, Jacob, ‘Von der Poesie im Recht’, <i>Zeitschrift für geschichtliche Rechtswissenschaft</i>, 2 (1816), 25–99",
    "sort": "grimm, jacob, ‘von der poesie im recht’, zeitschrift für geschichtliche rechtswissenschaft, 2 (1816), 25–99",
    "year": 1816
@@ -638,7 +643,7 @@
   {
    "id": "wjurasinski-stefan-and-andrew-rabin-eds-l",
    "section": "further",
-   "group": "general",
+   "group": "language",
    "citation": "Jurasinski, Stefan, and Andrew Rabin, eds, <i>Languages of the Law in Early Medieval England: Essays in Memory of Lisi Oliver</i>, Mediaevalia Groningana New Series, 22 (Leuven: Peeters, 2019)",
    "sort": "jurasinski, stefan, and andrew rabin, eds, languages of the law in early medieval england: essays in memory of lisi oliver, mediaevalia groningana new series, 22 (leuven: peeters, 2019)",
    "year": 2019
@@ -654,7 +659,7 @@
   {
    "id": "w245",
    "section": "further",
-   "group": "crime",
+   "group": "general",
    "citation": "Hyams, Paul R., ‘Feud and the State in Late Anglo-Saxon England’, <i>Journal of British Studies</i>, 40 (2001), 1–43",
    "sort": "hyams, paul r., ‘feud and the state in late anglo-saxon england’, journal of british studies, 40 (2001), 1–43",
    "year": 2001
@@ -662,7 +667,7 @@
   {
    "id": "w246",
    "section": "further",
-   "group": "crime",
+   "group": "general",
    "citation": "Hyams, Paul R., <i>Rancor and Reconciliation in Medieval England</i> (Ithaca, NY: Cornell University Press, 2003)",
    "sort": "hyams, paul r., rancor and reconciliation in medieval england (ithaca, ny: cornell university press, 2003)",
    "year": 2003
@@ -670,7 +675,7 @@
   {
    "id": "w325",
    "section": "further",
-   "group": "crime",
+   "group": "general",
    "citation": "Niles, John D., ‘The Myth of the Feud in Anglo-Saxon England’, <i>JEGP</i>, 114 (2015), 163–200",
    "sort": "niles, john d., ‘the myth of the feud in anglo-saxon england’, jegp, 114 (2015), 163–200",
    "year": 2015
@@ -678,7 +683,7 @@
   {
    "id": "w370",
    "section": "further",
-   "group": "crime",
+   "group": "general",
    "citation": "Rabin, Andrew, <i>Crime and Punishment in Anglo-Saxon England</i> (Cambridge: Cambridge University Press, 2020)",
    "sort": "rabin, andrew, crime and punishment in anglo-saxon england (cambridge: cambridge university press, 2020)",
    "year": 2020
@@ -686,7 +691,7 @@
   {
    "id": "w365",
    "section": "further",
-   "group": "crime",
+   "group": "general",
    "citation": "Rabin, Andrew, ‘Capital Punishment and the Anglo-Saxon Judicial Apparatus: A Maximum View?’, in <i>Capital and Corporal Punishment in Anglo-Saxon England</i>, ed. by Jay Paul Gates and Nicole Marafioti (Woodbridge: Boydell, 2014), pp. 181–200",
    "sort": "rabin, andrew, ‘capital punishment and the anglo-saxon judicial apparatus: a maximum view?’, in capital and corporal punishment in anglo-saxon england, ed. by jay paul gates and nicole marafioti (woodbridge: boydell, 2014), pp. 181–200",
    "year": 2014
@@ -694,7 +699,7 @@
   {
    "id": "w183",
    "section": "further",
-   "group": "crime",
+   "group": "general",
    "citation": "Fruscione, Daniela, ‘Beginnings and Legitimation of Punishment in Early Anglo-Saxon Legislation from the Seventh to the Ninth Century’, in <i>Capital and Corporal Punishment in Anglo-Saxon England</i>, ed. by Jay Paul Gates and Nicole Marafioti (Woodbridge: Boydell, 2014), pp. 34–47",
    "sort": "fruscione, daniela, ‘beginnings and legitimation of punishment in early anglo-saxon legislation from the seventh to the ninth century’, in capital and corporal punishment in anglo-saxon england, ed. by jay paul gates and nicole marafioti (woodbridge: boydell, 2014), pp. 34–47",
    "year": 2014
@@ -702,7 +707,7 @@
   {
    "id": "w375",
    "section": "further",
-   "group": "crime",
+   "group": "general",
    "citation": "Reynolds, Andrew, <i>Anglo-Saxon Deviant Burial Customs</i> (Oxford: Oxford University Press, 2009)",
    "sort": "reynolds, andrew, anglo-saxon deviant burial customs (oxford: oxford university press, 2009)",
    "year": 2009
@@ -710,7 +715,7 @@
   {
    "id": "w311",
    "section": "further",
-   "group": "crime",
+   "group": "general",
    "citation": "Marafioti, Nicole, ‘Secular and Ecclesiastical Justice in Late Anglo-Saxon England’, <i>Speculum</i>, 94 (2019), 774–805",
    "sort": "marafioti, nicole, ‘secular and ecclesiastical justice in late anglo-saxon england’, speculum, 94 (2019), 774–805",
    "year": 2019
@@ -718,7 +723,7 @@
   {
    "id": "w144",
    "section": "further",
-   "group": "crime",
+   "group": "general",
    "citation": "Cubitt, Catherine, ‘Bishops and Councils in Late Saxon England: The Intersection of Secular and Ecclesiastical Law’, in <i>Recht und Gericht in Kirche und Welt um 900</i>, ed. by Wilfried Hartmann and Annette Grabowsky (Munich: Oldenbourg, 2007), pp. 151–64",
    "sort": "cubitt, catherine, ‘bishops and councils in late saxon england: the intersection of secular and ecclesiastical law’, in recht und gericht in kirche und welt um 900, ed. by wilfried hartmann and annette grabowsky (munich: oldenbourg, 2007), pp. 151–64",
    "year": 2007
@@ -726,7 +731,7 @@
   {
    "id": "w265",
    "section": "further",
-   "group": "crime",
+   "group": "general",
    "citation": "Jurasinski, Stefan, <i>The Old English Penitentials and Anglo-Saxon Law</i> (Cambridge: Cambridge University Press, 2015)",
    "sort": "jurasinski, stefan, the old english penitentials and anglo-saxon law (cambridge: cambridge university press, 2015)",
    "year": 2015
@@ -734,7 +739,7 @@
   {
    "id": "w173",
    "section": "further",
-   "group": "crime",
+   "group": "general",
    "citation": "Meaney, Audrey L., ‘Old English Legal and Penitential Penalties for Heathenism’, in <i>Anglo-Saxons: Studies Presented to Cyril Roy Hart</i>, ed. by Simon Keynes and Alfred P. Smyth (Dublin: Four Courts Press, 2006), pp. 127–58",
    "sort": "meaney, audrey l., ‘old english legal and penitential penalties for heathenism’, in anglo-saxons: studies presented to cyril roy hart, ed. by simon keynes and alfred p. smyth (dublin: four courts press, 2006), pp. 127–58",
    "year": 1959
@@ -742,7 +747,7 @@
   {
    "id": "w362",
    "section": "further",
-   "group": "crime",
+   "group": "general",
    "citation": "Rabin, Andrew, ‘Old English <i>forespeca</i> and the Role of the Advocate in Anglo-Saxon Law’, <i>Mediaeval Studies</i>, 69 (2007), 223–55",
    "sort": "rabin, andrew, ‘old english forespeca and the role of the advocate in anglo-saxon law’, mediaeval studies, 69 (2007), 223–55",
    "year": 2007
@@ -750,7 +755,7 @@
   {
    "id": "w457",
    "section": "further",
-   "group": "crime",
+   "group": "general",
    "citation": "Whitman, James Q., <i>The Origins of Reasonable Doubt: Theological Roots of the Criminal Trial</i> (New Haven: Yale University Press, 2008)",
    "sort": "whitman, james q., the origins of reasonable doubt: theological roots of the criminal trial (new haven: yale university press, 2008)",
    "year": 2008
@@ -758,7 +763,7 @@
   {
    "id": "w26",
    "section": "further",
-   "group": "crime",
+   "group": "general",
    "citation": "Wasserschleben, F. W. H., ed., <i>Die Bussordnungen der abendländischen Kirche</i> (Halle: Verlag von Ch. Graeger, 1851)",
    "kind": "edition",
    "sort": "wasserschleben, f. w. h., ed., die bussordnungen der abendländischen kirche (halle: verlag von ch. graeger, 1851)",
@@ -2643,7 +2648,7 @@
   {
    "id": "e-colman-rebecca-v-hamsocn-its-meaning-and-sig",
    "section": "further",
-   "group": "crime",
+   "group": "general",
    "citation": "Colman, Rebecca V., ‘Hamsocn: Its Meaning and Significance in Early English Law’, <i>American Journal of Legal History</i>, 25 (1981), 95–110",
    "kind": "study",
    "sort": "colman, rebecca v., ‘hamsocn: its meaning and significance in early english law’, american journal of legal history, 25 (1981), 95–110",
@@ -2652,7 +2657,7 @@
   {
    "id": "e-cooper-alan-the-rise-and-fall-of-the-anglo-s",
    "section": "further",
-   "group": "crime",
+   "group": "general",
    "citation": "Cooper, Alan, ‘The Rise and Fall of the Anglo-Saxon Law of the Highway’, <i>Haskins Society Journal</i>, 12 (2002), 39–69",
    "kind": "study",
    "sort": "cooper, alan, ‘the rise and fall of the anglo-saxon law of the highway’, haskins society journal, 12 (2002), 39–69",
@@ -2661,7 +2666,7 @@
   {
    "id": "e-frantzen-allen-j-the-literature-of-penance-i",
    "section": "further",
-   "group": "crime",
+   "group": "general",
    "citation": "Frantzen, Allen J., <i>The Literature of Penance in Anglo-Saxon England</i> (New Brunswick: Rutgers University Press, 1983)",
    "kind": "study",
    "sort": "frantzen, allen j., the literature of penance in anglo-saxon england (new brunswick: rutgers university press, 1983)",
@@ -2670,7 +2675,7 @@
   {
    "id": "e-goebel-julius-jr-felony-and-misdemeanor-a-st",
    "section": "further",
-   "group": "crime",
+   "group": "general",
    "citation": "Goebel, Julius, Jr, <i>Felony and Misdemeanor: A Study in the History of Criminal Law</i> (Philadelphia: University of Pennsylvania Press, 1976)",
    "kind": "study",
    "sort": "goebel, julius, jr, felony and misdemeanor: a study in the history of criminal law (philadelphia: university of pennsylvania press, 1976)",
@@ -2679,7 +2684,7 @@
   {
    "id": "e-hollis-stephanie-old-english-cattle-theft-ch",
    "section": "further",
-   "group": "crime",
+   "group": "general",
    "citation": "Hollis, Stephanie, ‘Old English “Cattle-Theft Charms”: Manuscript Contexts and Social Uses’, <i>Anglia</i>, 115 (1997), 139–64",
    "kind": "study",
    "sort": "hollis, stephanie, ‘old english “cattle-theft charms”: manuscript contexts and social uses’, anglia, 115 (1997), 139–64",
@@ -2688,7 +2693,7 @@
   {
    "id": "e-hough-carole-penitential-literature-and-secu",
    "section": "further",
-   "group": "crime",
+   "group": "general",
    "citation": "Hough, Carole, ‘Penitential Literature and Secular Law in Anglo-Saxon England’, <i>Anglo-Saxon Studies in Archaeology and History</i>, 11 (2000), 133–41",
    "kind": "study",
    "sort": "hough, carole, ‘penitential literature and secular law in anglo-saxon england’, anglo-saxon studies in archaeology and history, 11 (2000), 133–41",
@@ -2697,7 +2702,7 @@
   {
    "id": "e-hough-carole-cattle-tracking-in-the-fonthill",
    "section": "further",
-   "group": "crime",
+   "group": "general",
    "citation": "Hough, Carole, ‘Cattle-Tracking in the Fonthill Letter’, <i>EHR</i>, 115 (2000), 864–92",
    "kind": "study",
    "sort": "hough, carole, ‘cattle-tracking in the fonthill letter’, ehr, 115 (2000), 864–92",
@@ -2706,7 +2711,7 @@
   {
    "id": "e-hyams-paul-r-trial-by-ordeal-the-key-to-proo",
    "section": "further",
-   "group": "crime",
+   "group": "general",
    "citation": "Hyams, Paul R., ‘Trial by Ordeal: The Key to Proof in Early Common Law’, in <i>On the Laws and Customs of England: Essays in Honor of Samuel E. Thorne</i>, ed. by Morris S. Arnold and others (Chapel Hill: University of North Carolina Press, 1981), pp. 90–126",
    "kind": "study",
    "sort": "hyams, paul r., ‘trial by ordeal: the key to proof in early common law’, in on the laws and customs of england: essays in honor of samuel e. thorne, ed. by morris s. arnold and others (chapel hill: university of north carolina press, 1981), pp. 90–126",
@@ -2715,7 +2720,7 @@
   {
    "id": "e-jurasinski-stefan-reddatur-parentibus-the-ve",
    "section": "further",
-   "group": "crime",
+   "group": "general",
    "citation": "Jurasinski, Stefan, ‘<i>Reddatur Parentibus</i>: The Vengeance of the Family in Cnut’s Homicide Legislation’, <i>Law and History Review</i>, 20 (2002), 157–80",
    "kind": "study",
    "sort": "jurasinski, stefan, ‘reddatur parentibus: the vengeance of the family in cnut’s homicide legislation’, law and history review, 20 (2002), 157–80",
@@ -2724,7 +2729,7 @@
   {
    "id": "e-oakley-thomas-p-english-penitential-discipli",
    "section": "further",
-   "group": "crime",
+   "group": "general",
    "citation": "Oakley, Thomas P., <i>English Penitential Discipline and Anglo-Saxon Law in Their Joint Influence</i> (New York: Columbia University Press, 1923)",
    "kind": "study",
    "sort": "oakley, thomas p., english penitential discipline and anglo-saxon law in their joint influence (new york: columbia university press, 1923)",
@@ -2733,7 +2738,7 @@
   {
    "id": "e-o-brien-bruce-r-from-mor-or-to-murdrum-the-p",
    "section": "further",
-   "group": "crime",
+   "group": "general",
    "citation": "O’Brien, Bruce R., ‘From <i>Morðor</i> to <i>Murdrum</i>: The Preconquest Origin and Norman Revival of the Murder Fine’, <i>Speculum</i>, 71 (1996), 321–57",
    "kind": "study",
    "sort": "o’brien, bruce r., ‘from morðor to murdrum: the preconquest origin and norman revival of the murder fine’, speculum, 71 (1996), 321–57",
@@ -2742,7 +2747,7 @@
   {
    "id": "e-o-brien-o-keeffe-katherine-body-and-law-in-l",
    "section": "further",
-   "group": "crime",
+   "group": "general",
    "citation": "O’Brien O’Keeffe, Katherine, ‘Body and Law in Late Anglo-Saxon England’, <i>ASE</i>, 27 (1998), 209–32",
    "kind": "study",
    "sort": "o’brien o’keeffe, katherine, ‘body and law in late anglo-saxon england’, ase, 27 (1998), 209–32",
@@ -2751,7 +2756,7 @@
   {
    "id": "e-pelteret-david-a-e-slavery-in-early-mediaeva",
    "section": "further",
-   "group": "crime",
+   "group": "general",
    "citation": "Pelteret, David A. E., <i>Slavery in Early Mediaeval England</i> (Woodbridge: Boydell, 1995)",
    "kind": "study",
    "sort": "pelteret, david a. e., slavery in early mediaeval england (woodbridge: boydell, 1995)",
@@ -2760,7 +2765,7 @@
   {
    "id": "e-richards-mary-p-the-body-as-text-in-early-an",
    "section": "further",
-   "group": "crime",
+   "group": "general",
    "citation": "Richards, Mary P., ‘The Body as Text in Early Anglo-Saxon Law’, in <i>Naked before God: Uncovering the Body in Anglo-Saxon England</i>, ed. by Benjamin C. Withers and Jonathan Wilcox (Morgantown: West Virginia University Press, 2003), pp. 97–116",
    "kind": "study",
    "sort": "richards, mary p., ‘the body as text in early anglo-saxon law’, in naked before god: uncovering the body in anglo-saxon england, ed. by benjamin c. withers and jonathan wilcox (morgantown: west virginia university press, 2003), pp. 97–116",
@@ -2769,7 +2774,7 @@
   {
    "id": "e-wyatt-david-the-significance-of-slavery-alte",
    "section": "further",
-   "group": "crime",
+   "group": "general",
    "citation": "Wyatt, David, ‘The Significance of Slavery: Alternative Approaches to Anglo-Saxon Slavery’, <i>Anglo-Norman Studies</i>, 23 (2001), 328–47",
    "kind": "study",
    "sort": "wyatt, david, ‘the significance of slavery: alternative approaches to anglo-saxon slavery’, anglo-norman studies, 23 (2001), 328–47",
