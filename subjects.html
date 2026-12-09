@@ -71,13 +71,17 @@ scripts:
             <section class="subject-section" id="${esc(sec.id)}">
                 <h2>${esc(sec.title)} <span class="subject-section-n">${plural(Object.keys(count[f]).length, 'subject', 'subjects')}</span></h2>
                 <p class="muted">${esc(sec.intro)}${general.length ? ` The broadest keywords, ${general.map(k => `<a href="${subjectUrl(k)}">${esc(k)}</a> (${count[f][k]})`).join(' and ')}, are on too many clauses to browse here.` : ''}</p>
-                <div class="subject-groups">${groups.map(g => {
+                <div class="subject-groups">${groups.map((g, gi) => {
                     const list = sorted(g.terms, f);
+                    // a broad keyword shared by several groups (Secular classes) is given in full only in the first
+                    const firstOfBroad = !g.broad || groups.findIndex(x => x.broad === g.broad) === gi;
                     if (!list.length && !(g.broad && count[f][g.broad])) return '';
                     return `
                     <div class="subject-group">
                         <h3>${esc(g.name)}</h3>
-                        ${g.broad && count[f][g.broad] ? `<p class="subject-broad"><a href="${subjectUrl(g.broad)}">${esc(g.broad)}</a> <span class="subject-n">${count[f][g.broad]}</span> <span class="muted">(all of them), and within it:</span></p>` : ''}
+                        ${g.broad && count[f][g.broad] ? (firstOfBroad
+                            ? `<p class="subject-broad"><a href="${subjectUrl(g.broad)}">${esc(g.broad)}</a> <span class="subject-n">${count[f][g.broad]}</span> <span class="muted">(all of them), and within it:</span></p>`
+                            : `<p class="subject-broad small muted">Also within <a href="${subjectUrl(g.broad)}">${esc(g.broad)}</a>:</p>`) : ''}
                         <ul class="subject-terms${g.broad && count[f][g.broad] ? ' subject-terms--narrower' : ''}">${list.filter(k => k !== g.broad).map(k => term(k, count[f][k])).join('')}</ul>
                     </div>`;
                 }).join('')}

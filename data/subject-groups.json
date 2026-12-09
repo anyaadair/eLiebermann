@@ -287,55 +287,80 @@
           ]
         },
         {
-          "name": "Lay ranks",
+          "name": "King, nobles and lords",
           "broad": "Secular classes",
-          "auto": [
-            "Nobles",
-            "Thegns",
-            "Ealdormen",
-            "Earl",
-            "Freemen",
-            "Ceorl",
-            "Gebur",
-            "Esne",
-            "Slave",
-            "Hold",
-            "Lord's men",
-            "1200-wer man",
-            "1200-wer woman",
-            "600-wer man",
-            "600-wer woman",
-            "200-wer man"
-          ],
           "terms": [
             "King",
             "Nobles",
             "Thegns",
             "Ealdormen",
             "Earl",
+            "Hold",
+            "Lord",
+            "Lord's men",
+            "Lordless men",
+            "Landless men"
+          ],
+          "auto": [
+            "Nobles",
+            "Thegns",
+            "Ealdormen",
+            "Earl",
+            "Hold",
+            "Lord's men"
+          ]
+        },
+        {
+          "name": "Free and unfree",
+          "broad": "Secular classes",
+          "terms": [
             "Freemen",
             "Ceorl",
             "Gebur",
             "Esne",
-            "Slave",
-            "Lord",
-            "Hold",
-            "Lord's men",
+            "Slave"
+          ],
+          "auto": [
+            "Freemen",
+            "Ceorl",
+            "Gebur",
+            "Esne",
+            "Slave"
+          ]
+        },
+        {
+          "name": "Wergeld classes",
+          "broad": "Secular classes",
+          "terms": [
             "1200-wer man",
             "1200-wer woman",
             "600-wer man",
             "600-wer woman",
-            "200-wer man",
-            "the Highborn",
-            "the Lowborn",
-            "the Great",
-            "the Humble",
+            "200-wer man"
+          ],
+          "auto": [
+            "1200-wer man",
+            "1200-wer woman",
+            "600-wer man",
+            "600-wer woman",
+            "200-wer man"
+          ]
+        },
+        {
+          "name": "High and low, rich and poor",
+          "broad": "Secular classes",
+          "terms": [
+            "the People",
             "the Rich",
             "the Poor",
+            "the Great",
+            "the Humble",
+            "the Highborn",
+            "the Lowborn",
             "the Strong",
-            "the Weak",
-            "the People"
-          ]
+            "the Weak"
+          ],
+          "auto": []
         },
         {
           "name": "Officials and councils",
@@ -354,6 +379,17 @@
             "Messengers",
             "Advocate",
             "Arbitrator"
+          ]
+        },
+        {
+          "name": "Communities and associations",
+          "broad": null,
+          "terms": [
+            "Association members",
+            "Tithing/hundred members",
+            "Villagers",
+            "Burghers",
+            "Neighbours"
           ]
         },
         {
@@ -419,7 +455,7 @@
           ]
         },
         {
-          "name": "Family and household",
+          "name": "Family and marriage",
           "broad": null,
           "terms": [
             "Kin",
@@ -427,6 +463,11 @@
             "Husband",
             "Widow",
             "Widower",
+            "Bride",
+            "Bridegroom",
+            "Betrothal-leader",
+            "Divorced woman",
+            "Deserted woman",
             "Children",
             "Son",
             "Daughter",
@@ -436,26 +477,32 @@
             "Sister",
             "Orphan",
             "Heirs",
-            "Bride",
-            "Bridegroom",
-            "Betrothal-leader",
-            "Maiden",
-            "Women",
-            "Pregnant woman",
-            "Divorced woman",
-            "Deserted woman",
             "Spiritual kin",
             "Godfather",
             "Godson",
-            "Guardian",
-            "Friends",
-            "Neighbours",
-            "Guest",
+            "Guardian"
+          ]
+        },
+        {
+          "name": "Women and men: age and condition",
+          "broad": null,
+          "terms": [
+            "Women",
+            "Maiden",
+            "Pregnant woman",
             "the Old",
             "the Young",
             "the Sick",
             "the Healthy",
-            "Deaf-mute",
+            "Deaf-mute"
+          ]
+        },
+        {
+          "name": "Friends, guests and enemies",
+          "broad": null,
+          "terms": [
+            "Friends",
+            "Guest",
             "the Loved",
             "the Hated"
           ]
@@ -478,12 +525,7 @@
             "Hostages",
             "Prisoner",
             "Asylum seeker",
-            "Association members",
-            "Tithing/hundred members",
-            "Villagers",
-            "Lordless men",
-            "Landless men",
-            "Communicant"
+            "N(ame)"
           ]
         },
         {
@@ -513,32 +555,31 @@
           ]
         },
         {
-          "name": "Peoples and strangers",
+          "name": "Peoples of Britain",
           "broad": null,
           "terms": [
             "Englishmen",
-            "Danes",
-            "Welshmen",
-            "Britons",
             "Kentishmen",
             "West Saxons",
             "Mercians",
             "East Anglians",
             "North people",
             "Dunsettians",
+            "Welshmen",
             "Gwentians",
-            "Norwegians",
+            "Britons",
             "Native peoples",
+            "Danes"
+          ]
+        },
+        {
+          "name": "Foreigners and visitors",
+          "broad": null,
+          "terms": [
             "Foreigners/strangers",
             "Travellers",
-            "Christians",
-            "Heathens",
-            "Army",
-            "Host",
-            "Horsemen",
-            "Spear-carrier",
+            "Norwegians",
             "Vikings",
-            "Burghers",
             "Men of the German Emperor",
             "Men of Rouen",
             "Men of Flanders",
@@ -552,72 +593,97 @@
           ]
         },
         {
-          "name": "Kings and rulers",
+          "name": "Armies and fighting men",
+          "broad": null,
+          "terms": [
+            "Army",
+            "Host",
+            "Horsemen",
+            "Spear-carrier"
+          ]
+        },
+        {
+          "name": "English kings",
           "broad": "Named individuals",
-          "auto": [
-            "Æthelberht",
-            "Hloþhere",
-            "Eadric",
-            "Wihtred",
-            "Ine",
-            "Offa",
-            "Alfred",
-            "Guthrum",
-            "Edward",
-            "Æthelstan",
-            "Edmund",
-            "Edgar",
-            "Æthelred",
-            "Cnut",
-            "Thurkil",
-            "Olaf",
-            "Justin",
-            "Guðmund",
-            "Stegita",
-            "Earl Oslac",
-            "Ælfhere",
-            "Æthelwine",
-            "Brihtnoth",
-            "Odda",
-            "Æthelweard",
-            "Emperor",
-            "Conrad",
-            "Rudolph",
-            "Eadbald",
-            "Earconberht"
-          ],
           "terms": [
             "Æthelberht",
             "Hloþhere",
             "Eadric",
             "Wihtred",
+            "Earconberht",
+            "Eadbald",
             "Ine",
             "Offa",
             "Alfred",
-            "Guthrum",
             "Edward",
             "Æthelstan",
             "Edmund",
             "Edgar",
             "Æthelred",
-            "Cnut",
+            "Cnut"
+          ],
+          "auto": [
+            "Æthelberht",
+            "Hloþhere",
+            "Eadric",
+            "Wihtred",
+            "Earconberht",
+            "Eadbald",
+            "Ine",
+            "Offa",
+            "Alfred",
+            "Edward",
+            "Æthelstan",
+            "Edmund",
+            "Edgar",
+            "Æthelred",
+            "Cnut"
+          ]
+        },
+        {
+          "name": "Earls, ealdormen and other English laymen",
+          "broad": "Named individuals",
+          "terms": [
             "Thurkil",
-            "Olaf",
-            "Justin",
-            "Guðmund",
-            "Stegita",
             "Earl Oslac",
             "Ælfhere",
             "Æthelwine",
             "Brihtnoth",
             "Odda",
-            "Æthelweard",
+            "Æthelweard"
+          ],
+          "auto": [
+            "Thurkil",
+            "Earl Oslac",
+            "Ælfhere",
+            "Æthelwine",
+            "Brihtnoth",
+            "Odda",
+            "Æthelweard"
+          ]
+        },
+        {
+          "name": "Foreign rulers and leaders",
+          "broad": "Named individuals",
+          "terms": [
+            "Guthrum",
+            "Olaf",
+            "Justin",
+            "Guðmund",
+            "Stegita",
             "Emperor",
             "Conrad",
-            "Rudolph",
-            "N(ame)",
-            "Eadbald",
-            "Earconberht"
+            "Rudolph"
+          ],
+          "auto": [
+            "Guthrum",
+            "Olaf",
+            "Justin",
+            "Guðmund",
+            "Stegita",
+            "Emperor",
+            "Conrad",
+            "Rudolph"
           ]
         },
         {
@@ -664,13 +730,20 @@
             "Moses",
             "David",
             "Jacob",
-            "Peter",
-            "Paul",
             "John",
             "Barnabus",
             "Silas",
             "Judas",
             "St Nicholas"
+          ]
+        },
+        {
+          "name": "Christians and heathens",
+          "broad": null,
+          "terms": [
+            "Christians",
+            "Heathens",
+            "Communicant"
           ]
         },
         {
