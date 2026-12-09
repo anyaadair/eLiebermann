@@ -197,7 +197,9 @@ EDITOR_OVERRIDE = {'Grið': ('Rabin', 'rabin-doml', RABIN_DOML), 'Nor Grið': ('
 # (Wl art Fz, Nov. 2026; he also prints Wl art Frz and Wl art Fr). The clause files keep their names (Wl-art-Frz_*).
 CODE_RENAME = {'Wl art Frz': 'Wl art Fz'}
 # ... and the other forms, kept in oe-laws/codes.json ("aliases") so that searches and old links still find the code
-CODE_ALIASES = {'Wl art Fz': ['Wl art Frz', 'Wl art Fr']}
+CODE_ALIASES = {'Wl art Fz': ['Wl art Frz', 'Wl art Fr'],
+                # Ymb Æwbricas, abbreviated Æwb (Anya Adair, Dec. 2026)
+                'Æwb': ['Ymb Æwbricas', 'Ymb Æb', 'Ymb æwbricas', 'Ymb Aewbricas', 'Ymb Awbricas', 'Aewb']}
 
 OLD_CODES = {
     'Rubric List': 'Af Rb', 'Rubrics: AF': 'Af Rb', 'Rubrics: Af': 'Af Rb', 'Rubrics Af': 'Af Rb',
