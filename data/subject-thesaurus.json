@@ -1070,7 +1070,8 @@
     "sheriff",
     "bailiff",
     "*gerefa*",
-    "*scirgerefa*"
+    "*scirgerefa*",
+    "shireman"
    ],
    "see": [
     "Ealdormen"
@@ -1088,7 +1089,8 @@
   },
   "Lord": {
    "also": [
-    "*hlaford*"
+    "*hlaford*",
+    "lord of manor"
    ],
    "see": [
     "Lord's men",
@@ -1101,7 +1103,10 @@
     "retainers",
     "followers",
     "dependants",
-    "*mann*"
+    "*mann*",
+    "ceorl's dependant",
+    "ealdorman's dependant",
+    "judges' dependant"
    ],
    "see": [
     "Lord"
@@ -1111,7 +1116,18 @@
    "also": [
     "workers",
     "labourers",
-    "craftsmen"
+    "craftsmen",
+    "cheese-wright",
+    "granary-warden",
+    "hedge-warden",
+    "sower",
+    "forester",
+    "*færbena*",
+    "wet-nurse",
+    "shoemaker",
+    "miller",
+    "doctor",
+    "fishermen"
    ],
    "see": [
     "Traders",
@@ -1124,7 +1140,8 @@
     "merchants",
     "chapmen",
     "*ciepemann*",
-    "*mangere*"
+    "*mangere*",
+    "dairy sellers"
    ],
    "see": [
     "Commerce"
@@ -1628,6 +1645,99 @@
     "Sin and penance"
    ],
    "note": "The English as a Christian people: one God and one faith, the rejection of heathenism, what every Christian must know and do, the Christian king among a Christian people, and the protection of Christians from being sold abroad or put to death for small offences. Given only where this is central to the clause: the idea comes up in many more clauses than are listed here."
+  },
+  "Messengers": {
+   "also": [
+    "herald"
+   ]
+  },
+  "Women": {
+   "also": [
+    "concubine"
+   ]
+  },
+  "Spiritual kin": {
+   "also": [
+    "godmother"
+   ]
+  },
+  "Buyer of goods": {
+   "also": [
+    "buyer of stolen goods"
+   ]
+  },
+  "Owner of goods": {
+   "also": [
+    "owner of stolen goods"
+   ]
+  },
+  "Harbourer": {
+   "also": [
+    "receiver of stolen goods"
+   ]
+  },
+  "Owner of land": {
+   "also": [
+    "owner of tree",
+    "owner of woods"
+   ]
+  },
+  "Cleric": {
+   "also": [
+    "tonsured man"
+   ]
+  },
+  "Owner of slave": {
+   "also": [
+    "manumitter"
+   ]
+  },
+  "Trustworthy men": {
+   "also": [
+    "oathworthy man"
+   ]
+  },
+  "Herders": {
+   "also": [
+    "cowherd",
+    "goatherd"
+   ]
+  },
+  "Smith": {
+   "also": [
+    "leadsmith",
+    "sword-furbisher"
+   ]
+  },
+  "Gleeman": {
+   "also": [
+    "tavernminstrel"
+   ]
+  },
+  "Trackers": {
+   "also": [
+    "guides"
+   ]
+  },
+  "Tenant": {
+   "also": [
+    "leasee"
+   ]
+  },
+  "Sailors": {
+   "also": [
+    "ship's captain"
+   ]
+  },
+  "Sorcerers": {
+   "also": [
+    "enchanters"
+   ]
+  },
+  "Devils": {
+   "also": [
+    "Satan"
+   ]
   }
  }
 }
