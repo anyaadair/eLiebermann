@@ -14,6 +14,8 @@
         <respStmt><resp>Cross-references to other clauses</resp><name ref="#wormald-mel">Wormald, MEL</name></respStmt>
         <respStmt><resp>Transcription and English translation of Liebermann’s notes</resp><name ref="#claude">Claude</name></respStmt>
         <respStmt><resp>Transcription of Attenborough’s notes</resp><name ref="#claude">Claude</name></respStmt>
+        <respStmt><resp>Date and place</resp><name ref="#whitelock-1941">Whitelock, ‘Wulfstan and EGu’</name></respStmt>
+        <respStmt><resp>Date and place</resp><name ref="#adair-ls">Adair</name></respStmt>
       </titleStmt>
       <publicationStmt>
         <publisher>eLiebermann: An Online Dictionary of Pre-Conquest English Law</publisher>
@@ -33,6 +35,8 @@
           <bibl xml:id="claude" type="translation">A semi-literal English rendering of Liebermann’s German, created for this database in 2026 with Claude, a large language model made by Anthropic. It is a crib to help the reader with Liebermann’s German, and should not be treated as a separate translation</bibl>
           <bibl xml:id="wormald-mel" type="study">Patrick Wormald, <title>The Making of English Law: King Alfred to the Twelfth Century, I: Legislation and its Limits</title> (Oxford: Blackwell, 1999)</bibl>
           <bibl xml:id="liebermann-erkl" type="commentary"><author>Felix Liebermann</author>, <title>Die Gesetze der Angelsachsen</title>, vol. <biblScope unit="volume">3</biblScope>: <title>Einleitung zu jedem Stück; Erklärungen zu einzelnen Stellen</title> (Halle: Niemeyer, 1916)</bibl>
+          <bibl xml:id="whitelock-1941" type="study">Dorothy Whitelock, ‘Wulfstan and the So-Called Laws of Edward and Guthrum’, <title>English Historical Review</title> 56 (1941), 1–21</bibl>
+          <bibl xml:id="adair-ls" type="study">Anya Adair, <title>Legal Storytelling: Literature and the Law Code Preface in Early Medieval England</title> (Turnhout: Brepols, forthcoming)</bibl>
         </listBibl>
         <listWit>
           <witness xml:id="wit-h" rend="bold"><abbr>H</abbr> <note type="manuscript">Strood, Medway Archive and Local Studies Centre, MS DRc/R1 (Textus Roffensis; formerly Rochester, Cathedral Library, A.3.5), c. 1120–25</note></witness>
@@ -50,7 +54,7 @@
       </listPrefixDef>
     </encodingDesc>
     <profileDesc>
-      <creation><date source="#liebermann" n="I p. 128">Nov. 921–938?</date><date source="#wormald-mel #rabin-doml" n="MEL pp. 389–91|">1002–4</date><note type="promulgation">Nov. 921–938? (Liebermann, I p. 128); 1002–4 (Wormald, MEL pp. 389–91; Rabin)</note></creation>
+      <creation><date source="#liebermann" n="I p. 128">Nov. 921–938?</date><date source="#whitelock-1941 #wormald-mel" n="EHR 1941 p. 18|MEL pp. 389–91">1002–8</date><date source="#rabin-doml" n="Legal Writings pp. xiv–xv">1002–4</date><date source="#adair-ls">1014–18</date><note type="promulgation">Nov. 921–938? (Liebermann, I p. 128); 1002–8 (Whitelock, EHR 1941 p. 18; Wormald, MEL pp. 389–91); 1002–4 (Rabin, Legal Writings pp. xiv–xv); 1014–18 (Adair)</note></creation>
       <textClass>
         <keywords n="offence-legal-event"><term>Written laws/decisions</term></keywords>
         <keywords n="people"><term>King</term><term>Alfred</term><term>Guthrum</term><term>All people</term><term>Named individuals</term><term>Nobles</term><term>Rank</term><term>Secular classes</term></keywords>
