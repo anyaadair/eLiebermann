@@ -175,18 +175,20 @@ scripts:
         // after "Clauses"; a scholar's name or a manuscript in the header opens it at that entry.
         const works = cs.sources.filter(x => x.type !== 'study' && x.id !== 'claude').concat(cs.sources.filter(x => x.id === 'claude'));
         const studies = cs.sources.filter(x => x.type === 'study');
-        const srcList = (title, list) => list.length ? `<section class="clause-sources"><h2>${title}</h2><ul>${list.map(x =>
-            `<li id="src-${esc(x.id)}"><strong>${esc(x.name)}: </strong>${biblHtml(x)}</li>`).join('')}</ul></section>` : '';
+        const srcList = (title, list) => list.length ? `<section class="clause-sources"><h2>${title}</h2><ul class="src-list">${list.map(x =>
+            `<li id="src-${esc(x.id)}"><strong class="src-name">${esc(x.name)}</strong><span class="src-text">${biblHtml(x)}</span></li>`).join('')}</ul></section>` : '';
         // The manuscripts: those with a text on these pages, then those cited only in Liebermann's notes
         // (data/laws: role "text" / "notes"); the same in the header line and in the list behind the button.
         const msText = cs.mss.filter(m => m.role !== 'notes'), msNotes = cs.mss.filter(m => m.role === 'notes');
         const msLine = cs.mss.length
             ? plainLine('Manuscripts', [...new Set(msText.flatMap(m => m.abbr.split(/,\s*/)))].map(siglum).join(', ') + (msNotes.length ? `${msText.length ? '; ' : ''}<span class="muted">cited in Liebermann’s notes or translation:</span> ${msNotes.map(m => siglum(m.abbr)).join(', ')}` : ''))
             : (code.manuscripts && code.manuscripts.length ? plainLine('Manuscripts', code.manuscripts.map(siglum).join(', ')) : '');
+        // a web address in a manuscript's description ("see the facsimile at Parker on the Web: https://…") as a link
+        const linkUrls = h => h.replace(/https?:\/\/[^\s<)]+[^\s<).,;:]/g, u => `<a href="${u}">${u}</a>`);
         const msItems = list => list.map(m =>
             `<li id="${esc(msId(m.abbr))}"><span class="ms-siglum">${m.parts.map(([t, href]) => href
-                ? `<a href="${root}${esc(href)}" title="See ${esc(t)} in the list of ${href.startsWith('msAbb') ? 'manuscripts' : 'law codes'}">${esc(t)}</a>` : esc(t)).join(', ')}</span>${m.name ? ' ' + esc(m.name) : ''}${m.sigla && m.sigla.length
-                ? `<span class="ms-sub muted">. Liebermann’s MSS for ${esc(m.abbr)}: ${m.sigla.map(([t, href]) => href ? `<a href="${root}${esc(href)}" title="See ${esc(t)} in the list of manuscripts">${esc(t)}</a>` : esc(t)).join(', ')}</span>` : ''}</li>`).join('');
+                ? `<a href="${root}${esc(href)}" title="See ${esc(t)} in the list of ${href.startsWith('msAbb') ? 'manuscripts' : 'law codes'}">${esc(t)}</a>` : esc(t)).join(', ')}</span><span class="ms-text">${m.name ? linkUrls(esc(m.name)) : ''}${m.sigla && m.sigla.length
+                ? `<span class="ms-sub muted">. Liebermann’s MSS for ${esc(m.abbr)}: ${m.sigla.map(([t, href]) => href ? `<a href="${root}${esc(href)}" title="See ${esc(t)} in the list of manuscripts">${esc(t)}</a>` : esc(t)).join(', ')}</span>` : ''}</span></li>`).join('');
         const msList = cs.mss.length ? `<section class="clause-sources"><h2>Manuscripts</h2>${msText.length ? `<ul class="ms-list">${msItems(msText)}</ul>` : ''}`
             + (msNotes.length ? `<p class="clause-sources__sub muted">Cited in Liebermann’s notes or German translation:</p><ul class="ms-list">${msItems(msNotes)}</ul>` : '') + '</section>' : '';
         // The works the editor's introduction cites (data/clause-order.json codeIntroductionRefs: ids in data/works.json),
@@ -198,9 +200,11 @@ scripts:
         const studyTexts = cs.sources.map(x => norm(x.bibl));
         const cited = citedIds.map(id => (window.__works || {})[id]).filter(Boolean)
             .filter(w => { const t = titleOf(w.citation); return !t || !studyTexts.some(b => b.includes(t)); });
-        const studiesList = studies.length || cited.length ? `<section class="clause-sources"><h2>Studies</h2><ul>${studies.map(x =>
-            `<li id="src-${esc(x.id)}"><strong>${esc(x.name)}: </strong>${biblHtml(x)}</li>`).join('')}${cited.map(w =>
-            `<li>${w.citation}</li>`).join('')}</ul></section>` : '';
+        // a work cited only in the introduction: its author's surname (the citation up to the first comma) as the name
+        const citedName = c => (c.replace(/<[^>]+>/g, '').split(',')[0] || '').trim();
+        const studiesList = studies.length || cited.length ? `<section class="clause-sources"><h2>Studies</h2><ul class="src-list">${studies.map(x =>
+            `<li id="src-${esc(x.id)}"><strong class="src-name">${esc(x.name)}</strong><span class="src-text">${biblHtml(x)}</span></li>`).join('')}${cited.map(w =>
+            `<li><strong class="src-name">${esc(citedName(w.citation))}</strong><span class="src-text">${w.citation}</span></li>`).join('')}</ul></section>` : '';
         const sourcesBox = msList || works.length || studies.length || cited.length ? `<details class="code-intro code-sources" id="code-sources"><summary>Manuscripts, editions and translations</summary>
                 <div class="code-intro__body">${msList}${srcList('Editions and translations', works)}${studiesList}</div></details>` : '';
         // "About the numbering" and the like, behind a button (data/clause-order.json codeIntros; written for the site)
