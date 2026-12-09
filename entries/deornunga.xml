@@ -25,19 +25,17 @@
     </encodingDesc>
     <revisionDesc>
       <change when="2026-10-13">Transcribed by Claude from the page scan; not yet checked against the print.</change>
+      <change when="2026-12-09">Marked as a cross-reference entry (it only points to another headword); its Bosworth-Toller links moved to dearnenga (D review).</change>
     </revisionDesc>
   </teiHeader>
   <text>
     <body>
-      <entry xml:lang="ang">
+      <entry xml:lang="ang" type="xref">
         <form type="lemma">
           <orth>deornunga</orth>
         </form>
-        <dictScrap type="liebermann"><hi rend="bold">deornunga</hi> <hi rend="italic"><ref type="abbreviation" target="gram:siehe"><abbr>s.</abbr></ref></hi> dear~.</dictScrap>
-        <xr type="bosworthToller"><ref target="https://bosworthtoller.com/7639">deornunga</ref></xr>
-        <xr type="bosworthToller"><ref target="https://bosworthtoller.com/7467">dearnunga</ref></xr>
-        <xr type="bosworthToller"><ref target="https://bosworthtoller.com/42621">dearnunga (Supplement)</ref></xr>
-        <xr type="bosworthToller"><ref target="https://bosworthtoller.com/7655">dern-unga</ref></xr>
+        <dictScrap type="liebermann"><hi rend="bold">deornunga</hi> <hi rend="italic"><ref type="abbreviation" target="gram:siehe"><abbr>s.</abbr></ref></hi> <ref type="entry" target="entry:dearnenga">dear~</ref>.</dictScrap>
+        <xr type="see"><ref target="entry:dearnenga">dearnenga</ref></xr>
       </entry>
     </body>
   </text>

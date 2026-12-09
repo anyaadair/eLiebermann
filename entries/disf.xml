@@ -25,15 +25,17 @@
     </encodingDesc>
     <revisionDesc>
       <change when="2026-10-13">Transcribed by Claude from the page scan; not yet checked against the print.</change>
+      <change when="2026-12-09">Marked as a cross-reference entry (it only points to another headword).</change>
     </revisionDesc>
   </teiHeader>
   <text>
     <body>
-      <entry xml:lang="ang">
+      <entry xml:lang="ang" type="xref">
         <form type="lemma">
           <orth>disf-</orth>
         </form>
-        <dictScrap type="liebermann"><hi rend="bold">disf-</hi> <hi rend="italic"><ref type="abbreviation" target="gram:siehe"><abbr>s.</abbr></ref></hi> diff-</dictScrap>
+        <dictScrap type="liebermann"><hi rend="bold">disf-</hi> <hi rend="italic"><ref type="abbreviation" target="gram:siehe"><abbr>s.</abbr></ref></hi> <ref type="entry" target="entry:diffacere">diff-</ref></dictScrap>
+        <xr type="see"><ref target="entry:diffacere">diffacere</ref></xr>
       </entry>
     </body>
   </text>

@@ -92,3 +92,16 @@ Waiting for Anya's go-ahead (see the comment on suggestion #31).
 ## Leges Henrici: manuscript list
 
 - [ ] The Hn clause files list only "Lat" as a witness, so the law-code page shows no Leges Henrici manuscripts, though Liebermann's notes cite many. Add his Hn manuscripts (Gesetze I p. 547 and his notes) to the files' witness lists, so they appear on the page (pull request #189 shows only manuscripts the files list).
+
+## Letter D: editor's decisions to review (D review, Dec 2026)
+
+Made from the reviewer's queries on the D entries (pull request "D review"). Each is marked on the entry with an editor's note or a change note; check them against the scans.
+
+- [ ] **decimatio, denarius**: Liebermann's "II Eg Insc Q" is the Quadripartitus headings of II Eg in his notes (a list of rubrics in M, Hk, Br), which the laws database does not yet have. *decimatio* now links to II Eg 1,1 (where the Quadripartitus has *decimatio*); *denarius* still links to II Eg Insc. Both have an editor's note. Revisit if the notes are added.
+- [ ] **dedenz**: "6,1 (5,2); 3,4" read as Leis Wl (the words are there; Wl art Fz has no 3,4), with an editor's note. Check the print: does Liebermann's text name Leis Wl again before 6,1?
+- [ ] **dom**: "III Eg 3 Insc Ld" listed as III Eg 3 (Lambarde's rubric there, in Liebermann's note); "Af Rb Einl" linked to the heading before Alfred's rubrics.
+- [ ] **decanus**: "retr 27" linked to ECf retr 27,2.
+- [ ] **Dene**: "Danorum lex ECf 10,33" is not linked: ECf 10 has no 33. Check the print (perhaps ECf 30,3 or 33).
+- [ ] **dæghwamlice**: "Iud Dei VII 2" — the reviewer could not find the word there (Latin only); left as printed.
+- [ ] **II Cn 55**: Liebermann's text has "driuc" once and "driue" three times; check p. 348 for "driuc".
+- [ ] Hand links made for citations the rules miss (Leis Wl after a siglum in French entries, In Cn cited by book, numbers after a German-only meaning): dedenz, departir, derainer, dudzime, despectus, defendere, defendre, duellum, dominium, divisa, dema, dominicatus, decimare. A rule for each pattern would catch the same thing in other letters.

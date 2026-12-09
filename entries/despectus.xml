@@ -28,6 +28,7 @@
       <change when="2026-10-13">Transcribed by Claude from the page scan; not yet checked against the print.</change>
       <change when="2026-10-17">“In Cn” and “In” (Instituta Cnuti) linked to the law codes list.</change>
       <change when="2026-11-20">Cons (Consiliatio Cnuti) linked to the list of law codes.</change>
+      <change when="2026-12-09">In Cn II 28, III 3, II 42, III 56, 56,2, II 15a and 66 linked by hand (D review).</change>
     </revisionDesc>
   </teiHeader>
   <text>
@@ -36,15 +37,22 @@
         <form type="lemma">
           <orth>despectus</orth>
         </form>
-        <dictScrap type="liebermann"><lbl type="language">L</lbl> <hi rend="bold">despectus</hi> <hi rend="bold">1</hi>) <hi rend="italic">Busse <ref type="abbreviation" target="gram:fur"><abbr>für</abbr></ref> Kränkung privater Ehre und Friedensgewähr</hi> <ref type="lawCode" target="law:InCn">In Cn</ref>: II 28. III 3; mundbryce <hi rend="italic"><ref type="abbreviation" target="gram:ubersetzend"><abbr>übsnd</abbr></ref></hi> II 42. III 56. 56,2 <hi rend="bold">2</hi>) <hi rend="italic">Busse <ref type="abbreviation" target="gram:fur"><abbr>für</abbr></ref> Ungehorsam gegen vorgesetzte Behörde</hi> II 15a. 66; oferhiernes <hi rend="italic"><ref type="abbreviation" target="gram:ubersetzend"><abbr>übsnd</abbr></ref></hi> <ref type="lawCode" target="law:IICn">II Cn</ref> 29,1 <ref type="lawCode" target="law:ConsCn">Cons</ref> <hi rend="bold">3</hi>) <hi rend="italic">verächtliche Äusserung, Kundgebung der Verachtung</hi> <ref type="lawCode" target="law:Hn">Hn</ref> 10,1. 13,1</dictScrap>
+        <dictScrap type="liebermann"><lbl type="language">L</lbl> <hi rend="bold">despectus</hi> <hi rend="bold">1</hi>) <hi rend="italic">Busse <ref type="abbreviation" target="gram:fur"><abbr>für</abbr></ref> Kränkung privater Ehre und Friedensgewähr</hi> <ref type="lawCode" target="law:InCn">In Cn</ref>: <ref type="clause" target="clause:IICn_28" n="In Cn II 28">II 28</ref>. <ref type="clause" target="clause:InCn_III-3" n="In Cn III 3">III 3</ref>; mundbryce <hi rend="italic"><ref type="abbreviation" target="gram:ubersetzend"><abbr>übsnd</abbr></ref></hi> <ref type="clause" target="clause:IICn_42" n="In Cn II 42">II 42</ref>. <ref type="clause" target="clause:InCn_III-56" n="In Cn III 56">III 56</ref>. <ref type="clause" target="clause:InCn_III-56-2" n="In Cn III 56,2">56,2</ref> <hi rend="bold">2</hi>) <hi rend="italic">Busse <ref type="abbreviation" target="gram:fur"><abbr>für</abbr></ref> Ungehorsam gegen vorgesetzte Behörde</hi> <ref type="clause" target="clause:IICn_15a" n="In Cn II 15a">II 15a</ref>. <ref type="clause" target="clause:IICn_66" n="In Cn II 66">66</ref>; oferhiernes <hi rend="italic"><ref type="abbreviation" target="gram:ubersetzend"><abbr>übsnd</abbr></ref></hi> <ref type="lawCode" target="law:IICn">II Cn</ref> 29,1 <ref type="lawCode" target="law:ConsCn">Cons</ref> <hi rend="bold">3</hi>) <hi rend="italic">verächtliche Äusserung, Kundgebung der Verachtung</hi> <ref type="lawCode" target="law:Hn">Hn</ref> 10,1. 13,1</dictScrap>
         <dictScrap type="senses">
-          <sense n="1"><hi rend="italic">Busse <ref type="abbreviation" target="gram:fur"><abbr>für</abbr></ref> Kränkung privater Ehre und Friedensgewähr</hi> <ref type="lawCode" target="law:InCn">In Cn</ref>: II 28. III 3; mundbryce <hi rend="italic"><ref type="abbreviation" target="gram:ubersetzend"><abbr>übsnd</abbr></ref></hi> II 42. III 56. 56,2</sense>
-          <sense n="2"><hi rend="italic">Busse <ref type="abbreviation" target="gram:fur"><abbr>für</abbr></ref> Ungehorsam gegen vorgesetzte Behörde</hi> II 15a. 66; oferhiernes <hi rend="italic"><ref type="abbreviation" target="gram:ubersetzend"><abbr>übsnd</abbr></ref></hi> <ref type="lawCode" target="law:IICn">II Cn</ref> 29,1 <ref type="lawCode" target="law:ConsCn">Cons</ref></sense>
+          <sense n="1"><hi rend="italic">Busse <ref type="abbreviation" target="gram:fur"><abbr>für</abbr></ref> Kränkung privater Ehre und Friedensgewähr</hi> <ref type="lawCode" target="law:InCn">In Cn</ref>: <ref type="clause" target="clause:IICn_28" n="In Cn II 28">II 28</ref>. <ref type="clause" target="clause:InCn_III-3" n="In Cn III 3">III 3</ref>; mundbryce <hi rend="italic"><ref type="abbreviation" target="gram:ubersetzend"><abbr>übsnd</abbr></ref></hi> <ref type="clause" target="clause:IICn_42" n="In Cn II 42">II 42</ref>. <ref type="clause" target="clause:InCn_III-56" n="In Cn III 56">III 56</ref>. <ref type="clause" target="clause:InCn_III-56-2" n="In Cn III 56,2">56,2</ref></sense>
+          <sense n="2"><hi rend="italic">Busse <ref type="abbreviation" target="gram:fur"><abbr>für</abbr></ref> Ungehorsam gegen vorgesetzte Behörde</hi> <ref type="clause" target="clause:IICn_15a" n="In Cn II 15a">II 15a</ref>. <ref type="clause" target="clause:IICn_66" n="In Cn II 66">66</ref>; oferhiernes <hi rend="italic"><ref type="abbreviation" target="gram:ubersetzend"><abbr>übsnd</abbr></ref></hi> <ref type="lawCode" target="law:IICn">II Cn</ref> 29,1 <ref type="lawCode" target="law:ConsCn">Cons</ref></sense>
           <sense n="3"><hi rend="italic">verächtliche Äusserung, Kundgebung der Verachtung</hi> <ref type="lawCode" target="law:Hn">Hn</ref> 10,1. 13,1</sense>
         </dictScrap>
         <xr type="lawCode"><ref target="clause:IICn_29-1">II Cn 29,1</ref></xr>
         <xr type="lawCode"><ref target="clause:Hn_10-1">Hn 10,1</ref></xr>
         <xr type="lawCode"><ref target="clause:Hn_13-1">Hn 13,1</ref></xr>
+        <xr type="lawCode"><ref target="clause:IICn_28">In Cn II 28</ref></xr>
+        <xr type="lawCode"><ref target="clause:InCn_III-3">In Cn III 3</ref></xr>
+        <xr type="lawCode"><ref target="clause:IICn_42">In Cn II 42</ref></xr>
+        <xr type="lawCode"><ref target="clause:InCn_III-56">In Cn III 56</ref></xr>
+        <xr type="lawCode"><ref target="clause:InCn_III-56-2">In Cn III 56,2</ref></xr>
+        <xr type="lawCode"><ref target="clause:IICn_15a">In Cn II 15a</ref></xr>
+        <xr type="lawCode"><ref target="clause:IICn_66">In Cn II 66</ref></xr>
       </entry>
     </body>
   </text>

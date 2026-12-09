@@ -27,6 +27,7 @@
     <revisionDesc>
       <change when="2026-10-13">Transcribed by Claude from the page scan; not yet checked against the print.</change>
       <change when="2026-11-06">Links to a clause whose sub-clause has the word sent to that sub-clause (data/citation-corrections.json).</change>
+      <change when="2026-12-09">“retr 27” linked by hand to ECf retr 27,2, where decanus occurs (D review).</change>
     </revisionDesc>
   </teiHeader>
   <text>
@@ -35,16 +36,16 @@
         <form type="lemma">
           <orth>decanus</orth>
         </form>
-        <dictScrap type="liebermann"><lbl type="language">L</lbl> <hi rend="bold">decanus</hi> <hi rend="bold">1</hi>) <hi rend="italic">kirchlicher Dechant, Vertreter bischöflichen Gerichts</hi> <ref type="lawCode" target="law:ECf">ECf</ref> 27,2. <ref type="lawCode" target="law:retr">retr</ref> 27 <hi rend="bold">2</hi>) <hi rend="italic">Zehntschaftshaupt</hi> <ref type="lawCode" target="law:ECf">ECf</ref> 28. 29 [<hi rend="italic"><ref type="abbreviation" target="gram:siehe"><abbr>s.</abbr></ref></hi> <ref type="entry" target="entry:decimalis">decimalis</ref> <hi rend="italic"><ref type="abbreviation" target="gram:Nummer"><abbr>n.</abbr></ref></hi> 2]</dictScrap>
+        <dictScrap type="liebermann"><lbl type="language">L</lbl> <hi rend="bold">decanus</hi> <hi rend="bold">1</hi>) <hi rend="italic">kirchlicher Dechant, Vertreter bischöflichen Gerichts</hi> <ref type="lawCode" target="law:ECf">ECf</ref> 27,2. <ref type="lawCode" target="law:retr">retr</ref> <ref type="clause" target="clause:ECfRetr_27-2" n="ECf retr 27">27</ref> <hi rend="bold">2</hi>) <hi rend="italic">Zehntschaftshaupt</hi> <ref type="lawCode" target="law:ECf">ECf</ref> 28. 29 [<hi rend="italic"><ref type="abbreviation" target="gram:siehe"><abbr>s.</abbr></ref></hi> <ref type="entry" target="entry:decimalis">decimalis</ref> <hi rend="italic"><ref type="abbreviation" target="gram:Nummer"><abbr>n.</abbr></ref></hi> 2]</dictScrap>
         <dictScrap type="senses">
-          <sense n="1"><hi rend="italic">kirchlicher Dechant, Vertreter bischöflichen Gerichts</hi> <ref type="lawCode" target="law:ECf">ECf</ref> 27,2. <ref type="lawCode" target="law:retr">retr</ref> 27</sense>
+          <sense n="1"><hi rend="italic">kirchlicher Dechant, Vertreter bischöflichen Gerichts</hi> <ref type="lawCode" target="law:ECf">ECf</ref> 27,2. <ref type="lawCode" target="law:retr">retr</ref> <ref type="clause" target="clause:ECfRetr_27-2" n="ECf retr 27">27</ref></sense>
           <sense n="2"><hi rend="italic">Zehntschaftshaupt</hi> <ref type="lawCode" target="law:ECf">ECf</ref> 28. 29 [<hi rend="italic"><ref type="abbreviation" target="gram:siehe"><abbr>s.</abbr></ref></hi> <ref type="entry" target="entry:decimalis">decimalis</ref> <hi rend="italic"><ref type="abbreviation" target="gram:Nummer"><abbr>n.</abbr></ref></hi> 2]</sense>
         </dictScrap>
         <xr type="see"><ref target="entry:decimalis">decimalis</ref></xr>
         <xr type="lawCode"><ref target="clause:ECf_27-2">ECf 27,2</ref></xr>
-        <xr type="lawCode"><ref target="clause:ECf_27-2">ECf 27</ref></xr>
         <xr type="lawCode"><ref target="clause:ECf_28">ECf 28</ref></xr>
         <xr type="lawCode"><ref target="clause:ECf_29">ECf 29</ref></xr>
+        <xr type="lawCode"><ref target="clause:ECfRetr_27-2">ECf retr 27</ref></xr>
       </entry>
     </body>
   </text>

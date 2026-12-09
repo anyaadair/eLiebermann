@@ -27,6 +27,7 @@
     <revisionDesc>
       <change when="2026-10-13">Transcribed by Claude from the page scan; not yet checked against the print.</change>
       <change when="2026-10-17">Ordinary German words in Liebermann’s definitions unlinked from the abbreviations list (reviewed list, October 2026).</change>
+      <change when="2026-12-09">Leis Wl 23 (twice more), 45,2, 2,4, 21,5 and 21,4 linked by hand (D review).</change>
     </revisionDesc>
   </teiHeader>
   <text>
@@ -35,9 +36,13 @@
         <form type="lemma">
           <orth>derainer</orth>
         </form>
-        <dictScrap type="liebermann"><lbl type="language">F</lbl> <hi rend="bold">derainer</hi> <hi rend="italic">nachweisen, erweisen;</hi> ~ par .., que <hi rend="italic">gerichtlich als sein Eigen erstreiten, mittels</hi> <ref type="lawCode" target="law:LeisWl">Leis Wl</ref> 23 <ref type="abbreviation" target="gram:folgende"><abbr>f.</abbr></ref> <ref type="lawCode" target="law:I">I</ref>; derei~ 23 <ref type="lawCode" target="law:I">I</ref>; derehdner 23 <ref type="abbreviation" target="gram:folgende"><abbr>f.</abbr></ref> <ref type="lawCode" target="law:Hk">Hk</ref> | <hi rend="italic"><ref type="abbreviation" target="gram:Subjonktiv"><abbr>sbj</abbr></ref></hi> 3: le dereinet 45,2 | <hi rend="italic"><ref type="abbreviation" target="gram:parfait"><abbr>pf</abbr></ref> <ref type="abbreviation" target="gram:Particip"><abbr>pc</abbr></ref>:</hi> averat deredné le plait vers 2,4; dere(in)ied <ref type="lawCode" target="law:I">I</ref>; derehdné 21,5; ~ignet (-ed) <ref type="lawCode" target="law:I">I</ref>; seit derehdned 21,4; ~ed <ref type="lawCode" target="law:I">I</ref> [<hi rend="italic"><ref type="abbreviation" target="gram:vergleiche"><abbr>vgl</abbr></ref>.</hi> <ref type="entry" target="entry:disrationare">disrationare</ref>]</dictScrap>
+        <dictScrap type="liebermann"><lbl type="language">F</lbl> <hi rend="bold">derainer</hi> <hi rend="italic">nachweisen, erweisen;</hi> ~ par .., que <hi rend="italic">gerichtlich als sein Eigen erstreiten, mittels</hi> <ref type="lawCode" target="law:LeisWl">Leis Wl</ref> 23 <ref type="abbreviation" target="gram:folgende"><abbr>f.</abbr></ref> <ref type="lawCode" target="law:I">I</ref>; derei~ <ref type="clause" target="clause:LeisWl_23" n="Leis Wl 23">23</ref> <ref type="lawCode" target="law:I">I</ref>; derehdner <ref type="clause" target="clause:LeisWl_23" n="Leis Wl 23">23</ref> <ref type="abbreviation" target="gram:folgende"><abbr>f.</abbr></ref> <ref type="lawCode" target="law:Hk">Hk</ref> | <hi rend="italic"><ref type="abbreviation" target="gram:Subjonktiv"><abbr>sbj</abbr></ref></hi> 3: le dereinet <ref type="clause" target="clause:LeisWl_45-2" n="Leis Wl 45,2">45,2</ref> | <hi rend="italic"><ref type="abbreviation" target="gram:parfait"><abbr>pf</abbr></ref> <ref type="abbreviation" target="gram:Particip"><abbr>pc</abbr></ref>:</hi> averat deredné le plait vers <ref type="clause" target="clause:LeisWl_2-4" n="Leis Wl 2,4">2,4</ref>; dere(in)ied <ref type="lawCode" target="law:I">I</ref>; derehdné <ref type="clause" target="clause:LeisWl_21-5" n="Leis Wl 21,5">21,5</ref>; ~ignet (-ed) <ref type="lawCode" target="law:I">I</ref>; seit derehdned <ref type="clause" target="clause:LeisWl_21-4" n="Leis Wl 21,4">21,4</ref>; ~ed <ref type="lawCode" target="law:I">I</ref> [<hi rend="italic"><ref type="abbreviation" target="gram:vergleiche"><abbr>vgl</abbr></ref>.</hi> <ref type="entry" target="entry:disrationare">disrationare</ref>]</dictScrap>
         <xr type="compare"><ref target="entry:disrationare">disrationare</ref></xr>
         <xr type="lawCode"><ref target="clause:LeisWl_23">Leis Wl 23</ref></xr>
+        <xr type="lawCode"><ref target="clause:LeisWl_45-2">Leis Wl 45,2</ref></xr>
+        <xr type="lawCode"><ref target="clause:LeisWl_2-4">Leis Wl 2,4</ref></xr>
+        <xr type="lawCode"><ref target="clause:LeisWl_21-5">Leis Wl 21,5</ref></xr>
+        <xr type="lawCode"><ref target="clause:LeisWl_21-4">Leis Wl 21,4</ref></xr>
       </entry>
     </body>
   </text>

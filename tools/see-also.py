@@ -88,6 +88,11 @@ TOKEN = re.compile(r"(?:" + BRACKET + r"|[^\s,;:|(){}\[\]*_«»⟦⟧<>=+/])+")
 # Words Liebermann cites in another form than their headword, checked by hand:
 # (entry, word as cited) -> the entry it means.
 FORMS = {
+    ('d-3', 'deraisner'): 'derainer',        # "d für s: s. deraisner": spelt derainer (D review, Dec 2026)
+    ('deoflic', 'deofollic'): 'deofollice', ('deforc', 'difforc-'): 'diffortiare',   # (D review)
+    ('disf', 'diff-'): 'diffacere',          # "disf- s. diff-": the first of the diff- words (as æl- s. el-)
+    ('daeda', 'niedd~'): 'nieddaeda',        # under [-dæda] (D review)
+    ('deornunga', 'dear~'): 'dearnenga',     # "deornunga s. dear~.": the entry is spelt dearnenga (D review)
     ('ael-2', 'el-'): 'e-lcor',             # "æl- s. el-": the æl- words are under el-; the first of them (Anya)
     ('i', 'æ'): 'ae-4',                    # "dafür æ: s. d.": æ- (checked by Anya), not the other æ spelling entries
     ('aedel', 'Æðelnoth'): 'Aethelnothus', # headword spelt with th (Æthelnothus); Liebermann refers to it with ð
@@ -164,6 +169,8 @@ SECTION_IN_LIST = re.compile(r',?\s+n\.\s*(?:[IVX]+|\d+)[a-z]?(?=\s*,)')
 UNTER_FORMS = collections.defaultdict(set)
 KIND = ['']    # the kind of cross-reference being read ("siehe", "sieheDort" …), for resolve()
 SPELLING_ENTRY = [False]    # reading a spelling entry (<usg type="dom">spelling</usg>), for words()
+# Pointer entries whose "s." list goes on after ";" as a spelling entry's does ("[-dæda] s. handd~; niedd~")
+LIST_PAST_SEMICOLON = {'daeda'}
 NODE_ENDS_ITEM = [False]    # what follows the plain text being read ends a list item (the end, a bold number, "|")
 
 
@@ -688,7 +695,7 @@ def targets(scrap, entry_id, index):
     # an editor's note marker in a list (<ptr type="editorNote"/>) is not part of the text
     scrap = re.sub(r'<ptr type="editorNote"[^>]*/>', '', scrap)
     heads = headwords(scrap, index, entry_id)
-    SPELLING_ENTRY[0] = entry_id in index.spelling
+    SPELLING_ENTRY[0] = entry_id in index.spelling or entry_id in LIST_PAST_SEMICOLON
     for abbr_n, m in enumerate(ABBR.finditer(scrap)):
         kind = m.group('kind')
         KIND[0] = kind
