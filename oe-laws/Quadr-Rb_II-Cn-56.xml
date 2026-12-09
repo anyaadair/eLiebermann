@@ -58,7 +58,7 @@
         <ab type="liebermannText" xml:lang="la" source="#liebermann" n="Quadr Rb II Cn 56" corresp="#wit-lat"><pb n="538" ed="#liebermann"/><ptr type="liebermannNote" n="3" target="#Quadr-Rb_II-Cn-56.lnote.la.3"/>De murdris.</ab>
         <note type="editorial">New row (October 2026): Liebermann’s text transcribed from Gesetze I p. 538 (two independent readings of the page images, differences settled against the page)</note>
         <ab type="translation" xml:lang="en" source="#claude-crib" ana="#fromLatin" corresp="#wit-lat">Of murders.</ab>
-        <note type="liebermannNote" subtype="textual" xml:id="Quadr-Rb_II-Cn-56.lnote.la.3" n="3" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">538</biblScope></bibl><seg type="original" xml:lang="de">De murđris <hi rend="italic">R; fehlt Hk;</hi> LXXXII. De murdro aperte perpetrato <hi rend="italic">Br</hi></seg><seg type="translation" xml:lang="en" source="#claude">De murđris R; lacking in Hk; LXXXII. De murdro aperte perpetrato Br</seg></note>
+        <note type="liebermannNote" subtype="textual" xml:id="Quadr-Rb_II-Cn-56.lnote.la.3" n="3" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">538</biblScope></bibl><seg type="original" xml:lang="de">De murđris <hi rend="italic">R; fehlt Hk;</hi> LXXXII. De murdro aperte perpetrato <hi rend="italic">Br</hi></seg><seg type="translation" xml:lang="en" source="#claude"><hi rend="italic">De murđris</hi> <hi rend="bold">R</hi>; lacking in <hi rend="bold">Hk</hi>; <hi rend="italic">LXXXII. De murdro aperte perpetrato</hi> <hi rend="bold">Br</hi></seg></note>
       </div>
     </body>
   </text>

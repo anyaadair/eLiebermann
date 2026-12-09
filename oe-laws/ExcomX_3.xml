@@ -49,7 +49,7 @@
         <head><ref type="lawCode" target="law:ExcomX">Excom X</ref> 3</head>
         <ab type="liebermannText" xml:lang="la" source="#liebermann" n="Excom X 3" corresp="#wit-vd"><pb n="440" ed="#liebermann"/>Maledicti sint in omni loco<ptr type="liebermannNote" n="h" target="#ExcomX_3.lnote.oe.h"/> et in omni negocio.</ab>
         <note type="editorial">New row (October 2026): Liebermann’s text transcribed from Gesetze I p. 440 (two independent readings of the page images, differences settled against the page)</note>
-        <note type="liebermannNote" subtype="textual" xml:id="ExcomX_3.lnote.oe.h" n="h" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">440</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">vgl.</hi> V 4</seg><seg type="translation" xml:lang="en" source="#claude"><hi rend="italic">cf.</hi> V 4</seg></note>
+        <note type="liebermannNote" subtype="textual" xml:id="ExcomX_3.lnote.oe.h" n="h" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">440</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">vgl.</hi> V 4</seg><seg type="translation" xml:lang="en" source="#claude">cf. V 4</seg></note>
         <ab type="translation" xml:lang="en" source="#claude-crib" ana="#fromLatin" corresp="#wit-vd">May they be cursed in every place and in every business.</ab>
       </div>
     </body>

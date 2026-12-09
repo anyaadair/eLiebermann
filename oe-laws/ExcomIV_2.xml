@@ -51,8 +51,8 @@
         <note type="comparison" source="#liebermann"/>
         <note type="comparisonPrinted" source="#liebermann">Iob 21, 14</note>
         <note type="editorial">New row (October 2026): Liebermann’s text transcribed from Gesetze I p. 435 (two independent readings of the page images, differences settled against the page)</note>
-        <note type="liebermannNote" subtype="textual" xml:id="ExcomIV_2.lnote.oe.e" n="e" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">435</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">vgl. Rot</hi></seg><seg type="translation" xml:lang="en" source="#claude"><hi rend="italic">cf. Rot</hi></seg></note>
-        <note type="liebermannNote" subtype="textual" xml:id="ExcomIV_2.lnote.oe.f" n="f" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">435</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">vgl.</hi> VII 5. VIII 3. X 7</seg><seg type="translation" xml:lang="en" source="#claude"><hi rend="italic">cf.</hi> VII 5. VIII 3. X 7</seg></note>
+        <note type="liebermannNote" subtype="textual" xml:id="ExcomIV_2.lnote.oe.e" n="e" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">435</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">vgl. Rot</hi></seg><seg type="translation" xml:lang="en" source="#claude">cf. <hi rend="italic">Rot</hi></seg></note>
+        <note type="liebermannNote" subtype="textual" xml:id="ExcomIV_2.lnote.oe.f" n="f" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">435</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">vgl.</hi> VII 5. VIII 3. X 7</seg><seg type="translation" xml:lang="en" source="#claude">cf. VII 5. VIII 3. X 7</seg></note>
         <ab type="translation" xml:lang="en" source="#claude-crib" ana="#fromLatin" corresp="#wit-ci">May their portion be with Cain the fratricide and with Julian the apostate, and with those who said to the Lord God: 'Depart from us, we desire not the knowledge of your ways'.</ab>
       </div>
     </body>

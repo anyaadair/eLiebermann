@@ -60,7 +60,7 @@
         <note type="comparison" source="#liebermann"/>
         <note type="comparisonPrinted" source="#liebermann">4, 25</note>
         <note type="editorial">New row (October 2026): Liebermann’s text transcribed from Gesetze I p. 402 (two independent readings of the page images, differences settled against the page)</note>
-        <note type="liebermannNote" subtype="textual" xml:id="IudDeiI_7-2.lnote.oe.62" n="62" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">402</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">fehlt Ca</hi></seg><seg type="translation" xml:lang="en" source="#claude">omitted in Ca</seg></note>
+        <note type="liebermannNote" subtype="textual" xml:id="IudDeiI_7-2.lnote.oe.62" n="62" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">402</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">fehlt Ca</hi></seg><seg type="translation" xml:lang="en" source="#claude">omitted in <hi rend="bold">Ca</hi></seg></note>
         <ab type="translation" xml:lang="en" source="#claude-crib" ana="#fromLatin" corresp="#wit-lat">Wherefore, putting away lying, speak the truth every man with his neighbour, for we are members one of another.</ab>
       </div>
     </body>

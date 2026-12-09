@@ -59,7 +59,7 @@
         <note type="comparison" source="#liebermann"/>
         <note type="comparisonPrinted" source="#liebermann">34, 1</note>
         <note type="editorial">New row (October 2026): Liebermann’s text transcribed from Gesetze I p. 430 (two independent readings of the page images, differences settled against the page)</note>
-        <note type="liebermannNote" subtype="textual" xml:id="Duel_1-3.lnote.oe.8" n="8" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">430</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">nur Hm Sr</hi></seg><seg type="translation" xml:lang="en" source="#claude">only in Hm Sr</seg></note>
+        <note type="liebermannNote" subtype="textual" xml:id="Duel_1-3.lnote.oe.8" n="8" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">430</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">nur Hm Sr</hi></seg><seg type="translation" xml:lang="en" source="#claude">only in <hi rend="bold">Hm</hi> <hi rend="bold">Sr</hi></seg></note>
         <ab type="translation" xml:lang="en" source="#claude-crib" ana="#fromLatin" corresp="#wit-lat">Ps. <hi rend="italic">Iudica, Domine, nocentes me</hi> ('Judge, O Lord, those who wrong me', Ps. 34).</ab>
       </div>
     </body>

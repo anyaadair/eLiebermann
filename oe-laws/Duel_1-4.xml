@@ -59,7 +59,7 @@
         <note type="comparison" source="#liebermann"/>
         <note type="comparisonPrinted" source="#liebermann">90, 1</note>
         <note type="editorial">New row (October 2026): Liebermann’s text transcribed from Gesetze I p. 430 (two independent readings of the page images, differences settled against the page)</note>
-        <note type="liebermannNote" subtype="textual" xml:id="Duel_1-4.lnote.oe.9" n="9" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">430</biblScope></bibl><seg type="original" xml:lang="de">in a. A. <hi rend="italic">nur Hm</hi></seg><seg type="translation" xml:lang="en" source="#claude">in a. A. only in Hm</seg></note>
+        <note type="liebermannNote" subtype="textual" xml:id="Duel_1-4.lnote.oe.9" n="9" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">430</biblScope></bibl><seg type="original" xml:lang="de">in a. A. <hi rend="italic">nur Hm</hi></seg><seg type="translation" xml:lang="en" source="#claude"><hi rend="italic">in a. A.</hi> only in <hi rend="bold">Hm</hi></seg></note>
         <ab type="translation" xml:lang="en" source="#claude-crib" ana="#fromLatin" corresp="#wit-lat">Ps. <hi rend="italic">Qui habitat in adiutorio Altissimi</hi> ('He who dwells in the help of the Most High', Ps. 90).</ab>
       </div>
     </body>

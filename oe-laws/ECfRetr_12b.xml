@@ -48,7 +48,7 @@
         <ab type="liebermannText" xml:lang="la" source="#liebermann" n="ECf retr 12b"><pb n="637" ed="#liebermann"/>alia<ptr type="liebermannNote" n="23" target="#ECfRetr_12b.lnote.la.23"/> per breue suum <pb n="638" ed="#liebermann"/>data;</ab>
         <note type="comparison" source="#liebermann" n="637"><label>printed alongside</label> <ref target="clause:ECf_12b">ECf 12b</ref></note>
         <note type="editorial">Liebermann’s text transcribed from Gesetze I p. 637–638 (November 2026): read from the page images and checked against the scan’s own text layer, differences settled against the page.</note>
-        <note type="liebermannNote" subtype="textual" xml:id="ECfRetr_12b.lnote.la.23" n="23" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">637</biblScope></bibl><seg type="original" xml:lang="de">pax est <hi rend="italic">fügt zu Hv</hi></seg><seg type="translation" xml:lang="en" source="#claude">Hv adds pax est</seg></note>
+        <note type="liebermannNote" subtype="textual" xml:id="ECfRetr_12b.lnote.la.23" n="23" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">637</biblScope></bibl><seg type="original" xml:lang="de">pax est <hi rend="italic">fügt zu Hv</hi></seg><seg type="translation" xml:lang="en" source="#claude">Hv adds <hi rend="italic">pax est</hi></seg></note>
         <ab type="translation" xml:lang="en" source="#claude-crib" ana="#fromLatin">another, given by his writ;</ab>
       </div>
     </body>

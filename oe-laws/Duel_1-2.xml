@@ -60,7 +60,7 @@
         <note type="comparisonPrinted" source="#liebermann">33, 2</note>
         <note type="editorial">New row (October 2026): Liebermann’s text transcribed from Gesetze I p. 430 (two independent readings of the page images, differences settled against the page)</note>
         <note type="liebermannNote" subtype="textual" xml:id="Duel_1-2.lnote.oe.6" n="6" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">430</biblScope></bibl><seg type="original" xml:lang="de">-no <hi rend="italic">Ta</hi></seg><seg type="translation" xml:lang="en" source="#claude">-no Ta</seg></note>
-        <note type="liebermannNote" subtype="textual" xml:id="Duel_1-2.lnote.oe.7" n="7" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">430</biblScope></bibl><seg type="original" xml:lang="de">in o. t. <hi rend="italic">nur Hm</hi></seg><seg type="translation" xml:lang="en" source="#claude">in o. t. only in Hm</seg></note>
+        <note type="liebermannNote" subtype="textual" xml:id="Duel_1-2.lnote.oe.7" n="7" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">430</biblScope></bibl><seg type="original" xml:lang="de">in o. t. <hi rend="italic">nur Hm</hi></seg><seg type="translation" xml:lang="en" source="#claude"><hi rend="italic">in o. t.</hi> only in <hi rend="bold">Hm</hi></seg></note>
         <ab type="translation" xml:lang="en" source="#claude-crib" ana="#fromLatin" corresp="#wit-lat">Ps. <hi rend="italic">Benedicam Dominum in omni tempore</hi> ('I will bless the Lord at all times', Ps. 33).</ab>
       </div>
     </body>

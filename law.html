@@ -359,7 +359,7 @@ scripts:
         textual: {
             subtypes: ['textual'],
             title: 'Liebermann’s textual notes',
-            intro: 'Liebermann’s notes (Gesetze I, at the foot of the page), with an English rendering made with an LLM (Claude). Numbers are his, counted afresh on each page (and for each witness column, where he prints several side by side); * marks an unnumbered note, usually an emendation Liebermann proposes. Where a note contains no German, no English gloss is given.'
+            intro: 'Liebermann’s notes (Gesetze I, at the foot of the page), with an LLM-assisted English crib (Claude, 2026). Numbers are his, counted afresh on each page (and for each witness column, where he prints several side by side); * marks an unnumbered note, usually a proposed emendation. Where a note contains no German, no English gloss is given.'
         },
         attenborough: {
             type: 'editorNote', source: 'attenborough', subtypes: ['endnote', 'footnote'], who: 'Attenborough’s',
@@ -369,7 +369,7 @@ scripts:
         erklaerung: {
             subtypes: ['erklaerung', 'translationFootnote'],
             title: 'Liebermann’s Erklärungen',
-            intro: 'Liebermann’s explanatory notes and commentary (Erklärungen), printed in Gesetze III (1916) and linked, as in his original print edition, to the superscript numbers found in his German translation in Gesetze I (1903). These notes are given here with an English crib made with the help of an LLM (Claude, 2026). Note that scholarship on the laws has moved a long way since 1916, and much of Liebermann’s commentary is superseded.'
+            intro: 'Liebermann’s explanatory notes and commentary (Erklärungen), printed in Gesetze III (1916) and linked to the superscript numbers found in his German translation in Gesetze I (1903). These notes are given here with an LLM-assisted English crib (Claude, 2026). Note that more recent scholarship on the laws often supersedes this 1916 commentary.'
         }
     };
     // Modern editors and translators whose notes are linked to the numbers in their texts.
@@ -459,7 +459,7 @@ scripts:
         const one = new RegExp(alt, 'gu');
         const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
         const nodes = [];
-        while (walker.nextNode()) { const t = walker.currentNode; if (t.parentElement.closest('em') && !t.parentElement.closest('a')) nodes.push(t); }
+        while (walker.nextNode()) { const t = walker.currentNode; if (t.parentElement.closest('em, strong') && !t.parentElement.closest('a')) nodes.push(t); }
         nodes.forEach(t => {
             const text = t.nodeValue;
             if (!re.test(text)) return;
