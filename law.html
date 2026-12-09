@@ -1516,7 +1516,8 @@ scripts:
                     if (oldCite) {
                         const pages = sameCode.map(c => parseInt(c.page, 10)).filter(n => !isNaN(n));
                         const lo = pages.length ? Math.min(...pages) : 0, hi = pages.length ? Math.max(...pages) : 0;
-                        const name = (row.legalText && row.legalText !== row.code ? row.code + ', ' + row.legalText : row.code) + ': the whole text';
+                        const codeLinkEl = target.querySelector('.clause-code-link');   // the text's name alone, as under the title: “Episcopus (Episcopal Duties)”
+                        const name = (codeLinkEl && codeLinkEl.textContent.trim()) || row.legalText || row.code;
                         const holder = el('div');
                         holder.innerHTML = ELieb.citeThis('clause', name, lo ? 'I, ' + (hi > lo ? 'pp. ' + lo + '–' + hi : 'p. ' + lo) : 'I',
                             ELieb.SITE_URL + 'law.html?id=' + encodeURIComponent(row.id) + '&all=1');
