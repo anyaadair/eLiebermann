@@ -359,7 +359,7 @@ scripts:
         textual: {
             subtypes: ['textual'],
             title: 'Liebermann’s textual notes',
-            intro: 'Liebermann’s notes (Gesetze I, at the foot of the page), with an English rendering made with an LLM (Claude). Numbers are his, counted afresh on each page (and for each witness column, where he prints several side by side); * marks an editor’s emendation.'
+            intro: 'Liebermann’s notes (Gesetze I, at the foot of the page), with an English rendering made with an LLM (Claude). Numbers are his, counted afresh on each page (and for each witness column, where he prints several side by side); * marks an unnumbered note, usually an emendation Liebermann proposes. Where a note contains no German, no English gloss is given.'
         },
         attenborough: {
             type: 'editorNote', source: 'attenborough', subtypes: ['endnote', 'footnote'], who: 'Attenborough’s',
@@ -527,7 +527,9 @@ scripts:
             const seg = type => kids.find(k => k.localName === 'seg' && k.getAttribute('type') === type);
             const de = seg('original'), en = seg('translation');
             if (de) { const p = el('span', 'lnotes__de'); ELieb.setLang(p, de.getAttribute('xml:lang') || 'de'); p.appendChild(inline(de)); linkWorks(p); linkNoteSigla(p); li.appendChild(p); }
-            if (en) { const p = el('span', 'lnotes__en'); p.lang = 'en'; p.appendChild(inline(en)); linkWorks(p, true); linkNoteSigla(p); li.appendChild(p); }
+            // a note with no German in it (the English letter for letter the same: "-eng. Ld") is given once
+            const same = de && en && plainText(de).replace(/\s+/g, ' ').trim() === plainText(en).replace(/\s+/g, ' ').trim();
+            if (en && !same) { const p = el('span', 'lnotes__en'); p.lang = 'en'; p.appendChild(inline(en)); linkWorks(p, true); linkNoteSigla(p); li.appendChild(p); }
             const bibl = kids.find(k => k.localName === 'bibl');
             const where = [];
             if (bibl) {
