@@ -59,8 +59,8 @@
         <note type="comparison" source="#liebermann"/>
         <note type="comparisonPrinted" source="#liebermann">19, 3</note>
         <note type="editorial">New row (October 2026): Liebermann’s text transcribed from Gesetze I p. 430 (two independent readings of the page images, differences settled against the page)</note>
-        <note type="liebermannNote" subtype="textual" xml:id="Duel_1-14.lnote.oe.34" n="34" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">430</biblScope></bibl><seg type="original" xml:lang="de">au. — eum <hi rend="italic">fehlt Tr</hi></seg><seg type="translation" xml:lang="en" source="#claude">au. — eum missing in Tr</seg></note>
-        <note type="liebermannNote" subtype="textual" xml:id="Duel_1-14.lnote.oe.35" n="35" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">430</biblScope></bibl><seg type="original" xml:lang="de">t. e. <hi rend="italic">nur Hm Sr</hi></seg><seg type="translation" xml:lang="en" source="#claude">t. e. only in Hm Sr</seg></note>
+        <note type="liebermannNote" subtype="textual" xml:id="Duel_1-14.lnote.oe.34" n="34" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">430</biblScope></bibl><seg type="original" xml:lang="de">au. — eum <hi rend="italic">fehlt Tr</hi></seg><seg type="translation" xml:lang="en" source="#claude"><hi rend="italic">au. — eum</hi> missing in <hi rend="bold">Tr</hi></seg></note>
+        <note type="liebermannNote" subtype="textual" xml:id="Duel_1-14.lnote.oe.35" n="35" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">430</biblScope></bibl><seg type="original" xml:lang="de">t. e. <hi rend="italic">nur Hm Sr</hi></seg><seg type="translation" xml:lang="en" source="#claude"><hi rend="italic">t. e.</hi> only in <hi rend="bold">Hm</hi> <hi rend="bold">Sr</hi></seg></note>
         <ab type="translation" xml:lang="en" source="#claude-crib" ana="#fromLatin" corresp="#wit-lat">Send him help, O Lord, from the holy place, and from Sion protect him.</ab>
       </div>
     </body>

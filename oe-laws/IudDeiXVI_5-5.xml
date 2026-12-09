@@ -51,7 +51,7 @@
         <note type="comparison" source="#liebermann"/>
         <note type="comparisonPrinted" source="#liebermann">101, [...]</note>
         <note type="editorial">New row (October 2026): Liebermann’s text transcribed from Gesetze I p. 428 (two independent readings of the page images, differences settled against the page)</note>
-        <note type="liebermannNote" subtype="textual" xml:id="IudDeiXVI_5-5.lnote.oe.8" n="8" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">428</biblScope></bibl><seg type="original" xml:lang="de">5, 5 <hi rend="italic">auch Zeu.</hi> 623₂₄. 661₂₅</seg><seg type="translation" xml:lang="en" source="#claude">5, 5 also Zeu. 623₂₄. 661₂₅</seg></note>
+        <note type="liebermannNote" subtype="textual" xml:id="IudDeiXVI_5-5.lnote.oe.8" n="8" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">428</biblScope></bibl><seg type="original" xml:lang="de">5, 5 <hi rend="italic">auch Zeu.</hi> 623₂₄. 661₂₅</seg><seg type="translation" xml:lang="en" source="#claude">5, 5 also Zeu. <hi rend="italic">623₂₄. 661₂₅</hi></seg></note>
         <ab type="translation" xml:lang="en" source="#claude-crib" ana="#fromLatin" corresp="#wit-co">‘Lord, hear!’ ‘The Lord be with you!’</ab>
       </div>
     </body>

@@ -48,7 +48,7 @@
         <ab type="liebermannText" xml:lang="la" source="#liebermann" n="ECf retr 2.4"><pb n="628" ed="#liebermann"/>Item omnibus sabbatis ab hora nona<ptr type="liebermannNote" n="21" target="#ECfRetr_2-4.lnote.la.21"/> <hi rend="bold">usque ad diem Lune</hi>.</ab>
         <note type="comparison" source="#liebermann" n="628"><label>printed alongside</label> <ref target="clause:ECf_2-4">ECf 2.4</ref></note>
         <note type="editorial">Liebermann’s text transcribed from Gesetze I p. 628 (November 2026): read from the page images and checked against the scan’s own text layer, differences settled against the page; the words in bold are the Retractator’s changes to ECf, as Liebermann prints them.</note>
-        <note type="liebermannNote" subtype="textual" xml:id="ECfRetr_2-4.lnote.la.21" n="21" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">628</biblScope></bibl><seg type="original" xml:lang="de">et tota die sequenti <hi rend="italic">fügt zu Sp aus ECf</hi></seg><seg type="translation" xml:lang="en" source="#claude">Sp adds et tota die sequenti, from ECf</seg></note>
+        <note type="liebermannNote" subtype="textual" xml:id="ECfRetr_2-4.lnote.la.21" n="21" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">628</biblScope></bibl><seg type="original" xml:lang="de">et tota die sequenti <hi rend="italic">fügt zu Sp aus ECf</hi></seg><seg type="translation" xml:lang="en" source="#claude"><hi rend="bold">Sp</hi> adds <hi rend="italic">et tota die sequenti</hi>, from ECf</seg></note>
         <ab type="translation" xml:lang="en" source="#claude-crib" ana="#fromLatin">Likewise on all Saturdays from the ninth hour until Monday.</ab>
       </div>
     </body>

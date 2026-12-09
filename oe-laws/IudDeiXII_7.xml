@@ -56,7 +56,7 @@
         <note type="comparison" source="#liebermann"/>
         <note type="comparisonPrinted" source="#liebermann">Ps. 118, 1</note>
         <note type="editorial">New row (October 2026): Liebermann’s text transcribed from Gesetze I p. 420 (two independent readings of the page images, differences settled against the page)</note>
-        <note type="liebermannNote" subtype="textual" xml:id="IudDeiXII_7.lnote.oe.36" n="36" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">420</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">hier fügt Iud. Dei</hi> I 5 <hi rend="italic">ein Vt2 Tr</hi></seg><seg type="translation" xml:lang="en" source="#claude">here Vt2 Tr insert Iud. Dei I 5</seg></note>
+        <note type="liebermannNote" subtype="textual" xml:id="IudDeiXII_7.lnote.oe.36" n="36" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">420</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">hier fügt Iud. Dei</hi> I 5 <hi rend="italic">ein Vt2 Tr</hi></seg><seg type="translation" xml:lang="en" source="#claude">here Vt2 <hi rend="bold">Tr</hi> insert Iud. Dei <hi rend="italic">I 5</hi></seg></note>
         <ab type="translation" xml:lang="en" source="#claude-crib" ana="#fromLatin" corresp="#wit-lat"><hi rend="italic">Beati immaculati</hi> ('Blessed are the undefiled', Ps. 118).</ab>
       </div>
     </body>

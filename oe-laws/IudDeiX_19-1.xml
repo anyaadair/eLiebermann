@@ -54,7 +54,7 @@
         <note type="comparison" source="#liebermann"/>
         <note type="comparisonPrinted" source="#liebermann">103, 32</note>
         <note type="editorial">New row (October 2026): Liebermann’s text transcribed from Gesetze I p. 418 (two independent readings of the page images, differences settled against the page)</note>
-        <note type="liebermannNote" subtype="textual" xml:id="IudDeiX_19-1.lnote.oe.3" n="3" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">418</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">ergänze</hi> et <hi rend="italic">aus II</hi> 3, 1</seg><seg type="translation" xml:lang="en" source="#claude">supply et from II 3, 1</seg></note>
+        <note type="liebermannNote" subtype="textual" xml:id="IudDeiX_19-1.lnote.oe.3" n="3" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">418</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">ergänze</hi> et <hi rend="italic">aus II</hi> 3, 1</seg><seg type="translation" xml:lang="en" source="#claude">supply <hi rend="italic">et</hi> from II 3, 1</seg></note>
         <ab type="translation" xml:lang="en" source="#claude-crib" ana="#fromLatin" corresp="#wit-lat">who look upon the earth and make it tremble; you, God almighty, who through the coming of your Son, our Lord Jesus Christ, saved the world, [and] through his passion redeemed mankind, deign to bless and sanctify this water;</ab>
       </div>
     </body>
