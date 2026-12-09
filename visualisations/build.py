@@ -346,7 +346,7 @@ def subjects():
         for t in sec.get('general', []):
             field_of.setdefault(t, [sec.get('title', sec.get('field')), 'General'])
     terms, index, clauses = [], {}, []
-    fields = {'offence-legal-event': 'Legal matters', 'people': 'People', 'locations': 'Places'}
+    fields = {'offence-legal-event': 'Legal matters', 'themes': 'Themes', 'people': 'People', 'locations': 'Places'}
     for cid, code, xml in clause_files():
         mine = []
         for n, body in re.findall(r'<keywords n="([^"]+)">(.*?)</keywords>', xml, re.S):

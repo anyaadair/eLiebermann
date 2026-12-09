@@ -77,7 +77,7 @@ scripts:
     const fold = s => ELieb.slugify(s).toLowerCase().replace(/-/g, '');
     const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
     const W = LawSearch.words;
-    const keywords = c => c.offences.concat(c.people, c.places);
+    const keywords = c => c.offences.concat(c.themes || [], c.people, c.places);
 
     // the search, as set in the panel (and kept in the address)
     const S = {

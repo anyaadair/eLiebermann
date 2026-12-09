@@ -127,6 +127,7 @@ const clauses = catalogue.map(c => {
         offences: terms(xml, 'offence-legal-event'),
         people: terms(xml, 'people'),
         places: terms(xml, 'locations'),
+        themes: terms(xml, 'themes'),
         // The summary text and English for lists (see summary() above).
         oe: sum.oe,
         oeLabel: sum.oeLabel,
