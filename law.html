@@ -386,7 +386,14 @@ scripts:
         'adair-ed': { name: 'Adair', intro: 'Anya Adair’s notes to her edition of the Old English text (eLiebermann, 2026).',
             textIntro: 'Anya Adair’s notes to her edition of the Old English text (eLiebermann, 2026).', trIntro: '' },
         whitelock: { name: 'Whitelock', intro: 'Whitelock’s introduction and footnotes to her translation (English Historical Documents I, 2nd edn, 1979).',
-            textIntro: '', trIntro: 'Whitelock’s introduction and footnotes to her translation (English Historical Documents I, 2nd edn, 1979).' }
+            textIntro: '', trIntro: 'Whitelock’s introduction and footnotes to her translation (English Historical Documents I, 2nd edn, 1979).' },
+        // the Burghal Hidage: Rumble's two texts (Versions A and B) and his translation of both, each with its own footnotes
+        'rumble-a': { name: 'Rumble', intro: '', trIntro: '',
+            textIntro: 'Rumble’s footnotes to his text of Version A (in Hill and Rumble, The Defence of Wessex, 1996): the readings of Nowell’s transcript (A2) and of the early printed texts (Wheloc, Gale, Hickes, Wanley). Italics in his text mark abbreviations he has expanded; < > mark words the copyist left out.' },
+        'rumble-b': { name: 'Rumble', intro: '', trIntro: '',
+            textIntro: 'Rumble’s footnotes to his text of Version B (in Hill and Rumble, The Defence of Wessex, 1996), edited from B1 with the readings of B2 and B5. hyd’ and hid’ are left unexpanded, as he prints them; < > mark words the copyist left out.' },
+        rumble: { name: 'Rumble', textIntro: '', trIntro: '',
+            intro: 'Rumble’s footnotes to his translation (in Hill and Rumble, The Defence of Wessex, 1996), which joins Versions A and B: { } marks words found in only one of the two versions, < > words the copyist left out, ( ) Rumble’s additions, and “A/B” the two versions’ different figures.' }
     };
     const xmlId = n => n.getAttribute('xml:id') || n.getAttributeNS('http://www.w3.org/XML/1998/namespace', 'id') || '';
     const htmlId = id => 'ln-' + id.replace(/[^A-Za-z0-9_-]/g, '_');
@@ -1051,7 +1058,9 @@ scripts:
         // Exception (Anya, Nov 2026): the Leges Edwardi Confessoris, transcribed for this edition, show their
         // editor's notes (on Liebermann's numbering, misprints, marginal dates) and Liebermann's marginal
         // references, under the text. The standard note on the transcription itself is left out.
-        if (/^ECf( retr)?$/.test(idno('lawCode'))) {
+        // The Burghal Hidage (not in Liebermann's Gesetze) likewise: its notes on Nowell's readings and on the
+        // two versions (Dec 2026).
+        if (/^(ECf( retr)?|BH)$/.test(idno('lawCode'))) {
             const margin = notesOf('comparisonPrinted').map(n => plainText(n)).filter(Boolean);
             if (margin.length) {
                 const p = el('p', 'clause-note small');
