@@ -21,7 +21,11 @@
             "Vendetta",
             "Marauding",
             "Breaking and entering",
-            "Weapons"
+            "Weapons",
+            "Robbery",
+            "Poisoning",
+            "Lawful killing",
+            "Intent and accident"
           ]
         },
         {
@@ -29,7 +33,6 @@
           "broad": null,
           "terms": [
             "Theft",
-            "Livestock",
             "Goods",
             "Land",
             "Boundaries",
@@ -62,7 +65,8 @@
             "Motherhood",
             "Pregnancy",
             "Child maintenance",
-            "Friendship"
+            "Friendship",
+            "Separation and divorce"
           ]
         },
         {
@@ -166,8 +170,43 @@
             "Apostasy",
             "Blasphemy",
             "Decalogue",
-            "Golden rule"
+            "Golden rule",
+            "Relics",
+            "Almsgiving"
           ]
+        },
+        {
+          "name": "Animals and farming",
+          "broad": "Livestock",
+          "auto": [
+            "Horses",
+            "Cattle",
+            "Sheep",
+            "Pigs",
+            "Goats",
+            "Dogs",
+            "Bees"
+          ],
+          "terms": [
+            "Livestock",
+            "Horses",
+            "Cattle",
+            "Sheep",
+            "Pigs",
+            "Goats",
+            "Dogs",
+            "Bees",
+            "Farming"
+          ]
+        },
+        {
+          "name": "Daily life",
+          "terms": [
+            "Drink, drunkenness and feasting",
+            "Sickness, old age and disability",
+            "Ships and the sea"
+          ],
+          "broad": null
         },
         {
           "name": "Trade, money and dues",
