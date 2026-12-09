@@ -6,7 +6,7 @@
         <title>Ymb Æwbricas</title>
         <respStmt><resp>Old English text</resp><name ref="#adair-ed">Adair</name></respStmt>
         <respStmt><resp>Old English text</resp><name ref="#flower">Flower</name></respStmt>
-        <respStmt><resp>Translation</resp><name ref="#adair">Adair</name></respStmt>
+        <respStmt><resp>Translation</resp><name ref="#adair-ed">Adair</name></respStmt>
         <respStmt><resp>Translation</resp><name ref="#wormald">Wormald</name></respStmt>
         <respStmt><resp>Cross-references to other clauses</resp><name ref="#wormald-mel">Wormald, MEL</name></respStmt>
       </titleStmt>
@@ -21,9 +21,8 @@
       <sourceDesc>
         <bibl type="legalText"><title>Ymb Æwbricas</title></bibl>
         <listBibl type="sources">
-          <bibl xml:id="adair-ed" type="edition">Anya Adair, edition of the Old English text made for this site from Nowell’s transcript (eLiebermann, 2026); letters supplied in expanding abbreviations are in italics</bibl>
+          <bibl xml:id="adair-ed" type="edition">Anya Adair, ed. and trans., <title>Ymb Æwbricas</title>, from Laurence Nowell’s transcript (London, British Library, Add. MS 43703, f. 255r), in <title>eLiebermann: A Database of Early English Laws and Legal Language, after Felix Liebermann</title>, ed. Anya Adair, version 0.9 (2026), https://anyaadair.github.io/eLiebermann/law.html?id=Ymb-Aewbricas_1</bibl>
           <bibl xml:id="flower" type="edition">Robin Flower, ‘The Text of the Burghal Hidage’, <title>London Mediaeval Studies</title> 1 (1937), 60–64, p. <biblScope unit="page">62</biblScope></bibl>
-          <bibl xml:id="adair" type="translation">Anya Adair, English translation made for this edition (eLiebermann, 2026)</bibl>
           <bibl xml:id="wormald" type="translation">Patrick Wormald, <title>The Making of English Law: King Alfred to the Twelfth Century, I</title> (Oxford: Blackwell, 1999), p. <biblScope unit="page">372</biblScope></bibl>
           <bibl xml:id="wormald-mel" type="study">Patrick Wormald, <title>The Making of English Law: King Alfred to the Twelfth Century, I: Legislation and its Limits</title> (Oxford: Blackwell, 1999)</bibl>
         </listBibl>
@@ -62,6 +61,7 @@
   <change when="2026-12-09">Notes to Anya Adair’s edition: the initial ⁊, bocland and folcland, the abbreviations, word division, swa þer, gæð/geð and the punctuation (Anya Adair).</change>
   <change when="2026-12-10">Abbreviated “Æwb” and titled “Ymb Æwbricas”. Anya Adair’s edition and translation repunctuated: a full stop after “to the lord”, and the clause “be it bookland or folkland …” taken with what follows, introduced by þonne. Her notes now numbered footnotes 1–3 (Anya Adair).</change>
   <change when="2026-12-10">Note 3 (on swa þer hit sie) removed (Anya Adair).</change>
+  <change when="2026-12-10">One citation for Anya Adair’s edition and translation, as published on this site (Anya Adair).</change>
     </revisionDesc>
   </teiHeader>
   <text>
@@ -70,7 +70,7 @@
         <head>Æwb</head>
         <ab type="editionText" xml:lang="ang" source="#adair-ed" corresp="#wit-nowell">⁊<ptr type="editorNote" n="1" target="#Ymb-Aewbricas_1.adairnote.fn.1"/> ymb æbricas þe þu acsodes: ge æt nunnu<hi rend="italic">m</hi> ge æt læwedu<hi rend="italic">m</hi> wifu<hi rend="italic">m</hi> sy<hi rend="italic">m</hi>le gæð se forworhta wifmon þa<hi rend="italic">m</hi> bisceopstole mid hire þriddan dæle, ⁊ se wæpned to þa<hi rend="italic">m</hi> hlaforde. Sie swa bocland swa folcland<ptr type="editorNote" n="2" target="#Ymb-Aewbricas_1.adairnote.fn.2"/>, swa þer hit sie, g<hi rend="italic">e</hi> cyninges selfes ge ælces monnes, þon<hi rend="italic">n</hi>e geð se wer mid his twæde to þa<hi rend="italic">m</hi> hlaforde, gif he on woh geligeþ; ⁊ hie butu forworhte beoð.</ab>
         <ab type="editionText" xml:lang="ang" source="#flower" corresp="#wit-nowell">Ymb æbricas þe þu acsodes ge æt nunnu<hi rend="italic">m</hi> ge æt læwedum wifu<hi rend="italic">m</hi> sy<hi rend="italic">m</hi>le gæð se forworhta wifmon þa<hi rend="italic">m</hi> bisceopstole mid hire þriddan dæle ⁊ se wæpned to þa<hi rend="italic">m</hi> hlaforde sie swa boclond swa folclond swa þer hit sie g<hi rend="italic">e</hi> cyninges selfes ge ælces monnes. þon<hi rend="italic">n</hi>e geð se wer mid his twæde to þa<hi rend="italic">m</hi> hlaforde gif he on woh geligeþ ⁊ hie butu forworhte beoð.</ab>
-        <ab type="translation" xml:lang="en" source="#adair" corresp="#wit-nowell">And concerning the adulteries that you asked about: both in the case of nuns and in the case of lay women, the forfeit woman always goes to the bishop’s see with her third part [of the household property], and the male to the lord. Be it bookland or folkland, whichever it may be, whether the king’s own or any man’s, the man goes with his two-thirds to the lord, if he has lain [with her] wrongfully; and they are both forfeit.</ab>
+        <ab type="translation" xml:lang="en" source="#adair-ed" corresp="#wit-nowell">And concerning the adulteries that you asked about: both in the case of nuns and in the case of lay women, the forfeit woman always goes to the bishop’s see with her third part [of the household property], and the male to the lord. Be it bookland or folkland, whichever it may be, whether the king’s own or any man’s, the man goes with his two-thirds to the lord, if he has lain [with her] wrongfully; and they are both forfeit.</ab>
         <ab type="translation" xml:lang="en" source="#wormald" corresp="#wit-nowell">And on your question about adulterers, whether with nuns or lay women, the forfeited woman and man go respectively to the bishopric with her third, and to the lord – whether it be bookland or folkland, whether of the king himself or of any man – he goes with his two parts to his lord if he has wicked intercourse, and they are both forfeit.</ab>
         <note type="editorNote" subtype="footnote" xml:id="Ymb-Aewbricas_1.adairnote.fn.1" n="1" source="#adair-ed"><seg type="original" xml:lang="en"><hi rend="italic">⁊ ymb</hi>: The text begins with a 3-line initial ⁊, on the line immediately following Ine’s laws. A marginal note (<hi rend="italic">finis legum Inæ</hi>), and a line of ink dividing the two texts were apparently added after the main text was copied. Flower omits the ⁊ from his transcription.</seg></note>
         <note type="editorNote" subtype="footnote" xml:id="Ymb-Aewbricas_1.adairnote.fn.2" n="2" source="#adair-ed"><seg type="original" xml:lang="en"><hi rend="italic">bocland</hi>, <hi rend="italic">folcland</hi>: so Nowell, who writes <hi rend="italic">boc land</hi> and <hi rend="italic">folc: land</hi> (the second divided across the line), both with <hi rend="italic">a</hi>; Flower prints <hi rend="italic">boclond</hi>, <hi rend="italic">folclond</hi>. Nowell has <hi rend="italic">o</hi> before a nasal elsewhere in this text (<hi rend="italic">wif mon</hi>, <hi rend="italic">monnes</hi>); I do not regularise his spelling.</seg></note>
