@@ -1075,7 +1075,9 @@
         }
         // otherwise the ending is added, or replaces the last letters of the headword
         for (let k = 0; k <= Math.min(2, hw.length - 3); k++) out.push(pre + hw.slice(0, hw.length - k) + post);
-        return [...new Set(out)].join(',');
+        // no word has a letter three times running (under beodan, ~nne is beodanne, never beodannne)
+        const kept = out.filter(w => !/(\p{L})\1\1/iu.test(w));
+        return [...new Set(kept.length ? kept : out)].join(',');
     }
     // A spelling of the headword that does not begin like it (aht, oht, owiht, ahte for awuht): the same first
     // letter, or a vowel for a vowel, and the same consonants after it (w and the vowels aside), allowing one
