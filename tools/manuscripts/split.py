@@ -59,7 +59,7 @@ WDATE = {
 }
 # --- where the laws in it verifiably differ from Liebermann's list (Wormald's word; pages)
 WLAWS = {
- 'Ot': ('Nowell’s transcript of 1562 shows the book also held Ymb Æb and a complete, variant text of II As; V As and Iudex, which Nowell also copied, came from another, lost manuscript (Nw2), not from Otho.', 'pp. 173–8'),
+ 'Ot': ('Nowell’s transcript of 1562 shows the book also held Æwb and a complete, variant text of II As; V As and Iudex, which Nowell also copied, came from another, lost manuscript (Nw2), not from Otho.', 'pp. 173–8'),
  'MsA': ('two separate books: Part A (ff. 1–4) holds II–III Eg; Part B holds I–II Cn only.', 'pp. 185–6, 253–5'),
  'G': ('two separate books. Part A: I–II Cn, II–III Eg, Romscot, Iudex, and Alfred’s rubric list and preface, the text breaking off within the preface (p. 226; Table 4.1 has “Af–Ine”). Part B: I As, I Em, II–III Eg (largely lost with a missing bifolium), V Atr (twice), Grið, VIII Atr (Pr.–5:2 only) and Norðgrið.', 'pp. 198–203, 224–8'),
  'D': ('the text Liebermann prints from D beside VI Atr (from VI Atr 16) is Cn 1018, Wulfstan’s text for the agreement of 1018; his Table 4.3 lists no separate text of I–II Cn in D.', 'p. 334 n. 327; pp. 204–5, 208, 346–7'),
@@ -95,7 +95,7 @@ B12 = {'B1': 'Cambridge, Corpus Christi College, MS 383, pp. 83–4 (the second 
 # --- manuscripts Wormald discusses that are not in Liebermann's list
 NEW = [  # id, label (siglum column), pattern, display?, Wormald date, laws (Wormald)
  ('Add43703', 'Add. 43703', r'^London, British Library, Additional MS 43703', True, ('1562, corrected and glossed later', 'p. 173'),
-  'Nowell’s transcript of almost all of Otho B.xi (II As, Af–Ine, Ymb Æb and the rest), with V As, Iudex and the end of II As from a second, lost manuscript (Nw2)'),
+  'Nowell’s transcript of almost all of Otho B.xi (II As, Af–Ine, Æwb and the rest), with V As, Iudex and the end of II As from a second, lost manuscript (Nw2)'),
  ('Nw2', 'Nw2', r'^Lost manuscript used by Laurence Nowell as', True, None, 'V As, Iudex, the end of II As; probably also Af–Ine'),
  ('LitE2', 'Lit. E.2', r'Lit\. MS E\.2', True, ('16th century, in Laurence Nowell’s hand', 'p. 261 n. 375'), 'I–II Cn'),
  ('Davis59', 'Davis 59', r'Henry Davis', True, ('16th century, in Laurence Nowell’s hand', 'p. 262 n. 381'), 'Af'),
