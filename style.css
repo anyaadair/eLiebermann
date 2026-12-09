@@ -1507,3 +1507,9 @@ ruby.gloss-pair rt.gloss-word { font-size: 0.68em; line-height: 1.1; color: #4a4
 .cite-this__copy:hover, .cite-this__copy:focus-visible { border-color: var(--link); background: var(--surface); }
 .cite-this__text { margin: 0.45rem 0 0; font-size: 0.82rem; line-height: 1.45; color: var(--muted); overflow-wrap: anywhere; }
 .cite-this + .suggest-change { margin-top: 0.75rem; }
+
+/* App AGu: the type key as short sentences, one per line */
+.lt-key--lines { margin: 0 0 0.6rem; line-height: 1.45; }
+.lt-key--lines .lt-key__line { margin: 0 0 0.2rem; }
+.lt-key--lines .lt-key__line > span:first-child { font-family: var(--serif); font-size: 1.02rem; color: var(--ink); }
+.lt-key--lines .lt-key__line > span.lt-sample--source { color: #6e6c68; }

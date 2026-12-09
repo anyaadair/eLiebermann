@@ -221,7 +221,7 @@ scripts:
                 <div class="code-introduction__text" id="code-introduction-text">${introduction}</div>
                 <button type="button" class="code-introduction__toggle" aria-expanded="false" aria-controls="code-introduction-text"><span class="ci-more">Show more</span><span class="ci-less">Show less</span></button></div>` : ''}
             ${sourcesBox}
-            ${intro ? `<details class="code-intro"><summary>${esc(intro.title)}</summary><div class="code-intro__body">${intro.html}</div></details>` : ''}
+            ${intro ? `<details class="code-intro" id="code-intro"${location.hash === '#code-intro' ? ' open' : ''}><summary>${esc(intro.title)}</summary><div class="code-intro__body">${intro.html}</div></details>` : ''}
             ${whole ? `<div class="code-callout">
                 <p>This short text is not divided into clauses. Below is the whole text, set out line by line as Liebermann prints it from its only manuscript, with one translation (an English crib of Liebermann’s German).</p>
                 <p>Its own page has every text and translation (Rabin’s too), Liebermann’s notes, cross-references and keywords: <a href="${clauseUrl(mine[0].id)}">all texts and translations</a>.</p>
