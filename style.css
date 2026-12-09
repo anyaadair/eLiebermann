@@ -1105,7 +1105,7 @@ a.timeline-bar:focus-visible { outline: 2px solid var(--link-hover); outline-off
 .subject-code:target > h3, .subject-code.is-target > h3 { background: var(--highlight); box-shadow: 0 0 0 0.35rem var(--highlight); border-radius: 2px; }
 
 /* Liebermann's notes on a clause page: note numbers in the text (hidden until the button is pressed), and the notes */
-.lnote-ref { font-size: 0.68em; line-height: 0; vertical-align: super; font-family: var(--sans, inherit); }
+.lnote-ref { font-size: 0.68em; line-height: 0; vertical-align: super; font-family: var(--sans, inherit); font-style: normal; font-weight: normal; }
 .lnote-ref a { color: var(--muted); text-decoration: none; padding: 0 0.05em; }
 .lnote-ref a:hover, .lnote-ref a:focus { color: var(--link); text-decoration: underline; }
 .lnotes-toggle { margin-left: 0.3rem; vertical-align: 0.05em; }
@@ -1558,3 +1558,12 @@ p.code-callout { max-width: 58rem; margin: 0 0 1.25rem; font-family: var(--sans)
 .suggest-change--quiet:not(.suggest-change--open) { display: block; margin: 1rem 0 0; padding: 0; background: none; border: 0; font-family: var(--sans); font-size: 0.8rem; color: var(--muted); max-width: 58rem; }
 .suggest-change--quiet:not(.suggest-change--open) .link-button { color: var(--muted); }
 .suggest-change--quiet:not(.suggest-change--open) .link-button:hover { color: var(--link); }
+
+/* Liebermann's (and other editors') notes under a text: the number in its own column, the German and the
+   English rendering beside it, starting at the same place */
+.lnotes__list li:not(.lnotes__page) { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr); column-gap: 0.4rem; }
+.lnotes__list li:not(.lnotes__page) > * { grid-column: 2; }
+.lnotes__list li:not(.lnotes__page) > .lnotes__num { grid-column: 1; grid-row: 1 / span 4; margin: 0; }
+.lnotes__num + .lnotes__de { display: block; }
+.lnotes__en { margin-top: 0.3em; }
+.lnotes__page { margin: 0.4rem 0 0.6rem; font-family: var(--sans); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
