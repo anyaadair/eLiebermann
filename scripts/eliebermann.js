@@ -735,7 +735,18 @@
      * found(text, anchor, start, end) for every passage, repeats included;
      * start and end are where its number stands in the flat text.
      */
-    function scanCitations(flat, found, italic) {
+    function scanCitations(flat, found0, italic) {
+        // "Ine 62 Rb", "Af 6 Rb": the rubric of that chapter (Liebermann's Ine Rb 62), not the chapter itself.
+        // Only for the codes whose rubrics the laws database has, one by one.
+        const RUBRIC_AFTER = new Set(['Ine', 'Af']);
+        const found = (text, anchor, start, end, ...rest) => {
+            const m = /^(Ine|Af) (\d+[a-z]?(?:,\d+[a-z]?)?)$/.exec(text);
+            if (m && RUBRIC_AFTER.has(anchor) && /^\s*\u0001Rb\u0002/.test(flat.slice(end))) text = m[1] + ' Rb ' + m[2];
+            // "ECf 11,2 retr": the same passage in the revised text, ECf retr 11,2
+            const r = /^ECf (\d+[a-z]?(?:,\d+[a-z]?)?)$/.exec(text);
+            if (r && anchor === 'ECf' && /^\s*\u0001retr\u0002/.test(flat.slice(end))) { text = 'ECf retr ' + r[1]; anchor = 'ECfRetr'; }
+            return found0(text, anchor, start, end, ...rest);
+        };
         // A bracket with no number in it, such as a manuscript reading
         // ("Af 5,4 (geänd. aus noman H). 43 B"), does not end a run of
         // citations: it is read as spaces, so "43" is still Af 43. (Its
@@ -1056,12 +1067,16 @@
         // (abr + endlic = abrendlic); "abb~" under abatissa: abbatissa
         if (pre && !post) {
             const last = lc(pre.slice(-1)), lead = lc(pre.slice(0, -1));
-            for (let j = 1; j <= hw.length - 2; j++) if (lc(hw[j]) === last && lc(hw[0]) === lc(pre[0]) && lead.length <= j + 1 && pre.length + hw.length - j - 1 >= hw.length - 2) out.push(pre + hw.slice(j + 1));
+            // (k for c at the start is the same word: ky~, kin~ under cyning are kyning, kining)
+            const sameFirst = lc(hw[0]) === lc(pre[0]) || /^(ck|kc)$/.test(lc(hw[0]) + lc(pre[0]));
+            for (let j = 1; j <= hw.length - 2; j++) if (lc(hw[j]) === last && sameFirst && lead.length <= j + 1 && pre.length + hw.length - j - 1 >= hw.length - 2) out.push(pre + hw.slice(j + 1));
             // a prefix of its own before the letter shared (geb~ under abide = gebide, oðb~ under aberste = oðberste)
             if (!out.length && pre.length >= 2 && !/[aeiouyæ]/i.test(last)) for (let j = 1; j <= 2 && j <= hw.length - 3; j++) if (lc(hw[j]) === last) { out.push(pre + hw.slice(j + 1)); break; }
         }
+        // (a beginning that respells the headword's own, joined above, is not also a prefix: ky~ is not kycyning)
+        const respelt = out.length && pre && !post && (lc(hw[0]) === lc(pre[0]) || /^(ck|kc)$/.test(lc(hw[0]) + lc(pre[0])));
         if (pre && pre.slice(-1).toLowerCase() === hw[0].toLowerCase()) pre = pre.slice(0, -1);
-        if (!post) { out.push(pre + hw); return [...new Set(out)].join(','); }
+        if (!post) { if (!respelt) out.push(pre + hw); return [...new Set(out)].join(','); }
         // Liebermann repeats the last letter of the part of the word that stays the same: the ending
         // begins with it, and it is written once (under abbod, ~des = abbodes; under abatre, ~te = abate;
         // under abbodesse, ~dissan = abbodissan). These readings come first, nearest the end first.

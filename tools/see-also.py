@@ -92,7 +92,8 @@ FORMS = {
     ('deoflic', 'deofollic'): 'deofollice', ('deforc', 'difforc-'): 'diffortiare',   # (D review)
     ('disf', 'diff-'): 'diffacere',          # "disf- s. diff-": the first of the diff- words (as æl- s. el-)
     ('daeda', 'niedd~'): 'nieddaeda',        # under [-dæda] (D review)
-    ('deornunga', 'dear~'): 'dearnenga',     # "deornunga s. dear~.": the entry is spelt dearnenga (D review)
+    ('deornunga', 'dear~'): 'dearnenga',
+    ('cynn-2', 'cen~'): 'cennan',            # "cynn(-) s. cen~": cynn- spellings of cennan (Dad's list C)     # "deornunga s. dear~.": the entry is spelt dearnenga (D review)
     ('ael-2', 'el-'): 'e-lcor',             # "æl- s. el-": the æl- words are under el-; the first of them (Anya)
     ('i', 'æ'): 'ae-4',                    # "dafür æ: s. d.": æ- (checked by Anya), not the other æ spelling entries
     ('aedel', 'Æðelnoth'): 'Aethelnothus', # headword spelt with th (Æthelnothus); Liebermann refers to it with ð

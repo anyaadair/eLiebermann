@@ -26,6 +26,7 @@
     </encodingDesc>
     <revisionDesc>
       <change when="2026-10-13">Transcribed by Claude from the page scan; not yet checked against the print.</change>
+      <change when="2026-12-09">Liebermann’s “21,5” linked to Iud Dei I 21,6, with an editor’s note (Dad’s list C, part 2).</change>
     </revisionDesc>
   </teiHeader>
   <text>
@@ -34,9 +35,10 @@
         <form type="lemma">
           <orth>conlaudare</orth>
         </form>
-        <dictScrap type="liebermann"><lbl type="language">L</lbl> <hi rend="bold">conlaudare</hi> <hi rend="italic">preisen</hi> <ref type="lawCode" target="law:IudDeiI">Iud Dei I</ref> 21,5 [<hi rend="italic"><ref type="abbreviation" target="gram:vergleiche"><abbr>vgl</abbr></ref>.</hi> <ref type="entry" target="entry:com">com-</ref>]</dictScrap>
+        <dictScrap type="liebermann"><lbl type="language">L</lbl> <hi rend="bold">conlaudare</hi> <hi rend="italic">preisen</hi> <ref type="lawCode" target="law:IudDeiI">Iud Dei I</ref> 21,5<ptr type="editorNote" target="#edn-1"/> [<hi rend="italic"><ref type="abbreviation" target="gram:vergleiche"><abbr>vgl</abbr></ref>.</hi> <ref type="entry" target="entry:com">com-</ref>]</dictScrap>
+        <note type="editorial" xml:id="edn-1">“Iud Dei I 21,5” should be 21,6 (<ref target="clause:IudDeiI_21-6">Iud Dei I 21,6</ref>), where <hi rend="italic">conlaudant</hi> occurs. The link goes to 21,6.</note>
         <xr type="compare"><ref target="entry:com">com-</ref></xr>
-        <xr type="lawCode"><ref target="clause:IudDeiI_21-5">Iud Dei I 21,5</ref></xr>
+        <xr type="lawCode"><ref target="clause:IudDeiI_21-6">Iud Dei I 21,5</ref></xr>
       </entry>
     </body>
   </text>
