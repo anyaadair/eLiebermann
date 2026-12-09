@@ -868,6 +868,17 @@ a.clause-compare__who:hover, a.clause-compare__who:focus-visible { text-decorati
 .ms-list { list-style: none; padding-left: 0; }
 .ms-list li { margin: 0.15rem 0; }
 .ms-list .ms-siglum { display: inline-block; min-width: 2.5rem; font-weight: 600; }
+/* Manuscripts, editions and studies on the law-code and clause pages: the siglum or name in a column of its own and
+   the description beside it, so that every line of a description starts at the same place */
+.ms-list li, .src-list li { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); column-gap: 0.75rem; align-items: baseline; }
+.src-list li { grid-template-columns: 8.5rem minmax(0, 1fr); margin: 0 0 0.55rem; }
+.ms-list .ms-siglum, .src-list .src-name { min-width: 0; overflow-wrap: anywhere; }
+.ms-list li { margin: 0 0 0.4rem; }
+.ms-text a, .src-text a { overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .src-list li { display: block; }
+  .src-list .src-name { display: block; }
+}
 .clause-texts h3.clause-subhead { margin-top: 1.4rem; }
 .clause-sources li:target { background: var(--highlight); }
 .clause-nav { display: flex; justify-content: space-between; gap: 1rem; margin: 1.5rem 0; }
