@@ -916,7 +916,7 @@ scripts:
                 const p = el('p', 'clause-compare__line');
                 p.appendChild(who(id));
                 const n = count || parts.reduce((a, x) => a + x.refs.length, 0);
-                const verb = VERBS[term][/ and /.test(scholar(id)) ? 1 : 0].replace('C', n > 1 ? 'clauses' : 'clause');
+                const verb = VERBS[term][/ and /.test(scholar(id).split(',')[0]) ? 1 : 0].replace('C', n > 1 ? 'clauses' : 'clause');
                 const v = el('span', 'clause-compare__term', ' ' + verb + ': ');
                 const labels = [...new Set(parts.map(x => x.label).filter(Boolean))];
                 if (labels.length) v.title = scholar(id) + '’s wording: ' + labels.join('; ');
