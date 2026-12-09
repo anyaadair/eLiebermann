@@ -138,3 +138,10 @@ Still to do or decide:
 - [ ] **cwedan** "II Em Pro; 2": the reviewer thinks the ";" is a misprint for "Pro 2". Left as printed.
 - [ ] **IV As 6,1** (cirice): Latin only; Liebermann's reason for citing it is unclear.
 - [ ] Bosworth–Toller and DOE links for C (about 35 entries listed by Dad): need the LINDAT file and the DOE C headword list.
+
+## In-copyright texts to hide before the public version
+
+The site is still Anya's private research version. Before it gets its own address and is opened to search engines, hide the editions and translations still in copyright.
+
+- [ ] **Rumble's Burghal Hidage** (added Dec 2026): in `oe-laws/BH_1.xml` … `BH_32.xml`, the bibls `rumble-a` (Version A), `rumble-b` (Version B) and `rumble` (translation), their `<ab>` texts and their `editorNote` footnotes; `BH_32` (Version B's appendix) is Rumble's only. A bibl with `type="withheld"` is already left out of the clause page's sources (law.html `sources()`), but the files themselves are public on GitHub: take the texts out of the public repository, not only off the page.
+- [ ] Draw up the full list (other modern editions and translations in the clause files) and decide each.
