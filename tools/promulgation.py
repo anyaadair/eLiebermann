@@ -234,8 +234,8 @@ TABLE.update({
         ([('1067–77', [L]), ('1068–77', [R])], []),
     '1070–76, perhaps April 1072 (Liebermann, Robertson); after 1070 (Wormald)':
         ([('1070–76, perhaps April 1072', [L, R]), ('after 1070', [WM])], []),
-    "compiled c.1110–35 (Liebermann); compiled 1110–35 (Robertson); late in William I's reign (Wormald)":
-        ([('compiled c.1110–35', [L]), ('compiled 1110–35', [R]), ("late in William I's reign", [WM])], []),
+    "compiled c.1110–35 (Liebermann); compiled 1110–35 (Robertson); late in William I's reign (c.1080–87) (Wormald)":
+        ([('compiled c.1110–35', [L]), ('compiled 1110–35', [R]), ("late in William I's reign (c.1080–87)", [WM])], []),
     'c.1210 (Liebermann, Robertson)':
         ([('c.1210', [L, R])], []),
     '1090–1135 (Liebermann, Robertson); mid-12th century (Wormald)':
@@ -397,8 +397,8 @@ TABLE.update({
         ([('1067–77', ['Liebermann, I p. 483']), ('1068–77', ['Robertson'])], []),
     '1070–76, perhaps April 1072 (Liebermann, I p. 485; Robertson); after 1070 (Wormald, MEL p. 399)':
         ([('1070–76, perhaps April 1072', ['Liebermann, I p. 485', 'Robertson']), ('after 1070', ['Wormald, MEL p. 399'])], []),
-    "compiled c.1110–35 (Liebermann, I p. 486); compiled 1110–35 (Robertson); late in William I's reign (Wormald, MEL pp. 402–5)":
-        ([('compiled c.1110–35', ['Liebermann, I p. 486']), ('compiled 1110–35', ['Robertson']), ("late in William I's reign", ['Wormald, MEL pp. 402–5'])], []),
+    "compiled c.1110–35 (Liebermann, I p. 486); compiled 1110–35 (Robertson); late in William I's reign (c.1080–87) (Wormald, MEL pp. 402–5)":
+        ([('compiled c.1110–35', ['Liebermann, I p. 486']), ('compiled 1110–35', ['Robertson']), ("late in William I's reign (c.1080–87)", ['Wormald, MEL pp. 402–5'])], []),
     'c.1210 (Liebermann, I p. 489; Robertson)':
         ([('c.1210', ['Liebermann, I p. 489', 'Robertson'])], []),
     'c. 1210 (Liebermann, I p. 489)':
