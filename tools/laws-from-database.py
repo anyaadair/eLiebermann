@@ -178,7 +178,10 @@ JO_REF = ('Stefan Jurasinski and Lisi Oliver, <title>The Laws of Alfred: The Dom
 KENNEDY_REF = 'A. G. Kennedy, ‘Cnut’s Law Code of 1018’, <title>Anglo-Saxon England</title> 11 (1983), 57–81'
 JURASINSKI_SANCTUARY_REF = ('Stefan Jurasinski, ‘Sanctuary, House-Peace, and the Traditionalism of Alfred’s Laws’, '
                             '<title>The Journal of Legal History</title> 31 (2010), 129–47')
+WHITELOCK_1941_REF = ('Dorothy Whitelock, ‘Wulfstan and the So-Called Laws of Edward and Guthrum’, '
+                      '<title>The English Historical Review</title> 56 (1941), 1–21')
 XR_WORKS = {   # 'Work' on the Cross-references sheet (start of it) -> (source id, name, reference)
+    'Whitelock, Wulfstan and EGu': ('whitelock-1941', 'Whitelock, ‘Wulfstan and EGu’', WHITELOCK_1941_REF),
     'Whitelock': ('whitelock', 'Whitelock', WHITELOCK_EHD),
     'Rabin': ('rabin-doml', 'Rabin', RABIN_DOML),
     'Wormald, The Making': ('wormald-mel', 'Wormald, MEL', WORMALD_MEL),

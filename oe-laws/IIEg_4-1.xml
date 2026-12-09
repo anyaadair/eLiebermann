@@ -13,6 +13,7 @@
         <respStmt><resp>Translation</resp><name ref="#whitelock">Whitelock</name></respStmt>
         <respStmt><resp>Translation</resp><name ref="#rabin-doml">Rabin</name></respStmt>
         <respStmt><resp>Cross-references to other clauses</resp><name ref="#wormald-mel">Wormald, MEL</name></respStmt>
+        <respStmt><resp>Cross-references to other clauses</resp><name ref="#whitelock-1941">Whitelock, ‘Wulfstan and EGu’</name></respStmt>
         <respStmt><resp>Transcription and English translation of Liebermann’s notes</resp><name ref="#claude">Claude</name></respStmt>
         <respStmt><resp>Transcription of Robertson’s notes</resp><name ref="#claude">Claude</name></respStmt>
       </titleStmt>
@@ -35,6 +36,7 @@
           <bibl xml:id="claude" type="translation">A semi-literal English rendering of Liebermann’s German, created for this database in 2026 with Claude, a large language model made by Anthropic. It is a crib to help the reader with Liebermann’s German, and should not be treated as a separate translation</bibl>
           <bibl xml:id="wormald-mel" type="study">Patrick Wormald, <title>The Making of English Law: King Alfred to the Twelfth Century, I: Legislation and its Limits</title> (Oxford: Blackwell, 1999)</bibl>
           <bibl xml:id="liebermann-erkl" type="commentary"><author>Felix Liebermann</author>, <title>Die Gesetze der Angelsachsen</title>, vol. <biblScope unit="volume">3</biblScope>: <title>Einleitung zu jedem Stück; Erklärungen zu einzelnen Stellen</title> (Halle: Niemeyer, 1916)</bibl>
+          <bibl xml:id="whitelock-1941" type="study">Dorothy Whitelock, ‘Wulfstan and the So-Called Laws of Edward and Guthrum’, <title>The English Historical Review</title> 56 (1941), 1–21</bibl>
         </listBibl>
         <listWit>
           <witness xml:id="wit-d" rend="bold"><abbr>D</abbr> <note type="manuscript">Cambridge, Corpus Christi College, MS 201</note></witness>
@@ -97,6 +99,9 @@
         <note type="comparedBy" source="#wormald-mel" n="368"><label>modifies</label> <ref target="clause:ICn_9-1">I Cn 9.1</ref> <quote>in I Cn 9:1, it goes no further than the bishop</quote></note>
         <note type="comparedBy" source="#wormald-mel" n="368"><label>contrast</label> <ref target="clause:Romscot_Romscot-1">Romscot</ref> <quote>Edgar … stipulated a much stiffer penalty for non-compliance: the fine was doubled, restitution multiplied by thirty not twelve</quote></note>
         <note type="comparedBy" source="#wormald-mel" n="404"><label>replaces</label> <ref target="clause:InCn_Inscr">In Cn</ref> <quote>II Eg 4:1-3 on non-payment of Peter's Pence replaced the milder Cnut penalty, I 9:1</quote></note>
+        <note type="comparedBy" source="#whitelock-1941" n="16"><label>contrary to</label> <ref target="clause:EGu_6">EGu 6</ref> <quote>Contrary to these injunctions, II Eg 4. 1 enjoins a fine of 120 shillings to the king for failure to pay Peter’s pence</quote></note>
+        <note type="comparison" source="#whitelock-1941" n="17"><label>repeated in</label> <ref target="clause:VIIIAtr_10-1">VIII Atr 10.1</ref> <quote>VIII Atr 10. 1 and I Cn 9. 1 repeat the injunctions about Peter’s pence, but omit the journey to Rome</quote></note>
+        <note type="comparison" source="#whitelock-1941" n="17"><label>repeated in</label> <ref target="clause:ICn_9-1">I Cn 9.1</ref> <quote>VIII Atr 10. 1 and I Cn 9. 1 repeat the injunctions about Peter’s pence, but omit the journey to Rome</quote></note>
         <note type="editorial">Instituta Cnuti I 9a–c has a parallel Latin version (with 40 shillings to the king).; AZ: corrected against Rabin p. 352 / 353, October 2026 (was “5.1–3 These clauses were likely added by Wulfstan.”, now “∅”)</note>
         <note type="textual" source="#rabin-doml">þonne to: hine to AD</note>
         <note type="translator" source="#rabin-doml">payment to Rome: This is the earliest mention in English law of what would later come to be known as “Peter’s Pence,” that is, a tax specifically designated for the Holy See in Rome. However, the similarity of this clause to the treatment of the dues owed to Rome in Wulfstan’s writings raises the possibility that this might be an eleventh-century interpolation rather than a tenth-century decree.</note>

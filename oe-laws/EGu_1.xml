@@ -13,6 +13,7 @@
         <respStmt><resp>Translation</resp><name ref="#rabin-doml">Rabin</name></respStmt>
         <respStmt><resp>Cross-references to other clauses</resp><name ref="#kennedy">Kennedy</name></respStmt>
         <respStmt><resp>Cross-references to other clauses</resp><name ref="#wormald-mel">Wormald, MEL</name></respStmt>
+        <respStmt><resp>Cross-references to other clauses</resp><name ref="#whitelock-1941">Whitelock, ‘Wulfstan and EGu’</name></respStmt>
         <respStmt><resp>Transcription and English translation of Liebermann’s notes</resp><name ref="#claude">Claude</name></respStmt>
         <respStmt><resp>Transcription of Attenborough’s notes</resp><name ref="#claude">Claude</name></respStmt>
       </titleStmt>
@@ -35,6 +36,7 @@
           <bibl xml:id="kennedy" type="study">A. G. Kennedy, ‘Cnut’s Law Code of 1018’, <title>Anglo-Saxon England</title> 11 (1983), 57–81</bibl>
           <bibl xml:id="wormald-mel" type="study">Patrick Wormald, <title>The Making of English Law: King Alfred to the Twelfth Century, I: Legislation and its Limits</title> (Oxford: Blackwell, 1999)</bibl>
           <bibl xml:id="liebermann-erkl" type="commentary"><author>Felix Liebermann</author>, <title>Die Gesetze der Angelsachsen</title>, vol. <biblScope unit="volume">3</biblScope>: <title>Einleitung zu jedem Stück; Erklärungen zu einzelnen Stellen</title> (Halle: Niemeyer, 1916)</bibl>
+          <bibl xml:id="whitelock-1941" type="study">Dorothy Whitelock, ‘Wulfstan and the So-Called Laws of Edward and Guthrum’, <title>The English Historical Review</title> 56 (1941), 1–21</bibl>
         </listBibl>
         <listWit>
           <witness xml:id="wit-h" rend="bold"><abbr>H</abbr> <note type="manuscript">Strood, Medway Archive and Local Studies Centre, MS DRc/R1 (Textus Roffensis; formerly Rochester, Cathedral Library, A.3.5), c. 1120–25</note></witness>
@@ -84,6 +86,8 @@
         <note type="comparedBy" source="#wormald-mel" n="356"><label>source (roman)</label> <ref target="clause:ICn_2-2">I Cn 2.2</ref> <quote>Table 5.4, I Cn 2:2: Cn 1018 2:2 (HomN L) Grið 2, Pol. I 100, VI Atr 14, EGu 1</quote></note>
         <note type="comparedBy" source="#kennedy" n="59"><label>closer to (than VI Atr)</label> <ref target="clause:ICn_2-2">I Cn 2.2</ref> <quote>Both D ch. 2.2 and I Cn. 2.2 are closer to E Gu 1 than to VI Æthelred: Whitelock</quote></note>
         <note type="comparedBy" source="#wormald-mel" n="391"><label>cf.</label> <ref target="clause:Grith_13">Grið 13–14</ref> <quote>But the question of the Church's security from attack was precisely the concern of 'Edward–Guthrum''s first clause, and is probably behind a pair of clauses about assaults on clergy</quote></note>
+        <note type="comparedBy" source="#whitelock-1941" n="2"><label>borrows from</label> <ref target="clause:VIAtr_14">VI Atr 14</ref> <quote>the extraordinarily strong influence exercised by this code on legislation from the time of Ethelred’s fifth and sixth codes … The following parallels will make this clear</quote></note>
+        <note type="comparison" source="#whitelock-1941" n="8"><label>expresses differently</label> <ref target="clause:IIIAtr_1">III Atr 1</ref> <quote>the term cyninges handgrið (EGu 1) is used only by VI Atr, I Cn, and Grið … Even Ethelred’s third code expressed the conception differently, i.e. his (the king’s) grið … þæt he mid his agenre hand syld</quote></note>
         <note type="translator" source="#rabin-doml">sanctuary: The right of a church to protect an individual within its walls or other forms of boundary marker from secular prosecution. Sometimes also referred to by Wulfstan as “church sanctuary.”</note>
         <note type="liebermannNote" subtype="textual" xml:id="EGu_1.lnote.oe.21" n="21" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">129</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">fehlt M Hk Br</hi></seg><seg type="translation" xml:lang="en" source="#claude">lacking in M Hk Br</seg></note>
         <note type="liebermannNote" subtype="textual" xml:id="EGu_1.lnote.oe.22" n="22" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">129</biblScope></bibl><seg type="original" xml:lang="de">p. e. <hi rend="italic">Lond</hi></seg><seg type="translation" xml:lang="en" source="#claude">p. e. Lond</seg></note>

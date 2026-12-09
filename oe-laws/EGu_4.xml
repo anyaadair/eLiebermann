@@ -13,6 +13,7 @@
         <respStmt><resp>Translation</resp><name ref="#rabin-doml">Rabin</name></respStmt>
         <respStmt><resp>Cross-references to other clauses</resp><name ref="#wormald-mel">Wormald, MEL</name></respStmt>
         <respStmt><resp>Cross-references to other clauses</resp><name ref="#wormald-ppmel">Wormald, Papers Preparatory</name></respStmt>
+        <respStmt><resp>Cross-references to other clauses</resp><name ref="#whitelock-1941">Whitelock, ‘Wulfstan and EGu’</name></respStmt>
         <respStmt><resp>Transcription and English translation of Liebermann’s notes</resp><name ref="#claude">Claude</name></respStmt>
         <respStmt><resp>Transcription of Attenborough’s notes</resp><name ref="#claude">Claude</name></respStmt>
       </titleStmt>
@@ -35,6 +36,7 @@
           <bibl xml:id="wormald-mel" type="study">Patrick Wormald, <title>The Making of English Law: King Alfred to the Twelfth Century, I: Legislation and its Limits</title> (Oxford: Blackwell, 1999)</bibl>
           <bibl xml:id="wormald-ppmel" type="study">Patrick Wormald, <title>Papers Preparatory to The Making of English Law: King Alfred to the Twelfth Century, II: From God’s Law to Common Law</title>, ed. Stephen Baxter and John Hudson (London: University of London, 2014)</bibl>
           <bibl xml:id="liebermann-erkl" type="commentary"><author>Felix Liebermann</author>, <title>Die Gesetze der Angelsachsen</title>, vol. <biblScope unit="volume">3</biblScope>: <title>Einleitung zu jedem Stück; Erklärungen zu einzelnen Stellen</title> (Halle: Niemeyer, 1916)</bibl>
+          <bibl xml:id="whitelock-1941" type="study">Dorothy Whitelock, ‘Wulfstan and the So-Called Laws of Edward and Guthrum’, <title>The English Historical Review</title> 56 (1941), 1–21</bibl>
         </listBibl>
         <listWit>
           <witness xml:id="wit-h" rend="bold"><abbr>H</abbr> <note type="manuscript">Strood, Medway Archive and Local Studies Centre, MS DRc/R1 (Textus Roffensis; formerly Rochester, Cathedral Library, A.3.5), c. 1120–25</note></witness>
@@ -84,6 +86,10 @@
         <note type="comparedBy" source="#liebermann"><ref target="clause:IICn_51">II Cn 51</ref></note>
         <note type="comparedBy" source="#wormald-mel" n="373"><label>closest to an echo</label> <ref target="clause:Ymb-Aewbricas_1">Ymb Æwbricas</ref> <quote>the closest to an echo of Ymb Æwbricas is in his 'Peace of Edward and Guthrum' [n. EGu 4]</quote></note>
         <note type="comparedBy" source="#wormald-ppmel" n="66"><label>same wording</label> <ref target="clause:Hn_11-5">Hn 11.5</ref> <quote>‘the king have the upper and the bishop the lower’. That was also the wording of Leges Henrici Primi, as applied to cases of adultery</quote></note>
+        <note type="comparison" source="#whitelock-1941" n="5"><label>cf. (incest; no penalty)</label> <ref target="clause:VIAtr_12">VI Atr 12</ref> <quote>Ethelred’s codes and Cnut’s refer to incest, but do not specify the penalties (see VI Atr 12 = I Cn 7, and Cn 1020. 15, II Cn 51)</quote></note>
+        <note type="comparison" source="#whitelock-1941" n="5"><label>cf. (incest; no penalty)</label> <ref target="clause:ICn_7">I Cn 7</ref> <quote>Ethelred’s codes and Cnut’s refer to incest, but do not specify the penalties (see VI Atr 12 = I Cn 7, and Cn 1020. 15, II Cn 51)</quote></note>
+        <note type="comparison" source="#whitelock-1941" n="5"><label>cf. (incest; no penalty)</label> <ref target="clause:Cn1020_15">Cn 1020 15</ref> <quote>Ethelred’s codes and Cnut’s refer to incest, but do not specify the penalties (see VI Atr 12 = I Cn 7, and Cn 1020. 15, II Cn 51)</quote></note>
+        <note type="comparison" source="#whitelock-1941" n="5"><label>cf. (incest; no penalty)</label> <ref target="clause:IICn_51">II Cn 51</ref> <quote>Ethelred’s codes and Cnut’s refer to incest, but do not specify the penalties (see VI Atr 12 = I Cn 7, and Cn 1020. 15, II Cn 51)</quote></note>
         <note type="textual" source="#rabin-doml">dæd: dæde H</note>
         <note type="translator" source="#rabin-doml">king shall have . . . lower: The phrasing here is ambiguous: it may mean that the male offender was punished by the king and the female by the bishop, though were this the case, one would expect a feminine article before “the lower” ( þa nyþeran rather than ðone nyþeran). A second possibility may be that the division between upper and lower refers to social class, and the distinction between the two represents a division of jurisdiction between king and bishop (with thanks to Robert Fulk for this suggestion).</note>
         <note type="liebermannNote" subtype="textual" xml:id="EGu_4.lnote.oe.19" n="19" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">131</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">so Lond;</hi> -geris <hi rend="italic">übrige</hi></seg><seg type="translation" xml:lang="en" source="#claude">thus Lond; -geris the others</seg></note>

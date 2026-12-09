@@ -12,6 +12,7 @@
         <respStmt><resp>Translation</resp><name ref="#robertson">Robertson</name></respStmt>
         <respStmt><resp>Translation</resp><name ref="#rabin-doml">Rabin</name></respStmt>
         <respStmt><resp>Date and place</resp><name ref="#wormald-mel">Wormald, MEL</name></respStmt>
+        <respStmt><resp>Cross-references to other clauses</resp><name ref="#whitelock-1941">Whitelock, ‘Wulfstan and EGu’</name></respStmt>
       </titleStmt>
       <publicationStmt>
         <publisher>eLiebermann: An Online Dictionary of Pre-Conquest English Law</publisher>
@@ -30,6 +31,7 @@
           <bibl xml:id="rabin-doml" type="edition">Andrew Rabin, ed. and trans., <title>Old English Legal Writings: Wulfstan</title>, Dumbarton Oaks Medieval Library (Cambridge, MA: Harvard University Press, 2020), p. <biblScope unit="page">208</biblScope></bibl>
           <bibl xml:id="claude" type="translation">A semi-literal English rendering of Liebermann’s German, created for this database in 2026 with Claude, a large language model made by Anthropic. It is a crib to help the reader with Liebermann’s German, and should not be treated as a separate translation</bibl>
           <bibl xml:id="wormald-mel" type="study">Patrick Wormald, <title>The Making of English Law: King Alfred to the Twelfth Century, I: Legislation and its Limits</title> (Oxford: Blackwell, 1999)</bibl>
+          <bibl xml:id="whitelock-1941" type="study">Dorothy Whitelock, ‘Wulfstan and the So-Called Laws of Edward and Guthrum’, <title>The English Historical Review</title> 56 (1941), 1–21</bibl>
         </listBibl>
         <listWit>
           <witness xml:id="wit-vr"><abbr>Vr</abbr> <note type="manuscript">Vatican, Biblioteca Apostolica, Reg. lat. 946</note></witness>
@@ -70,6 +72,7 @@
         <ab type="translation" xml:lang="en" source="#rabin-doml"><pb n="209" ed="#rabin-doml"/>and that peace and friendship be justly preserved before God and the world.</ab>
         <note type="comparison" source="#liebermann" n="270"><ref target="clause:VAtr_1-2">V Atr 1.2</ref></note>
         <note type="comparisonPrinted" source="#liebermann">ebd. 1, 2</note>
+        <note type="comparedBy" source="#whitelock-1941" n="7"><label>=</label> <ref target="clause:VAtr_1-1">V Atr 1.1</ref> <quote>V Atr 1. 1 = X 2. 1</quote></note>
         <note type="editorial">Vr breaks off here. Liebermann compares V Atr 1.2.</note>
       </div>
     </body>

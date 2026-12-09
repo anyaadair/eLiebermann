@@ -12,6 +12,7 @@
         <respStmt><resp>Translation</resp><name ref="#robertson">Robertson</name></respStmt>
         <respStmt><resp>Translation</resp><name ref="#rabin-doml">Rabin</name></respStmt>
         <respStmt><resp>Cross-references to other clauses</resp><name ref="#wormald-mel">Wormald, MEL</name></respStmt>
+        <respStmt><resp>Cross-references to other clauses</resp><name ref="#whitelock-1941">Whitelock, ‘Wulfstan and EGu’</name></respStmt>
         <respStmt><resp>Date and place</resp><name ref="#whitelock">Whitelock</name></respStmt>
         <respStmt><resp>Transcription and English translation of Liebermann’s notes</resp><name ref="#claude">Claude</name></respStmt>
         <respStmt><resp>Transcription of Robertson’s notes</resp><name ref="#claude">Claude</name></respStmt>
@@ -35,6 +36,7 @@
           <bibl xml:id="wormald-mel" type="study">Patrick Wormald, <title>The Making of English Law: King Alfred to the Twelfth Century, I: Legislation and its Limits</title> (Oxford: Blackwell, 1999)</bibl>
           <bibl xml:id="whitelock" type="study">Dorothy Whitelock, ed., <title>English Historical Documents, I: c. 500–1042</title> (London: Eyre &amp; Spottiswoode, 1955; 2nd edn, London: Eyre Methuen, 1979); page numbers are those of the Taylor &amp; Francis e-Library edition (2007)</bibl>
           <bibl xml:id="liebermann-erkl" type="commentary"><author>Felix Liebermann</author>, <title>Die Gesetze der Angelsachsen</title>, vol. <biblScope unit="volume">3</biblScope>: <title>Einleitung zu jedem Stück; Erklärungen zu einzelnen Stellen</title> (Halle: Niemeyer, 1916)</bibl>
+          <bibl xml:id="whitelock-1941" type="study">Dorothy Whitelock, ‘Wulfstan and the So-Called Laws of Edward and Guthrum’, <title>The English Historical Review</title> 56 (1941), 1–21</bibl>
         </listBibl>
         <listWit>
           <witness xml:id="wit-b" rend="bold"><abbr>B</abbr> <note type="manuscript">Cambridge, Corpus Christi College, MS 383</note></witness>
@@ -94,6 +96,7 @@
         <note type="comparison" source="#wormald-mel" n="356"><label>loose/partial source (in parentheses)</label> <ref target="clause:VIAtr_19">VI Atr 19</ref> <quote>Table 5.4, I Cn 12: (HomN XXIII, LXI) Cn 1018 13:5 (II Can Eg 54  VIII Atr 12:1, VI Atr 19)</quote></note>
         <note type="comparison" source="#wormald-mel" n="356"><label>loose/partial source (in parentheses)</label> <ref target="clause:VIIIAtr_12-1">VIII Atr 12.1</ref> <quote>Table 5.4, I Cn 12: (HomN XXIII, LXI) Cn 1018 13:5 (II Can Eg 54  VIII Atr 12:1, VI Atr 19)</quote></note>
         <note type="comparison" source="#wormald-mel" n="356"><label>source (roman)</label> <ref target="clause:Cn-1018_part-035">Cn 1018 13.5</ref> <quote>Table 5.4, I Cn 12: (HomN XXIII, LXI) Cn 1018 13:5 (II Can Eg 54  VIII Atr 12:1, VI Atr 19)</quote></note>
+        <note type="comparedBy" source="#whitelock-1941" n="9"><label>cf. (leohtgesceot)</label> <ref target="clause:EGu_6-2">EGu 6.2</ref> <quote>II Eg in particular gives a very detailed survey, which is borrowed by codes from V, VI Atr onwards, but these always add to Edgar’s list the leohtgesceot first mentioned in EGu</quote></note>
         <note type="editorial">The bracketed third payment was added in the margin of G in the 16th century from Ld (Liebermann would supply ‘æfene’ after ‘þæm’). Liebermann compares VI Atr 19.; BR: added from Gesetze I p. 295, October 2026 (MS Cons)</note>
         <note type="textual" source="#rabin-doml">eft on: eft to A</note>
         <note type="textual" source="#rabin-doml">and eft to þæm æfene sanctan Marian clænsunge ealswa: omitted G (likely by scribal error), but added in a sixteenth-century hand</note>

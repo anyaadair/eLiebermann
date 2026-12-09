@@ -26,6 +26,9 @@ WORKS = {   # Work (as in the CSV) -> (source id, name, reference)
     'Jurasinski, Sanctuary': ('jurasinski-sanctuary', 'Jurasinski, Sanctuary',
                               'Stefan Jurasinski, ‘Sanctuary, House-Peace, and the Traditionalism of Alfred’s Laws’, '
                               '<title>The Journal of Legal History</title> 31 (2010), 129–47'),
+    'Whitelock, Wulfstan and EGu': ('whitelock-1941', 'Whitelock, ‘Wulfstan and EGu’',
+                                    'Dorothy Whitelock, ‘Wulfstan and the So-Called Laws of Edward and Guthrum’, '
+                                    '<title>The English Historical Review</title> 56 (1941), 1–21'),
 }
 XREF = re.compile(r'[ \t]*<note type="(?:comparison|comparisonPrinted|comparisonIncomplete|comparedBy)"[^>]*>.*</note>\n')
 

@@ -14,6 +14,7 @@
         <respStmt><resp>Translation</resp><name ref="#rabin-doml">Rabin</name></respStmt>
         <respStmt><resp>Cross-references to other clauses</resp><name ref="#wormald-ppmel">Wormald, Papers Preparatory</name></respStmt>
         <respStmt><resp>Cross-references to other clauses</resp><name ref="#wormald-mel">Wormald, MEL</name></respStmt>
+        <respStmt><resp>Cross-references to other clauses</resp><name ref="#whitelock-1941">Whitelock, ‘Wulfstan and EGu’</name></respStmt>
       </titleStmt>
       <publicationStmt>
         <publisher>eLiebermann: An Online Dictionary of Pre-Conquest English Law</publisher>
@@ -35,6 +36,7 @@
           <bibl xml:id="wormald-ppmel" type="study">Patrick Wormald, <title>Papers Preparatory to The Making of English Law: King Alfred to the Twelfth Century, II: From God’s Law to Common Law</title>, ed. Stephen Baxter and John Hudson (London: University of London, 2014)</bibl>
           <bibl xml:id="wormald-mel" type="study">Patrick Wormald, <title>The Making of English Law: King Alfred to the Twelfth Century, I: Legislation and its Limits</title> (Oxford: Blackwell, 1999)</bibl>
           <bibl xml:id="liebermann-erkl" type="commentary"><author>Felix Liebermann</author>, <title>Die Gesetze der Angelsachsen</title>, vol. <biblScope unit="volume">3</biblScope>: <title>Einleitung zu jedem Stück; Erklärungen zu einzelnen Stellen</title> (Halle: Niemeyer, 1916)</bibl>
+          <bibl xml:id="whitelock-1941" type="study">Dorothy Whitelock, ‘Wulfstan and the So-Called Laws of Edward and Guthrum’, <title>The English Historical Review</title> 56 (1941), 1–21</bibl>
         </listBibl>
         <listWit>
           <witness xml:id="wit-york-gospels"><abbr>York Gospels</abbr> <note type="manuscript">York, Minster Library, Add. 1 (York Gospels)</note></witness>
@@ -79,6 +81,7 @@
         <note type="comparisonPrinted" source="#liebermann">ebd. 1 | ebd. 36</note>
         <note type="comparedBy" source="#wormald-ppmel" n="61"><label>cf.</label> <ref target="clause:IICn_5-1">II Cn 5.1</ref> <quote>II Cn 5:1, cf. VI Atr 7 (OE, hardly Lat.), Cn 1018 8 – 10:1, Cn 1020 15</quote></note>
         <note type="comparedBy" source="#wormald-mel" n="357"><label>loose/partial source (in parentheses)</label> <ref target="clause:IICn_6">II Cn 6–7</ref> <quote>Table 5.4, II Cn 6-7: (Cn 1020 15, HomN LX) Cn 1018 9-10 (HomN L) (Hom XX) (Hom VII, etc.)</quote></note>
+        <note type="comparedBy" source="#whitelock-1941" n="5"><label>cf. (incest; no penalty)</label> <ref target="clause:EGu_4">EGu 4</ref> <quote>Ethelred’s codes and Cnut’s refer to incest, but do not specify the penalties (see VI Atr 12 = I Cn 7, and Cn 1020. 15, II Cn 51)</quote></note>
         <note type="liebermannNote" subtype="erklaerung" xml:id="Cn1020_15.lnote.de.1" n="1" source="#liebermann-erkl"><bibl><biblScope unit="volume">3</biblScope><biblScope unit="page">189</biblScope><biblScope unit="column">2</biblScope></bibl><seg type="original" xml:lang="de">Zu Z. 1 ergänze <hi rend="italic">mid</hi> hinter <hi rend="italic">sceolon</hi>. — <hi rend="italic">S. Gl</hi> Gott 5; ähnlich I Cn 1. II 84, 1</seg><seg type="translation" xml:lang="en" source="#claude">In line 1 supply <hi rend="italic">mid</hi> after <hi rend="italic">sceolon</hi>. — See <hi rend="italic">Gl</hi> Gott 5; similarly I Cn 1. II 84, 1</seg></note>
         <note type="liebermannNote" subtype="erklaerung" xml:id="Cn1020_15.lnote.de.2" n="2" source="#liebermann-erkl"><bibl><biblScope unit="volume">3</biblScope><biblScope unit="page">189</biblScope><biblScope unit="column">2</biblScope></bibl><seg type="original" xml:lang="de">Nicht ‘gleicherweise’</seg><seg type="translation" xml:lang="en" source="#claude">Not 'likewise'</seg></note>
         <note type="liebermannNote" subtype="erklaerung" xml:id="Cn1020_15.lnote.de.3" n="3" source="#liebermann-erkl"><bibl><biblScope unit="volume">3</biblScope><biblScope unit="page">189</biblScope><biblScope unit="column">2</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">Vgl. Gl</hi> Verwandtenmord 3. Ähnliche Zusammenstellung mit Meineid, Mord, Ehebruch, Blutschande, Zauberei (<hi rend="italic">s. d. Gl</hi> 3c) in <hi rend="italic">Hom. n.</hi> Wulfstan ed Napier 165. 242. 266. 298</seg><seg type="translation" xml:lang="en" source="#claude">Cf. <hi rend="italic">Gl</hi> Verwandtenmord 3. A similar grouping with perjury, murder, adultery, incest, sorcery (see that word in <hi rend="italic">Gl</hi> 3c) in <hi rend="italic">Hom. n.</hi> Wulfstan ed. Napier 165. 242. 266. 298</seg></note>

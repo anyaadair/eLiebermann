@@ -13,6 +13,7 @@
         <respStmt><resp>Translation</resp><name ref="#whitelock">Whitelock</name></respStmt>
         <respStmt><resp>Translation</resp><name ref="#rabin-doml">Rabin</name></respStmt>
         <respStmt><resp>Cross-references to other clauses</resp><name ref="#wormald-mel">Wormald, MEL</name></respStmt>
+        <respStmt><resp>Cross-references to other clauses</resp><name ref="#whitelock-1941">Whitelock, ‘Wulfstan and EGu’</name></respStmt>
         <respStmt><resp>Transcription and English translation of Liebermann’s notes</resp><name ref="#claude">Claude</name></respStmt>
         <respStmt><resp>Transcription of Robertson’s notes</resp><name ref="#claude">Claude</name></respStmt>
         <respStmt><resp>Transcription of Whitelock’s notes</resp><name ref="#claude">Claude</name></respStmt>
@@ -36,6 +37,7 @@
           <bibl xml:id="claude" type="translation">A semi-literal English rendering of Liebermann’s German, created for this database in 2026 with Claude, a large language model made by Anthropic. It is a crib to help the reader with Liebermann’s German, and should not be treated as a separate translation</bibl>
           <bibl xml:id="wormald-mel" type="study">Patrick Wormald, <title>The Making of English Law: King Alfred to the Twelfth Century, I: Legislation and its Limits</title> (Oxford: Blackwell, 1999)</bibl>
           <bibl xml:id="liebermann-erkl" type="commentary"><author>Felix Liebermann</author>, <title>Die Gesetze der Angelsachsen</title>, vol. <biblScope unit="volume">3</biblScope>: <title>Einleitung zu jedem Stück; Erklärungen zu einzelnen Stellen</title> (Halle: Niemeyer, 1916)</bibl>
+          <bibl xml:id="whitelock-1941" type="study">Dorothy Whitelock, ‘Wulfstan and the So-Called Laws of Edward and Guthrum’, <title>The English Historical Review</title> 56 (1941), 1–21</bibl>
         </listBibl>
         <listWit>
           <witness xml:id="wit-b" rend="bold"><abbr>B</abbr> <note type="manuscript">Cambridge, Corpus Christi College, MS 383</note></witness>
@@ -96,6 +98,7 @@
         <note type="comparedBy" source="#liebermann"><ref target="clause:Northu_23">Northu 23</ref></note>
         <note type="comparison" source="#wormald-mel" n="359"><label>source (roman)</label> <ref target="clause:VIIIAtr_33">VIII Atr 33–34</ref> <quote>Table 5.4, II Cn 42: VIII Atr 33-34</quote></note>
         <note type="comparison" source="#whitelock" n="468"><label>expanded from</label> <ref target="clause:VIIIAtr_33">VIII Atr 33</ref> <quote>Expanded from VIII Ethelred 33</quote></note>
+        <note type="comparedBy" source="#whitelock-1941" n="3"><label>cf.</label> <ref target="clause:VIIIAtr_33">VIII Atr 33</ref> <quote>cf. (in her parallel to EGu 12)</quote></note>
         <note type="editorial">Liebermann compares VIII Atr 33 f.; BR: added from Gesetze I p. 341, October 2026 (MS Cons); AY: corrected against Rabin p. 278 / 279, October 2026 (was “Đæt”, now “Ðæt”)</note>
         <note type="textual" source="#rabin-doml">B adds rubric Ðæt man gehadodne man [ne] bende ne beate</note>
         <note type="textual" source="#rabin-doml">swa swa hit: swa hi B</note>

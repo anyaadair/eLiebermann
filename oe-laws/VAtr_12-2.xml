@@ -15,6 +15,7 @@
         <respStmt><resp>Date and place</resp><name ref="#wormald-mel">Wormald, MEL</name></respStmt>
         <respStmt><resp>Transcription and English translation of Liebermann’s notes</resp><name ref="#claude">Claude</name></respStmt>
         <respStmt><resp>Transcription of Robertson’s notes</resp><name ref="#claude">Claude</name></respStmt>
+        <respStmt><resp>Cross-references to other clauses</resp><name ref="#whitelock-1941">Whitelock, ‘Wulfstan and EGu’</name></respStmt>
       </titleStmt>
       <publicationStmt>
         <publisher>eLiebermann: An Online Dictionary of Pre-Conquest English Law</publisher>
@@ -35,6 +36,7 @@
           <bibl xml:id="claude" type="translation">A semi-literal English rendering of Liebermann’s German, created for this database in 2026 with Claude, a large language model made by Anthropic. It is a crib to help the reader with Liebermann’s German, and should not be treated as a separate translation</bibl>
           <bibl xml:id="wormald-mel" type="study">Patrick Wormald, <title>The Making of English Law: King Alfred to the Twelfth Century, I: Legislation and its Limits</title> (Oxford: Blackwell, 1999)</bibl>
           <bibl xml:id="liebermann-erkl" type="commentary"><author>Felix Liebermann</author>, <title>Die Gesetze der Angelsachsen</title>, vol. <biblScope unit="volume">3</biblScope>: <title>Einleitung zu jedem Stück; Erklärungen zu einzelnen Stellen</title> (Halle: Niemeyer, 1916)</bibl>
+          <bibl xml:id="whitelock-1941" type="study">Dorothy Whitelock, ‘Wulfstan and the So-Called Laws of Edward and Guthrum’, <title>The English Historical Review</title> 56 (1941), 1–21</bibl>
         </listBibl>
         <listWit>
           <witness xml:id="wit-d" rend="bold"><abbr>D</abbr> <note type="manuscript">Cambridge, Corpus Christi College, MS 201</note></witness>
@@ -81,6 +83,10 @@
         <note type="comparison" source="#liebermann" n="241"><ref target="clause:EGu_5-1">EGu 5.1</ref></note>
         <note type="comparisonPrinted" source="#liebermann">Vgl. E Gu. 5, 1</note>
         <note type="comparedBy" source="#liebermann"><ref target="clause:VIAtr_21-1">VI Atr 21.1</ref></note>
+        <note type="comparison" source="#whitelock-1941" n="2"><label>borrows from</label> <ref target="clause:EGu_5-1">EGu 5.1</ref> <quote>the extraordinarily strong influence exercised by this code on legislation from the time of Ethelred’s fifth and sixth codes … The following parallels will make this clear</quote></note>
+        <note type="comparison" source="#whitelock-1941" n="2"><label>=</label> <ref target="clause:VIAtr_21-1">VI Atr 21.1</ref> <quote>= VI Atr 21.1 = VIII Atr 14 = I Cn 14</quote></note>
+        <note type="comparison" source="#whitelock-1941" n="2"><label>=</label> <ref target="clause:VIIIAtr_14">VIII Atr 14</ref> <quote>= VI Atr 21.1 = VIII Atr 14 = I Cn 14</quote></note>
+        <note type="comparison" source="#whitelock-1941" n="2"><label>=</label> <ref target="clause:ICn_14">I Cn 14</ref> <quote>= VI Atr 21.1 = VIII Atr 14 = I Cn 14</quote></note>
         <note type="editorial">Liebermann compares EGu 5.1.</note>
         <note type="textual" source="#rabin-doml">gerihta fyrðrige: gerihta friðige D</note>
         <note type="liebermannNote" subtype="erklaerung" xml:id="VAtr_12-2.lnote.de.1" n="1" source="#liebermann-erkl"><bibl><biblScope unit="volume">3</biblScope><biblScope unit="page">172</biblScope><biblScope unit="column">3</biblScope></bibl><seg type="original" xml:lang="de">= VI 21, 1 = VIII 14 = I Cn 14</seg><seg type="translation" xml:lang="en" source="#claude">= VI 21, 1 = VIII 14 = I Cn 14</seg></note>

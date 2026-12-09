@@ -13,6 +13,7 @@
         <respStmt><resp>Translation</resp><name ref="#rabin-doml">Rabin</name></respStmt>
         <respStmt><resp>Cross-references to other clauses</resp><name ref="#kennedy">Kennedy</name></respStmt>
         <respStmt><resp>Cross-references to other clauses</resp><name ref="#wormald-mel">Wormald, MEL</name></respStmt>
+        <respStmt><resp>Cross-references to other clauses</resp><name ref="#whitelock-1941">Whitelock, ‘Wulfstan and EGu’</name></respStmt>
         <respStmt><resp>Transcription of Robertson’s notes</resp><name ref="#claude">Claude</name></respStmt>
       </titleStmt>
       <publicationStmt>
@@ -33,6 +34,7 @@
           <bibl xml:id="claude" type="translation">A semi-literal English rendering of Liebermann’s German, created for this database in 2026 with Claude, a large language model made by Anthropic. It is a crib to help the reader with Liebermann’s German, and should not be treated as a separate translation</bibl>
           <bibl xml:id="kennedy" type="study">A. G. Kennedy, ‘Cnut’s Law Code of 1018’, <title>Anglo-Saxon England</title> 11 (1983), 57–81</bibl>
           <bibl xml:id="wormald-mel" type="study">Patrick Wormald, <title>The Making of English Law: King Alfred to the Twelfth Century, I: Legislation and its Limits</title> (Oxford: Blackwell, 1999)</bibl>
+          <bibl xml:id="whitelock-1941" type="study">Dorothy Whitelock, ‘Wulfstan and the So-Called Laws of Edward and Guthrum’, <title>The English Historical Review</title> 56 (1941), 1–21</bibl>
         </listBibl>
         <listWit>
           <witness xml:id="wit-k" rend="bold" n="K1"><abbr>K</abbr> <note type="manuscript">London, British Library, Cotton MS Claudius A.iii (Liebermann’s K, also K1)</note></witness>
@@ -76,6 +78,7 @@
         <note type="comparedBy" source="#liebermann"><ref target="clause:VIIIAtr_12-1">VIII Atr 12.1</ref>; <ref target="clause:ICn_12">I Cn 12</ref></note>
         <note type="comparedBy" source="#kennedy" n="59"><label>source in V–VIII Æthelred</label> <ref target="clause:Cn-1018_part-035">Cn 1018 13.5–14.1</ref> <quote>Kennedy’s table: VI Æthelred 19–22.1 | D 13.5–14.1 | I Cnut 10–15.1</quote></note>
         <note type="comparedBy" source="#wormald-mel" n="356"><label>loose/partial source (in parentheses)</label> <ref target="clause:ICn_12">I Cn 12</ref> <quote>Table 5.4, I Cn 12: (HomN XXIII, LXI) Cn 1018 13:5 (II Can Eg 54  VIII Atr 12:1, VI Atr 19)</quote></note>
+        <note type="comparedBy" source="#whitelock-1941" n="9"><label>cf. (leohtgesceot)</label> <ref target="clause:EGu_6-2">EGu 6.2</ref> <quote>II Eg in particular gives a very detailed survey, which is borrowed by codes from V, VI Atr onwards, but these always add to Edgar’s list the leohtgesceot first mentioned in EGu</quote></note>
         <note type="editorNote" subtype="endnote" xml:id="VIAtr_19.robnote.n.1" n="1" source="#robertson"><bibl><biblScope unit="page">333</biblScope></bibl><seg type="original" xml:lang="en">Cf. V, 11.</seg></note>
       </div>
     </body>

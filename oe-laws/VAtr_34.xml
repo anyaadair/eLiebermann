@@ -15,6 +15,7 @@
         <respStmt><resp>Date and place</resp><name ref="#wormald-mel">Wormald, MEL</name></respStmt>
         <respStmt><resp>Transcription and English translation of Liebermann’s notes</resp><name ref="#claude">Claude</name></respStmt>
         <respStmt><resp>Transcription of Robertson’s notes</resp><name ref="#claude">Claude</name></respStmt>
+        <respStmt><resp>Cross-references to other clauses</resp><name ref="#whitelock-1941">Whitelock, ‘Wulfstan and EGu’</name></respStmt>
       </titleStmt>
       <publicationStmt>
         <publisher>eLiebermann: An Online Dictionary of Pre-Conquest English Law</publisher>
@@ -35,6 +36,7 @@
           <bibl xml:id="claude" type="translation">A semi-literal English rendering of Liebermann’s German, created for this database in 2026 with Claude, a large language model made by Anthropic. It is a crib to help the reader with Liebermann’s German, and should not be treated as a separate translation</bibl>
           <bibl xml:id="wormald-mel" type="study">Patrick Wormald, <title>The Making of English Law: King Alfred to the Twelfth Century, I: Legislation and its Limits</title> (Oxford: Blackwell, 1999)</bibl>
           <bibl xml:id="liebermann-erkl" type="commentary"><author>Felix Liebermann</author>, <title>Die Gesetze der Angelsachsen</title>, vol. <biblScope unit="volume">3</biblScope>: <title>Einleitung zu jedem Stück; Erklärungen zu einzelnen Stellen</title> (Halle: Niemeyer, 1916)</bibl>
+          <bibl xml:id="whitelock-1941" type="study">Dorothy Whitelock, ‘Wulfstan and the So-Called Laws of Edward and Guthrum’, <title>The English Historical Review</title> 56 (1941), 1–21</bibl>
         </listBibl>
         <listWit>
           <witness xml:id="wit-d" rend="bold"><abbr>D</abbr> <note type="manuscript">Cambridge, Corpus Christi College, MS 201</note></witness>
@@ -82,6 +84,9 @@
         <note type="comparison" source="#liebermann" n="245"><ref target="clause:EGu_Prol-to-1">EGu Pr. 1</ref></note>
         <note type="comparisonPrinted" source="#liebermann">Vgl. E Gu. Pr. 1</note>
         <note type="comparedBy" source="#liebermann"><ref target="clause:VIAtr_6">VI Atr 6</ref>; <ref target="clause:VIIAtr_1">VII Atr 1</ref>; <ref target="clause:Northu_47">Northu 47</ref></note>
+        <note type="comparedBy" source="#whitelock-1941" n="2"><label>cf.</label> <ref target="clause:VAtr_1">V Atr 1</ref> <quote>cf. (in her parallel to EGu Prol. 1)</quote></note>
+        <note type="comparison" source="#whitelock-1941" n="2"><label>=</label> <ref target="clause:Northu_47">Northu 47</ref> <quote>V Atr 34 = Northu 47, 67</quote></note>
+        <note type="comparison" source="#whitelock-1941" n="2"><label>=</label> <ref target="clause:Northu_67">Northu 67</ref> <quote>V Atr 34 = Northu 47, 67</quote></note>
         <note type="editorial">The archetype added ‘⁊ ænne Cristendom georne healdan’ (as G2, D and 1 above). Liebermann compares EGu Prol. 1.</note>
         <note type="translator" source="#whitelock">Other MSS add: “and zealously hold one Christian faith”.</note>
         <note type="textual" source="#rabin-doml">weorðian: G2 and D add and ænne cristendom georne healdan</note>

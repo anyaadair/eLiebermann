@@ -12,6 +12,7 @@
         <respStmt><resp>Translation</resp><name ref="#rabin-doml">Rabin</name></respStmt>
         <respStmt><resp>Date and place</resp><name ref="#wormald-mel">Wormald, MEL</name></respStmt>
         <respStmt><resp>Transcription and English translation of Liebermann’s notes</resp><name ref="#claude">Claude</name></respStmt>
+        <respStmt><resp>Cross-references to other clauses</resp><name ref="#whitelock-1941">Whitelock, ‘Wulfstan and EGu’</name></respStmt>
       </titleStmt>
       <publicationStmt>
         <publisher>eLiebermann: An Online Dictionary of Pre-Conquest English Law</publisher>
@@ -31,6 +32,7 @@
           <bibl xml:id="claude" type="translation">A semi-literal English rendering of Liebermann’s German, created for this database in 2026 with Claude, a large language model made by Anthropic. It is a crib to help the reader with Liebermann’s German, and should not be treated as a separate translation</bibl>
           <bibl xml:id="wormald-mel" type="study">Patrick Wormald, <title>The Making of English Law: King Alfred to the Twelfth Century, I: Legislation and its Limits</title> (Oxford: Blackwell, 1999)</bibl>
           <bibl xml:id="liebermann-erkl" type="commentary"><author>Felix Liebermann</author>, <title>Die Gesetze der Angelsachsen</title>, vol. <biblScope unit="volume">3</biblScope>: <title>Einleitung zu jedem Stück; Erklärungen zu einzelnen Stellen</title> (Halle: Niemeyer, 1916)</bibl>
+          <bibl xml:id="whitelock-1941" type="study">Dorothy Whitelock, ‘Wulfstan and the So-Called Laws of Edward and Guthrum’, <title>The English Historical Review</title> 56 (1941), 1–21</bibl>
         </listBibl>
         <listWit>
           <witness xml:id="wit-d"><abbr>D</abbr> <note type="manuscript">Cambridge, Corpus Christi College, MS 201</note></witness>
@@ -68,6 +70,7 @@
         <ab type="translation" xml:lang="en" source="#rabin-doml" corresp="#wit-d"><pb n="305" ed="#rabin-doml"/>If a priest misleads the people concerning a holy day or a fast, he is to do penance before God and pay twelve oras.</ab>
         <note type="comparison" source="#liebermann" n="381"><ref target="clause:EGu_3-1">EGu 3.1</ref></note>
         <note type="comparisonPrinted" source="#liebermann">Vgl. E Gu. 3, 1</note>
+        <note type="comparison" source="#whitelock-1941" n="3"><label>parallel</label> <ref target="clause:EGu_3-1">EGu 3.1</ref> <quote>Parallels with other codes are as follows</quote></note>
         <note type="editorial">Liebermann compares EGu 3.1.</note>
         <note type="liebermannNote" subtype="erklaerung" xml:id="Northu_11.lnote.de.1" n="1" source="#liebermann-erkl"><bibl><biblScope unit="volume">3</biblScope><biblScope unit="page">223</biblScope><biblScope unit="column">2</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">folc</hi> EGu; doch regiert <hi rend="italic">wissian</hi> bald Acc., bald Dat.</seg><seg type="translation" xml:lang="en" source="#claude"><hi rend="italic">folc</hi> EGu; but <hi rend="italic">wissian</hi> governs sometimes the acc., sometimes the dat.</seg></note>
         <note type="liebermannNote" subtype="erklaerung" xml:id="Northu_11.lnote.de.2" n="2" source="#liebermann-erkl"><bibl><biblScope unit="volume">3</biblScope><biblScope unit="page">223</biblScope><biblScope unit="column">2</biblScope></bibl><seg type="original" xml:lang="de">= 3 Halbmark (EGu); <hi rend="italic">s. Gl</hi> Rechtsbruchbusse 4</seg><seg type="translation" xml:lang="en" source="#claude">= 3 half-marks (EGu); see <hi rend="italic">Gl</hi> Rechtsbruchbusse 4</seg></note>
