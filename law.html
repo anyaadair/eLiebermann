@@ -1096,11 +1096,10 @@ scripts:
     function datePlace(doc, srcs) {
         const creation = tei(doc, 'creation')[0];
         if (!creation) return null;
-        const box = el('div', 'clause-dates');
+        const box = el('div');
         const line = (label, items) => {
             if (!items.length) return;
-            const p = el('p');
-            p.appendChild(el('span', 'clause-dates__label', label + ': '));
+            const p = el('dd');
             items.forEach((it, i) => {
                 if (i) p.appendChild(el('span', 'clause-dates__sep', ' · '));
                 p.appendChild(document.createTextNode(plainText(it)));
@@ -1120,7 +1119,10 @@ scripts:
                     p.appendChild(document.createTextNode(')'));
                 }
             });
-            box.appendChild(p);
+            const row = el('div', 'code-facts__row');
+            row.appendChild(el('dt', null, label));
+            row.appendChild(p);
+            box.appendChild(row);
         };
         const kids = Array.from(creation.children);
         line('Suggested dates', kids.filter(n => n.localName === 'date'));
@@ -1128,9 +1130,14 @@ scripts:
         if (!box.children.length) {
             // Older files: only the spreadsheet's wording.
             const note = kids.find(n => n.localName === 'note' && n.getAttribute('type') === 'promulgation');
-            if (note && plainText(note)) box.appendChild(el('p', null, 'Date and place: ' + plainText(note)));
+            if (note && plainText(note)) {
+                const row = el('div', 'code-facts__row');
+                row.appendChild(el('dt', null, 'Date and place'));
+                row.appendChild(el('dd', null, plainText(note)));
+                box.appendChild(row);
+            }
         }
-        return box.children.length ? box : null;
+        return box.children.length ? Array.from(box.children) : null;
     }
 
     // A clause of Liebermann's that later editors divide (Abt 1 = Oliver 1–7): the texts mark the parts with
@@ -1177,36 +1184,48 @@ scripts:
         const meta = el('div', 'meta');
         const isNew = tei(doc, 'ab').some(a => /^(liebermannText|editionText)$/.test(a.getAttribute('type')));
         const lawBibl = tei(doc, 'bibl').find(b => b.getAttribute('type') === 'legalText');
-        if (isNew && lawBibl) {
-            const t = tei(lawBibl, 'title')[0];
-            const reign = tei(lawBibl, 'note').find(n => n.getAttribute('type') === 'reign');
-            if (t) meta.appendChild(el('span', null, plainText(t)));
-            if (reign) meta.appendChild(el('span', null, plainText(reign)));
-        } else if (row.legalText) meta.appendChild(el('span', null, row.legalText));
+        // under the title: the law code (a link to its page) and its reign
+        const codeName = (isNew && lawBibl && tei(lawBibl, 'title')[0]) ? plainText(tei(lawBibl, 'title')[0]) : row.legalText;
+        if (codeName) {
+            const a = el('a', 'clause-code-link', codeName);
+            a.href = root + 'lawcode.html?code=' + encodeURIComponent(row.code) + '#' + encodeURIComponent(row.id);
+            a.title = 'The whole law code, clause by clause';
+            meta.appendChild(el('span')).appendChild(a);
+        }
+        const reign = isNew && lawBibl ? tei(lawBibl, 'note').find(n => n.getAttribute('type') === 'reign') : null;
+        if (reign) meta.appendChild(el('span', null, plainText(reign)));
         const allSrcs = sources(doc);
         const lieb = allSrcs.liebermann;
         const liebPage = isNew ? (lieb ? lieb.page : '') : row.page;
         const scanAt = SCAN_ID ? scanPage(liebPage) : '';
+        header.appendChild(meta);
+        // Wulfstan's part in the law code or in this clause (data/wulfstan.json), as badges that open
+        header.insertAdjacentHTML('beforeend', Wulfstan.badges(row.code, row.id));
+        // One box, as on the law-code page: the dates and places, and where Liebermann prints the clause
+        const about = el('section', 'code-about clause-about');
+        about.setAttribute('aria-label', 'About this clause');
+        const facts = el('dl', 'code-facts');
+        (datePlace(doc, allSrcs) || []).forEach(r => facts.appendChild(r));
         if (liebPage) {
-            const s = el('span', null, 'Liebermann, Gesetze I, p. ' + liebPage);
+            const r = el('div', 'code-facts__row');
+            r.appendChild(el('dt', null, 'In Liebermann'));
+            const dd = el('dd', null, 'Gesetze I, p. ' + liebPage);
             if (scanAt) {
-                s.appendChild(document.createTextNode(' · '));
+                dd.appendChild(document.createTextNode(' · '));
                 const a = el('a', null, 'page scan');
                 a.href = scanLink(scanAt);
                 a.target = '_blank';
                 a.rel = 'noopener';
-                s.appendChild(a);
+                dd.appendChild(a);
             }
-            meta.appendChild(s);
+            r.appendChild(dd);
+            facts.appendChild(r);
         }
-        header.appendChild(meta);
-        // Wulfstan's part in the law code or in this clause (data/wulfstan.json), as badges that open
-        header.insertAdjacentHTML('beforeend', Wulfstan.badges(row.code, row.id));
-        const dated = datePlace(doc, allSrcs);
-        if (dated) header.appendChild(dated);
+        if (facts.children.length) about.appendChild(facts);
         const parts = partsNote(row, doc);
-        if (parts) header.appendChild(parts);
+        if (parts) about.appendChild(parts);
         target.appendChild(header);
+        if (about.children.length) target.appendChild(about);
 
         const sec = el('section', 'entry-section clause-texts-section');
         const t = texts(doc, el('span'));
@@ -1403,15 +1422,15 @@ scripts:
         nav.appendChild(i < sameCode.length - 1 ? link(sameCode[i + 1], sameCode[i + 1].citation + ' →') : el('span'));
         // Shown only once, just below the clause text (suggestion #2): not repeated at the foot of the page.
 
-        // "Report a problem": a simpler form than the dictionary's, just text (scripts/suggest-change.js).
-        const report = el('div', 'suggest-change');
-        report.innerHTML = '<p>Spotted a problem on this page: a mistranscription, a mistake in the translation, a missing manuscript reading, something wrong with the layout?</p><button type="button" class="button" data-open-suggest>Report a problem</button>';
-        target.appendChild(report);
-        if (window.SuggestChange) SuggestChange.attach(report, { headword: row.citation, page: location.href.split('#')[0], section: 'laws', simple: true });
-        // "Cite this page", above the report box
+        // At the foot, in order of importance: "Show the whole of …" (below), "Cite this page", then a quiet line
+        // "Spotted a problem …? Report a problem" (a simpler form than the dictionary's: scripts/suggest-change.js).
+        const report = el('div', 'suggest-change suggest-change--quiet');
+        report.innerHTML = '<p>Spotted a problem on this page (a mistranscription, a mistake in the translation, a missing manuscript reading, something wrong with the layout)? <button type="button" class="link-button" data-open-suggest>Report a problem</button></p>';
         { const pg = (typeof liebPage !== 'undefined' && liebPage) || row.page || '';
           const holder = el('div'); holder.innerHTML = ELieb.citeThis('clause', row.citation, pg ? 'I, p. ' + pg : 'I');
-          report.parentNode ? report.parentNode.insertBefore(holder.firstElementChild, report) : null; }
+          target.appendChild(holder.firstElementChild); }
+        target.appendChild(report);
+        if (window.SuggestChange) SuggestChange.attach(report, { headword: row.citation, page: location.href.split('#')[0], section: 'laws', simple: true });
         // Just above the cross-references (or, with none, straight after the texts).
         const navTop = nav;
         navTop.classList.add('clause-nav--top');
@@ -1457,7 +1476,7 @@ scripts:
                     const own = target.querySelector('.clause-texts-section');
                     if (own) own.hidden = true;
                     if (header) {
-                        header.after(whole);
+                        (target.querySelector('.clause-about') || header).after(whole);
                         const h1 = header.querySelector('h1');
                         if (h1) { h1.textContent = ''; h1.appendChild(codeLink(row)); h1.appendChild(document.createTextNode(': the whole code')); }
                         const wb = header.querySelector('.wulf-badges');
@@ -1473,9 +1492,10 @@ scripts:
                     document.dispatchEvent(new CustomEvent('wholecode'));
                 });
         });
+        whole.classList.add('whole-code-section');
         whole.appendChild(btn);
         whole.appendChild(out);
-        target.appendChild(whole);
+        target.insertBefore(whole, target.querySelector('.cite-this'));
         if (new URLSearchParams(location.search).get('all') === '1') btn.click();
 
         const src = el('p', 'source-line');
