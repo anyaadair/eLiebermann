@@ -122,3 +122,19 @@ What the D review found (about 95 of its 169 queries), for when this is reconsid
 - [ ] **Wrong words are marked**: the guessed spellings are too loose for short words and cross languages: *dominus/domino* for *dom*, *ducis* for *Dacus*, *dieselbe* (German note) for *dies*, *demi* for *dominicus*, *deope* for *deore*, *dear* for *deorne*, *discedant* for *dyscolus*, *decimationes* for *decarii*, *dederit* for *deducat*, *lage* for *Dena lagu*. Proposed: guess spellings only in the texts of the entry's own language, and a stricter rule for short words, tested over the whole dictionary.
 - [ ] **Special texts**: the glosses written above the line in Iud Dei IV and V (*diobul, doest, divoles*), Gobbitt's line-break mark inside a word (*dra|gan*), and words in Liebermann's footnotes (*Danelaga*, *dunt*, *dehorh*).
 - [ ] A name supplied only in Liebermann's German (*David* for Grið 22, "sceaphyrde to cynge"): mark the German?
+
+## Letter C, part 2 (Dad's list, Dec 2026): left for later
+
+Done in the pull request "Dad's list C, part 2": Liebermann's slips and wrong targets, unlinked citations, the clearest wrong highlights (rules with "only" in `data/link-highlights.json`), and spellings of the cited word that were missed. Two rules now apply across the dictionary: "Ine 62 Rb" / "Af 6 Rb" is the rubric (Ine Rb 62), and "ECf 11,2 retr" is ECf retr 11,2.
+
+Still to do or decide:
+- [ ] **Forms of a word not marked** (kept conservative, see the highlighting section above): *cyrcan, circan, cyrcean* (cirice); *cyng, cing, cyncg, cininges, ciningces, kininges* (cyning); *com, cóm, cwom, becom, come, cyme, cymð* (cuman); *can, cann, cuðe, cuðon* (cunnan); *cwædon, gecwædon, cwædan, cwæden* (cweðan); *cwicne, cucne, cucum, cwicum* (cwic); *cyðan, cydde, cyddon* (cyðan); *durh* forms in *colpe* (Leis Wl I 11, 11,2), *communicare* (Iud Dei), *communio* (In Cn); *cyningæde*; *Danelaga*-type words in notes.
+- [ ] **Gobbitt's line-break mark inside a word** (*cimb|iren* Ger 15) and the **glosses above the line** in Iud Dei IV and V (*cnehtum*): the search does not see these as one word.
+- [ ] **cydan**: "cyðe Ine 53. I Eg 2. IV 6,1. 8,1" — the "I" is read as a manuscript siglum and "I Eg 2" is not linked. No clause "I Eg 2" has cyðe (Hu 2 has, but Hu 2 is cited separately). Check the print.
+- [ ] **cyning**: "~ges … AGu Pro B2": the reviewer finds *cyninges* only in B2's inscription (AGu Insc), not in AGu Pro. Left as printed.
+- [ ] **condonatio** "II Atr 6,1 Rb": no *condonatio* found in II Atr 6,1 or its notes (perhaps a Quadripartitus rubric not printed in the database). Editor's note added; check the print.
+- [ ] **Cristendom** "EGu Pro 1": no *Cristendom* there (Liebermann cites it for the sense, paired with V Atr 34). Left as printed.
+- [ ] **contramandare** Hn 59,1: the noun *contramandacionis* is marked with the verb. Left.
+- [ ] **cwedan** "II Em Pro; 2": the reviewer thinks the ";" is a misprint for "Pro 2". Left as printed.
+- [ ] **IV As 6,1** (cirice): Latin only; Liebermann's reason for citing it is unclear.
+- [ ] Bosworth–Toller and DOE links for C (about 35 entries listed by Dad): need the LINDAT file and the DOE C headword list.
