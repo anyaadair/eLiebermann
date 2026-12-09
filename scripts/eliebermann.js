@@ -69,11 +69,17 @@
         'Sunnandæg', 'Sunnanæfen', 'Sunnanniht', 'Tiwesdæg', 'Wodnesdæg', 'Frigedæg', 'Sæternesdæges', 'Lunae',
         'A[u]gust', 'Agust', 'Septembri', 'Iunio', 'Mæge', 'Mai[us]', 'Martige', 'Rugernes',
         // prayers
-        'Credo', 'Pater noster'
+        'Credo', 'Pater noster',
+        // Latin and French (suggestion #164): months, chants and prayers of the Mass,
+        // adjectives, and common nouns built from a name
+        'Aprilis', 'Octobri', 'Alleluia', 'Christeleison', 'Graduale', 'Offertorium', 'Postcommunio', 'Secreta', 'Agnus (Dei)',
+        'Chaldaicus', 'Israheliticus', 'Virgilianus', 'Epicureus', 'Christianitas', 'Christicola', 'Christienté',
+        'Denagildum', 'Englecherie'
     ]);
 
     function isProperNoun(headword, lang) {
-        if ((lang || 'ang') !== 'ang') return false;
+        // Old English, Latin and French names (a capitalised headword); not the grammatical entries in German
+        if (!['ang', 'la', 'fro', 'xno'].includes(lang || 'ang')) return false;
         if (NOT_PROPER.has(String(headword || '').trim())) return false;
         const first = String(headword || '').replace(/^[\s\[\(\-~]+/, '').charAt(0);
         return first !== '' && first !== first.toLowerCase() && first === first.toUpperCase();
@@ -146,7 +152,7 @@
         }).join(' ');
     }
 
-    // The language tag, then "Proper Noun" for an Old English name.
+    // The language tag, then "Proper Noun" for a name (Old English, Latin or French).
     function languageBadge(lang, headword, grammarLang) {
         const name = LANGUAGES[lang] || lang;
         const text = lang === 'ang' ? 'OE' : name;
@@ -1808,7 +1814,10 @@ ${translation}
             lang,
             language: LANGUAGES[lang] || lang,
             // Liebermann's mark "FL" (or "LF"): the word is French and Latin; the second language's code
-            alsoLang: (() => { const l = entry.getElementsByTagNameNS(TEI_NS, 'lbl')[0];
+            // or the editors' <usg type="alsoLang" n="la"/>: a word in another language as well (leidgrevei: English, with a Latin ending)
+            alsoLang: (() => { const u = childrenNamed(entry, 'usg').find(x => x.getAttribute('type') === 'alsoLang');
+                if (u && u.getAttribute('n')) return u.getAttribute('n');
+                const l = entry.getElementsByTagNameNS(TEI_NS, 'lbl')[0];
                 const t = l && l.getAttribute('type') === 'language' ? l.textContent.trim() : '';
                 if (t.length === 2) return t[1] === 'L' ? 'la' : t[1] === 'F' ? 'fro' : '';
                 // or a second marker inside the headword line ("F li., ᴸlib.": French li., Latin lib.)
