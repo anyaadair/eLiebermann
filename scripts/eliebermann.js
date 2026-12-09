@@ -1896,13 +1896,14 @@ ${translation}
     /**
      * "Cite this page" on dictionary entries and clauses: the form given on the About page, filled in,
      * with a button that copies it. kind: 'entry' or 'clause'; label: the headword or the citation;
-     * after: where it is in Liebermann ("II.1, p. 26").
+     * after: where it is in Liebermann ("II.1, p. 26"); url: the address to cite, when it is not
+     * this page's address without its extra settings (the whole code: law.html?id=…&all=1).
      */
     // (keep the version in step with site_version in _config.yml and the About page)
     const SITE = { version: '0.9', url: 'https://anyaadair.github.io/eLiebermann/' };
-    function citeThis(kind, label, after) {
+    function citeThis(kind, label, after, url) {
         const work = kind === 'entry' ? 'eLiebermann Legal Dictionary' : 'eLiebermann Lawcodes Database';
-        const here = SITE.url + location.pathname.split('/').pop() + location.search.replace(/&.*$/, '');
+        const here = url || SITE.url + location.pathname.split('/').pop() + location.search.replace(/&.*$/, '');
         const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
         const text = `“${label}”, in ${work}, ed. Anya Adair, version ${SITE.version}, ${here} (accessed ${today})` + (after ? `; after Felix Liebermann, Die Gesetze der Angelsachsen, ${after}.` : '.');
         const html = `“${escapeXml(label)}”, in <i>${work}</i>, ed. Anya Adair, version ${SITE.version}, ${escapeXml(here)} (accessed ${today})` + (after ? `; after Felix Liebermann, <i>Die Gesetze der Angelsachsen</i>, ${escapeXml(after)}.` : '.');
@@ -1922,7 +1923,7 @@ ${translation}
     });
 
     const api = {
-        RECONSTRUCTED, citeThis,
+        RECONSTRUCTED, citeThis, SITE_URL: SITE.url,
         TEI_NS, LANGUAGES, LANGUAGE_CODES, langAttr, setLang, languageBadge, grammarLangBadge, properNounBadge, isProperNoun, hiddenLanguages, setHiddenLanguages, isShown, KINDS, kindFilter, kindTags,
         useDom, slugify, sortKey, alphaKey, letterOf, ALPHABET, escapeXml, safeUrl,
         linkAbbreviations, loadAbbreviations, extractCitations, linkClauseNumbers, formBefore, expandTilde, jumpLink, citationXr, splitSenses, splitOutline, splitBreaks, sensesXml, detectLanguage, detectHeadword,
