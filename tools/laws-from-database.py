@@ -190,6 +190,12 @@ XR_WORKS = {   # 'Work' on the Cross-references sheet (start of it) -> (source i
 EDITOR_OVERRIDE = {'Grið': ('Rabin', 'rabin-doml', RABIN_DOML), 'Nor Grið': ('Rabin', 'rabin-doml', RABIN_DOML)}
 
 # Old spellings of law codes (in oe-laws/index.json) -> the spreadsheet's.
+# A code the spreadsheet names otherwise than the site: the site uses Liebermann's abbreviation from his list
+# (Wl art Fz, Nov. 2026; he also prints Wl art Frz and Wl art Fr). The clause files keep their names (Wl-art-Frz_*).
+CODE_RENAME = {'Wl art Frz': 'Wl art Fz'}
+# ... and the other forms, kept in oe-laws/codes.json ("aliases") so that searches and old links still find the code
+CODE_ALIASES = {'Wl art Fz': ['Wl art Frz', 'Wl art Fr']}
+
 OLD_CODES = {
     'Rubric List': 'Af Rb', 'Rubrics: AF': 'Af Rb', 'Rubrics: Af': 'Af Rb', 'Rubrics Af': 'Af Rb',
     'Rubrics: INE': 'Ine Rb', 'Rubrics: Ine': 'Ine Rb', 'VI Atr (Latin Paraphrase)': 'VI Atr Lat',
@@ -299,7 +305,7 @@ OE = set('and þæt ðæt se he man ne gif gyf ðe þe beo sy to his hit mid swa
 # Codes in Anglo-Norman French. Their texts are marked xml:lang="xno" (Latin, "la",
 # for Liebermann's L column of Leis Wl), not guessed from the words: the guess below
 # only knows Latin and Old English, and French "se", "ne", "he" look like Old English.
-FRENCH_CODES = {'Leis Wl', 'Wl art Frz'}
+FRENCH_CODES = {'Leis Wl', 'Wl art Fz'}
 # texts known only from the Quadripartitus, whose Latin keeps Old English words (hlóþ, hereteam)
 ALWAYS_LATIN = {'App AGu'}
 
@@ -416,6 +422,7 @@ def read_rows(path, only=None):
         get = lambda name: old.clean(abt.plain(cell(name).value)) if cell(name) is not None else ''
         xml = lambda name: abt.marked(cell(name).value) if cell(name) is not None else ''
         code = get('code')
+        code = CODE_RENAME.get(code, code)
         if not code or (only and code not in only):
             continue
         row = {'sheetRow': r, 'code': code, 'clause': get('clause')}
@@ -1113,7 +1120,7 @@ OTHER = 'Anonymous laws, legal tracts and fragments'
 GROUP_OVERRIDE = {'App AGu': 'Ine of Wessex and Alfred the Great', 'Duel': 'Ordeal rituals and excommunication formulae'}
 # The ordeal liturgies and excommunication formulae Liebermann prints (Gesetze I pp. 401–441; added October 2026)
 GROUP_OVERRIDE.update({'Iud Dei ' + n: 'Ordeal rituals and excommunication formulae' for n in 'I II III IV V VI VII VIII IX X XI XII XIII XIV XV XVI'.split()})
-OWN_MS_NAMES = {'Erc', 'App AGu', 'Duel', 'Wl lad', 'Wl ep', 'Wl Lond', 'Wl art', 'Wl art Frz', 'Wl art retr', 'Leis Wl', 'Wl Edmr', 'CHn cor', 'Hn mon', 'Hn com', 'Hn Lond'} | {'Iud Dei ' + n for n in 'I II III IV V VI VII IX X XI XII XIII XIV XV XVI'.split()} | {'Excom ' + n for n in 'I II III IV V VI VII VIII IX X XI XII XIII'.split()}
+OWN_MS_NAMES = {'Erc', 'App AGu', 'Duel', 'Wl lad', 'Wl ep', 'Wl Lond', 'Wl art', 'Wl art Fz', 'Wl art retr', 'Leis Wl', 'Wl Edmr', 'CHn cor', 'Hn mon', 'Hn com', 'Hn Lond'} | {'Iud Dei ' + n for n in 'I II III IV V VI VII IX X XI XII XIII XIV XV XVI'.split()} | {'Excom ' + n for n in 'I II III IV V VI VII VIII IX X XI XII XIII'.split()}
 GROUP_OVERRIDE.update({'Excom ' + n: 'Ordeal rituals and excommunication formulae' for n in 'I II III IV V VI VII VIII IX X XI XII XIII'.split()})
 # Anglo-Latin law books (Gesetze I pp. 529–675; added 19 October 2026): Latin only, with æ and ę, so their language
 # is not guessed from those letters
@@ -1148,7 +1155,8 @@ def write_codes(rows, catalogue, find_anchor, path):
             parts = king_parts(r['king']) if r['king'] else []
             key = parts[0][0].split()[0] if parts else ''
             c = codes[r['code']] = {
-                'code': r['code'], 'anchor': find_anchor(r['code'])[0], 'name': r['codeName'] or r['code'],
+                'code': r['code'], **({'aliases': CODE_ALIASES[r['code']]} if r['code'] in CODE_ALIASES else {}),
+                'anchor': find_anchor(r['code'])[0], 'name': r['codeName'] or r['code'],
                 'king': ' and '.join(p[0] for p in parts), 'reign': r['king'],
                 'group': GROUP_OVERRIDE.get(r['code']) or (GROUPS.get(key, key) if key else OTHER),
                 'date': NO_DATE_IN_TEXT.sub('', r['promulgation']), 'clauses': counts[r['code']], 'first': first_ids.get(r['code'], ''),

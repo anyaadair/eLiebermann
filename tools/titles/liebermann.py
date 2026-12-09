@@ -90,7 +90,7 @@ TOC = {
  'Wl ep': ('Wilhelm I.: Episcopales leges (Geistliches Recht)', '485', 'Wilhelm I: Episcopales leges (Geistliches Gericht)'),
  'Wl Lond': ('Wilhelm I.: für London', '486', 'Wilhelms I. Urkunde für London'),
  'Wl art': ('Willelmi I. articuli X', '486', None),
- 'Wl art Frz': ('Willelmi I. articuli X Französisch', '488', 'Willelmi articuli französisch'),
+ 'Wl art Fz': ('Willelmi I. articuli X Französisch', '488', 'Willelmi articuli französisch'),
  'Wl art retr': ('Willelmi I. articuli X Londoniis retractati', '489', 'Willelmi articuli Londoniis retractati'),
  'Leis Wl': ('Leis Willelme', '492', None),
  'Wl Edmr': ('Wilhelm’s I. Politik laut Eadmer', '520', None),

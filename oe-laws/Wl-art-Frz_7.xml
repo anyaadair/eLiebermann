@@ -3,7 +3,7 @@
   <teiHeader>
     <fileDesc>
       <titleStmt>
-        <title>Wl art Frz 7</title>
+        <title>Wl art Fz 7</title>
         <respStmt><resp>Edition of the text</resp><name ref="#liebermann">Liebermann</name></respStmt>
         <respStmt><resp>Transcription and English translation of Liebermann’s notes</resp><name ref="#claude">Claude</name></respStmt>
         <respStmt><resp>English crib of the text</resp><name ref="#claude-crib">LLM (French)</name></respStmt>
@@ -11,11 +11,11 @@
       <publicationStmt>
         <publisher>eLiebermann: An Online Dictionary of Pre-Conquest English Law</publisher>
         <idno type="slug">Wl-art-Frz_7</idno>
-        <idno type="citation">Wl art Frz 7</idno>
-        <idno type="lawCode">Wl art Frz</idno>
+        <idno type="citation">Wl art Fz 7</idno>
+        <idno type="lawCode">Wl art Fz</idno>
         <idno type="lawCodeAnchor">WlArtFz</idno>
         <idno type="clause">7</idno>
-        <idno type="citationKey">Wl art Frz 7</idno>
+        <idno type="citationKey">Wl art Fz 7</idno>
       </publicationStmt>
       <sourceDesc>
         <bibl type="legalText"><title>The Ten Articles of William I: French translation</title> <note type="reign">Attributed to William I, r. 1066–1087</note></bibl>
@@ -46,7 +46,7 @@
   <text>
     <body>
       <div type="clause" n="7">
-        <head>Wl art Frz 7</head>
+        <head>Wl art Fz 7</head>
         <ab type="liebermannText" xml:lang="xno" source="#liebermann" corresp="#wit-cu"><pb n="489" ed="#liebermann"/>Li reis Willame comandat, ke tute gent<ptr type="liebermannNote" n="e" target="#Wl-art-Frz_7.lnote.oe.e"/> . . . le leis li reis Edward par tut, od ceo ke il i ajosta p<hi rend="italic">ur</hi> amendeme<hi rend="italic">n</hi>t des Engleis.</ab>
         <note type="editorial">New row (October 2026): Liebermann’s text transcribed from Gesetze I p. 489 (two independent readings of the page images, differences settled against the page)</note>
         <note type="liebermannNote" subtype="textual" xml:id="Wl-art-Frz_7.lnote.oe.e" n="e" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">489</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">fehlt ein Wort für</hi> habeant et teneant (<hi rend="italic">oder bessere</hi> tut gardent <hi rend="italic">SU.</hi>)</seg><seg type="translation" xml:lang="en" source="#claude">a word for habeant et teneant is missing (or read tut gardent SU.)</seg></note>

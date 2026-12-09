@@ -3,7 +3,7 @@
   <teiHeader>
     <fileDesc>
       <titleStmt>
-        <title>Wl art Frz 6.2</title>
+        <title>Wl art Fz 6.2</title>
         <respStmt><resp>Edition of the text</resp><name ref="#liebermann">Liebermann</name></respStmt>
         <respStmt><resp>Transcription and English translation of Liebermann’s notes</resp><name ref="#claude">Claude</name></respStmt>
         <respStmt><resp>English crib of the text</resp><name ref="#claude-crib">LLM (French)</name></respStmt>
@@ -11,11 +11,11 @@
       <publicationStmt>
         <publisher>eLiebermann: An Online Dictionary of Pre-Conquest English Law</publisher>
         <idno type="slug">Wl-art-Frz_6-2</idno>
-        <idno type="citation">Wl art Frz 6.2</idno>
-        <idno type="lawCode">Wl art Frz</idno>
+        <idno type="citation">Wl art Fz 6.2</idno>
+        <idno type="lawCode">Wl art Fz</idno>
         <idno type="lawCodeAnchor">WlArtFz</idno>
         <idno type="clause">6.2</idno>
-        <idno type="citationKey">Wl art Frz 6.2</idno>
+        <idno type="citationKey">Wl art Fz 6.2</idno>
       </publicationStmt>
       <sourceDesc>
         <bibl type="legalText"><title>The Ten Articles of William I: French translation</title> <note type="reign">Attributed to William I, r. 1066–1087</note></bibl>
@@ -46,7 +46,7 @@
   <text>
     <body>
       <div type="clause" n="6.2">
-        <head>Wl art Frz 6.2</head>
+        <head>Wl art Fz 6.2</head>
         <ab type="liebermannText" xml:lang="xno" source="#liebermann" corresp="#wit-cu"><pb n="489" ed="#liebermann"/>Li queus d'eus ke fust ve[n]keus<ptr type="liebermannNote" n="1" target="#Wl-art-Frz_6-2.lnote.oe.1"/>, donat<ptr type="liebermannNote" n="d" target="#Wl-art-Frz_6-2.lnote.oe.d"/> al reis quarante sols.</ab>
         <note type="editorial">New row (October 2026): Liebermann’s text transcribed from Gesetze I p. 489 (two independent readings of the page images, differences settled against the page)</note>
         <note type="liebermannNote" subtype="textual" xml:id="Wl-art-Frz_6-2.lnote.oe.1" n="1" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">489</biblScope></bibl><seg type="original" xml:lang="de">vekeus <hi rend="italic">Cu</hi></seg><seg type="translation" xml:lang="en" source="#claude">vekeus Cu</seg></note>
