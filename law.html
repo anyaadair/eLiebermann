@@ -184,11 +184,46 @@ scripts:
             found.forEach(x => { x.title = TYPE_MEANING[name][1]; });
             return found.length;
         });
-        // App AGu: plain type in Liebermann's German is the text's own wording (not from the source); the English crib
-        // marks only the second-edition readings
-        const appAGu = code === 'App AGu';
-        const plainMeaning = !appAGu ? 'faithful translation' : a.getAttribute('xml:lang') === 'de' ? 'the text’s own wording' : '';
-        if (kinds.length) box.insertBefore(typeKeyHtml(kinds, plainMeaning), p);
+        if (!kinds.length) return;
+        if (code === 'App AGu') {
+            p.querySelectorAll('.small-type').forEach(x => { x.title = 'Taken over unchanged from the source law (Liebermann’s smaller type)'; });
+            p.querySelectorAll('.recension').forEach(x => { x.title = 'Wording of the second edition of Quadripartitus'; });
+            box.insertBefore(appAGuKey(a, kinds), p); return;
+        }
+        box.insertBefore(typeKeyHtml(kinds, 'faithful translation'), p);
+    }
+    // App AGu: a key in sentences, naming the source law(s) Liebermann gives in his margin for this clause
+    function appAGuKey(a, kinds) {
+        const div = a.parentNode;
+        // the margin's sources, leaving out those it only compares ("vgl. V As 1")
+        const norm = t => t.replace(/[\s.,*]/g, '');
+        const compared = tei(div, 'note').filter(n => n.getAttribute('type') === 'comparisonPrinted')
+            .flatMap(n => n.textContent.split(';')).map(t => t.trim()).filter(t => /^\*?vgl\b/i.test(t)).map(t => norm(t.replace(/^\*?vgl\.?/i, '')));
+        const srcs = [];
+        tei(div, 'note').filter(n => n.getAttribute('type') === 'comparison' && n.getAttribute('source') === '#liebermann')
+            .forEach(n => tei(n, 'ref').forEach(r => { const t = r.textContent.trim().replace(/(\d)\.(\d)/g, '$1,$2');
+                if (t && !srcs.includes(t) && !compared.includes(norm(t))) srcs.push(t); }));
+        const src = srcs.length === 2 ? srcs.join(' and ') : srcs.length ? srcs.join('; ') : 'the earlier law';
+        const k = el('div', 'lt-key lt-key--lines');
+        const line = (sampleCls, sample, text) => {
+            const item = el('p', 'lt-key__line');
+            item.appendChild(el('span', sampleCls, sample));
+            item.appendChild(document.createTextNode(' ' + text));
+            k.appendChild(item);
+        };
+        if (kinds.includes('source')) {
+            line('lt-sample--source', 'Grey', `(Liebermann’s smaller type): wording taken over unchanged from ${src}, named in his margin.`);
+            line('lt-sample--plain', 'Black', `(his normal type): where this text’s wording differs from ${srcs.length > 1 ? 'those laws' : srcs.length ? src : 'its source'}.`);
+        }
+        if (kinds.includes('alt')) line('lt-sample--alt', 'Dotted underline:',
+            a.getAttribute('xml:lang') === 'de' ? 'the different wording of the second edition of Quadripartitus, which Liebermann gives in round brackets, labelled “Qu. II” or “Quadr.-Ausg. II”.'
+                : 'the different wording of the second edition of Quadripartitus (“Q, 2nd ed.”), which Liebermann gives in round brackets.');
+        const more = el('p', 'lt-key__line');
+        const aa = el('a', null, 'How Liebermann sets out this text');
+        aa.href = (window.SITE_ROOT || '') + 'lawcode.html?code=' + encodeURIComponent('App AGu') + '#code-intro';
+        more.appendChild(aa);
+        k.appendChild(more);
+        return k;
     }
 
     function inline(node, opts) {
