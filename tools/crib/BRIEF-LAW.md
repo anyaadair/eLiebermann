@@ -19,4 +19,4 @@ Use the established English of Anglo-Norman legal history (as in Downer's Hn, O'
 - Keep cross-references to clause numbers as they stand ("as is said above, 12, 3"), translating only the words; keep Liebermann's notes inside the text (sigla, "o. S.", "ebd.") translated as in BRIEF.md ("above p.", "ibid.").
 - Quadripartitus is itself a Latin translation of Old English laws: translate *its Latin*, not the Old English behind it.
 - The ECf retractatus repeats much of ECf: where the two texts say the same thing, use the same English, so that the differences stand out.
-- Anglo-Norman French (Wl art Frz): translate as literally as good English allows; report "xno".
+- Anglo-Norman French (Wl art Fz): translate as literally as good English allows; report "xno".

@@ -3,18 +3,18 @@
   <teiHeader>
     <fileDesc>
       <titleStmt>
-        <title>Wl art Frz 8.3</title>
+        <title>Wl art Fz 8.3</title>
         <respStmt><resp>Edition of the text</resp><name ref="#liebermann">Liebermann</name></respStmt>
         <respStmt><resp>English crib of the text</resp><name ref="#claude-crib">LLM (French)</name></respStmt>
       </titleStmt>
       <publicationStmt>
         <publisher>eLiebermann: An Online Dictionary of Pre-Conquest English Law</publisher>
         <idno type="slug">Wl-art-Frz_8-3</idno>
-        <idno type="citation">Wl art Frz 8.3</idno>
-        <idno type="lawCode">Wl art Frz</idno>
+        <idno type="citation">Wl art Fz 8.3</idno>
+        <idno type="lawCode">Wl art Fz</idno>
         <idno type="lawCodeAnchor">WlArtFz</idno>
         <idno type="clause">8.3</idno>
-        <idno type="citationKey">Wl art Frz 8.3</idno>
+        <idno type="citationKey">Wl art Fz 8.3</idno>
       </publicationStmt>
       <sourceDesc>
         <bibl type="legalText"><title>The Ten Articles of William I: French translation</title> <note type="reign">Attributed to William I, r. 1066–1087</note></bibl>
@@ -44,7 +44,7 @@
   <text>
     <body>
       <div type="clause" n="8.3">
-        <head>Wl art Frz 8.3</head>
+        <head>Wl art Fz 8.3</head>
         <ab type="liebermannText" xml:lang="xno" source="#liebermann" corresp="#wit-cu"><pb n="489" ed="#liebermann"/>e si il a la quarte feis ne venent, seit rendu de lur chatel ce ke fut chalengé, ke li Engleis apelent chapgield; e ensurketut la forfeture.</ab>
         <note type="editorial">New row (October 2026): Liebermann’s text transcribed from Gesetze I p. 489 (two independent readings of the page images, differences settled against the page)</note>
         <ab type="translation" xml:lang="en" source="#claude-crib" ana="#fromFrench" corresp="#wit-cu">and if they do not come the fourth time, let what was claimed be paid from their chattels, which the English call <hi rend="italic">chapgield</hi> (payment of the value); and over and above that the forfeiture.</ab>

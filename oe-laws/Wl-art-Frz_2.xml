@@ -3,18 +3,18 @@
   <teiHeader>
     <fileDesc>
       <titleStmt>
-        <title>Wl art Frz 2</title>
+        <title>Wl art Fz 2</title>
         <respStmt><resp>Edition of the text</resp><name ref="#liebermann">Liebermann</name></respStmt>
         <respStmt><resp>English crib of the text</resp><name ref="#claude-crib">LLM (French)</name></respStmt>
       </titleStmt>
       <publicationStmt>
         <publisher>eLiebermann: An Online Dictionary of Pre-Conquest English Law</publisher>
         <idno type="slug">Wl-art-Frz_2</idno>
-        <idno type="citation">Wl art Frz 2</idno>
-        <idno type="lawCode">Wl art Frz</idno>
+        <idno type="citation">Wl art Fz 2</idno>
+        <idno type="lawCode">Wl art Fz</idno>
         <idno type="lawCodeAnchor">WlArtFz</idno>
         <idno type="clause">2</idno>
-        <idno type="citationKey">Wl art Frz 2</idno>
+        <idno type="citationKey">Wl art Fz 2</idno>
       </publicationStmt>
       <sourceDesc>
         <bibl type="legalText"><title>The Ten Articles of William I: French translation</title> <note type="reign">Attributed to William I, r. 1066–1087</note></bibl>
@@ -44,7 +44,7 @@
   <text>
     <body>
       <div type="clause" n="2">
-        <head>Wl art Frz 2</head>
+        <head>Wl art Fz 2</head>
         <ab type="liebermannText" xml:lang="xno" source="#liebermann" corresp="#wit-cu"><pb n="488" ed="#liebermann"/>e ke tut li f<hi rend="italic">r</hi>anc hume de la tere jurassent al rei Willame, lur seign<hi rend="italic">ur</hi>, ke il fideil lui sereint par tut e fidelment lui servireint en Englet<hi rend="italic">er</hi>re e hors de Englet<hi rend="italic">er</hi>re a garder e defendre la tere en sa honur od luy encontre ses enemis.</ab>
         <note type="editorial">New row (October 2026): Liebermann’s text transcribed from Gesetze I p. 488 (two independent readings of the page images, differences settled against the page)</note>
         <ab type="translation" xml:lang="en" source="#claude-crib" ana="#fromFrench" corresp="#wit-cu">and that all the free men of the land swear to King William, their lord, that they would be faithful to him in all things and would faithfully serve him in England and outside England, to keep and defend the land in his honour, with him, against his enemies.</ab>
