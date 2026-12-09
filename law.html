@@ -359,7 +359,7 @@ scripts:
         textual: {
             subtypes: ['textual'],
             title: 'Liebermann’s textual notes',
-            intro: 'Liebermann’s footnotes to this text (Gesetze I, at the foot of the page), in his German, with an English rendering made with an LLM (Claude). Numbers are his, counted afresh on each page (and for each manuscript, where he prints several side by side); * marks an editor’s emendation.'
+            intro: 'Liebermann’s notes (Gesetze I, at the foot of the page), with an English rendering made with an LLM (Claude). Numbers are his, counted afresh on each page (and for each witness column, where he prints several side by side); * marks an editor’s emendation.'
         },
         attenborough: {
             type: 'editorNote', source: 'attenborough', subtypes: ['endnote', 'footnote'], who: 'Attenborough’s',
@@ -488,7 +488,26 @@ scripts:
         const box = el('div', 'lnotes small');
         if (group.intro) box.appendChild(el('p', 'lnotes__intro muted', group.intro));
         const ol = el('ol', 'lnotes__list');
+        // A footnote in Gesetze I is on the page the text is on (named at the top of the page and in the label),
+        // so its page is not repeated under each note; where the notes run over two pages, a small heading
+        // "Gesetze I, p. 127" marks where each page's notes begin.
+        const vol1Page = n => {
+            if (n.getAttribute('type') === 'editorNote') return '';
+            const b = Array.from(n.children).find(k => k.localName === 'bibl');
+            if (!b) return '';
+            const sc = u => { const x = tei(b, 'biblScope').find(y => y.getAttribute('unit') === u); return x ? plainText(x) : ''; };
+            return sc('volume') === '1' ? sc('page') : '';
+        };
+        const pagesHere = [...new Set(notes.map(vol1Page).filter(Boolean))];
+        let lastPage = '';
         notes.forEach(n => {
+            const pg = vol1Page(n);
+            if (pagesHere.length > 1 && pg && pg !== lastPage) {
+                const h = el('li', 'lnotes__page muted', 'Gesetze I, p. ' + pg);
+                h.setAttribute('aria-hidden', 'false');
+                ol.appendChild(h);
+            }
+            if (pg) lastPage = pg;
             const li = el('li');
             li.id = htmlId(xmlId(n));
             const whole = /wholeClause/.test(n.getAttribute('rend') || '');
@@ -514,13 +533,15 @@ scripts:
             if (bibl) {
                 const scope = u => { const s = tei(bibl, 'biblScope').find(b => b.getAttribute('unit') === u); return s ? plainText(s) : ''; };
                 if (n.getAttribute('type') === 'editorNote') where.push((group.name || '') + ', p. ' + scope('page') + (n.getAttribute('subtype') === 'footnote' ? ', footnote to the text' : n.getAttribute('subtype') === 'translationFootnote' ? ', footnote' : ''));
-                else where.push('Gesetze ' + ({ 1: 'I', 3: 'III' }[scope('volume')] || scope('volume')) + ', p. ' + scope('page') + (scope('column') ? ', col. ' + scope('column') : ''));
+                else if (scope('volume') !== '1') where.push('Gesetze ' + ({ 3: 'III' }[scope('volume')] || scope('volume')) + ', p. ' + scope('page') + (scope('column') ? ', col. ' + scope('column') : ''));
             }
             if (n.getAttribute('type') !== 'editorNote' && n.getAttribute('subtype') === 'translationFootnote') where.push('Liebermann’s footnote to his German translation');
             const remark = kids.find(k => k.localName === 'note' && k.getAttribute('type') === 'remark');
-            const foot = el('span', 'lnotes__where muted', where.join(' · '));
-            if (remark) foot.appendChild(document.createTextNode((where.length ? ' · ' : '') + plainText(remark)));
-            li.appendChild(foot);
+            if (where.length || remark) {
+                const foot = el('span', 'lnotes__where muted', where.join(' · '));
+                if (remark) foot.appendChild(document.createTextNode((where.length ? ' · ' : '') + plainText(remark)));
+                li.appendChild(foot);
+            }
             ol.appendChild(li);
         });
         box.appendChild(ol);
