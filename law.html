@@ -1306,7 +1306,7 @@ scripts:
             s.appendChild(el('h2', null, 'Keywords'));
             s.appendChild(el('p', 'small muted', 'Click a keyword to see every clause indexed with it in the pre-1066 codes.'));
             // Each keyword is a bubble, linking to its page under Subjects.
-            const names = { 'offence-legal-event': 'Legal matters', themes: 'Themes', people: 'People', locations: 'Places' };
+            const names = { 'offence-legal-event': 'Legal matters', people: 'People', locations: 'Places', themes: 'Themes' };
             const dl = el('dl', 'kw-groups');
             kw.forEach(k => {
                 dl.appendChild(el('dt', null, names[k.getAttribute('n')] || k.getAttribute('n') || 'Keywords'));

@@ -1,7 +1,7 @@
 ---
 title: Subjects
 section: laws
-description: Browse the clauses of the Old English laws by subject — legal matters, themes, people and places — and see how each subject runs through the law codes.
+description: Browse the clauses of the Old English laws by subject — legal matters, people, places and themes — and see how each subject runs through the law codes.
 scripts:
   - "ROOT/scripts/eliebermann.js"
 ---
@@ -19,7 +19,7 @@ scripts:
     const subjectUrl = k => root + 'subjects.html?k=' + encodeURIComponent(k);
     const clauseUrl = id => root + 'law.html?id=' + encodeURIComponent(id);
     const codeUrl = code => root + 'lawcode.html?code=' + encodeURIComponent(code);
-    const FIELDS = ['offences', 'themes', 'people', 'places'];
+    const FIELDS = ['offences', 'people', 'places', 'themes'];
     // data/subject-thesaurus.json: other names a reader may search for, see-also links, scope notes
     let THES = {};
     const plainName = x => x.replace(/\*/g, '');
@@ -86,7 +86,7 @@ scripts:
 
         target.innerHTML = `
             <h1>Subjects</h1>
-            <p class="lede">The clauses of the laws have been read and indexed by hand, for this database: the legal matters it deals with, the large themes it is about, the people it concerns, and the places it names. Browse the subjects below to find every clause on a subject, and to see how it runs through the law codes from Æthelberht to Cnut.</p>
+            <p class="lede">The clauses of the laws have been read and indexed by hand, for this database: the legal matters it deals with, the people it concerns, the places it names, and the large themes it is about. Browse the subjects below to find every clause on a subject, and to see how it runs through the law codes from Æthelberht to Cnut.</p>
             <p class="small muted">${plural(total, 'subject', 'subjects')} on ${plural(tagged, 'clause', 'clauses')}. The number after each subject is the number of clauses indexed with it.</p>
             <div class="subject-tools">
                 <input type="search" id="find" placeholder="Find a subject, e.g. Theft, Widow, murder, thrall" aria-label="Find a subject (other names and Old English words find it too)">
