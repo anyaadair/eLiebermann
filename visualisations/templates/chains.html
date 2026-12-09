@@ -51,8 +51,8 @@ description: "Follow a clause forward to the later clauses that take it up, and 
 </style>
 <header>
   <h1>Chains of reuse from one clause</h1>
-  <p>Pick a clause and follow the scholars' links outward: to the right, the later clauses that echo, compare or reuse it, step by step through later codes; to the left, the earlier clauses it draws on. Where a scholar does not say which way the borrowing ran, the earlier law code is taken as the source. Click any clause to move to it.</p>
-  <p class="muted">An experiment, made from the comparison notes in <code>oe-laws/</code>. Codes follow the order of the kings; links within one code are left out.</p>
+  <p>Pick a clause and follow the scholars' links outward: to the right, the later clauses that echo, compare or reuse it, step by step through later codes; to the left, the earlier clauses it draws on. Every link runs forward in time, from the earlier law code to the later one, so a chain never doubles back; the scholar's own words are in the tooltip. Click any clause to move to it.</p>
+  <p class="muted">An experiment, made from the comparison notes in <code>oe-laws/</code>. Codes are put in order by their modern date (Liebermann’s where there is none), so Ine comes before Alfred; links within one code are left out.</p>
 </header>
 <div class="controls">
   <fieldset><legend>Clause</legend><input type="search" id="q" placeholder="e.g. Ine 23, II Cn 30" autocomplete="off"><ul id="suggest" hidden></ul></fieldset>
@@ -89,7 +89,8 @@ const edges = new Map();
 DATA.pairs.forEach(([a, b, who, kind, label]) => {
   if (!C[a] || !C[b] || C[a][1] === C[b][1]) return;
   let [s, t] = [a, b];
-  if (kind !== 'source' && order.get(C[a][1]) > order.get(C[b][1])) [s, t] = [b, a];
+  // every link runs forward in time, by the codes' dates (a scholar's own words stay in the tooltip)
+  if (order.get(C[a][1]) > order.get(C[b][1])) [s, t] = [b, a];
   const k = s + '>' + t;
   if (!edges.has(k)) edges.set(k, { s, t, kinds: new Set(), notes: [] });
   const e = edges.get(k); e.kinds.add(kind); e.notes.push(who + (label ? ': ' + label : ''));
