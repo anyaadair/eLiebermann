@@ -92,7 +92,7 @@ scripts:
     // For the code and clause box and keywords: plain lower-case letters (as before).
     const fold = s => ELieb.slugify(s).toLowerCase().replace(/-/g, ' ');
     const squash = s => fold(s).replace(/ /g, '');
-    const keywords = c => c.offences.concat(c.people, c.places);
+    const keywords = c => c.offences.concat(c.themes || [], c.people, c.places);
     const codeUrl = code => root + 'lawcode.html?code=' + encodeURIComponent(code);
     const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
 
