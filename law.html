@@ -976,8 +976,21 @@ scripts:
         // (data/comparison-terms.json sorts the scholars' wordings into them; their own wording is
         // in the term's tooltip), the clauses, the page, and the scholar's words where they say more.
         if (cmp || back || others.length || othersBack.length) {
-            const box = el('div', 'clause-compare small');
-            box.appendChild(el('h3', 'clause-compare__head', 'Cross-references'));
+            // On a clause's own page the cross-references are shown in full. In the full text of a code they
+            // are folded under "Cross-references" with a Show button (Anya, Dec 2026).
+            let box;
+            if (FULL_TEXT) {
+                const det = el('details', 'clause-compare clause-compare--fold small');
+                const sum = el('summary', 'clause-compare__head', 'Cross-references');
+                sum.appendChild(el('span', 'clause-compare__show', ''));
+                det.appendChild(sum);
+                wrap.appendChild(det);
+                box = el('div', 'clause-compare__body');
+                det.appendChild(box);
+            } else {
+                box = el('div', 'clause-compare small');
+                box.appendChild(el('h3', 'clause-compare__head', 'Cross-references'));
+            }
             // Four kinds: compare, contrast, analogue (the same practice elsewhere, without borrowing), source. "source" is said the right way round: the other
             // clause is this one's source (source), or this one is the other's (usedIn). In "Another
             // clause linked to this" the verbs name the clauses that follow: "clause" or "clauses" (C).
@@ -1069,11 +1082,8 @@ scripts:
                 });
                 return out;
             };
-            const part = (title, ps) => {
-                if (!ps.length) return;
-                box.appendChild(el('p', 'clause-compare__sub', title));
-                ps.forEach(p => box.appendChild(p));
-            };
+            // (no subheadings such as "This clause linked to another": the verbs say which way each link runs; Anya, Dec 2026)
+            const part = (title, ps) => ps.forEach(p => box.appendChild(p));
             // Liebermann's own margin note ("Vgl. …"): its clauses, as he gives them
             const liebOut = [];
             if (cmp) {
@@ -1089,7 +1099,7 @@ scripts:
             const liebBack = [];
             if (back) { const sp = el('span'); sp.appendChild(inline(back)); liebBack.push(line('liebermann', 'compareBack', [{ label: '', refs: [sp], page: '', quote: '' }], tei(back, 'ref').length)); }
             part('Another clause linked to this', liebBack.concat(lines(othersBack, true)));
-            wrap.appendChild(box);
+            if (!FULL_TEXT) wrap.appendChild(box);
         }
         // The clause notes (<note type="editorial">, spreadsheet column AI) are kept in the files but not
         // shown, for a cleaner page (decided October 2026); only the source of a passage is shown here.
