@@ -2,10 +2,12 @@
  "_about": "Other people Wormald (or the manuscripts) connect with a law code, and other facts about a code (not in Liebermann’s Gesetze), shown as badges beside the Wulfstan ones (scripts/wulfstan.js). Same layout as data/wulfstan.json.",
  "kinds": {
   "wulfhelm": "Associated with Wulfhelm",
-  "notInLiebermann": "Not in Liebermann’s Gesetze"
+  "notInLiebermann": "Not in Liebermann’s Gesetze",
+  "legesAnglorum1894": "From Liebermann’s Leges Anglorum (1894)"
  },
  "sources": {
-  "Wormald": "Patrick Wormald, The Making of English Law: King Alfred to the Twelfth Century, I: Legislation and its Limits (Oxford, 1999)"
+  "Wormald": "Patrick Wormald, The Making of English Law: King Alfred to the Twelfth Century, I: Legislation and its Limits (Oxford, 1999)",
+  "Liebermann 1894": "Felix Liebermann, Über die Leges Anglorum saeculo xiii. ineunte Londoniis collectae (Halle, 1894)"
  },
  "codes": {
   "I As": [
@@ -78,6 +80,38 @@
     "by": "Wormald",
     "page": "175–6, 372–3",
     "note": "Liebermann did not know this text. It survives only in Laurence Nowell’s sixteenth-century transcript of Cotton Otho B.xi, made before that manuscript was damaged by fire in 1731, and was first printed by Robin Flower in 1937. Wormald quotes it in full in English, as it had never been translated."
+   }
+  ],
+  "I Ps Ine": [
+   {
+    "kind": "legesAnglorum1894",
+    "by": "Liebermann 1894",
+    "page": "12",
+    "note": "Liebermann left this forgery of the London collection (c. 1210) out of his Gesetze, but printed it in Über die Leges Anglorum saeculo xiii. ineunte Londoniis collectae (Halle, 1894). The text here is his from that book."
+   }
+  ],
+  "II Ps Ine": [
+   {
+    "kind": "legesAnglorum1894",
+    "by": "Liebermann 1894",
+    "page": "13",
+    "note": "Liebermann left this forgery of the London collection (c. 1210) out of his Gesetze, but printed it in Über die Leges Anglorum saeculo xiii. ineunte Londoniis collectae (Halle, 1894). The text here is his from that book."
+   }
+  ],
+  "Ps Af": [
+   {
+    "kind": "legesAnglorum1894",
+    "by": "Liebermann 1894",
+    "page": "19–20",
+    "note": "Liebermann left this forgery of the London collection (c. 1210) out of his Gesetze, but printed it in Über die Leges Anglorum saeculo xiii. ineunte Londoniis collectae (Halle, 1894). The text here is his from that book."
+   }
+  ],
+  "Ps Cn prol": [
+   {
+    "kind": "legesAnglorum1894",
+    "by": "Liebermann 1894",
+    "page": "26–7",
+    "note": "Liebermann left this forgery of the London collection (c. 1210) out of his Gesetze, but printed it in Über die Leges Anglorum saeculo xiii. ineunte Londoniis collectae (Halle, 1894). The text here is his from that book."
    }
   ]
  }

@@ -235,7 +235,8 @@
    ],
    "see": [
     "Concealment",
-    "Fugitives"
+    "Fugitives",
+    "Hospitality and guests"
    ]
   },
   "Attachment": {
@@ -259,7 +260,8 @@
     "*læn*"
    ],
    "see": [
-    "Commerce"
+    "Commerce",
+    "Debts and loans"
    ]
   },
   "Hunting": {
@@ -280,7 +282,8 @@
    ],
    "see": [
     "Arson",
-    "Trespass"
+    "Trespass",
+    "Woods, trees and timber"
    ]
   },
   "Eviction": {
@@ -982,7 +985,8 @@
    ],
    "see": [
     "Legal principles",
-    "Administrative directives"
+    "Administrative directives",
+    "Writing, books and charters"
    ]
   },
   "Slavery": {
@@ -1361,7 +1365,8 @@
    ],
    "see": [
     "Military operations",
-    "Customs tolls"
+    "Customs tolls",
+    "Roads, bridges and travel"
    ]
   },
   "Farming": {
@@ -2110,6 +2115,9 @@
   "Guests": {
    "also": [
     "guest"
+   ],
+   "see": [
+    "Hospitality and guests"
    ]
   },
   "Guarantors": {
@@ -2223,6 +2231,163 @@
   "Communicants": {
    "also": [
     "communicant"
+   ]
+  },
+  "Witnesses and evidence": {
+   "also": [
+    "witness",
+    "witnesses",
+    "testimony",
+    "evidence",
+    "proof",
+    "false witness",
+    "transaction witnesses"
+   ],
+   "see": [
+    "Witnesses",
+    "Oath and pledge",
+    "Perjury"
+   ],
+   "note": "Witnesses to sales and other transactions, testimony and proof, and false witness. Oaths of clearing are under Oath and pledge."
+  },
+  "Debts and loans": {
+   "also": [
+    "debt",
+    "debts",
+    "loan",
+    "loans",
+    "creditor",
+    "owing"
+   ],
+   "see": [
+    "Lending/leasing",
+    "Usury",
+    "Surety"
+   ]
+  },
+  "Writing, books and charters": {
+   "also": [
+    "writing",
+    "writs",
+    "books",
+    "charters",
+    "bookland",
+    "documents",
+    "letters",
+    "law-book"
+   ],
+   "see": [
+    "Written laws/decisions"
+   ],
+   "note": "Written documents, books, letters and charters mentioned in the laws. The laws themselves as written decrees are under Written laws/decisions."
+  },
+  "Hospitality and guests": {
+   "also": [
+    "hospitality",
+    "guests",
+    "lodging",
+    "host",
+    "strangers"
+   ],
+   "see": [
+    "Guests",
+    "Harbouring",
+    "Foreigners/strangers"
+   ],
+   "note": "Taking in and feeding guests and strangers, and behaviour in another man’s house. Sheltering wrongdoers is under Harbouring."
+  },
+  "Woods, trees and timber": {
+   "also": [
+    "woods",
+    "woodland",
+    "trees",
+    "forest",
+    "timber",
+    "pannage",
+    "mast"
+   ],
+   "see": [
+    "Logging",
+    "Hunting",
+    "Woods"
+   ]
+  },
+  "Roads, bridges and travel": {
+   "also": [
+    "roads",
+    "highway",
+    "bridges",
+    "bridge-work",
+    "travel",
+    "journeys",
+    "travellers"
+   ],
+   "see": [
+    "Ships and the sea",
+    "Freedom of movement"
+   ]
+  },
+  "Tools and implements": {
+   "also": [
+    "tools",
+    "implements",
+    "axe",
+    "spade",
+    "awl",
+    "utensils"
+   ],
+   "see": [
+    "Household goods and vessels"
+   ]
+  },
+  "Household goods and vessels": {
+   "also": [
+    "household goods",
+    "vessels",
+    "cups",
+    "cauldron",
+    "furniture",
+    "bell",
+    "chalice"
+   ],
+   "see": [
+    "Tools and implements"
+   ]
+  },
+  "Locks, keys, doors and gates": {
+   "also": [
+    "locks",
+    "keys",
+    "doors",
+    "gates",
+    "chest",
+    "coffer"
+   ]
+  },
+  "Clothing and cloth": {
+   "also": [
+    "clothes",
+    "clothing",
+    "garments",
+    "vestments",
+    "wool",
+    "textiles"
+   ]
+  },
+  "Gold, silver and treasure": {
+   "also": [
+    "gold",
+    "silver",
+    "treasure",
+    "mancus"
+   ],
+   "see": [
+    "Coinage"
+   ]
+  },
+  "Witnesses": {
+   "see": [
+    "Witnesses and evidence"
    ]
   }
  }

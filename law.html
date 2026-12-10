@@ -60,7 +60,7 @@ scripts:
     const NS = 'http://www.tei-c.org/ns/1.0';
     let catalogue = [];
     // Texts that are not in Liebermann's Gesetze: "Cite this page" leaves out "after Felix Liebermann …"
-    const NOT_IN_LIEBERMANN = new Set(['BH', 'Æwb', 'Cn 1018']);
+    const NOT_IN_LIEBERMANN = new Set(['BH', 'Æwb', 'Cn 1018', 'I Ps Ine', 'II Ps Ine', 'Ps Af', 'Ps Cn prol']);
     let codeData = null;   // data/clauses/<prefix>.json: this law code's clauses, their openings and the entries citing them
 
     // Liebermann's volume 1 on archive.org, opened at a printed page in a new tab.
@@ -392,6 +392,9 @@ scripts:
         oliver: { name: 'Oliver', intro: 'Oliver’s footnotes to her edition and to her translation (The Beginnings of English Law, 2002).',
             textIntro: 'Oliver’s footnotes to her Old English text (The Beginnings of English Law, 2002).',
             trIntro: 'Oliver’s footnotes to her translation (The Beginnings of English Law, 2002).' },
+        // the forged laws of the London collection (c. 1210), from Liebermann's Über die Leges Anglorum (1894)
+        'liebermann-1894': { name: 'Liebermann (1894)', intro: 'Liebermann’s footnotes to his text in Über die Leges Anglorum saeculo xiii. ineunte Londoniis collectae (1894): the readings of the manuscripts K2, Co and Or, and his remarks, with English cribs. They are numbered by the page, as he prints them.',
+            textIntro: 'Liebermann’s footnotes to his text in Über die Leges Anglorum saeculo xiii. ineunte Londoniis collectae (1894): the readings of the manuscripts K2, Co and Or, and his remarks, with English cribs. They are numbered by the page, as he prints them.', trIntro: '' },
         'adair-ed': { name: 'Adair', intro: 'Anya Adair’s notes to her edition of the Old English text (eLiebermann, 2026).',
             textIntro: 'Anya Adair’s notes to her edition of the Old English text (eLiebermann, 2026).', trIntro: '' },
         whitelock: { name: 'Whitelock', intro: 'Whitelock’s introduction and footnotes to her translation (English Historical Documents I, 2nd edn, 1979).',
