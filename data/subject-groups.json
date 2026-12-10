@@ -20,31 +20,34 @@
             "Arson",
             "Vendetta",
             "Marauding",
-            "Breaking and entering",
             "Weapons",
-            "Robbery",
             "Poisoning",
-            "Lawful killing",
-            "Intent and accident"
+            "Lawful killing"
           ]
         },
         {
-          "name": "Theft and property",
+          "name": "Theft and related offences",
           "broad": null,
           "terms": [
             "Theft",
+            "Robbery",
+            "Breaking and entering",
+            "Concealment",
+            "Harbouring",
+            "Attachment",
+            "Trespass"
+          ]
+        },
+        {
+          "name": "Property, land and inheritance",
+          "broad": null,
+          "terms": [
             "Goods",
             "Land",
             "Boundaries",
             "Inheritance",
             "Heriots",
-            "Trespass",
-            "Concealment",
-            "Harbouring",
-            "Attachment",
             "Lending/leasing",
-            "Hunting",
-            "Logging",
             "Eviction",
             "Ancestors and descendants"
           ]
@@ -62,19 +65,25 @@
             "Bigamy",
             "Bestiality",
             "Widowhood",
-            "Motherhood",
-            "Pregnancy",
             "Child maintenance",
-            "Friendship",
             "Separation and divorce"
           ]
         },
         {
-          "name": "Punishment and compensation",
+          "name": "Compensation",
           "broad": null,
           "terms": [
             "Compensation",
             "Wergeld",
+            "Atonement",
+            "Reward",
+            "Ransom"
+          ]
+        },
+        {
+          "name": "Punishment",
+          "broad": null,
+          "terms": [
             "Fines",
             "Capital offences",
             "Corporal punishment",
@@ -86,45 +95,67 @@
             "Loss of king's friendship",
             "Pardons",
             "Mitigation",
-            "Unremittable offence",
-            "Atonement",
-            "Reward",
-            "Ransom"
+            "Unremittable offence"
           ]
         },
         {
-          "name": "Proof and procedure",
+          "name": "Courts and procedure",
           "broad": null,
           "terms": [
             "Legal procedure",
-            "Oath and pledge",
-            "Ordeal",
-            "Surety",
-            "Accusations",
-            "Perjury",
-            "Exculpation",
             "Courts",
             "Assembly",
+            "Accusations",
             "Appeals",
             "Arrest",
             "Law enforcement",
             "Informing",
+            "Absconding",
+            "Obstruction",
+            "Bribery",
+            "Slander"
+          ]
+        },
+        {
+          "name": "Oaths and sureties",
+          "broad": null,
+          "terms": [
+            "Oath and pledge",
+            "Surety",
+            "Exculpation",
+            "Perjury",
+            "Reputation"
+          ]
+        },
+        {
+          "name": "Ordeal",
+          "broad": "Ordeal",
+          "terms": [
+            "Ordeal by hot iron",
+            "Ordeal by hot water",
+            "Ordeal by cold water",
+            "Ordeal of bread and cheese",
+            "Trial by combat"
+          ],
+          "auto": [
+            "Ordeal by hot iron",
+            "Ordeal by hot water",
+            "Ordeal by cold water",
+            "Ordeal of bread and cheese",
+            "Trial by combat"
+          ]
+        },
+        {
+          "name": "Responsibility",
+          "broad": null,
+          "terms": [
             "Legal responsibility",
             "Age of responsibility",
+            "Intent and accident",
             "Complicity",
             "Negligence",
             "Custodial responsibility",
-            "Prior offences",
-            "Reputation",
-            "Slander",
-            "Bribery",
-            "Obstruction",
-            "Absconding",
-            "Ordeal by cold water",
-            "Ordeal by hot iron",
-            "Ordeal by hot water",
-            "Ordeal of bread and cheese",
-            "Trial by combat"
+            "Prior offences"
           ]
         },
         {
@@ -143,75 +174,54 @@
             "Hostage-giving",
             "Public security",
             "Protections",
-            "Sanctuary"
+            "Sanctuary",
+            "Friendship"
           ]
         },
         {
-          "name": "Church and faith",
+          "name": "The Church and its rights",
           "broad": null,
           "terms": [
             "Ecclesiastical directives",
-            "Christian obligations",
-            "Spiritual welfare",
             "Church rights",
             "Breach of Church peace",
             "Church dues",
             "Tithes",
-            "Church festivals",
-            "Fasts",
-            "Abstinence",
-            "Dietary proscriptions",
-            "Prayer",
-            "Sacramental rites",
-            "Ritual",
-            "Benediction",
-            "Interment",
             "Canon law",
             "Synod",
             "Clerical misconduct",
             "Laicization",
+            "Interment"
+          ]
+        },
+        {
+          "name": "Worship and observance",
+          "broad": null,
+          "terms": [
+            "Christian obligations",
+            "Spiritual welfare",
+            "Prayer",
+            "Sacramental rites",
+            "Ritual",
+            "Benediction",
+            "Church festivals",
+            "Fasts",
+            "Abstinence",
+            "Relics",
+            "Almsgiving",
+            "Decalogue",
+            "Golden rule"
+          ]
+        },
+        {
+          "name": "Offences against the faith",
+          "broad": null,
+          "terms": [
             "Heathen practices",
             "Witchcraft",
             "Apostasy",
-            "Blasphemy",
-            "Decalogue",
-            "Golden rule",
-            "Relics",
-            "Almsgiving"
+            "Blasphemy"
           ]
-        },
-        {
-          "name": "Animals and farming",
-          "broad": "Livestock",
-          "auto": [
-            "Horses",
-            "Cattle",
-            "Sheep",
-            "Pigs",
-            "Goats",
-            "Dogs",
-            "Bees"
-          ],
-          "terms": [
-            "Livestock",
-            "Horses",
-            "Cattle",
-            "Sheep",
-            "Pigs",
-            "Goats",
-            "Dogs",
-            "Bees",
-            "Farming"
-          ]
-        },
-        {
-          "name": "Daily life",
-          "terms": [
-            "Drink, drunkenness and feasting",
-            "Sickness, old age and disability",
-            "Ships and the sea"
-          ],
-          "broad": null
         },
         {
           "name": "Trade, money and dues",
@@ -791,6 +801,64 @@
             "Angels",
             "Devils",
             "Heathen gods"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "everyday",
+      "title": "Everyday life",
+      "field": "offences",
+      "general": [],
+      "intro": "The world the laws regulate: animals and farming, food and drink, health and the body, and the sea.",
+      "groups": [
+        {
+          "name": "Animals and farming",
+          "broad": "Livestock",
+          "terms": [
+            "Horses",
+            "Cattle",
+            "Sheep",
+            "Pigs",
+            "Goats",
+            "Dogs",
+            "Bees",
+            "Farming",
+            "Hunting",
+            "Logging"
+          ],
+          "auto": [
+            "Horses",
+            "Cattle",
+            "Sheep",
+            "Pigs",
+            "Goats",
+            "Dogs",
+            "Bees"
+          ]
+        },
+        {
+          "name": "Food, drink and feasting",
+          "broad": null,
+          "terms": [
+            "Drink, drunkenness and feasting",
+            "Dietary proscriptions"
+          ]
+        },
+        {
+          "name": "Health and the body",
+          "broad": null,
+          "terms": [
+            "Sickness, old age and disability",
+            "Pregnancy",
+            "Motherhood"
+          ]
+        },
+        {
+          "name": "Ships and the sea",
+          "broad": null,
+          "terms": [
+            "Ships and the sea"
           ]
         }
       ]
