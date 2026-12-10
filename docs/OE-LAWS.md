@@ -247,4 +247,4 @@ Clauses whose translations disagree in sense get a red “!”: a “Translation
 
 - **What counts:** a difference in who acts, pays or receives; what the offence or act is; the penalty, amount or how it is reckoned; a person’s status; or the meaning of a key term where that changes one of these. Wording, register, synonyms and agreeing bracketed additions do not count.
 - **The note** names who holds which reading, quoting no more than a word or two of a translation, so that it can stay when in-copyright translations are taken off the site.
-- **How it is made:** Claude reads every translation of each clause (Liebermann's from his German) and writes the note; the editor checks samples. Pilot (Dec 2026): the Kentish laws (Abt, Hl, Wi), 14 clauses of 163.
+- **How it is made:** Claude reads every translation of each clause (Liebermann’s from his German) and writes the note; the editor checks samples. Done so far (Dec 2026): the Kentish laws (Abt, Hl, Wi: 14 of 163 clauses); Ine, Alfred (with his introduction) and Alfred–Guthrum (19 of 349). Not yet: the rubrics (Af Rb, Ine Rb) and all later codes.
