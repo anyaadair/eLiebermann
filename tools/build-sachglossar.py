@@ -7,6 +7,7 @@ Sources, both transcribed from the page images of the Internet Archive scan:
                                       headword a line, in Liebermann's order; a
                                       leading † marks a headword that only refers
                                       to other articles; _..._ marks italics
+  docs/sachglossar/english.txt        an English rendering of each headword, same order
   docs/sachglossar/running-heads.txt  page|first|last: the running head of every
                                       page of the Sachglossar (pp. 263-756)
 
@@ -37,6 +38,9 @@ for p, a, b in heads:
 FIRST_PAGE, LAST_PAGE = heads[0][0], heads[-1][0]
 
 toc = [l.rstrip('\n') for l in open(os.path.join(SRC, 'contents.txt'), encoding='utf-8') if l.strip()]
+# english.txt: one line per headword, in the same order: headword|English
+eng = [l.rstrip('\n').split('|', 1) for l in open(os.path.join(SRC, 'english.txt'), encoding='utf-8') if l.strip()]
+assert len(eng) == len(toc) and all(g == t for (g, _), t in zip(eng, toc)), 'english.txt is out of step with contents.txt'
 tocnorms = {norm(x) for x in toc}
 anchors, prev_last = [], FIRST_PAGE
 for i, e in enumerate(toc):
@@ -76,6 +80,8 @@ for i, e in enumerate(toc):
         page = next((anchors[j][1] for j in range(i - 1, -1, -1) if anchors[j]), FIRST_PAGE)
         to = page
     item = {'hw': re.sub(r'[_]', '', body).replace('†', ''), 'html': html(body), 'page': page}
+    if eng[i][1].strip():
+        item['en'] = eng[i][1].strip()
     if to > page:
         item['to'] = to
     if ref:

@@ -11,8 +11,8 @@ scripts:
     <h2 class="laws-panel__title">Search the Sachglossar</h2>
 
     <div class="panel-sec" role="search">
-        <label class="sidebar-label" for="q">Search by Headword</label>
-        <div class="sidebar-search"><input type="search" id="q" placeholder="e.g. Eid" autocomplete="off"></div>
+        <label class="sidebar-label" for="q">Search in German or English</label>
+        <div class="sidebar-search"><input type="search" id="q" placeholder="e.g. Eid, or oath" autocomplete="off"></div>
         <div class="panel-check"><label><input type="checkbox" id="articles"> Hide cross-references (†)</label></div>
     </div>
 
@@ -20,7 +20,7 @@ scripts:
         <h2 class="sidebar-label">Subjects</h2>
         <ul class="sidebar-links">
             <li><a href="subjects.html">The Subject Index</a></li>
-            <li><a href="visualisations/subjects-together.html">Subjects Together</a></li>
+            <li><a href="visualisations/subjects-together.html">Subjects Visualisation</a></li>
         </ul>
     </div>
 
@@ -36,7 +36,9 @@ scripts:
 <div class="laws-main">
 <h1>Liebermann’s <em>Sachglossar</em></h1>
 
-<p class="lede">The <em>Rechts- und Sachglossar</em>, the second part of volume 2 of Liebermann’s <cite>Die Gesetze der Angelsachsen</cite> (1912), is his own subject index to the laws: some 1,300 articles on legal and historical subjects, many of them long essays citing clause after clause, and some 1,250 further headwords that send the reader on to them. Here are all its headwords, as he lists them in his table of contents. Each one links to the page of the scan where it begins.</p>
+<p class="lede">The <em>Rechts- und Sachglossar</em>, the second part of volume 2 of Liebermann’s <cite>Die Gesetze der Angelsachsen</cite> (1912), is his own subject index to the laws: some 1,300 articles on legal and historical subjects, many of them long essays citing clause after clause, and some 1,250 further headwords that send the reader on to them. Here are all its headwords, as he lists them in his table of contents. Each one links to the page of the scan where it begins, and is followed in grey by an English rendering.</p>
+
+<p class="muted small">The English renderings are provisional and are being checked. Where an Old English or Latin term has a usual form in English editions of the laws, that form is used (<em>wergeld</em>, <em>bookland</em>, <em>hamsocn</em>); where Liebermann’s German is his own analytical term, the English gives the sense (<em>Anefang</em>, attachment of stolen goods). Names that are the same in English are not repeated.</p>
 
 <p class="muted small">The articles are in German and are not yet transcribed on this site. A dagger (†) marks a headword that, in Liebermann’s words, “only refers to other articles”. The page given is where the headword begins, read from the running heads at the top of Liebermann’s pages; for a headword that is not in a running head (most cross-references and short articles) it is where to start looking, and the headword may be at the top of the next page. The list keeps Liebermann’s order, in which <em>ä</em>, <em>ö</em> and <em>ü</em> are filed with <em>a</em>, <em>o</em> and <em>u</em>, and <em>Æ</em> with <em>A</em>.</p>
 
@@ -64,7 +66,7 @@ scripts:
 
     function draw() {
         const t = fold(q.value.trim());
-        const list = data.entries.filter(e => (!articles.checked || !e.ref) && (!t || fold(e.hw).includes(t)));
+        const list = data.entries.filter(e => (!articles.checked || !e.ref) && (!t || fold(e.hw).includes(t) || fold(e.en || '').includes(t)));
         const byLetter = {};
         list.forEach(e => { (byLetter[letterOf(e.hw)] = byLetter[letterOf(e.hw)] || []).push(e); });
         const all = [...new Set(data.entries.map(e => letterOf(e.hw)))];
@@ -80,7 +82,7 @@ scripts:
             <ul class="entry-list sg-list">${byLetter[l].map(e => {
                 const url = data.scan.replace('{page}', e.page);
                 const pages = e.to ? `pp. ${e.page}–${e.to}` : `p. ${e.page}`;
-                return `<li${e.ref ? ' class="sg-ref"' : ''}>${e.ref ? '<span class="sg-dagger" title="Refers to other articles">†</span>' : ''}<a class="headword" href="${esc(url)}" target="_blank" rel="noopener">${e.html}</a> <span class="muted small">${pages}</span></li>`;
+                return `<li${e.ref ? ' class="sg-ref"' : ''}>${e.ref ? '<span class="sg-dagger" title="Refers to other articles">†</span>' : ''}<a class="headword" href="${esc(url)}" target="_blank" rel="noopener">${e.html}</a>${e.en ? ` <span class="sg-en">(${esc(e.en)})</span>` : ''} <span class="muted small">${pages}</span></li>`;
             }).join('')}</ul></section>`).join('');
     }
 

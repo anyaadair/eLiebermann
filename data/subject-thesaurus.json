@@ -757,15 +757,6 @@
     "Treason"
    ]
   },
-  "Insubordination": {
-   "also": [
-    "disobedience",
-    "*oferhiernes*"
-   ],
-   "see": [
-    "Fines"
-   ]
-  },
   "Desertion": {
    "also": [
     "leaving the army",
@@ -2407,6 +2398,19 @@
     "Theft"
    ],
    "note": "When goods claimed as stolen are found with someone, he names the person who sold or gave them to him (his warrantor), who must then defend the title in turn."
+  },
+  "Contempt": {
+   "also": [
+    "insubordination",
+    "disobedience",
+    "contempt of the king’s command",
+    "*oferhiernes*",
+    "oferhyrnes"
+   ],
+   "see": [
+    "Fines"
+   ],
+   "note": "Disobeying the king’s or a lord’s command (Old English *oferhyrnes*), and the fixed fine for it, usually 120 shillings."
   }
  }
 }
