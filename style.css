@@ -230,6 +230,8 @@ code, pre, textarea.code { font-family: var(--mono); font-size: 0.9em; }
     margin: 1rem 0 2rem;
 }
 .card-grid .card { margin: 0; }
+/* five cards in one row on a wide screen (the About cards on the home page) */
+.card-grid--five { grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); }
 .card-grid--fill { grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
 .card-grid h3 { margin-top: 0; }
 .card-grid a.card { display: block; color: inherit; text-decoration: none; }
@@ -1079,7 +1081,7 @@ a.chip { text-decoration: none; display: inline-block; }
 .subject-jump { margin: 0.3rem 0 0.5rem; }
 .subject-section h2 { font-size: 1.5rem; margin: 1.8em 0 0.2em; border-bottom: 1px solid var(--rule); padding-bottom: 0.2em; }
 .subject-section-n { font-family: var(--sans); font-size: 0.9rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; }
-.subject-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem 1.6rem; margin-top: 0.8rem; }
+.subject-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 2.4rem 1.6rem; margin-top: 0.8rem; }   /* more space between one row of groups and the next (Anya, Dec 2026) */
 .subject-group h3 { font-size: 1.12rem; margin: 0 0 0.3rem; color: var(--navy-dark, var(--ink)); }
 .subject-broad { margin: 0 0 0.35rem; font-size: 0.9rem; color: var(--muted); }
 .subject-terms { list-style: none; margin: 0; padding: 0; }
@@ -1591,3 +1593,8 @@ p.code-callout { max-width: 58rem; margin: 0 0 1.25rem; font-family: var(--sans)
 .subject-combined { white-space: nowrap; }
 .subject-drop { margin-left: 0.2rem; font-size: 0.6em; vertical-align: super; text-decoration: none; color: var(--muted); }
 .subject-drop:hover { color: var(--powder); }
+
+/* Subjects: the panel's list of law codes on a subject's page */
+.subject-panel-codes { columns: 2; column-gap: 1rem; }
+.subject-panel-codes li { break-inside: avoid; }
+.laws-panel .chips .chip { margin: 0.15rem 0.2rem 0 0; }

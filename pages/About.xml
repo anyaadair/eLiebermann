@@ -24,6 +24,7 @@
       <change when="2026-12-09">Revised by Anya Adair: shorter opening; the list of contents revised; the figures removed; release, people, the use of a large language model, and rights revised.</change>
       <change when="2026-12-09">Release and corrections moved to the end; the use of a large language model joined to Rights, code and data; no link to GitHub.</change>
   <change when="2026-12-10">Acknowledgement of Junicode, the typeface of the logos (Anya Adair).</change>
+  <change when="2026-12-10">Citing: material not in Liebermann’s Gesetze, with an example (Anya Adair).</change>
     </revisionDesc>
   </teiHeader>
   <text>
@@ -81,6 +82,8 @@
         <p rend="cite-form"><hi rend="bold">A dictionary entry:</hi> “bocland”, in <title>eLiebermann Legal Dictionary</title>, ed. Anya Adair, version 0.9, https://anyaadair.github.io/eLiebermann/entry.html?id=bocland (accessed 21 November 2026); after Liebermann, <title>Gesetze</title> II.1, p. 26.</p>
         <p rend="cite-form"><hi rend="bold">A clause:</hi> “Ine 23.2”, in <title>eLiebermann Lawcodes Database</title>, ed. Anya Adair, version 0.9, https://anyaadair.github.io/eLiebermann/law.html?id=Ine_23-2 (accessed 21 November 2026); after Liebermann, <title>Gesetze</title> I, p. 98.</p>
         <p>When you quote a later edition or translation of a clause, please cite that edition too: its full reference is given on the page.</p>
+        <p>Some material on the site is not in Liebermann’s <title>Gesetze</title>, including certain texts he did not print, and dictionary entries made for this edition. These pages are marked “Not in Liebermann’s <title>Gesetze</title>”, and can be cited as eLiebermann, without the “after Liebermann …” text.</p>
+        <p rend="cite-form"><hi rend="bold">A text not in Liebermann:</hi> “BH 1”, in <title>eLiebermann Lawcodes Database</title>, ed. Anya Adair, version 0.9, https://anyaadair.github.io/eLiebermann/law.html?id=BH_1 (accessed 10 December 2026).</p>
       </div>
       <div type="section" xml:id="people">
         <head>People</head>
@@ -99,11 +102,11 @@
         <p>The site’s code and data are on GitHub: the dictionary entries and clauses as TEI XML, the authority lists of law codes, manuscripts, abbreviations and works cited, the scripts that build the site, and the reports of collation and checking.</p>
         <p>Parts of the work of building this database were done with the assistance of Claude, a large language model developed by Anthropic: this included a second, independent transcription of the <title>Wörterbuch</title> from page images, collated word by word with the project team’s own manual transcriptions; the English cribs of Liebermann’s German and of some Latin texts (these are labelled as LLM cribs everywhere they appear); and some automated work of creating links. All of this work was directed and reviewed by the editor.</p>
 
-        <p>The eLiebermann logos are set in Junicode, Peter S. Baker’s typeface for medievalists, with its insular letterforms (ᵹ, ꝺ, ꞇ) in the names of the Dictionary, Lawcodes Database and Guide. Junicode is free under the SIL Open Font License.</p>      </div>
+        <p>The eLiebermann logos are set in Peter S. Baker’s Junicode typeface, and uses Baker's insular letterforms in the names of the Dictionary, Lawcodes Database and Guide. Junicode is free under the SIL Open Font License. With gratitude to Peter Baker for these fonts!</p>      </div>
       <div type="section" xml:id="version">
         <head>Release and corrections</head>
         <p>eLiebermann is in public beta (version 0.9, November 2026). All of Liebermann’s laws and the whole of the <title>Wörterbuch</title> are on the site, but the checking of transcriptions and links is still under way, and material is added and corrected continuously.</p>
-        <p>Corrections are welcome. Every dictionary entry and clause page has a button for suggesting a change or reporting a problem, which sends a note to the editor.</p>
+        <p>Corrections and suggestions are welcome. Every dictionary entry and clause page has a link for suggesting a change or reporting a problem, which sends a note to the editor.</p>
       </div>
     </body>
   </text>

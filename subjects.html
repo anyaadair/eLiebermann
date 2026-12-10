@@ -1,11 +1,17 @@
 ---
 title: Subjects
 section: laws
+full_width: true
 description: Browse the clauses of the Old English laws by subject — legal matters, people, places and themes — and see how each subject runs through the law codes.
 scripts:
   - "ROOT/scripts/eliebermann.js"
 ---
+<div class="laws-layout">
+<aside class="laws-panel" id="subjects-panel" aria-label="Browse the subjects"></aside>
+<div class="laws-main">
 <article id="subjects"><p class="loading">Loading the subjects…</p></article>
+</div>
+</div>
 
 <script>
 (function () {
@@ -27,6 +33,32 @@ scripts:
     const italics = x => esc(x).replace(/\*([^*]+)\*/g, '<i>$1</i>');
     const alsoOf = k => (THES[k] && THES[k].also) || [];
     const OTHER = 'Anonymous laws, legal tracts and fragments';
+    const panel = document.getElementById('subjects-panel');
+    let ALL = [], COUNT = {};   // every subject, and the clauses indexed with each (for the panel's suggestions)
+
+    // A search box with suggestions (the pattern of the Laws pages' panels): the subjects whose
+    // name or other name matches what is typed, with their number of clauses; Enter or a click picks one.
+    function suggest(input, list, exclude, pick) {
+        let shown = [], active = -1;
+        const close = () => { list.hidden = true; active = -1; };
+        const draw = () => {
+            shown = ELieb.keywordMatches(ALL.filter(k => !exclude().includes(k)), input.value.trim(), THES_ALSO, fold).slice(0, 12);
+            if (!shown.length) { close(); return; }
+            list.innerHTML = shown.map(({ k, via }, i) => `<li role="option" aria-selected="${i === active}"><a href="${subjectUrl(k)}" data-i="${i}"><span class="headword">${esc(k)}</span>${via ? ` <span class="muted">· ${esc(via)}</span>` : ''} <span class="gloss">${COUNT[k] || 0}</span></a></li>`).join('');
+            list.hidden = false;
+        };
+        input.addEventListener('input', () => { active = -1; draw(); });
+        input.addEventListener('blur', () => setTimeout(close, 150));
+        input.addEventListener('keydown', e => {
+            if (e.key === 'ArrowDown' && shown.length) { e.preventDefault(); active = (active + 1) % shown.length; draw(); }
+            else if (e.key === 'ArrowUp' && shown.length) { e.preventDefault(); active = active <= 0 ? shown.length - 1 : active - 1; draw(); }
+            else if (e.key === 'Escape') close();
+            else if (e.key === 'Enter') { e.preventDefault(); if (!shown.length) draw(); if (shown.length) pick(shown[Math.max(0, active)].k); close(); }
+        });
+        list.addEventListener('mousedown', e => e.preventDefault());
+        list.addEventListener('click', e => { const a = e.target.closest('[data-i]'); if (a) { e.preventDefault(); pick(shown[+a.dataset.i].k); close(); } });
+    }
+    let THES_ALSO = {};
     let SORT = 'count';
     try { SORT = localStorage.getItem('subjects-sort') || 'count'; } catch (e) { /* no storage */ }
 
@@ -62,14 +94,18 @@ scripts:
 
         const sections = data.sections.map(sec => {
             const f = sec.field;
+            // placed in this section or in another of the same kind (Everyday life shares the legal matters' keywords)
             const placed = new Set(sec.general);
-            sec.groups.forEach(g => { g.terms.forEach(k => placed.add(k)); if (g.broad) placed.add(g.broad); });
+            data.sections.filter(s2 => s2.field === f).forEach(s2 => s2.groups.forEach(g => { g.terms.forEach(k => placed.add(k)); if (g.broad) placed.add(g.broad); }));
+            const mineHere = new Set();
+            sec.groups.forEach(g => { g.terms.forEach(k => mineHere.add(k)); if (g.broad) mineHere.add(g.broad); });
             const others = Object.keys(count[f]).filter(k => !placed.has(k));
-            const groups = sec.groups.concat(others.length ? [{ name: 'Other', broad: null, terms: others }] : []);
+            const firstOfField = data.sections.find(s2 => s2.field === f) === sec;
+            const groups = sec.groups.concat(others.length && firstOfField ? [{ name: 'Other', broad: null, terms: others }] : []);
             const general = sec.general.filter(k => count[f][k]);
             return `
             <section class="subject-section" id="${esc(sec.id)}">
-                <h2>${esc(sec.title)} <span class="subject-section-n">${plural(Object.keys(count[f]).length, 'subject', 'subjects')}</span></h2>
+                <h2>${esc(sec.title)} <span class="subject-section-n">${plural(Object.keys(count[f]).filter(k => mineHere.has(k) || (!placed.has(k) && data.sections.find(s2 => s2.field === f) === sec)).length, 'subject', 'subjects')}</span></h2>
                 <p class="muted">${esc(sec.intro)}${general.length ? ` The broadest keywords, ${general.map(k => `<a href="${subjectUrl(k)}">${esc(k)}</a> (${count[f][k]})`).join(' and ')}, are on too many clauses to browse here.` : ''}</p>
                 <div class="subject-groups">${groups.map((g, gi) => {
                     const list = sorted(g.terms, f);
@@ -91,20 +127,39 @@ scripts:
 
         target.innerHTML = `
             <h1>Subjects</h1>
-            <p class="lede">The clauses of the laws have been read and indexed by hand, for this database: the legal matters it deals with, the people it concerns, the places it names, and the large themes it is about. Browse the subjects below to find every clause on a subject, and to see how it runs through the law codes from Æthelberht to Cnut.</p>
+            <p class="lede">The clauses of the pre-1066 laws have been indexed for this database. Browse the subjects below to see where they appear in the law codes from Æthelberht to Cnut.</p>
             <p class="small muted">${plural(total, 'subject', 'subjects')} on ${plural(tagged, 'clause', 'clauses')}. The number after each subject is the number of clauses indexed with it.</p>
-            <div class="subject-tools">
-                <input type="search" id="find" placeholder="Find a subject, e.g. Theft, Widow, murder, thrall" aria-label="Find a subject (other names and Old English words find it too)">
-                <div class="subject-sort" role="group" aria-label="Order of subjects">
-                    <button type="button" class="hide-lang" data-sort="count" aria-pressed="${SORT !== 'az'}">Most clauses first</button>
-                    <button type="button" class="hide-lang" data-sort="az" aria-pressed="${SORT === 'az'}">A–Z</button>
-                </div>
-            </div>
-            <nav class="subject-jump small" aria-label="Sections">${data.sections.map(s => `<a href="#${esc(s.id)}">${esc(s.title)}</a>`).join(' · ')}</nav>
             <p id="none" class="muted" hidden>No subject matches. <a href="${root}laws.html">Search the texts of the clauses instead.</a></p>
             ${sections}`;
 
+        // the panel: find (filters the page), order, combine, jump to a section, search the texts
+        const keep = (document.getElementById('find') || {}).value || '';
+        panel.innerHTML = `
+            <h2 class="laws-panel__title">Browse the subjects</h2>
+            <div class="panel-sec">
+                <label class="sidebar-label" for="find">Find a subject</label>
+                <input type="search" id="find" placeholder="e.g. Theft, Widow, murder, thrall" autocomplete="off">
+                <p class="panel-help">Shows only the subjects that match. Other names and Old English words find a subject too.</p>
+            </div>
+            <div class="panel-sec">
+                <div class="sidebar-label">Order</div>
+                <div class="kind-pills kind-pills--small" role="group" aria-label="Order of subjects">
+                    <button type="button" class="kind-pill" data-sort="count" aria-pressed="${SORT !== 'az'}">Most clauses first</button>
+                    <button type="button" class="kind-pill" data-sort="az" aria-pressed="${SORT === 'az'}">A–Z</button>
+                </div>
+            </div>
+            ${combinePanel([])}
+            <div class="panel-sec">
+                <div class="sidebar-label">Jump to</div>
+                <ul class="sidebar-links">${data.sections.map(s => `<li><a href="#${esc(s.id)}">${esc(s.title)}</a></li>`).join('')}</ul>
+            </div>
+            <div class="panel-sec">
+                <div class="sidebar-label">Search the texts</div>
+                <p class="panel-help"><a href="${root}laws.html">Search the laws</a> by word, law code, clause or keyword.</p>
+            </div>`;
+        wireCombine([]);
         const find = document.getElementById('find');
+        find.value = keep;
         find.addEventListener('input', () => {
             const t = fold(find.value);
             let any = false;
@@ -113,7 +168,7 @@ scripts:
             target.querySelectorAll('.subject-section').forEach(s => { s.hidden = !!t && !s.querySelector('.subject-group:not([hidden])'); });
             document.getElementById('none').hidden = any;
         });
-        target.querySelectorAll('[data-sort]').forEach(b => b.addEventListener('click', () => {
+        panel.querySelectorAll('[data-sort]').forEach(b => b.addEventListener('click', () => {
             SORT = b.dataset.sort;
             try { localStorage.setItem('subjects-sort', SORT); } catch (e) { /* no storage */ }
             const t = find.value;
@@ -121,6 +176,39 @@ scripts:
             const f2 = document.getElementById('find');
             f2.value = t; f2.dispatchEvent(new Event('input'));
         }));
+        if (keep) find.dispatchEvent(new Event('input'));
+    }
+
+    // "Combine subjects": choose two or more; the page then shows only the clauses indexed with all of them.
+    // On a subject's page the subject(s) shown are already chosen.
+    function combinePanel(ks) {
+        return `
+            <div class="panel-sec">
+                <label class="sidebar-label" for="combine-with">${ks.length ? (ks.length > 1 ? 'Add another subject' : 'Combine with another subject') : 'Combine subjects'}</label>
+                <div class="suggest-wrap"><input type="search" id="combine-with" placeholder="${ks.length ? 'e.g. Women, Ordeal, Mercy' : 'e.g. Theft, then Women'}" autocomplete="off"><ul class="suggestions" id="combine-list" hidden></ul></div>
+                <div id="combine-chosen" class="chips"></div>
+                <p class="panel-help">${ks.length ? 'Only the clauses indexed with all of them. Or click a + beside a subject on the page.' : 'Choose two or more: only the clauses indexed with all of them.'}</p>
+                <p id="combine-go-row" hidden><a class="button" id="combine-go" href="#">Show the clauses</a></p>
+            </div>`;
+    }
+    function wireCombine(ks) {
+        const chosen = [];
+        const input = document.getElementById('combine-with');
+        const draw = () => {
+            document.getElementById('combine-chosen').innerHTML = chosen.map((x, i) => `<button type="button" class="chip" data-drop="${i}" title="Leave out ${esc(x)}">${esc(x)} ×</button>`).join('');
+            const all = ks.concat(chosen);
+            const row = document.getElementById('combine-go-row');
+            row.hidden = !(all.length >= 2 && chosen.length && !ks.length);
+            document.getElementById('combine-go').href = subjectUrl(all);
+        };
+        suggest(input, document.getElementById('combine-list'), () => ks.concat(chosen), k => {
+            input.value = '';
+            if (ks.length) { location.href = subjectUrl(ks.concat(k)); return; }   // on a subject's page: straight to the combination
+            chosen.push(k); draw();
+            if (chosen.length === 1) input.placeholder = 'and another subject';
+        });
+        document.getElementById('combine-chosen').addEventListener('click', e => { const b = e.target.closest('[data-drop]'); if (b) { chosen.splice(+b.dataset.drop, 1); draw(); } });
+        draw();
     }
 
     // -------------------------------------------------------------- one subject
@@ -140,6 +228,10 @@ scripts:
         data.sections.forEach(sec => {
             if (!fieldsOf.includes(sec.field)) return;
             const g = sec.groups.find(g => g.terms.includes(k) || g.broad === k);
+            // a keyword of a kind shown in two sections belongs to the one whose group has it
+            const elsewhere = data.sections.some(s2 => s2 !== sec && s2.field === sec.field && s2.groups.some(x => x.terms.includes(k) || x.broad === k));
+            if (!g && elsewhere) return;
+            if (!g && data.sections.find(s2 => s2.field === sec.field) !== sec) return;
             places.push({ sec, g });
             if (g && g.broad === k) narrower = g.terms;
             else if (g && g.broad) broader = g.broad;
@@ -212,16 +304,8 @@ scripts:
 
         const seeAlso = ((THES[k] && THES[k].see) || []).filter(x => clauses.some(c => FIELDS.some(f => c[f].includes(x))));
         // Where it sits: section › group › broader keyword (for a narrower one)
-        const crumbs = combined ? '' : places.map(p => `<a href="${root}subjects.html#${esc(p.sec.id)}">${esc(p.sec.title)}</a>${p.g ? ' › ' + esc(p.g.name) : ''}${p.g && p.g.broad && p.g.broad !== k ? ' › <a href="' + subjectUrl(p.g.broad) + '">' + esc(p.g.broad) + '</a>' : ''}`).join(' · ');
-        const allTerms = [...new Set(clauses.flatMap(c => FIELDS.flatMap(f => c[f])))].sort((a, b) => a.localeCompare(b));
-        const combineBox = `
-            <form class="subject-combine" id="combine">
-                <label for="combine-with">${combined ? 'Add another subject' : 'Combine with another subject'}</label>
-                <input type="search" id="combine-with" list="combine-list" placeholder="e.g. Women, Ordeal, Mercy" autocomplete="off">
-                <datalist id="combine-list">${allTerms.filter(x => !ks.includes(x)).map(x => `<option value="${esc(x)}">`).join('')}</datalist>
-                <button type="submit" class="button">Show the clauses with ${combined ? 'all of them' : 'both'}</button>
-                <span class="small muted">Or click a <b>+</b> beside a subject above.</span>
-            </form>`;
+        const crumbs = combined ? '' : places.map(p => `<a href="${root}subjects.html#${esc(p.sec.id)}">${esc(p.sec.title)}</a>${p.g ? ' › ' + esc(p.g.name) : ''}${p.g && p.g.broad && p.g.broad !== k && p.g.broad !== p.g.name ? ' › <a href="' + subjectUrl(p.g.broad) + '">' + esc(p.g.broad) + '</a>' : ''}`).join(' · ');
+
         const narrowerOn = narrower.filter(x => x !== k && countOf(x));
         target.innerHTML = `
             <p class="breadcrumb small"><a href="${root}subjects.html">Subjects</a>${crumbs ? ' › ' + crumbs : ''}</p>
@@ -238,20 +322,35 @@ scripts:
                 ${!combined && narrowerOn.length ? `<dt>Narrower</dt><dd>${chipCount(narrowerOn.sort((a, b) => countOf(b) - countOf(a)), countOf)}</dd>` : ''}
                 ${related.length ? `<dt>Often with</dt><dd>${chipCount(related, x => co[x])}</dd>` : ''}
             </dl>
-            ${combineBox}
             <div class="subject-list-head">
                 <h2>The clauses</h2>
-                <a class="button" href="${root}laws.html?kw=${encodeURIComponent(ks.join('|'))}">Search within these clauses</a>
             </div>
             <p class="small muted">Each clause gives the text of the first manuscript in Liebermann’s edition and a semi-literal English rendering (made with an LLM, Claude) of Liebermann’s German, as on the law code pages. Click a clause number, or <em>All texts and translations</em>, for all its texts, manuscripts and translations.</p>
             ${mine.length ? list : '<p>No clause is indexed with all of these subjects. Leave one out (×) to widen the search.</p>'}`;
-        const form = document.getElementById('combine');
-        form.addEventListener('submit', ev => {
-            ev.preventDefault();
-            const v = document.getElementById('combine-with').value.trim();
-            const x = allTerms.find(t => t === v) || allTerms.find(t => fold(t) === fold(v)) || allTerms.find(t => alsoOf(t).some(a => fold(plainName(a)) === fold(v)));
-            if (x && !ks.includes(x)) location.href = subjectUrl(ks.concat(x));
-        });
+        // the panel: back, find another subject, combine, jump to a law code, search within
+        const codesHere = order.filter(c => byCode[c.code]);
+        panel.innerHTML = `
+            <a class="panel-back" href="${root}subjects.html"><span aria-hidden="true">←</span> All subjects</a>
+            <h2 class="laws-panel__title">${combined ? 'Combined subjects' : esc(k)}</h2>
+            <p class="panel-help panel-intro">${plural(mine.length, 'clause', 'clauses')} in ${plural(inCodes, 'law code', 'law codes')}.</p>
+            <div class="panel-sec">
+                <label class="sidebar-label" for="find">Go to another subject</label>
+                <div class="suggest-wrap"><input type="search" id="find" placeholder="e.g. Theft, Widow, murder, thrall" autocomplete="off"><ul class="suggestions" id="find-list" hidden></ul></div>
+                <p class="panel-help">Other names and Old English words find a subject too.</p>
+            </div>
+            ${combinePanel(ks)}
+            ${combined ? `<div class="panel-sec"><div class="sidebar-label">Combined</div><div class="chips">${ks.map(x => `<a class="chip" href="${subjectUrl(ks.filter(y => y !== x))}" title="Leave out ${esc(x)}">${esc(x)} ×</a>`).join('')}</div></div>` : ''}
+            ${codesHere.length ? `<div class="panel-sec">
+                <div class="sidebar-label">Jump to a law code</div>
+                <ul class="sidebar-links subject-panel-codes">${codesHere.map(c => `<li><a href="#code-${esc(c.code.replace(/\W+/g, '-'))}">${esc(c.code)}</a> <span class="subject-n">${byCode[c.code].length}</span></li>`).join('')}</ul>
+            </div>` : ''}
+            <div class="panel-sec">
+                <div class="sidebar-label">Search the texts</div>
+                <p><a class="button button--quiet" href="${root}laws.html?kw=${encodeURIComponent(ks.join('|'))}">Search within these clauses</a></p>
+                <p class="panel-help">By word, Wörterbuch headword or further keywords, on the Laws page.</p>
+            </div>`;
+        suggest(document.getElementById('find'), document.getElementById('find-list'), () => [], x => { location.href = subjectUrl(x); });
+        wireCombine(ks);
         markTarget();
     }
     // The law code a timeline bar (or a link from another page) jumps to: its heading marked, and scrolled to.
@@ -273,6 +372,9 @@ scripts:
         fetch(root + 'data/subject-thesaurus.json').then(r => r.ok ? r.json() : { terms: {} }).catch(() => ({ terms: {} }))
     ]).then(([data, clauses, codes, thes]) => {
         THES = thes.terms || {};
+        THES_ALSO = Object.fromEntries(Object.entries(THES).map(([x, v]) => [x, (v.also || []).map(plainName)]));
+        clauses.forEach(c => new Set(FIELDS.flatMap(f => c[f])).forEach(x => { COUNT[x] = (COUNT[x] || 0) + 1; }));
+        ALL = Object.keys(COUNT).sort((a, b) => COUNT[b] - COUNT[a] || a.localeCompare(b));
         codes = codes.filter(c => clauses.some(x => x.code === c.code));
         if (!wanted) return drawIndex(data, clauses);
         const all = new Set(clauses.flatMap(c => FIELDS.flatMap(f => c[f])));
