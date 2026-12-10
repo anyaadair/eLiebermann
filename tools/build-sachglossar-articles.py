@@ -15,6 +15,7 @@ Markup inside the text:
   [[Hn 5,29|5, 29]]     a law citation: the citation in full, then the text as printed;
                         linked to its clause page when the clause is found
   {{Meineid|Mein~}}     a cross-reference to another headword, then the text as printed
+  ⟦...⟧                 an editor's note (ours, not Liebermann's): shown as [Ed.: ...]
 """
 import importlib.util, json, os, re, glob, html
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -54,6 +55,7 @@ def render(s):
     s = re.sub(r'\{\{([^|}]+)(?:\|([^}]+))?\}\}', xref, s)
     s = s.replace('^N', '<span class="sg-n" title="Norman period">N</span>')
     s = re.sub(r'\^([a-z]|†|\*+)', r'<sup>\1</sup>', s)
+    s = re.sub(r'⟦(.*?)⟧', r'<span class="sg-ed" title="Editor’s note, not Liebermann’s">[Ed.: \1]</span>', s)
     s = s.replace('~', '⁓')
     return s
 
