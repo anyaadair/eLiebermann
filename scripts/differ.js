@@ -25,7 +25,7 @@
         const n = note(id);
         if (!n) return '';
         return `<details class="differ-badge" id="translations-differ"><summary><span class="differ-mark" aria-hidden="true">!</span> ${LABEL}</summary>` +
-            `<div class="differ-badge__body"><p>${rich(n.text)}</p><p class="differ-src">Liebermann’s reading is taken from his German. The comparison was made for eLiebermann in 2026 with Claude, a large language model made by Anthropic, from every translation of the clause, and checked by the editor in samples.</p></div></details>`;
+            `<div class="differ-badge__body"><p>${rich(n.text)}</p></div></details>`;
     }
     // In a list of clauses: the "!" alone; it opens the note in place (and says it on hover)
     function mark(id) {

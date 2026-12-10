@@ -1683,7 +1683,6 @@ html:has(.view-switch) { scroll-padding-top: 3.5rem; }
 .differ-badge > summary::-webkit-details-marker { display: none; }
 .differ-badge__body { margin-top: 0.4rem; padding: 0.6rem 0.8rem; border-left: 3px solid #b3261e; background: var(--paper); font-family: var(--serif, inherit); font-size: 0.95rem; max-width: 46rem; }
 .differ-badge__body p { margin: 0 0 0.4rem; }
-.differ-src { font-family: var(--sans); font-size: 0.75rem; color: var(--muted); }
 .differ-mini { display: inline-block; position: relative; font-family: var(--sans); }
 .differ-mini > summary { list-style: none; cursor: pointer; display: inline; }
 .differ-mini > summary::-webkit-details-marker { display: none; }
@@ -1693,3 +1692,14 @@ html:has(.view-switch) { scroll-padding-top: 3.5rem; }
 .code-clause-differ { display: inline-flex; align-items: center; gap: 0.3em; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .differ-badge > summary { background: #3a1a18; color: #f2b8b5; border-color: #7a2e29; } }
 :root[data-theme="dark"] .differ-badge > summary { background: #3a1a18; color: #f2b8b5; border-color: #7a2e29; }
+
+/* Law-code summary (lawcode.html): the whole row opens the clause. On hover the row is tinted, the number
+   fills in and a chevron appears at the right; one line above the list says so, instead of "Open clause" on every row. */
+.code-clauses:not(.code-clauses--whole) > li { position: relative; padding-right: 1.6rem; cursor: pointer; transition: background-color 0.12s; border-radius: 4px; }
+.code-clauses:not(.code-clauses--whole) > li:hover { background: var(--powder-tint); }
+.code-clauses:not(.code-clauses--whole) > li:hover .code-clause-no { background: var(--link); color: #fff; }
+.code-clause-go { position: absolute; right: 0.4rem; top: 50%; transform: translateY(-50%); font: 600 1.5rem/1 var(--sans); color: var(--link); opacity: 0.25; transition: opacity 0.12s, transform 0.12s; pointer-events: none; }
+.code-clauses > li:hover .code-clause-go { opacity: 1; transform: translateY(-50%) translateX(2px); }
+@media (hover: none) { .code-clause-go { opacity: 0.45; } }
+.code-clauses-hint { margin: 0.2rem 0 0; }
+.code-clause-en .differ-mini { margin-right: 0.15rem; }
