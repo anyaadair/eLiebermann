@@ -46,11 +46,14 @@
     function badge(kind, views, opts, extra, set) {
         set = set || data;
         const label = set.kinds[kind] || kind;
+        // a label may italicize a title: <i>…</i>, kept; everything else escaped (and no tags in the tooltip)
+        const lab = s => esc(s).replace(/&lt;(\/?)i&gt;/g, '<$1i>');
+        const plainLabel = label.replace(/<\/?i>/g, '');
         const by = [...new Set(views.map(v => v.by))];
         const all = views.concat(extra || []);
         const works = [...new Set(all.map(v => v.by))].map(b => set.sources[b] || data.sources[b]).filter(Boolean).map(esc).join('; ');
-        if (opts && opts.plain) return `<span class="wulf-badge wulf-badge--${kind}" title="${esc(label + ' (' + by.join(', ') + ')')}">${esc(opts.short ? (SHORT[kind] || label) : label)}</span>`;
-        return `<details class="wulf-badge wulf-badge--${kind}"><summary>${esc(label)} <span class="wulf-by">${esc(by.join(', '))}</span></summary>` +
+        if (opts && opts.plain) return `<span class="wulf-badge wulf-badge--${kind}" title="${esc(plainLabel + ' (' + by.join(', ') + ')')}">${lab(opts.short ? (SHORT[kind] || label) : label)}</span>`;
+        return `<details class="wulf-badge wulf-badge--${kind}"><summary>${lab(label)} <span class="wulf-by">${esc(by.join(', '))}</span></summary>` +
             `<div class="wulf-badge__body">${all.map(line).join('')}${works ? `<p class="wulf-src">${works}</p>` : ''}</div></details>`;
     }
     const SHORT = { composed: 'By Wulfstan', reworked: 'Reworked by Wulfstan', disputed: 'Wulfstan?' };   // in the narrow clause-number column
