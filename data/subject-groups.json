@@ -303,6 +303,103 @@
       ]
     },
     {
+      "id": "everyday",
+      "title": "Society and everyday life",
+      "field": "offences",
+      "general": [],
+      "intro": "Marriage and the family, freedom and slavery, and the world the laws regulate: animals, farming and woods, food and drink, health and the body, travel and the sea, and the things people owned and used.",
+      "groups": [
+        {
+          "name": "Marriage and family",
+          "broad": null,
+          "terms": [
+            "Marriage",
+            "Consanguinity",
+            "Widowhood",
+            "Child maintenance",
+            "Separation and divorce",
+            "Friendship"
+          ]
+        },
+        {
+          "name": "Slavery and status",
+          "broad": null,
+          "terms": [
+            "Slavery",
+            "Manumission",
+            "Freedom of movement"
+          ]
+        },
+        {
+          "name": "Animals and farming",
+          "broad": "Livestock",
+          "terms": [
+            "Horses",
+            "Cattle",
+            "Sheep",
+            "Pigs",
+            "Goats",
+            "Dogs",
+            "Bees",
+            "Farming",
+            "Hunting"
+          ],
+          "auto": [
+            "Horses",
+            "Cattle",
+            "Sheep",
+            "Pigs",
+            "Goats",
+            "Dogs",
+            "Bees"
+          ]
+        },
+        {
+          "name": "Woods and trees",
+          "terms": [
+            "Woods, trees and timber",
+            "Logging"
+          ]
+        },
+        {
+          "name": "Food, drink and feasting",
+          "broad": null,
+          "terms": [
+            "Drink, drunkenness and feasting",
+            "Dietary proscriptions"
+          ]
+        },
+        {
+          "name": "Health and the body",
+          "broad": null,
+          "terms": [
+            "Sickness, old age and disability",
+            "Pregnancy",
+            "Motherhood"
+          ]
+        },
+        {
+          "name": "Travel, roads and the sea",
+          "broad": null,
+          "terms": [
+            "Roads, bridges and travel",
+            "Ships and the sea",
+            "Hospitality and guests"
+          ]
+        },
+        {
+          "name": "Objects and possessions",
+          "terms": [
+            "Tools and implements",
+            "Household goods and vessels",
+            "Locks, keys, doors and gates",
+            "Clothing and cloth",
+            "Gold, silver and treasure"
+          ]
+        }
+      ]
+    },
+    {
       "id": "people",
       "title": "People",
       "field": "people",
@@ -842,103 +939,6 @@
             "Angels",
             "Devils",
             "Heathen gods"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "everyday",
-      "title": "Society and everyday life",
-      "field": "offences",
-      "general": [],
-      "intro": "Marriage and the family, freedom and slavery, and the world the laws regulate: animals, farming and woods, food and drink, health and the body, travel and the sea, and the things people owned and used.",
-      "groups": [
-        {
-          "name": "Marriage and family",
-          "broad": null,
-          "terms": [
-            "Marriage",
-            "Consanguinity",
-            "Widowhood",
-            "Child maintenance",
-            "Separation and divorce",
-            "Friendship"
-          ]
-        },
-        {
-          "name": "Slavery and status",
-          "broad": null,
-          "terms": [
-            "Slavery",
-            "Manumission",
-            "Freedom of movement"
-          ]
-        },
-        {
-          "name": "Animals and farming",
-          "broad": "Livestock",
-          "terms": [
-            "Horses",
-            "Cattle",
-            "Sheep",
-            "Pigs",
-            "Goats",
-            "Dogs",
-            "Bees",
-            "Farming",
-            "Hunting"
-          ],
-          "auto": [
-            "Horses",
-            "Cattle",
-            "Sheep",
-            "Pigs",
-            "Goats",
-            "Dogs",
-            "Bees"
-          ]
-        },
-        {
-          "name": "Woods and trees",
-          "terms": [
-            "Woods, trees and timber",
-            "Logging"
-          ]
-        },
-        {
-          "name": "Food, drink and feasting",
-          "broad": null,
-          "terms": [
-            "Drink, drunkenness and feasting",
-            "Dietary proscriptions"
-          ]
-        },
-        {
-          "name": "Health and the body",
-          "broad": null,
-          "terms": [
-            "Sickness, old age and disability",
-            "Pregnancy",
-            "Motherhood"
-          ]
-        },
-        {
-          "name": "Travel, roads and the sea",
-          "broad": null,
-          "terms": [
-            "Roads, bridges and travel",
-            "Ships and the sea",
-            "Hospitality and guests"
-          ]
-        },
-        {
-          "name": "Objects and possessions",
-          "terms": [
-            "Tools and implements",
-            "Household goods and vessels",
-            "Locks, keys, doors and gates",
-            "Clothing and cloth",
-            "Gold, silver and treasure"
           ]
         }
       ]
