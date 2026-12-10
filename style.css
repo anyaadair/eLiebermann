@@ -1719,3 +1719,4 @@ html:has(.view-switch) { scroll-padding-top: 3.5rem; }
 /* Laws page, "Choose law codes…": the codes associated with Wulfstan, above the groups */
 .code-tree__wulf { margin: 0.25rem 0 0.35rem 0.2rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--rule); font-size: 0.86rem; }
 .code-tree__wulf label { cursor: pointer; }
+#done-list, #done { max-height: 18rem; overflow-y: auto; }

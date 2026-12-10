@@ -37,7 +37,7 @@ scripts:
     ]).then(([sg, arts, sl]) => {
         const entry = sg.entries.find(e => e.hw === hw);
         const scan = p => sg.scan.replace('{page}', p);
-        const names = Object.keys(arts);
+        const names = sg.entries.map(e => e.hw).filter(h => arts[h]);   // in Liebermann's order
         document.getElementById('done').innerHTML = names.map(n =>
             `<li>${n === hw ? `<strong>${esc(n)}</strong>` : `<a href="${root}sachglossar-article.html?h=${encodeURIComponent(n)}">${esc(n)}</a>`}</li>`).join('');
         if (!entry) { target.innerHTML = `<h1>Not found</h1><p>Liebermann has no headword “${esc(hw)}”. <a href="${root}sachglossar.html">See all the headwords.</a></p>`; return; }
