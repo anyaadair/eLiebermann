@@ -1,6 +1,6 @@
 ---
-title: Subjects
-section: laws
+title: Subject Index
+section: subjects
 full_width: true
 description: Browse the clauses of the Old English laws by subject — legal matters, people, places and themes — and see how each subject runs through the law codes.
 scripts:
@@ -71,7 +71,7 @@ scripts:
     // ---------------------------------------------------------------- the index
 
     function drawIndex(data, clauses) {
-        document.title = 'Subjects · eLiebermann';
+        document.title = 'Subject Index · eLiebermann';
         // in[f][k]: whether term k is used in section f (legal matters, people, places).
         // n[k]: the clauses indexed with k in any section, each counted once, so a subject
         // listed in two sections (Danelaw: legal matter and place) shows the same number
@@ -126,7 +126,7 @@ scripts:
         }).join('');
 
         target.innerHTML = `
-            <h1>Subjects</h1>
+            <h1>Subject Index</h1>
             <p class="lede">The clauses of the pre-1066 laws have been indexed for this database. Browse the subjects below to see where they appear in the law codes from Æthelberht to Cnut.</p>
             <p class="small muted">${plural(total, 'subject', 'subjects')} on ${plural(tagged, 'clause', 'clauses')}. The number after each subject is the number of clauses indexed with it.</p>
             <p id="none" class="muted" hidden>No subject matches. <a href="${root}laws.html">Search the texts of the clauses instead.</a></p>
@@ -220,7 +220,7 @@ scripts:
         const fieldsOf = FIELDS.filter(f => clauses.some(c => c[f].includes(k)));
         const mine = clauses.filter(c => ks.every(x => has(c, x)));
         const countOf = x => clauses.filter(c => has(c, x)).length;
-        document.title = ks.join(' + ') + ' · Subjects · eLiebermann';
+        document.title = ks.join(' + ') + ' · Subject Index · eLiebermann';
 
         // Where it sits: section, group, and the indexer's broader or narrower keywords.
         const places = [];
@@ -308,7 +308,7 @@ scripts:
 
         const narrowerOn = narrower.filter(x => x !== k && countOf(x));
         target.innerHTML = `
-            <p class="breadcrumb small"><a href="${root}subjects.html">Subjects</a>${crumbs ? ' › ' + crumbs : ''}</p>
+            <p class="breadcrumb small"><a href="${root}subjects.html">Subject Index</a>${crumbs ? ' › ' + crumbs : ''}</p>
             <header class="entry-header">
                 <h1>${combined ? ks.map(x => `<span class="subject-combined">${esc(x)}<a class="subject-drop" href="${subjectUrl(ks.filter(y => y !== x))}" title="Leave out ${esc(x)}" aria-label="Leave out ${esc(x)}">×</a></span>`).join(' <span class="muted">+</span> ') : esc(k)}</h1>
                 <div class="meta"><span>${plural(mine.length, 'clause', 'clauses')} in ${plural(inCodes, 'law code', 'law codes')}${combined ? ' indexed with all of these (' + ks.map(x => esc(x) + ' ' + countOf(x)).join(', ') + ')' : ''}</span></div>

@@ -10,6 +10,9 @@ main:
   - title: Dictionary
     url: dictionary.html
     section: dictionary
+  - title: Subject Index
+    url: subjects.html
+    section: subjects
   - title: Guides
     url: abbreviations.html
     section: abbreviations
@@ -30,6 +33,11 @@ sections:
       url: laws.html
     - title: By Subject
       url: subjects.html
+  subjects:
+    - title: Subject Index
+      url: subjects.html
+    - title: Subjects Together
+      url: visualisations/subjects-together.html
   abbreviations:
     - title: Reading the Dictionary
       url: guide.html
