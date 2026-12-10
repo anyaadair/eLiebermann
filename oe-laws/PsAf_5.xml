@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="PsAf_5">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Ps Af 5</title>
+        <respStmt><resp>Edition of the text</resp><name ref="#liebermann-1894">Liebermann (1894)</name></respStmt>
+        <respStmt><resp>English crib of the text</resp><name ref="#claude-crib">LLM (Latin)</name></respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <publisher>eLiebermann: An Online Dictionary of Pre-Conquest English Law</publisher>
+        <idno type="slug">PsAf_5</idno>
+        <idno type="citation">Ps Af 5</idno>
+        <idno type="lawCode">Ps Af</idno>
+        <idno type="lawCodeAnchor">PsAf</idno>
+        <idno type="clause">5</idno>
+        <idno type="citationKey">PsAf 5</idno>
+      </publicationStmt>
+      <sourceDesc>
+        <bibl type="legalText"><title>Pseudo-Alfred</title></bibl>
+        <listBibl type="sources">
+          <bibl xml:id="liebermann-1894" type="edition"><author>Felix Liebermann</author>, <title>Über die Leges Anglorum saeculo xiii. ineunte Londoniis collectae</title> (Halle: Niemeyer, 1894), p. <biblScope unit="page">20</biblScope></bibl>
+          <bibl xml:id="claude-crib" type="translation">A semi-literal English rendering of the Latin text, created for this database in 2026 with Claude, a large language model made by Anthropic. It is a crib to help the reader with the Latin, and should not be treated as a separate translation. Square brackets mark words supplied for the sense; “[?]” marks a doubtful reading or a name not identified</bibl>
+          <bibl xml:id="claude" type="translation">English renderings of Liebermann’s German notes, created for this database in 2026 with Claude, a large language model made by Anthropic. They are cribs to help the reader with Liebermann’s German, and should not be treated as separate translations</bibl>
+        </listBibl>
+        <listWit>
+          <witness xml:id="wit-lond"><abbr>K2, Co, Or</abbr> <note type="manuscript">Liebermann’s text (1894), from the three early fourteenth-century copies of the London collection that belonged to Andrew Horn: K2, Co and Or</note></witness>
+          <witness xml:id="wit-k2"><abbr>K2</abbr> <note type="manuscript">London, British Library, Cotton MS Claudius D.ii, early fourteenth century (c. 1310), used by Andrew Horn and bequeathed by him to the Guildhall</note></witness>
+          <witness xml:id="wit-co"><abbr>Co</abbr> <note type="manuscript">Cambridge, Corpus Christi College, MSS 70 + 258, early fourteenth century, Andrew Horn’s working copy, given to the Guildhall</note></witness>
+          <witness xml:id="wit-or"><abbr>Or</abbr> <note type="manuscript">Oxford, Oriel College, MS 46, early fourteenth century, probably also Andrew Horn’s work, given to the Guildhall</note></witness>
+        </listWit>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <listPrefixDef>
+        <prefixDef ident="law" matchPattern="(.+)" replacementPattern="lawAbb.html#$1"/>
+        <prefixDef ident="gram" matchPattern="(.+)" replacementPattern="gramAbb.html#$1"/>
+        <prefixDef ident="entry" matchPattern="(.+)" replacementPattern="entry.html?id=$1"/>
+      </listPrefixDef>
+    </encodingDesc>
+    <profileDesc>
+      <creation><date source="#liebermann-1894" n="p. 91">after 1206, probably in part before 1215</date><note type="promulgation">after 1206, probably in part before 1215 (Liebermann, Leges Anglorum p. 91)</note></creation>
+    </profileDesc>
+    <revisionDesc>
+      <change when="2026-12-10">Added from Liebermann, Über die Leges Anglorum (1894), piece 11, p. 19–20: transcribed from the page images, with his small type (words the author took from older texts) and his footnotes; English cribs of the Latin and of the notes drafted with Claude for Anya Adair to check.</change>
+    </revisionDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div type="clause" n="5">
+        <head><ref type="lawCode" target="law:PsAf">Ps Af</ref> 5</head>
+        <ab type="editionText" xml:lang="la" source="#liebermann-1894" corresp="#wit-lond">Sint etiam vicecomitibus et<ptr type="editorNote" n="2" target="#PsAf_5.lieb1894.fn.20-2"/> herethochiis et aldermannis et grevis suis benigne et devote obedientes, ut decet, iuxta preceptum regis per omne regnum predictum.</ab>
+        <ab type="translation" xml:lang="en" source="#claude-crib" ana="#fromLatin" corresp="#wit-lond">Let them also be willingly and devoutly obedient, as is fitting, to the sheriffs and to the heretochs and aldermen and their reeves, according to the king’s command throughout the whole aforesaid realm.</ab>
+        <note type="editorNote" subtype="footnote" xml:id="PsAf_5.lieb1894.fn.20-2" n="2" source="#liebermann-1894"><bibl><biblScope unit="page">20</biblScope></bibl><seg type="original" xml:lang="de">fehlt Spelman s. v. alderman</seg><seg type="translation" xml:lang="en" source="#claude">lacking in Spelman, s.v. <hi rend="italic">alderman</hi></seg></note>
+        <note type="editorial">Not in Liebermann’s Gesetze. Text as printed by Liebermann in Über die Leges Anglorum (1894), piece 11, 11,5, p. 20, from the London collection of the early thirteenth century. Transcribed from the page images (December 2026).</note>
+      </div>
+    </body>
+  </text>
+</TEI>

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="IIPsIne_1">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>II Ps Ine</title>
+        <respStmt><resp>Edition of the text</resp><name ref="#liebermann-1894">Liebermann (1894)</name></respStmt>
+        <respStmt><resp>English crib of the text</resp><name ref="#claude-crib">LLM (Latin)</name></respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <publisher>eLiebermann: An Online Dictionary of Pre-Conquest English Law</publisher>
+        <idno type="slug">IIPsIne_1</idno>
+        <idno type="citation">II Ps Ine</idno>
+        <idno type="lawCode">II Ps Ine</idno>
+        <idno type="lawCodeAnchor">IIPsIne</idno>
+        <idno type="clause"></idno>
+        <idno type="citationKey">IIPsIne</idno>
+      </publicationStmt>
+      <sourceDesc>
+        <bibl type="legalText"><title>II Pseudo-Ine (one coinage, weight and measure; merchants)</title></bibl>
+        <listBibl type="sources">
+          <bibl xml:id="liebermann-1894" type="edition"><author>Felix Liebermann</author>, <title>Über die Leges Anglorum saeculo xiii. ineunte Londoniis collectae</title> (Halle: Niemeyer, 1894), p. <biblScope unit="page">13</biblScope></bibl>
+          <bibl xml:id="claude-crib" type="translation">A semi-literal English rendering of the Latin text, created for this database in 2026 with Claude, a large language model made by Anthropic. It is a crib to help the reader with the Latin, and should not be treated as a separate translation. Square brackets mark words supplied for the sense; “[?]” marks a doubtful reading or a name not identified</bibl>
+          <bibl xml:id="claude" type="translation">English renderings of Liebermann’s German notes, created for this database in 2026 with Claude, a large language model made by Anthropic. They are cribs to help the reader with Liebermann’s German, and should not be treated as separate translations</bibl>
+        </listBibl>
+        <listWit>
+          <witness xml:id="wit-lond"><abbr>K2, Co, Or</abbr> <note type="manuscript">Liebermann’s text (1894), from the three early fourteenth-century copies of the London collection that belonged to Andrew Horn: K2, Co and Or</note></witness>
+          <witness xml:id="wit-k2"><abbr>K2</abbr> <note type="manuscript">London, British Library, Cotton MS Claudius D.ii, early fourteenth century (c. 1310), used by Andrew Horn and bequeathed by him to the Guildhall</note></witness>
+          <witness xml:id="wit-co"><abbr>Co</abbr> <note type="manuscript">Cambridge, Corpus Christi College, MSS 70 + 258, early fourteenth century, Andrew Horn’s working copy, given to the Guildhall</note></witness>
+          <witness xml:id="wit-or"><abbr>Or</abbr> <note type="manuscript">Oxford, Oriel College, MS 46, early fourteenth century, probably also Andrew Horn’s work, given to the Guildhall</note></witness>
+        </listWit>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <listPrefixDef>
+        <prefixDef ident="law" matchPattern="(.+)" replacementPattern="lawAbb.html#$1"/>
+        <prefixDef ident="gram" matchPattern="(.+)" replacementPattern="gramAbb.html#$1"/>
+        <prefixDef ident="entry" matchPattern="(.+)" replacementPattern="entry.html?id=$1"/>
+      </listPrefixDef>
+    </encodingDesc>
+    <profileDesc>
+      <creation><date source="#liebermann-1894" n="p. 91">after 1206, probably in part before 1215</date><note type="promulgation">after 1206, probably in part before 1215 (Liebermann, Leges Anglorum p. 91)</note></creation>
+    </profileDesc>
+    <revisionDesc>
+      <change when="2026-12-10">Added from Liebermann, Über die Leges Anglorum (1894), piece 7, p. 13: transcribed from the page images, with his small type (words the author took from older texts) and his footnotes; English cribs of the Latin and of the notes drafted with Claude for Anya Adair to check.</change>
+    </revisionDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div type="clause" n="1">
+        <head><ref type="lawCode" target="law:IIPsIne">II Ps Ine</ref></head>
+        <ab type="editionText" xml:lang="la" source="#liebermann-1894" corresp="#wit-lond">Una moneta de argento et unum pondus et une mensure et une consuetudines mercatorum et theolonii<ptr type="editorNote" n="1" target="#IIPsIne_1.lieb1894.fn.13-1"/> sint per omnes portus regni Britannie et per universum regnum predictum. Et mercatores<ptr type="editorNote" n="2" target="#IIPsIne_1.lieb1894.fn.13-2"/> habeant salvum et tutum iter veniendi et eundi et revertendi cum mercibus et pecuniis et facultatibus suis, datis legitimis consuetudinibus, per omnes portus predictos. Sed non exeant nec excedent in regno metas libertatis portuum cum mercibus suis. Perhendinare possunt per spacium quadraginta dierum per omnes portus predictos, et non diucius, nisi vento vel tempore adverso vel infirmitate vel navis fractione vel aliis legitimis de causis impediantur et detineantur.</ab>
+        <ab type="translation" xml:lang="en" source="#claude-crib" ana="#fromLatin" corresp="#wit-lond">Let there be one coinage of silver and one weight and one [set of] measures and one [set of] customs of merchants and of toll throughout all the ports of the realm of Britain and throughout the whole aforesaid realm. And let merchants have a safe and secure passage coming and going and returning with their goods and money and means, the lawful customs having been paid, through all the aforesaid ports. But let them not go out of or overstep the bounds of the liberty of the ports in the realm with their goods. They may stay for a space of forty days in all the aforesaid ports, and no longer, unless they are hindered and held back by wind or contrary weather or sickness or shipwreck or other lawful causes.</ab>
+        <note type="editorNote" subtype="footnote" xml:id="IIPsIne_1.lieb1894.fn.13-1" n="1" source="#liebermann-1894"><bibl><biblScope unit="page">13</biblScope></bibl><seg type="original" xml:lang="de">thel. <hi rend="italic">K2</hi></seg><seg type="translation" xml:lang="en" source="#claude">thel. <hi rend="bold">K2</hi></seg></note>
+        <note type="editorNote" subtype="footnote" xml:id="IIPsIne_1.lieb1894.fn.13-2" n="2" source="#liebermann-1894"><bibl><biblScope unit="page">13</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">Mercatores salvum habeant ire et redire cum mercibus per debitas consuetudines</hi> Rot. chart. ed. Hardy p. 60</seg><seg type="translation" xml:lang="en" source="#claude"><hi rend="italic">Mercatores salvum habeant ire et redire cum mercibus per debitas consuetudines</hi>, Rotuli chartarum, ed. Hardy, p. 60</seg></note>
+        <note type="editorial">Not in Liebermann’s Gesetze. Text as printed by Liebermann in Über die Leges Anglorum (1894), piece 7, p. 13, from the London collection of the early thirteenth century. Transcribed from the page images (December 2026).</note>
+      </div>
+    </body>
+  </text>
+</TEI>
