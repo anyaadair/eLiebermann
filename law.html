@@ -18,7 +18,7 @@ scripts:
     <p class="panel-help panel-intro" id="p-code">&nbsp;</p>
 
     <div class="panel-sec panel-sec--method" data-method="f">
-        <label class="sidebar-label" for="find" id="find-label">Search by Word</label>
+        <label class="sidebar-label" for="find" id="find-label">By word</label>
         <input type="search" id="find" placeholder="e.g. ceape · ceap* · &quot;gif mon&quot;" autocomplete="off">
         <div class="find-status" id="find-status" hidden>
             <span id="find-count" aria-live="polite"></span>
@@ -1546,7 +1546,7 @@ scripts:
         };
         function run() {
             const whole = !!full;
-            $('find-label').textContent = whole ? 'Search by Word in the full text of ' + row.code : 'Search by Word';
+            $('find-label').textContent = whole ? 'By word, in the full text of ' + row.code : 'By word';
             // the full text loads clause by clause: a search needs all of it
             if (whole && find.value.trim() && !full.complete) {
                 $('find-status').hidden = false;
