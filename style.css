@@ -1598,3 +1598,49 @@ p.code-callout { max-width: 58rem; margin: 0 0 1.25rem; font-family: var(--sans)
 .subject-panel-codes { columns: 2; column-gap: 1rem; }
 .subject-panel-codes li { break-inside: avoid; }
 .laws-panel .chips .chip { margin: 0.15rem 0.2rem 0 0; }
+
+/* ---------- The three ways of reading a law code: Summary · Full text · Clause (scripts/law-panel.js viewSwitch) ---------- */
+.view-switch {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface);
+    margin: 0.75rem 0 1.25rem; overflow: hidden;
+}
+.view-switch__tab {
+    display: block; padding: 0.55rem 0.9rem 0.6rem; color: var(--link); text-decoration: none;
+    border-left: 1px solid var(--rule); border-bottom: 3px solid transparent;
+}
+.view-switch__tab:first-child { border-left: 0; }
+.view-switch__name { display: block; font-weight: 600; font-size: 1rem; }
+.view-switch__hint { display: block; font-size: 0.8rem; color: var(--muted); line-height: 1.3; }
+a.view-switch__tab[href]:hover { background: var(--powder-tint); }
+.view-switch__tab[aria-current="page"] { background: var(--powder-tint); border-bottom-color: var(--navy); color: var(--ink); }
+.view-switch__tab[aria-current="page"] .view-switch__name { color: var(--navy); }
+.view-switch__tab[aria-disabled="true"] { color: var(--muted); cursor: default; }
+.view-switch__tab:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+/* it stays at the top of the window, below the site's menus where these stay too (wide screens), names only */
+.view-switch { position: sticky; top: 0; z-index: 40; }
+.view-switch__mark { height: 1px; margin-bottom: -1px; }
+@media (min-width: 60.0625rem) { body:has(.laws-layout) .view-switch { top: var(--site-top-h, 0px); } }
+.view-switch.is-stuck { box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08); border-top-left-radius: 0; border-top-right-radius: 0; }
+.view-switch.is-stuck .view-switch__hint { display: none; }
+.view-switch.is-stuck .view-switch__tab { padding-top: 0.35rem; padding-bottom: 0.35rem; }
+/* what a link jumps to stops below the switch */
+html:has(.view-switch) { scroll-padding-top: 3.5rem; }
+@media (min-width: 60.0625rem) { html:has(.laws-layout .view-switch) { scroll-padding-top: calc(var(--site-top-h, 0px) + 3.5rem); } }
+@media (max-width: 600px) {
+    .view-switch { grid-template-columns: repeat(3, 1fr); }
+    .view-switch__hint { display: none; }
+    .view-switch__tab { padding: 0.5rem 0.4rem; text-align: center; }
+    .view-switch__name { font-size: 0.92rem; }
+}
+
+/* the full text: each clause, its heading with a link to its own page */
+.full-clause { border-top: 1px solid var(--rule); padding-top: 0.75rem; margin-top: 1.25rem; }
+.full-clause__head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.full-clause__head h2 { margin: 0; font-size: 1.2rem; }
+.full-clause__head h2 a { text-decoration: none; }
+.full-clause__open { font-size: 0.88rem; white-space: nowrap; }
+.full-clause.is-target .full-clause__head h2 { background: var(--highlight); padding: 0 0.3rem; border-radius: 3px; }
+.full-clause__wait { min-height: 9rem; color: var(--muted); font-size: 0.9rem; }
+.clause-wheel--contents { max-height: 50vh; overflow-y: auto; margin: 0; padding: 0 0.1rem; }
+.clause-wheel--contents li.current > a { background: var(--surface); box-shadow: inset 3px 0 0 var(--link); }

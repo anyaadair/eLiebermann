@@ -223,6 +223,7 @@ scripts:
                 <div class="meta">${bits.map(b => `<span>${b}</span>`).join('')}</div>
                 ${Wulfstan.badges(code.code, '')}
             </header>
+            <div id="view-switch-slot"></div>
             ${(() => { const r = (ELieb.RECONSTRUCTED || {})[code.code]; return r ? `<p class="reconstructed-callout"><span class="reconstructed-badge">Reconstructed text</span> <a href="${root}${r.href}">${esc(r.title)}</a>: ${esc(r.note)} The list below follows Liebermann, who prints only what he has not printed beside its source.</p>` : ''; })()}
             <section class="code-about" aria-label="About this law code">
                 <dl class="code-facts">${dateLine('Titles', code.titles)}${dates}</dl>
@@ -232,11 +233,11 @@ scripts:
                 ${sourcesBox || intro ? `<div class="code-about__more">${sourcesBox}
                 ${intro ? `<details class="code-intro" id="code-intro"${location.hash === '#code-intro' ? ' open' : ''}><summary>${esc(intro.title)}</summary><div class="code-intro__body">${intro.html}</div></details>` : ''}</div>` : ''}
             </section>
-            ${whole ? `<p class="code-callout">This short text is not divided into clauses. Below is the whole text, line by line as Liebermann prints it from its only manuscript, with an English crib of his German translation. <a href="${clauseUrl(mine[0].id)}">All texts and translations</a> opens its own page, with every text and translation (Rabin’s too), Liebermann’s notes, cross-references and keywords.</p>`
-            : code.code === 'Æwb' ? `<p class="code-callout">Click the clause, or <em>All texts and translations</em>, to open this text on its own page, with every edition, translation, note, cross-reference and keyword.</p>`
-            : cs.sources.some(s => s.id === 'liebermann-1894') ? `<p class="code-callout">Liebermann left this forgery of the London collection (c. 1210) out of his <i>Gesetze</i>. Below is the text he printed in <i>Über die Leges Anglorum</i> (1894), with an English crib; words in small type are those the forger took from older texts. Click a clause number, or <em>All texts and translations</em>, to open that clause’s own page, with Liebermann’s footnotes.</p>`
-            : notLiebermann ? `<p class="code-callout">Liebermann did not edit this text: below are its text and translation as given here (see <em>Witnesses, editions, translations, cited studies</em> above). Click a clause number, or <em>All texts and translations</em>, to open that clause’s own page, with every text, edition, translation, note, cross-reference and keyword.</p>`
-            : `<p class="code-callout">Below are the first text in Liebermann’s edition and an English crib of his German translation; where another source is used instead, it is labelled. Click a clause number, or <em>All texts and translations</em>, to open that clause’s own page, with every text, edition, translation, note, cross-reference and keyword.</p>`}
+            ${whole ? `<p class="code-callout">This short text is not divided into clauses. Below is the whole text, line by line as Liebermann prints it from its only manuscript, with an English crib of his German translation. <a href="${clauseUrl(mine[0].id)}">Open clause</a> (or <em>Clause</em> above) for every text and translation (Rabin’s too), Liebermann’s notes, cross-references and keywords.</p>`
+            : code.code === 'Æwb' ? `<p class="code-callout">Click the clause, <em>Open clause</em>, or <em>Clause</em> above, to open this text on its own page, with every edition, translation, note, cross-reference and keyword.</p>`
+            : cs.sources.some(s => s.id === 'liebermann-1894') ? `<p class="code-callout">Liebermann left this forgery of the London collection (c. 1210) out of his <i>Gesetze</i>. Below is the text he printed in <i>Über die Leges Anglorum</i> (1894), with an English crib; words in small type are those the forger took from older texts. Click a clause number, or <em>Open clause</em>, for that clause’s own page, with Liebermann’s footnotes; <em>Full text</em>, above, gives every text and translation of every clause.</p>`
+            : notLiebermann ? `<p class="code-callout">Liebermann did not edit this text: below are its text and translation as given here (see <em>Witnesses, editions, translations, cited studies</em> above). Click a clause number, or <em>Open clause</em>, for that clause’s own page, with every text, edition, translation, note, cross-reference and keyword; <em>Full text</em>, above, gives every text and translation of every clause.</p>`
+            : `<p class="code-callout">Below are the first text in Liebermann’s edition and an English crib of his German translation; where another source is used instead, it is labelled. Click a clause number, or <em>Open clause</em>, for that clause’s own page, with every text, edition, translation, note, cross-reference and keyword; <em>Full text</em>, above, gives every text and translation of every clause.</p>`}
             <p id="list-count" class="muted small" aria-live="polite"></p>
             <div class="code-clauses-head">
                 <span></span>
@@ -249,10 +250,16 @@ scripts:
                 ${i < codes.length - 1 ? `<a href="${codeUrl(codes[i + 1].code)}">${esc(codes[i + 1].name)} →</a>` : '<span></span>'}
             </nav>`;
         collapseIntroduction();
+        // Summary · Full text · Clause (scripts/law-panel.js): Clause and Full text open at the clause the reader is at
+        const sw = LawPanel.viewSwitch({ root, code: code.code, active: 'summary', clause: null, single: mine.length === 1 });
+        $('view-switch-slot').replaceWith(sw);
+        const at = id => { const c = mine.find(x => x.id === id); LawPanel.setSwitchClause(sw, c ? { id: c.id, citation: c.citation } : null); };
+        window.__followClause = LawPanel.followClause(() => document.querySelectorAll('#clauses > li[id]'), at);
+        if (mine.length === 1) at(mine[0].id);
         window.__tag = tag; window.__labels = [textLabel, enLabel];
         // the panel: this law code, and links
         $('panel-links').innerHTML = [
-            mine.length ? `<li><a href="${clauseUrl(mine[0].id)}&all=1">Read the whole code, with every text and translation</a></li>` : '',
+            mine.length > 1 ? `<li><a href="${LawPanel.viewUrl(root, 'full', code.code)}">Full text of ${esc(code.code)}</a> <span class="muted">(every text and translation)</span></li>` : '',
             `<li><a href="${root}laws.html?codes=${encodeURIComponent(code.code)}">Search all the laws</a> <span class="muted">(this code chosen)</span></li>`,
             `<li><a href="${root}laws.html">All law codes</a></li>`,
             i > 0 ? `<li><a href="${codeUrl(codes[i - 1].code)}">← ${esc(codes[i - 1].name)}</a></li>` : '',
@@ -335,11 +342,11 @@ scripts:
             const ex = other.get(c.id);
             return orderNotes.filter(x => x.before === c.clause).map(x => `<li class="code-order-note small"><strong>Editor’s note:</strong> ${esc(x.text).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '<a href="$2">$1</a>')}</li>`).join('') + `
                 <li id="${esc(c.id)}">
-                    ${window.__whole ? '' : wulfCol(c, `<a class="code-clause-no" href="${clauseUrl(c.id)}" title="All texts, manuscripts and translations of ${esc(c.citation)}">${esc(c.clause || c.citation)}</a>`)}
+                    ${window.__whole ? '' : wulfCol(c, `<a class="code-clause-no" href="${clauseUrl(c.id)}" title="Open ${esc(c.citation)}: every text and translation, keywords, dictionary entries and manuscripts">${esc(c.clause || c.citation)}</a>`)}
                     ${!S.show.has('text') ? '' : c.oeLines ? `<div class="code-clause-oe"${ELieb.langAttr(c.oeLang)}>${tagOf(c.oeLabel, tl)}${c.oeLines.map(([n, t]) => `<span class="ms-line"><span class="ms-line__n" title="Line ${esc(n)} of the manuscript">${esc(n)}</span><span class="ms-line__text">${esc(t)}</span></span>`).join('')}</div>` : `<p class="code-clause-oe"${ELieb.langAttr(c.oeLang)}>${tagOf(c.oeLabel, tl)}${esc(c.oe)}</p>`}
                     ${(window.__redirects || {})[c.id] && !c.gloss ? redirLine(window.__redirects[c.id]) : S.show.has('en') ? `<p class="code-clause-en">${tagOf(c.glossLabel, el)}${esc(c.gloss)}</p>` : ''}
                     ${ex ? `<p class="code-clause-also small">${ex.slice(0, 2).map(([label, text, ranges, lang]) => `<span class="hit__label">${esc(label)}</span> ${LawPanel.kwic(text, ranges, lang)}`).join('<br>')}${ex.length > 2 ? ` <span class="muted">and ${ex.length - 2} more</span>` : ''}</p>` : ''}
-                    <a class="code-clause-more" href="${clauseUrl(c.id)}">All texts and translations<span aria-hidden="true"> ›</span><span class="visually-hidden"> of ${esc(c.citation)}</span></a>
+                    <a class="code-clause-more" href="${clauseUrl(c.id)}">Open clause<span aria-hidden="true"> ›</span><span class="visually-hidden"> ${esc(c.citation)}</span></a>
                 </li>`;
         }).join('') : '<li class="muted">Nothing in this law code matches.</li>';
         if (terms.length) W.mark(ol, terms, loose);
@@ -471,6 +478,7 @@ scripts:
         drawList();
         openSources(location.hash);
         if (location.hash) { const el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (el) { el.classList.add('is-target'); LawPanel.scrollToMiddle(el); } }
+        if (window.__followClause) setTimeout(window.__followClause, 300);
     }).catch(err => {
         if (err && err.message !== 'missing') console.error(err);
         target.innerHTML = `<h1>Law code not found</h1><p>There is no law code “${esc(wanted)}” in the database. <a href="${root}laws.html">See the list of law codes.</a></p>`;

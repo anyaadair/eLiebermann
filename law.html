@@ -30,7 +30,7 @@ scripts:
     </div>
 
     <div class="panel-sec">
-        <div class="sidebar-label">Nearby clauses</div>
+        <div class="sidebar-label" id="wheel-label">Nearby clauses</div>
         <ol class="clause-wheel" id="wheel"><li class="muted small">Loading…</li></ol>
     </div>
 
@@ -55,6 +55,8 @@ scripts:
     const root = window.SITE_ROOT || '';
     const target = document.getElementById('clause');
     const id = new URLSearchParams(location.search).get('id') || '';
+    // the full text (law.html?code=…): the panel is its contents and search (named on the phone's button to open it)
+    if (!id && new URLSearchParams(location.search).get('code')) document.getElementById('panel').setAttribute('aria-label', 'Contents and search');
     const NS = 'http://www.tei-c.org/ns/1.0';
     let catalogue = [];
     // Texts that are not in Liebermann's Gesetze: "Cite this page" leaves out "after Felix Liebermann …"
@@ -1133,7 +1135,7 @@ scripts:
     function codeLink(row) {
         const a = el('a', null, row.code);
         a.href = root + 'lawcode.html?code=' + encodeURIComponent(row.code) + '#' + encodeURIComponent(row.id);
-        a.title = 'All the clauses of ' + row.code;
+        a.title = 'Summary of ' + row.code + ': all its clauses';
         return a;
     }
 
@@ -1236,7 +1238,7 @@ scripts:
         if (codeName) {
             const a = el('a', 'clause-code-link', codeName);
             a.href = root + 'lawcode.html?code=' + encodeURIComponent(row.code) + '#' + encodeURIComponent(row.id);
-            a.title = 'The whole law code, clause by clause';
+            a.title = 'Summary of the law code: all its clauses';
             meta.appendChild(el('span')).appendChild(a);
         }
         const reign = isNew && lawBibl ? tei(lawBibl, 'note').find(n => n.getAttribute('type') === 'reign') : null;
@@ -1272,6 +1274,9 @@ scripts:
         const parts = partsNote(row, doc);
         if (parts) about.appendChild(parts);
         target.appendChild(header);
+        // Summary · Full text · Clause (scripts/law-panel.js)
+        target.appendChild(LawPanel.viewSwitch({ root, code: row.code, active: 'clause', clause: { id: row.id, citation: row.citation },
+            single: catalogue.filter(c => c.code === row.code).length === 1 }));
         if (about.children.length) target.appendChild(about);
 
         const sec = el('section', 'entry-section clause-texts-section');
@@ -1464,7 +1469,7 @@ scripts:
             target.appendChild(s);
         });
 
-        // Neighbouring clauses and the whole code
+        // Neighbouring clauses
         const sameCode = catalogue.filter(c => c.code === row.code);
         const i = sameCode.findIndex(c => c.id === row.id);
         const nav = el('nav', 'clause-nav');
@@ -1473,7 +1478,7 @@ scripts:
         nav.appendChild(i < sameCode.length - 1 ? link(sameCode[i + 1], sameCode[i + 1].citation + ' →') : el('span'));
         // Shown only once, just below the clause text (suggestion #2): not repeated at the foot of the page.
 
-        // At the foot, in order of importance: "Show the whole of …" (below), "Cite this page", then a quiet line
+        // At the foot: "Cite this page", then a quiet line
         // "Spotted a problem …? Report a problem" (a simpler form than the dictionary's: scripts/suggest-change.js).
         const report = el('div', 'suggest-change suggest-change--quiet');
         report.innerHTML = '<p>Spotted a problem on this page (a mistranscription, a mistake in the translation, a missing manuscript reading, something wrong with the layout)? <button type="button" class="link-button" data-open-suggest>Report a problem</button></p>';
@@ -1492,75 +1497,6 @@ scripts:
         else if (textsBox) textsBox.parentNode.insertBefore(navTop, textsBox.nextSibling);
         else target.insertBefore(navTop, target.querySelector('.suggest-change'));
 
-        const whole = el('section', 'entry-section');
-        const btn = el('button', 'button', 'Show the whole of ' + row.code + ' (' + sameCode.length + ' clauses)');
-        btn.type = 'button';
-        const out = el('div', 'whole-code');
-        btn.addEventListener('click', () => {
-            btn.disabled = true;
-            btn.textContent = 'Loading…';
-            Promise.all(sameCode.map(c => fetchXml(c.file).then(d => ({ c, d })).catch(() => ({ c, d: null }))))
-                .then(items => {
-                    const codeNotes = (clauseOrder.codeNotes || {})[row.code] || [];
-                    items.forEach(({ c, d }) => {
-                        codeNotes.filter(x => x.before === c.clause).forEach(x => {
-                            const p = el('p', 'clause-note clause-order-note small');
-                            p.appendChild(el('strong', null, 'Editor’s note: '));
-                            p.appendChild(noteText(x.text));
-                            out.appendChild(p);
-                        });
-                        const h = el('h2', c.id === row.id ? 'current' : null);
-                        h.id = c.id;
-                        const a = el('a', null, c.citation);
-                        a.href = '?id=' + encodeURIComponent(c.id);
-                        h.appendChild(a);
-                        const wb = Wulfstan.clauseBadges(c.id);
-                        if (wb) h.insertAdjacentHTML('beforeend', ' ' + wb);
-                        if (d) out.appendChild(texts(d, h)); else { out.appendChild(h); out.appendChild(el('p', 'muted', 'This clause could not be loaded.')); }
-                    });
-                    btn.remove();
-                    // The page becomes the whole code: each clause with its texts and cross-references,
-                    // straight under the heading, and the reader is put at this clause among them. This
-                    // clause's own texts go (they are in the list); its keywords, dictionary entries,
-                    // manuscripts and editions stay below the whole code.
-                    const header = target.querySelector('.entry-header');
-                    const own = target.querySelector('.clause-texts-section');
-                    if (own) own.hidden = true;
-                    if (header) {
-                        (target.querySelector('.clause-about') || header).after(whole);
-                        const h1 = header.querySelector('h1');
-                        if (h1) { h1.textContent = ''; h1.appendChild(codeLink(row)); h1.appendChild(document.createTextNode(': the whole code')); }
-                        const wb = header.querySelector('.wulf-badges');
-                        if (wb) wb.outerHTML = Wulfstan.badges(row.code, '');
-                    }
-                    const after = el('p', 'whole-code-after small muted', 'Below: keywords, dictionary entries, manuscripts and editions for ' + row.citation + '.');
-                    whole.appendChild(after);
-                    const p = new URLSearchParams(location.search);
-                    p.set('all', '1');
-                    history.replaceState(null, '', '?' + p + '#' + encodeURIComponent(row.id));
-                    // "Cite this page" now cites the whole code: its name, the address with &all=1,
-                    // and the pages of Gesetze I that its clauses run over.
-                    const oldCite = target.querySelector('.cite-this');
-                    if (oldCite) {
-                        const pages = sameCode.map(c => parseInt(c.page, 10)).filter(n => !isNaN(n));
-                        const lo = pages.length ? Math.min(...pages) : 0, hi = pages.length ? Math.max(...pages) : 0;
-                        const codeLinkEl = target.querySelector('.clause-code-link');   // the text's name alone, as under the title: “Episcopus (Episcopal Duties)”
-                        const name = (codeLinkEl && codeLinkEl.textContent.trim()) || row.legalText || row.code;
-                        const holder = el('div');
-                        holder.innerHTML = ELieb.citeThis('clause', name, NOT_IN_LIEBERMANN.has(row.code) ? '' : lo ? 'I, ' + (hi > lo ? 'pp. ' + lo + '–' + hi : 'p. ' + lo) : 'I',
-                            ELieb.SITE_URL + 'law.html?id=' + encodeURIComponent(row.id) + '&all=1');
-                        oldCite.replaceWith(holder.firstElementChild);
-                    }
-                    const cur = document.getElementById(row.id);
-                    if (cur) cur.scrollIntoView();
-                    document.dispatchEvent(new CustomEvent('wholecode'));
-                });
-        });
-        whole.classList.add('whole-code-section');
-        whole.appendChild(btn);
-        whole.appendChild(out);
-        target.insertBefore(whole, target.querySelector('.cite-this'));
-        if (new URLSearchParams(location.search).get('all') === '1') btn.click();
 
         const src = el('p', 'source-line');
         // Where the file was made from and its list of changes (<change>) stay in the file, private (Anya, Nov 2026).
@@ -1571,22 +1507,33 @@ scripts:
     }
 
     // ---- The sidebar: neighbouring clauses, find on this page, go to a clause, links ----
+    // In the full text (law.html?code=…), row is the law code ({ code, citation: its name, id: '' }) and
+    // window.__full holds the clauses and how to go to one; the panel's list is then the contents.
     function sidebar(row) {
         const $ = x => document.getElementById(x);
         const W = LawSearch.words;
         const esc = ELieb.escapeXml;
-        const sameCode = catalogue.filter(c => c.code === row.code);
-        const codeName = row.legalText || row.code;
-        $('p-title').textContent = row.citation;
-        // Back up to the law code: its page from the top, as on a first visit (the clause is not marked)
+        const full = window.__full || null;
+        const sameCode = full ? full.rows : catalogue.filter(c => c.code === row.code);
+        const codeName = full ? full.name : row.legalText || row.code;
+        $('p-title').textContent = full ? 'Full text' : row.citation;
+        // Back up to the law code's summary: its page from the top, as on a first visit (the clause is not marked)
         $('p-back').href = root + 'lawcode.html?code=' + encodeURIComponent(row.code);
-        $('p-back').lastChild.textContent = ' Back to ' + row.code;
+        $('p-back').lastChild.textContent = ' Summary of ' + row.code;
         $('p-back').title = codeName;
-        $('p-code').innerHTML = `<a href="${root}lawcode.html?code=${encodeURIComponent(row.code)}">${esc(row.code)}</a>${codeName !== row.code ? ' (' + esc(codeName) + ')' : ''}${sameCode.length === 1 && !row.clause ? '' : ` · clause ${sameCode.findIndex(c => c.id === row.id) + 1} of ${sameCode.length}`}`;   // a whole text with no clause number (Ymb æwbricas) is not “clause 1 of 1”
+        $('p-code').innerHTML = `<a href="${root}lawcode.html?code=${encodeURIComponent(row.code)}">${esc(row.code)}</a>${codeName !== row.code ? ' (' + esc(codeName) + ')' : ''}${full ? ` · ${sameCode.length} clauses` : sameCode.length === 1 && !row.clause ? '' : ` · clause ${sameCode.findIndex(c => c.id === row.id) + 1} of ${sameCode.length}`}`;   // a whole text with no clause number (Ymb æwbricas) is not “clause 1 of 1”
         $('go-label').textContent = 'Go to a clause of ' + row.code;
+        // the full text: every clause, as a list of contents; the one the reader is at is marked as the page scrolls
+        if (full) {
+            $('wheel-label').textContent = 'Contents';
+            $('wheel').classList.add('clause-wheel--contents');
+            $('wheel').innerHTML = sameCode.map(c => `<li data-id="${esc(c.id)}"><a href="#${encodeURIComponent(c.id)}"><span class="clause-wheel__cit">${esc(c.citation)}</span><span class="clause-wheel__text">${esc((codeData && codeData.brief[c.id]) || '')}</span></a></li>`).join('');
+            $('wheel').addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); full.go(decodeURIComponent(a.getAttribute('href').slice(1))); } });
+        }
         // the four clauses before and after, with the opening of their text
-        (codeData ? Promise.resolve(sameCode.map(c => [c.id, c.code, c.citation, codeData.brief[c.id] || '']))
+        (full ? Promise.resolve(null) : codeData ? Promise.resolve(sameCode.map(c => [c.id, c.code, c.citation, codeData.brief[c.id] || '']))
             : Promise.reject(new Error('no list'))).then(mine => {
+            if (!mine) return;
             const i = mine.findIndex(x => x[0] === row.id);
             const show = i < 0 ? [] : mine.slice(Math.max(0, i - 4), i + 5);
             $('wheel').innerHTML = show.map(([cid, , cit, oe]) => {
@@ -1596,11 +1543,10 @@ scripts:
         }).catch(() => { $('wheel').innerHTML = '<li class="muted small">The list could not be loaded.</li>'; });
         // links
         const drawLinks = () => {
-            const whole = !!document.querySelector('.whole-code h2');
-            const dictSec = document.querySelector('.clause-dictionary:not([hidden])');
+            const dictSec = !full && document.querySelector('.clause-dictionary:not([hidden])');
             $('p-links').innerHTML = [
-                `<li><a href="${root}lawcode.html?code=${encodeURIComponent(row.code)}#${encodeURIComponent(row.id)}">All clauses of ${esc(row.code)}, in summary</a></li>`,
-                whole ? `<li><a href="?id=${encodeURIComponent(row.id)}">Show only ${esc(row.citation)}</a></li>` : `<li><button type="button" class="link-button" id="show-whole">Show the whole of ${esc(row.code)} on this page</button></li>`,
+                `<li><a href="${LawPanel.viewUrl(root, 'summary', row.code, row.id)}">Summary of ${esc(row.code)}</a> <span class="muted">(one text and translation for each clause)</span></li>`,
+                full || sameCode.length === 1 ? '' : `<li><a href="${LawPanel.viewUrl(root, 'full', row.code, row.id)}">Full text of ${esc(row.code)}</a> <span class="muted">(every text and translation)</span></li>`,
                 dictSec ? `<li><a href="#" id="to-dict">In the dictionary</a> <span class="muted">(entries citing this clause)</span></li>` : '',
                 `<li><a href="${root}laws.html?codes=${encodeURIComponent(row.code)}">Search all the laws</a> <span class="muted">(this code chosen)</span></li>`,
                 `<li><a href="${root}laws.html">All law codes</a></li>`
@@ -1609,7 +1555,6 @@ scripts:
         drawLinks();
         setTimeout(drawLinks, 1500);   // the dictionary list loads after the page
         $('p-links').addEventListener('click', e => {
-            if (e.target.id === 'show-whole') { const b = document.querySelector('.whole-code') && document.querySelector('.whole-code').previousElementSibling; if (b && b.tagName === 'BUTTON') b.click(); }
             if (e.target.id === 'to-dict') { e.preventDefault(); const sec = document.querySelector('.clause-dictionary'); if (sec) sec.scrollIntoView({ behavior: 'smooth' }); }
         });
         // go to a clause of this code
@@ -1617,9 +1562,10 @@ scripts:
         $('go').addEventListener('keydown', e => {
             if (e.key !== 'Enter') return;
             const c = LawPanel.findClause(sameCode, $('go').value);
-            if (c) location.href = '?id=' + encodeURIComponent(c.id);
+            if (c && full) full.go(c.id);
+            else if (c) location.href = '?id=' + encodeURIComponent(c.id);
         });
-        // find on this page (the clause, or the whole code when it is shown)
+        // find on this page (the clause, or the full text)
         const find = $('find'), tol = $('tol');
         let matchMode = 'part', marks = [], at = -1;   // parts of words is the default: spellings vary
         // fromLink: the box was filled from a dictionary entry (?find=), and is looked for with the
@@ -1641,8 +1587,15 @@ scripts:
             $('find-count').textContent = `${at + 1} of ${vis.length}` + (marks.length > vis.length ? ` (and ${marks.length - vis.length} in notes not open)` : '');
         };
         function run() {
-            const whole = !!document.querySelector('.whole-code h2');
-            $('find-label').textContent = whole ? 'Search by Word in the whole of ' + row.code : 'Search by Word';
+            const whole = !!full;
+            $('find-label').textContent = whole ? 'Search by Word in the full text of ' + row.code : 'Search by Word';
+            // the full text loads clause by clause: a search needs all of it
+            if (whole && find.value.trim() && !full.complete) {
+                $('find-status').hidden = false;
+                $('find-count').textContent = 'Loading the rest of the text…';
+                full.loadAll().then(run);
+                return;
+            }
             const loose = fromLink ? 'link' : tol.checked;
             const terms = find.value.trim() ? W.parseWords(find.value, loose, matchMode === 'whole') : [];
             // a one-letter word from a dictionary link ("a"): only in the texts themselves, not in
@@ -1659,18 +1612,13 @@ scripts:
             $('find-status').hidden = !terms.length;
             const vis = marks.filter(m => m.offsetParent !== null);
             $('find-count').textContent = !terms.length ? '' : vis.length ? `${vis.length} ${vis.length === 1 ? 'match' : 'matches'}` + (marks.length > vis.length ? ` (and ${marks.length - vis.length} in notes not open)` : '') : (marks.length ? `${marks.length} in notes not open` : 'No matches');
-            // in the whole code: the clauses with matches
+            // in the full text: the clauses with matches
             const ids = [];
             if (whole) marks.forEach(m => {
-                let el = m;
-                while (el && el.parentElement && !el.parentElement.classList.contains('whole-code')) el = el.parentElement;
-                // each clause is a block holding its heading (or a heading followed by its block)
-                let h = el && (el.tagName === 'H2' ? el : el.querySelector('h2[id]'));
-                while (!h && el) { el = el.previousElementSibling; h = el && (el.tagName === 'H2' ? el : el.querySelector('h2[id]')); }
-                el = h;
-                if (el && el.id && !ids.includes(el.id)) ids.push(el.id);
+                const sec = m.closest('.full-clause');
+                if (sec && !ids.includes(sec.id)) ids.push(sec.id);
             });
-            $('find-clauses').innerHTML = ids.length ? ids.map(x => `<a class="chip" href="#${esc(x)}">${esc((catalogue.find(c => c.id === x) || {}).citation || x)}</a>`).join('') : '';
+            $('find-clauses').innerHTML = ids.length ? ids.map(x => `<a class="chip" href="#${esc(x)}">${esc((sameCode.find(c => c.id === x) || {}).citation || x)}</a>`).join('') : '';
             markPanel();
             if (vis.length && terms.length) step(1);
         }
@@ -1740,7 +1688,6 @@ scripts:
         find.addEventListener('input', () => { fromLink = false; clearTimeout(timer); timer = setTimeout(run, 250); });
         find.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); step(e.shiftKey ? -1 : 1); } });
         tol.addEventListener('input', () => { fromLink = false; run(); });
-        document.addEventListener('wholecode', () => { drawLinks(); if (find.value.trim()) run(); else $('find-label').textContent = 'Search by Word in the whole of ' + row.code; });
         // From a dictionary entry: the form the citation is for (law.html?id=Rect_4-1c&find=gærses), or
         // several likely spellings of it, best first ("forheolde,forhealdolde…"). Each is looked for in
         // turn as a whole word, with spelling tolerance; then shorter and shorter beginnings of the first
@@ -1824,6 +1771,160 @@ scripts:
         }
     }
 
+    // ---- The full text of a law code (law.html?code=Ine#Ine_23-2) ----
+    // Every text and translation of every clause, in Liebermann's order, and nothing else: each clause's
+    // keywords, dictionary entries and manuscripts are on its own page ("Open clause"). The clauses are
+    // fetched as they come near the screen (the one the reader came from first), then the rest in the
+    // background; a clause filled in above the screen moves the page by as much as it grew, so the
+    // text being read stays where it is.
+    function renderFull(info, rows) {
+        const code = info.code;
+        document.title = info.name + ': full text · eLiebermann';
+        document.documentElement.style.overflowAnchor = 'none';   // the page keeps its place by itself (fill, below)
+        target.textContent = '';
+        target.classList.add('full-text-page');
+        const crumb = el('p', 'breadcrumb small');
+        crumb.innerHTML = `<a href="${root}laws.html">Laws</a> › <a href="${LawPanel.viewUrl(root, 'summary', code)}">${ELieb.escapeXml(info.name)}</a> › Full text`;
+        target.appendChild(crumb);
+        const header = el('header', 'entry-header code-header');
+        const h1 = el('h1', null, info.name);
+        header.appendChild(h1);
+        const meta = el('div', 'meta');
+        if (info.reign) meta.appendChild(el('span', null, info.reign.replace(/^\[|\]$/g, '')));
+        const cited = el('span', 'code-cited', 'Cited as ');
+        const ca = el('a', 'code-abbr', code); ca.href = LawPanel.viewUrl(root, 'summary', code); ca.title = 'The summary of ' + code;
+        cited.appendChild(ca); meta.appendChild(cited);
+        header.appendChild(meta);
+        header.insertAdjacentHTML('beforeend', Wulfstan.badges(code, ''));
+        target.appendChild(header);
+        const sw = LawPanel.viewSwitch({ root, code, active: 'full', clause: null });
+        target.appendChild(sw);
+        const callout = el('p', 'code-callout');
+        callout.innerHTML = `Every text and translation of every clause of ${ELieb.escapeXml(code)}, with Liebermann’s notes and the cross-references. A clause’s keywords, dictionary entries and manuscripts are on its own page: <em>Open clause</em>, beside each clause, or <em>Clause</em> above, for the one you are reading.`;
+        target.appendChild(callout);
+
+        const list = el('div', 'full-text');
+        const codeNotes = (clauseOrder.codeNotes || {})[code] || [];
+        const secs = rows.map(c => {
+            codeNotes.filter(x => x.before === c.clause).forEach(x => {
+                const p = el('p', 'clause-note clause-order-note small');
+                p.appendChild(el('strong', null, 'Editor’s note: '));
+                p.appendChild(noteText(x.text));
+                list.appendChild(p);
+            });
+            const sec = el('section', 'full-clause');
+            sec.id = c.id;
+            const head = el('div', 'full-clause__head');
+            const h = el('h2');
+            const a = el('a', null, c.citation); a.href = '?id=' + encodeURIComponent(c.id); a.title = 'Open ' + c.citation + ' on its own page';
+            h.appendChild(a);
+            const wb = Wulfstan.clauseBadges(c.id);
+            if (wb) h.insertAdjacentHTML('beforeend', ' ' + wb);
+            head.appendChild(h);
+            const open = el('a', 'full-clause__open', 'Open clause →');
+            open.href = '?id=' + encodeURIComponent(c.id);
+            open.title = c.citation + ' on its own page, with its keywords, dictionary entries and manuscripts';
+            head.appendChild(open);
+            sec.appendChild(head);
+            sec.appendChild(el('div', 'full-clause__wait', 'Loading…'));
+            list.appendChild(sec);
+            return sec;
+        });
+        target.appendChild(list);
+        const pages = rows.map(c => parseInt(c.page, 10)).filter(n => !isNaN(n));
+        const lo = pages.length ? Math.min(...pages) : 0, hi = pages.length ? Math.max(...pages) : 0;
+        const holder = el('div');
+        holder.innerHTML = ELieb.citeThis('clause', info.name, NOT_IN_LIEBERMANN.has(code) ? '' : lo ? 'I, ' + (hi > lo ? 'pp. ' + lo + '–' + hi : 'p. ' + lo) : 'I',
+            ELieb.SITE_URL + 'law.html?code=' + encodeURIComponent(code));
+        target.appendChild(holder.firstElementChild);
+
+        // fetching and filling in
+        const byId = new Map(rows.map((c, i) => [c.id, i]));
+        const started = new Map();
+        function fill(sec, c, doc) {
+            const wait = sec.querySelector('.full-clause__wait');
+            if (!wait) return;
+            const top = sec.getBoundingClientRect().top, h0 = sec.offsetHeight;
+            const body = doc ? texts(doc, el('span')) : el('p', 'muted', 'This clause could not be loaded.');
+            wait.replaceWith(body);
+            if (top < 0) window.scrollBy(0, sec.offsetHeight - h0);   // above the screen: keep the reader's place
+        }
+        function load(i) {
+            if (i < 0 || i >= rows.length) return Promise.resolve();
+            if (!started.has(i)) started.set(i, fetchXml(rows[i].file).catch(() => null).then(d => fill(secs[i], rows[i], d)));
+            return started.get(i);
+        }
+        const near = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) load(+e.target.dataset.i); }), { rootMargin: '1500px 0px' });
+        secs.forEach((sec, i) => { sec.dataset.i = i; near.observe(sec); });
+        // the rest, a few at a time, once the first screen is in
+        let allDone = null;
+        function loadAll() {
+            if (!allDone) allDone = (async () => {
+                for (let i = 0; i < rows.length; i += 6) await Promise.all([0, 1, 2, 3, 4, 5].map(k => load(i + k)));
+                state.complete = true;
+            })();
+            return allDone;
+        }
+        // go to a clause: fetch it and its neighbours, then bring it to the top
+        function go(cid, first) {
+            const i = byId.get(cid);
+            if (i === undefined) return;
+            document.querySelectorAll('.full-clause.is-target').forEach(x => x.classList.remove('is-target'));
+            secs[i].classList.add('is-target');
+            secs[i].scrollIntoView();
+            Promise.all([load(i - 1), load(i), load(i + 1), load(i + 2)]).then(() => {
+                secs[i].scrollIntoView();
+                if (!first) history.replaceState(null, '', '?code=' + encodeURIComponent(code) + '#' + encodeURIComponent(cid));
+            });
+        }
+        const state = { rows, name: info.name, go, loadAll, complete: false };
+        window.__full = state;
+
+        // the clause the reader is at: in the switch (Summary and Clause open at it), the address and the contents
+        const follow = LawPanel.followClause(() => secs, cid => {
+            const c = cid ? rows[byId.get(cid)] : null;
+            LawPanel.setSwitchClause(sw, c ? { id: c.id, citation: c.citation } : null);
+            if (c) history.replaceState(null, '', '?code=' + encodeURIComponent(code) + '#' + encodeURIComponent(c.id));
+            const wheel = document.getElementById('wheel');
+            if (!wheel) return;
+            wheel.querySelectorAll('li.current').forEach(x => x.classList.remove('current'));
+            const li = c && wheel.querySelector(`li[data-id="${CSS.escape(c.id)}"]`);
+            if (li) {
+                li.classList.add('current');
+                const r = li.getBoundingClientRect(), b = wheel.getBoundingClientRect();
+                if (r.top < b.top || r.bottom > b.bottom) wheel.scrollTop += r.top - b.top - b.height / 3;
+            }
+        });
+        const startAt = decodeURIComponent(location.hash.slice(1));
+        if (byId.has(startAt)) go(startAt, true); else { load(0); load(1); load(2); }
+        setTimeout(() => { follow(); loadAll(); }, 800);
+    }
+
+    const fullCode = new URLSearchParams(location.search).get('code');
+    if (!id && fullCode) {
+        const getJ = url => fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+        const fold = x => ELieb.slugify(x).toLowerCase().replace(/-/g, '');
+        getJ(root + 'oe-laws/codes.json').then(codes => {
+            const info = codes.find(c => c.code === fullCode) || codes.find(c => fold(c.code) === fold(fullCode))
+                || codes.find(c => (c.aliases || []).some(a => fold(a) === fold(fullCode)));
+            if (!info || !info.first) throw new Error('missing');
+            const names = [info.code].concat(info.aliases || []);
+            return Promise.all([getJ(root + 'data/clauses/' + encodeURIComponent(info.first.split('_')[0]) + '.json'), loadSigla()]).then(([data]) => {
+                codeData = data;
+                catalogue = data.rows;
+                const rows = data.rows.filter(c => names.includes(c.code));
+                // a text of one clause has no full text: its clause page is the whole of it
+                if (rows.length === 1) { location.replace(root + 'law.html?id=' + encodeURIComponent(rows[0].id)); return; }
+                renderFull(info, rows);
+                sidebar({ id: '', code: info.code, citation: info.name, legalText: info.name });
+            });
+        }).catch(() => {
+            target.innerHTML = '';
+            target.appendChild(el('h1', null, 'Law code not found'));
+            target.appendChild(el('p', null, 'There is no law code "' + fullCode + '" in the laws database.'));
+        });
+        return;
+    }
     if (!id) {
         target.innerHTML = '<h1>No clause chosen</h1><p>Clauses are reached from the law code citations at the foot of dictionary entries.</p>';
         return;
@@ -1839,6 +1940,10 @@ scripts:
             // a part of a clause that is shown whole (Abt_1-c): the whole clause, with that part marked
             const row = list.find(c => c.id === id) || list.find(c => (c.parts || []).some(p => p.id === id));
             if (!row) throw new Error('missing');
+            if (new URLSearchParams(location.search).get('all') === '1' && list.filter(c => c.code === row.code).length > 1) {
+                location.replace(root + 'law.html?code=' + encodeURIComponent(row.code) + '#' + encodeURIComponent(row.id));
+                return new Promise(() => {});
+            }
             const asPart = row.id === id ? null : row.parts.find(p => p.id === id);
             // a line of a text printed by lines (Nor Grið): that line is highlighted
             const part = !asPart ? '' : asPart.line ? 'line-' + asPart.line : 'part-' + ((asPart.clause.match(/\[([a-z])\]$/) || [])[1] || '');

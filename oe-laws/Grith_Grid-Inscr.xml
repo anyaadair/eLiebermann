@@ -3,7 +3,7 @@
   <teiHeader>
     <fileDesc>
       <titleStmt>
-        <title>Grið Grið Inscr.</title>
+        <title>Grið Inscr.</title>
         <respStmt><resp>Edition of the text</resp><name ref="#liebermann">Liebermann</name></respStmt>
         <respStmt><resp>Edition of the text</resp><name ref="#rabin-doml">Rabin</name></respStmt>
         <respStmt><resp>Translation</resp><name ref="#liebermann">Liebermann</name></respStmt>
@@ -15,10 +15,10 @@
       <publicationStmt>
         <publisher>eLiebermann: An Online Dictionary of Pre-Conquest English Law</publisher>
         <idno type="slug">Grith_Grid-Inscr</idno>
-        <idno type="citation">Grið Grið Inscr.</idno>
+        <idno type="citation">Grið Inscr.</idno>
         <idno type="lawCode">Grið</idno>
         <idno type="lawCodeAnchor">Grith</idno>
-        <idno type="clause">Grið Inscr.</idno>
+        <idno type="clause">Inscr.</idno>
         <idno type="citationKey">Grith griðinscr.</idno>
       </publicationStmt>
       <sourceDesc>
@@ -53,11 +53,12 @@
       <change when="2026-10-19">Generated from row 2199 of the spreadsheet OE_Laws_Database - Updated by Claude.xlsx.</change>
       <change when="2026-10" type="checked">Liebermann’s text checked against <title>Die Gesetze der Angelsachsen</title> I, p. 470.</change>
       <change when="2026-10" type="checked">Liebermann’s text corrected against Gesetze I, p. 470: “7” → “⁊”.</change>
+      <change when="2026-12-10">Cited as “Grið Inscr.”, not “Grið Grið Inscr.”: the code’s name was repeated in the clause number.</change>
     </revisionDesc>
   </teiHeader>
   <text>
     <body>
-      <div type="clause" n="Grið Inscr.">
+      <div type="clause" n="Inscr.">
         <head><ref type="lawCode" target="law:Grith">Grið</ref> Grið Inscr.</head>
         <ab type="liebermannText" xml:lang="ang" source="#liebermann" n="Grið Inscr." corresp="#wit-g-b"><ptr type="liebermannNote" n="a" target="#Grith_Grid-Inscr.lnote.oe.a"/><pb n="470" ed="#liebermann"/>Be<ptr type="liebermannNote" n="1" target="#Grith_Grid-Inscr.lnote.oe.1"/> griðe ⁊ be munde.</ab>
         <ab type="editionText" xml:lang="ang" source="#rabin-doml" corresp="#wit-g-b"><hi rend="italic">Be griðe and be munde</hi></ab>

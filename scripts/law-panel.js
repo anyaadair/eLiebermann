@@ -165,5 +165,78 @@
         window.scrollTo({ top: Math.max(0, y), behavior: smooth ? 'smooth' : 'auto' });
     }
 
-    window.LawPanel = { pills, suggestBox, kwic, watch, fields, WHERE, loadTexts, loadDict, findClause, scrollToMiddle };
+    // ---- The three ways of reading a law code (Anya, Dec 2026) ----
+    // A switch at the top of the code page, the full text and the clause page:
+    //   Summary    lawcode.html?code=Ine        one text and translation for each clause
+    //   Full text  law.html?code=Ine            every text and translation of every clause
+    //   Clause     law.html?id=Ine_23-2         one clause, with its keywords, dictionary entries, manuscripts
+    // Each tab carries the reader's place (#Ine_23-2), so the other views open at the same clause.
+    // A text of one clause (Nor Grið, Æwb) has no Full text: its clause page is the whole of it.
+    //   LawPanel.viewSwitch({ root, code, active: 'summary'|'full'|'clause', clause: { id, citation } | null, single })
+    //   LawPanel.setSwitchClause(nav, { id, citation })   the place, as the reader scrolls
+    const viewUrl = (root, view, code, id) => view === 'summary' ? root + 'lawcode.html?code=' + encodeURIComponent(code) + (id ? '#' + encodeURIComponent(id) : '')
+        : view === 'full' ? root + 'law.html?code=' + encodeURIComponent(code) + (id ? '#' + encodeURIComponent(id) : '')
+        : root + 'law.html?id=' + encodeURIComponent(id);
+    const VIEWS = [
+        ['summary', 'Summary', 'One text and translation for each clause'],
+        ['full', 'Full text', 'Every text and translation of every clause'],
+        ['clause', 'Clause', 'One clause, with its keywords, dictionary entries and manuscripts']
+    ];
+    function viewSwitch(o) {
+        const nav = document.createElement('nav');
+        nav.className = 'view-switch';
+        nav.setAttribute('aria-label', 'Ways of reading ' + o.code);
+        nav.dataset.root = o.root; nav.dataset.code = o.code; nav.dataset.active = o.active;
+        nav.innerHTML = VIEWS.filter(([k]) => !(o.single && k === 'full')).map(([k, name, hint]) =>
+            `<a class="view-switch__tab" data-view="${k}"${k === o.active ? ' aria-current="page"' : ''} title="${esc(hint)}">`
+            + `<span class="view-switch__name">${esc(name)}</span><span class="view-switch__hint">${esc(hint)}</span></a>`).join('');
+        setSwitchClause(nav, o.clause || null);
+        // The switch stays at the top of the window as the page scrolls (style.css), smaller once it has
+        // stuck there: a marker just above it says when it has (it has gone under the switch).
+        requestAnimationFrame(() => {
+            if (!nav.parentNode || !('IntersectionObserver' in window)) return;
+            const mark = document.createElement('div');
+            mark.className = 'view-switch__mark';
+            nav.before(mark);
+            const watch = () => {
+                const t = parseFloat(getComputedStyle(nav).top) || 0;
+                return new IntersectionObserver(([e]) => nav.classList.toggle('is-stuck', !e.isIntersecting && e.boundingClientRect.top < t + 1),
+                    { rootMargin: `-${Math.round(t) + 1}px 0px 0px 0px` });
+            };
+            let io = watch(); io.observe(mark);
+            window.addEventListener('resize', () => { io.disconnect(); io = watch(); io.observe(mark); });
+        });
+        return nav;
+    }
+    function setSwitchClause(nav, c) {
+        if (!nav) return;
+        const { root, code, active } = nav.dataset;
+        nav.querySelectorAll('.view-switch__tab').forEach(a => {
+            const k = a.dataset.view;
+            if (k === 'clause') {
+                a.querySelector('.view-switch__name').textContent = c ? c.citation : 'Clause';
+                a.querySelector('.view-switch__hint').textContent = c ? (active === 'clause' ? 'This clause, with its keywords, dictionary entries and manuscripts' : 'Open this clause, with its keywords, dictionary entries and manuscripts') : 'Choose a clause below';
+                if (c && active !== 'clause') { a.href = viewUrl(root, k, code, c.id); a.removeAttribute('aria-disabled'); }
+                else if (!c) { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); }
+                else a.href = viewUrl(root, k, code, c.id);
+            } else a.href = viewUrl(root, k, code, c && c.id);
+        });
+    }
+    // The clause the reader is at: the last of the elements (in page order) whose top has passed a line
+    // half way down the window. Calls back when it changes.
+    function followClause(getEls, onChange) {
+        let last = null, queued = false;
+        const check = () => {
+            queued = false;
+            const line = window.innerHeight / 2;
+            let at = null;
+            for (const el of getEls()) { if (el.getBoundingClientRect().top <= line) at = el; else break; }
+            const id = at ? at.dataset.clauseId || at.id : null;
+            if (id !== last) { last = id; onChange(id); }
+        };
+        window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(check); } }, { passive: true });
+        return check;
+    }
+
+    window.LawPanel = { pills, suggestBox, kwic, watch, fields, WHERE, loadTexts, loadDict, findClause, scrollToMiddle, viewSwitch, setSwitchClause, viewUrl, followClause };
 })();
