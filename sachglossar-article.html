@@ -1,0 +1,70 @@
+---
+title: Liebermann’s Sachglossar
+section: subjects
+full_width: true
+description: An article of Liebermann’s Rechts- und Sachglossar (Die Gesetze der Angelsachsen, volume 2, part 2), transcribed, with its citations linked to the laws.
+scripts:
+  - "ROOT/scripts/eliebermann.js"
+---
+<div class="laws-layout">
+<aside class="laws-panel" id="sga-panel" aria-label="Liebermann’s Sachglossar">
+    <a class="panel-back" href="sachglossar.html"><span aria-hidden="true">←</span> All headwords</a>
+    <div class="panel-sec">
+        <h2 class="sidebar-label">Transcribed so far</h2>
+        <ul class="sidebar-links" id="done"></ul>
+    </div>
+    <div class="panel-sec">
+        <h2 class="sidebar-label">Reading an article</h2>
+        <p class="small muted">⁓ stands for the headword. <span class="sg-n">N</span> marks where Liebermann turns to the Norman period. Law citations are linked to their clauses; other headwords are linked to their articles. The scan of each page is linked at the top, for checking.</p>
+    </div>
+</aside>
+
+<div class="laws-main">
+<article id="article"><p class="loading">Loading…</p></article>
+</div>
+</div>
+
+<script>
+(function () {
+    const root = window.SITE_ROOT || '';
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const hw = new URLSearchParams(location.search).get('h') || '';
+    const target = document.getElementById('article');
+    Promise.all([
+        fetch(root + 'data/sachglossar.json').then(r => r.json()),
+        fetch(root + 'data/sachglossar-articles.json').then(r => r.json()),
+        fetch(root + 'data/subject-sachglossar.json').then(r => r.ok ? r.json() : { links: {} }).catch(() => ({ links: {} }))
+    ]).then(([sg, arts, sl]) => {
+        const entry = sg.entries.find(e => e.hw === hw);
+        const scan = p => sg.scan.replace('{page}', p);
+        const names = Object.keys(arts);
+        document.getElementById('done').innerHTML = names.map(n =>
+            `<li>${n === hw ? `<strong>${esc(n)}</strong>` : `<a href="${root}sachglossar-article.html?h=${encodeURIComponent(n)}">${esc(n)}</a>`}</li>`).join('');
+        if (!entry) { target.innerHTML = `<h1>Not found</h1><p>Liebermann has no headword “${esc(hw)}”. <a href="${root}sachglossar.html">See all the headwords.</a></p>`; return; }
+        document.title = hw + ' · Liebermann’s Sachglossar · eLiebermann';
+        const subjects = Object.entries(sl.links || {}).filter(([, hws]) => hws.includes(hw)).map(([k]) => k);
+        const a = arts[hw];
+        const pages = a ? a.pages : [entry.page].concat(entry.to ? [entry.to] : []);
+        const pageLinks = (pages.length > 1 ? 'pp. ' : 'p. ') + (pages.length > 1
+            ? `<a href="${esc(scan(pages[0]))}" target="_blank" rel="noopener">${pages[0]}</a>–<a href="${esc(scan(pages[pages.length - 1]))}" target="_blank" rel="noopener">${pages[pages.length - 1]}</a>`
+            : `<a href="${esc(scan(pages[0]))}" target="_blank" rel="noopener">${pages[0]}</a>`);
+        const head = `<p class="breadcrumb small"><a href="${root}subjects.html">Subject Index</a> › <a href="${root}sachglossar.html?h=${encodeURIComponent(hw)}">Liebermann’s Sachglossar</a></p>
+            <header class="entry-header">
+                <h1>${entry.html}</h1>
+                <div class="meta">${entry.en ? `<span class="sg-en">${esc(entry.en)}</span> · ` : ''}<span>Liebermann, <cite>Gesetze</cite> II.2, ${pageLinks} <span class="muted small">(scan ↗)</span></span></div>
+                ${subjects.length ? `<p class="small">Subject Index: ${subjects.map(k => `<a href="${root}subjects.html?k=${encodeURIComponent(k)}">${esc(k)}</a>`).join(', ')}</p>` : ''}
+            </header>`;
+        if (!a) {
+            target.innerHTML = head + `<p>This article has not been transcribed yet. Read it in the scan, ${pageLinks}.</p>`;
+            return;
+        }
+        target.innerHTML = head + `<div class="sg-article" lang="de">
+            ${a.head ? `<p class="sg-head">${a.head}</p>` : ''}
+            ${a.sections.map(s => `<p class="sg-sec" id="s${esc(s.n)}"><b class="sg-num">${esc(s.n)})</b> ${s.html}</p>`).join('')}
+        </div>
+        <p class="small muted">Transcribed from the page images for eLiebermann. Please report anything that differs from the print.</p>`;
+        target.querySelectorAll('a.sg-cite, a.sg-xref').forEach(x => { x.href = root + x.getAttribute('href'); });
+        if (location.hash) { const el = document.getElementById(location.hash.slice(1)); if (el) { el.classList.add('is-target'); el.scrollIntoView(); } }
+    }).catch(() => { target.innerHTML = '<p>The article could not be loaded.</p>'; });
+})();
+</script>

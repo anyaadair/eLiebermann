@@ -425,6 +425,14 @@ td.term { font-weight: 600; color: var(--navy-dark); white-space: nowrap; }
 .sg-subjects { white-space: normal; }
 .sg-list li.is-target { background: #fff6d6; outline: 2px solid #e6c65c; }
 .sg-links .sg-link { font-family: var(--serif); }
+/* A transcribed Sachglossar article */
+.sg-article { font-family: var(--serif); font-size: 1.12rem; line-height: 1.6; max-width: 46rem; }
+.sg-article p { margin: 0 0 0.7rem; }
+.sg-article .sg-num { font-family: var(--sans); font-size: 0.9rem; margin-right: 0.15rem; }
+.sg-article .is-target { background: #fff6d6; }
+.sg-n { font-family: var(--sans); font-weight: 700; font-size: 0.8em; border: 1px solid currentColor; border-radius: 2px; padding: 0 0.15em; }
+.sg-article a.sg-cite { white-space: nowrap; }
+.sg-text-badge { font-family: var(--sans); font-size: 0.75rem; text-decoration: none; border: 1px solid var(--muted); border-radius: 3px; padding: 0 0.3rem; margin-left: 0.2rem; }
 .dict-letter { content-visibility: auto; contain-intrinsic-size: auto 3000px; }
 
 .lang-badge {
