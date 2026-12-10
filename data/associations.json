@@ -2,7 +2,8 @@
  "_about": "Other people Wormald (or the manuscripts) connect with a law code, and other facts about a code (not in Liebermann’s Gesetze), shown as badges beside the Wulfstan ones (scripts/wulfstan.js). Same layout as data/wulfstan.json.",
  "kinds": {
   "wulfhelm": "Associated with Wulfhelm",
-  "notInLiebermann": "Not in Liebermann’s Gesetze"
+  "notInLiebermann": "Not in Liebermann’s Gesetze",
+  "legesAnglorum1894": "From Liebermann’s Leges Anglorum (1894)"
  },
  "sources": {
   "Wormald": "Patrick Wormald, The Making of English Law: King Alfred to the Twelfth Century, I: Legislation and its Limits (Oxford, 1999)",
@@ -83,34 +84,34 @@
   ],
   "I Ps Ine": [
    {
-    "kind": "notInLiebermann",
+    "kind": "legesAnglorum1894",
     "by": "Liebermann 1894",
     "page": "12",
-    "note": "Liebermann left this forgery of the London collection (c. 1210) out of his Gesetze. The text here is the one he printed in Über die Leges Anglorum saeculo xiii. ineunte Londoniis collectae (Halle, 1894)."
+    "note": "Liebermann left this forgery of the London collection (c. 1210) out of his Gesetze, but printed it in Über die Leges Anglorum saeculo xiii. ineunte Londoniis collectae (Halle, 1894). The text here is his from that book."
    }
   ],
   "II Ps Ine": [
    {
-    "kind": "notInLiebermann",
+    "kind": "legesAnglorum1894",
     "by": "Liebermann 1894",
     "page": "13",
-    "note": "Liebermann left this forgery of the London collection (c. 1210) out of his Gesetze. The text here is the one he printed in Über die Leges Anglorum saeculo xiii. ineunte Londoniis collectae (Halle, 1894)."
+    "note": "Liebermann left this forgery of the London collection (c. 1210) out of his Gesetze, but printed it in Über die Leges Anglorum saeculo xiii. ineunte Londoniis collectae (Halle, 1894). The text here is his from that book."
    }
   ],
   "Ps Af": [
    {
-    "kind": "notInLiebermann",
+    "kind": "legesAnglorum1894",
     "by": "Liebermann 1894",
     "page": "19–20",
-    "note": "Liebermann left this forgery of the London collection (c. 1210) out of his Gesetze. The text here is the one he printed in Über die Leges Anglorum saeculo xiii. ineunte Londoniis collectae (Halle, 1894)."
+    "note": "Liebermann left this forgery of the London collection (c. 1210) out of his Gesetze, but printed it in Über die Leges Anglorum saeculo xiii. ineunte Londoniis collectae (Halle, 1894). The text here is his from that book."
    }
   ],
   "Ps Cn prol": [
    {
-    "kind": "notInLiebermann",
+    "kind": "legesAnglorum1894",
     "by": "Liebermann 1894",
     "page": "26–7",
-    "note": "Liebermann left this forgery of the London collection (c. 1210) out of his Gesetze. The text here is the one he printed in Über die Leges Anglorum saeculo xiii. ineunte Londoniis collectae (Halle, 1894)."
+    "note": "Liebermann left this forgery of the London collection (c. 1210) out of his Gesetze, but printed it in Über die Leges Anglorum saeculo xiii. ineunte Londoniis collectae (Halle, 1894). The text here is his from that book."
    }
   ]
  }
