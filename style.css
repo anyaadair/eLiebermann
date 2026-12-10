@@ -1583,7 +1583,9 @@ p.code-callout { max-width: 58rem; margin: 0 0 1.25rem; font-family: var(--sans)
 }
 
 /* ---- Clause page: the box under the title, and the foot ---- */
-.clause-about { margin-top: -0.5rem; }
+.clause-about { margin-top: -0.5rem; padding: 0.3rem 1rem; }
+.clause-about .code-facts__row { padding: 0.1rem 0; align-items: baseline; }
+.clause-about .code-facts dt { padding-top: 0; }
 .clause-about .code-facts + * { margin-top: 0.6rem; padding-top: 0.6rem; border-top: 1px solid var(--rule); }
 .clause-about > p { margin-bottom: 0; }
 .entry-header .meta .clause-code-link { font-weight: 600; }
