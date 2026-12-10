@@ -291,13 +291,12 @@ scripts:
         list.addEventListener('mousedown', e => e.preventDefault());
         list.addEventListener('click', e => { const a = e.target.closest('[data-i]'); if (a) { e.preventDefault(); pick(shown[+a.dataset.i].value); close(); } });
     }
-    suggestBox(kw, $('kw-list'), typed => {
-        const t = fold(typed);
-        if (!t) return [];
-        const starts = [], has = [];
-        allTerms.forEach(k => { if (S.kws.includes(k)) return; const f = fold(k); if (!t || f.startsWith(t)) starts.push(k); else if (f.includes(t)) has.push(k); });
-        return starts.concat(has).slice(0, 12).map(k => ({ value: k, html: `<span class="headword">${esc(k)}</span> <span class="gloss">${termCount[k] || 0}</span>` }));
-    }, k => { if (!S.kws.includes(k)) S.kws.push(k); kw.value = ''; changed(); });
+    // other names from the subject index: "murder" offers Homicide (shown as "Homicide · murder")
+    let otherNames = {};
+    ELieb.loadThesaurus(root).then(m => { otherNames = m; });
+    suggestBox(kw, $('kw-list'), typed => ELieb.keywordMatches(allTerms.filter(k => !S.kws.includes(k)), typed, otherNames, fold).slice(0, 12)
+        .map(({ k, via }) => ({ value: k, html: `<span class="headword">${esc(k)}</span>${via ? ` <span class="muted">· ${esc(via)}</span>` : ''} <span class="gloss">${termCount[k] || 0}</span>` })),
+    k => { if (!S.kws.includes(k)) S.kws.push(k); kw.value = ''; changed(); });
     suggestBox(d, $('d-list'), typed => {
         if (!dict) { loadDict(); return []; }
         const t = sfold(typed);

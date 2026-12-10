@@ -415,13 +415,16 @@ scripts:
 
     // suggestions: this code's keywords (with how many of its clauses have each), and the
     // dictionary headwords that cite this code
+    // other names from the subject index: "murder" offers Homicide (shown as "Homicide · murder")
+    let otherNames = {};
+    ELieb.loadThesaurus(root).then(m => { otherNames = m; });
     LawPanel.suggestBox(kw, $('kw-list'), typed => {
-        const t = fold(typed), n = new Map();
-        if (!t) return [];   // suggestions only once something is typed
+        const n = new Map();
+        if (!fold(typed)) return [];   // suggestions only once something is typed
         mine.forEach(c => keywords(c).forEach(k => n.set(k, (n.get(k) || 0) + 1)));
-        return [...n.keys()].filter(k => !S.kws.includes(k) && (!t || fold(k).includes(t)))
-            .sort((a, b) => (fold(b).startsWith(t) - fold(a).startsWith(t)) || n.get(b) - n.get(a) || a.localeCompare(b)).slice(0, 14)
-            .map(k => ({ value: k, html: `<span class="headword">${esc(k)}</span> <span class="gloss">${n.get(k)}</span>` }));
+        const terms = [...n.keys()].filter(k => !S.kws.includes(k)).sort((a, b) => n.get(b) - n.get(a) || a.localeCompare(b));
+        return ELieb.keywordMatches(terms, typed, otherNames, fold).slice(0, 14)
+            .map(({ k, via }) => ({ value: k, html: `<span class="headword">${esc(k)}</span>${via ? ` <span class="muted">· ${esc(via)}</span>` : ''} <span class="gloss">${n.get(k)}</span>` }));
     }, k => { if (!S.kws.includes(k)) S.kws.push(k); kw.value = ''; changed(); });
     const dBox = LawPanel.suggestBox(d, $('d-list'), typed => {
         if (!dict) { LawPanel.loadDict().then(m => { dict = m; dBox.refresh(); }); return []; }
