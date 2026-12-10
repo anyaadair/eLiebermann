@@ -2,11 +2,11 @@
   "note": "Groups of keywords for the Subjects page (subjects.html). Each keyword belongs to one group; move a keyword by moving its line. A keyword in no group is shown under 'Other' automatically. 'broad' names the indexer's own broad keyword for that group, if there is one.",
   "sections": [
     {
-      "id": "matters",
-      "title": "Legal matters",
+      "id": "crimes",
+      "title": "Crimes and offences",
       "field": "offences",
-      "intro": "Offences, legal procedures and other matters the clauses deal with.",
       "general": [],
+      "intro": "Wrongs the laws punish or make good: violence, theft, sexual offences, and offences against the king and one's lord. Offences against the faith are under The Church and religion.",
       "groups": [
         {
           "name": "Violence and injury",
@@ -39,65 +39,39 @@
           ]
         },
         {
-          "name": "Property, land and inheritance",
+          "name": "Sexual offences",
           "broad": null,
           "terms": [
-            "Goods",
-            "Land",
-            "Borders and bounds",
-            "Inheritance",
-            "Heriots",
-            "Lending/leasing",
-            "Eviction",
-            "Ancestors and descendants"
-          ]
-        },
-        {
-          "name": "Marriage, sex and family",
-          "broad": null,
-          "terms": [
-            "Marriage",
             "Illicit unions",
             "Adultery",
             "Fornication",
             "Incest",
-            "Consanguinity",
             "Bigamy",
-            "Bestiality",
-            "Widowhood",
-            "Child maintenance",
-            "Separation and divorce"
+            "Bestiality"
           ]
         },
         {
-          "name": "Compensation",
+          "name": "Offences against king and lord",
           "broad": null,
           "terms": [
-            "Compensation",
-            "Wergeld",
-            "Atonement",
-            "Reward",
-            "Ransom"
+            "Treason",
+            "Treachery",
+            "Conspiracy",
+            "Insubordination",
+            "Desertion",
+            "Breach of king's peace",
+            "Breach of peace"
           ]
-        },
-        {
-          "name": "Punishment",
-          "broad": null,
-          "terms": [
-            "Fines",
-            "Capital offences",
-            "Corporal punishment",
-            "Forfeiture",
-            "Banishment",
-            "Outlawry",
-            "Imprisonment",
-            "Excommunication",
-            "Loss of king's friendship",
-            "Pardons",
-            "Mitigation",
-            "Unremittable offence"
-          ]
-        },
+        }
+      ]
+    },
+    {
+      "id": "process",
+      "title": "Legal process and penalties",
+      "field": "offences",
+      "general": [],
+      "intro": "How a case is brought, proved and settled, and what follows. Compensation (Old English bot) is paid to the injured person or his kin; a fine (wite) is paid to the king, a lord or the bishop for the breach of the law; often a clause asks for both.",
+      "groups": [
         {
           "name": "Courts and procedure",
           "broad": null,
@@ -108,8 +82,8 @@
             "Accusations",
             "Appeals",
             "Arrest",
-            "Tracking and pursuit",
             "Law enforcement",
+            "Tracking and pursuit",
             "Informing",
             "Absconding",
             "Obstruction",
@@ -160,68 +134,75 @@
           ]
         },
         {
-          "name": "King, peace and loyalty",
+          "name": "Payments for wrongs",
           "broad": null,
           "terms": [
-            "Breach of king's peace",
-            "Breach of peace",
-            "Treason",
-            "Treachery",
-            "Conspiracy",
-            "Insubordination",
-            "Desertion",
-            "Military operations",
-            "Treaty",
-            "Hostage-giving",
-            "Public security",
-            "Protections",
-            "Sanctuary",
+            "Compensation",
+            "Wergeld",
+            "Fines",
+            "Atonement",
+            "Reward",
+            "Ransom"
+          ]
+        },
+        {
+          "name": "Punishments",
+          "broad": null,
+          "terms": [
+            "Capital offences",
+            "Corporal punishment",
+            "Forfeiture",
+            "Banishment",
+            "Outlawry",
+            "Imprisonment",
+            "Loss of king's friendship",
+            "Unremittable offence",
+            "Pardons",
+            "Mitigation"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "society",
+      "title": "Society, property and government",
+      "field": "offences",
+      "general": [],
+      "intro": "The secular law that is not about crime: property and inheritance, marriage and the family, status, trade and dues, the king's peace and protection, and the making and running of the law.",
+      "groups": [
+        {
+          "name": "Property, land and inheritance",
+          "broad": null,
+          "terms": [
+            "Goods",
+            "Land",
+            "Borders and bounds",
+            "Inheritance",
+            "Heriots",
+            "Lending/leasing",
+            "Eviction",
+            "Ancestors and descendants"
+          ]
+        },
+        {
+          "name": "Marriage and family",
+          "broad": null,
+          "terms": [
+            "Marriage",
+            "Consanguinity",
+            "Widowhood",
+            "Child maintenance",
+            "Separation and divorce",
             "Friendship"
           ]
         },
         {
-          "name": "The Church and its rights",
+          "name": "Slavery and status",
           "broad": null,
           "terms": [
-            "Ecclesiastical directives",
-            "Church rights",
-            "Breach of Church peace",
-            "Church dues",
-            "Tithes",
-            "Canon law",
-            "Synod",
-            "Clerical misconduct",
-            "Laicization",
-            "Interment"
-          ]
-        },
-        {
-          "name": "Worship and observance",
-          "broad": null,
-          "terms": [
-            "Christian obligations",
-            "Spiritual welfare",
-            "Prayer",
-            "Sacramental rites",
-            "Ritual",
-            "Benediction",
-            "Church festivals",
-            "Fasts",
-            "Abstinence",
-            "Relics",
-            "Almsgiving",
-            "Decalogue",
-            "Golden rule"
-          ]
-        },
-        {
-          "name": "Offences against the faith",
-          "broad": null,
-          "terms": [
-            "Heathen practices",
-            "Witchcraft",
-            "Apostasy",
-            "Blasphemy"
+            "Slavery",
+            "Manumission",
+            "Freedom of movement"
           ]
         },
         {
@@ -240,25 +221,95 @@
           ]
         },
         {
+          "name": "The king, peace and protection",
+          "broad": null,
+          "terms": [
+            "Protections",
+            "Sanctuary",
+            "Public security",
+            "Treaty",
+            "Hostage-giving",
+            "Military operations"
+          ]
+        },
+        {
           "name": "Law-making and government",
           "broad": null,
           "terms": [
             "Written laws/decisions",
             "Legal principles",
+            "Regional law",
             "Public law",
             "Administrative directives",
             "Tithing",
-            "Association",
-            "Regional law"
+            "Association"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "church",
+      "title": "The Church and religion",
+      "field": "offences",
+      "general": [],
+      "intro": "The Church, its rights and dues, Christian worship and observance, church discipline, and offences against the faith.",
+      "groups": [
+        {
+          "name": "The Church and its rights",
+          "broad": null,
+          "terms": [
+            "Ecclesiastical directives",
+            "Church rights",
+            "Breach of Church peace",
+            "Interment"
           ]
         },
         {
-          "name": "Slavery and status",
+          "name": "Church dues and tithes",
           "broad": null,
           "terms": [
-            "Slavery",
-            "Manumission",
-            "Freedom of movement"
+            "Church dues",
+            "Tithes",
+            "Almsgiving"
+          ]
+        },
+        {
+          "name": "Worship and observance",
+          "broad": null,
+          "terms": [
+            "Christian obligations",
+            "Spiritual welfare",
+            "Prayer",
+            "Sacramental rites",
+            "Ritual",
+            "Benediction",
+            "Church festivals",
+            "Fasts",
+            "Abstinence",
+            "Relics",
+            "Decalogue",
+            "Golden rule"
+          ]
+        },
+        {
+          "name": "Church discipline",
+          "broad": null,
+          "terms": [
+            "Canon law",
+            "Synod",
+            "Clerical misconduct",
+            "Laicization",
+            "Excommunication"
+          ]
+        },
+        {
+          "name": "Offences against the faith",
+          "broad": null,
+          "terms": [
+            "Heathen practices",
+            "Witchcraft",
+            "Apostasy",
+            "Blasphemy"
           ]
         }
       ]

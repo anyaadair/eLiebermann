@@ -401,7 +401,8 @@
     "Wergeld",
     "Fines",
     "Personal injury"
-   ]
+   ],
+   "note": "Compensation (Old English bot): payment to the injured person or his kin to make good a wrong; compare Fines (wite), paid to the king, a lord or the bishop."
   },
   "Wergeld": {
    "also": [
@@ -424,7 +425,8 @@
    "see": [
     "Compensation",
     "Forfeiture"
-   ]
+   ],
+   "note": "Fines (Old English wite): payment to the king, a lord or the bishop as penalty for the breach of the law; compare Compensation (bot), paid to the injured person."
   },
   "Capital offences": {
    "also": [
@@ -476,7 +478,8 @@
    ],
    "see": [
     "Banishment",
-    "Fugitive"
+    "Fugitive",
+    "Excommunication"
    ]
   },
   "Imprisonment": {
@@ -820,7 +823,8 @@
    ],
    "see": [
     "Protections",
-    "Breach of Church peace"
+    "Breach of Church peace",
+    "Church rights"
    ]
   },
   "Breach of Church peace": {
@@ -1868,6 +1872,16 @@
     "Livestock"
    ],
    "note": "Following the track of stolen cattle from one estate, hundred or shire to the next, the hue and cry, and the duty to join the pursuit of a thief or an outlaw."
+  },
+  "Church rights": {
+   "see": [
+    "Sanctuary"
+   ]
+  },
+  "Excommunication": {
+   "see": [
+    "Outlawry"
+   ]
   }
  }
 }
