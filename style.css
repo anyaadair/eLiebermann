@@ -4,16 +4,20 @@
  * than their own <style> blocks.
  */
 
+/* Junicode (Peter S. Baker, SIL Open Font License), cut down for the headings: fonts/README.md */
+@font-face { font-family: 'Junicode'; src: url('fonts/junicode-headings.woff2') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Junicode'; src: url('fonts/junicode-headings-italic.woff2') format('woff2'); font-weight: 600; font-style: italic; font-display: swap; }
+
 :root {
     --ink: #212121;
     --muted: #5f6368;
     --paper: #fbfaf7;
     --surface: #ffffff;
     --rule: #dcd8cf;
-    --navy: #06417c;
+    --navy: #1f3a6b;          /* the blue of the logos */
     --navy-dark: #1a2b3c;
-    --link: #06417c;
-    --link-hover: #0a5cad;
+    --link: #1f3a6b;
+    --link-hover: #2f5597;
     --powder: #4e7092;        /* the site's blue (--navy), less saturated: keyword bubbles */
     --powder-tint: #e9eff5;
     --highlight: #ffeeb3;
@@ -21,6 +25,8 @@
     --warn: #8a5a00;
     --error: #a12622;
     --serif: 'EB Garamond', Georgia, 'Times New Roman', serif;
+    /* headings: Junicode, the typeface of the logos (fonts/README.md) */
+    --display: 'Junicode', 'EB Garamond', Georgia, 'Times New Roman', serif;
     --sans: 'Source Sans 3', 'Segoe UI', Tahoma, sans-serif;
     --mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
     --radius: 6px;
@@ -54,7 +60,7 @@ body {
 /* ---------- Type ---------- */
 
 h1, h2, h3 {
-    font-family: var(--serif);
+    font-family: var(--display);
     font-weight: 600;
     color: var(--navy);
     line-height: 1.25;
