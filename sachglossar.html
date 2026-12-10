@@ -36,11 +36,11 @@ scripts:
 <div class="laws-main">
 <h1>Liebermann’s <em>Sachglossar</em></h1>
 
-<p class="lede">The <em>Rechts- und Sachglossar</em>, the second part of volume 2 of Liebermann’s <cite>Die Gesetze der Angelsachsen</cite> (1912), is his own subject index to the laws: some 1,300 articles on legal and historical subjects, many of them long essays citing clause after clause, and some 1,250 further headwords that send the reader on to them. Here are all its headwords, as he lists them in his table of contents. Each one links to the page of the scan where it begins, and is followed in grey by an English rendering. An arrow (→) leads to the matching subject in the Subject Index.</p>
+<p class="lede">The <em>Rechts- und Sachglossar</em>, the second part of volume 2 of Liebermann’s <cite>Die Gesetze der Angelsachsen</cite> (1912), is his own subject index to the laws: some 1,300 articles on legal and historical subjects, many of them long essays citing clause after clause, and some 1,250 further headwords that send the reader on to them. Here are all its headwords, as he lists them in his table of contents. Each one links to the page of the scan where it begins, and is followed in grey by an English rendering. After a cross-reference (†) come the articles Liebermann sends you on to, as he prints them after <em>s.</em> (<em>siehe</em>, “see”); click one to go to it in the list.</p>
 
 <p class="muted small">The English renderings are provisional and are being checked. Where an Old English or Latin term has a usual form in English editions of the laws, that form is used (<em>wergeld</em>, <em>bookland</em>, <em>hamsocn</em>); where Liebermann’s German is his own analytical term, the English gives the sense (<em>Anefang</em>, attachment of stolen goods). Names that are the same in English are not repeated.</p>
 
-<p class="muted small">The articles are in German and are not yet transcribed on this site. A dagger (†) marks a headword that, in Liebermann’s words, “only refers to other articles”. The page given is where the headword begins, read from the running heads at the top of Liebermann’s pages; for a headword that is not in a running head (most cross-references and short articles) it is where to start looking, and the headword may be at the top of the next page. The list keeps Liebermann’s order, in which <em>ä</em>, <em>ö</em> and <em>ü</em> are filed with <em>a</em>, <em>o</em> and <em>u</em>, and <em>Æ</em> with <em>A</em>.</p>
+<p class="muted small">The articles are in German and are not yet transcribed on this site. A dagger (†) marks a headword that, in Liebermann’s words, “only refers to other articles”: the dagger is his, from his table of contents; in the body of the book these entries simply read “X <em>s.</em> Y”. The numbers after a name are the numbered sections of that article; a swung dash (~) stands for the headword. The page given is where the headword begins, read from the running heads at the top of Liebermann’s pages; for a headword that is not in a running head (most cross-references and short articles) it is where to start looking, and the headword may be at the top of the next page. The list keeps Liebermann’s order, in which <em>ä</em>, <em>ö</em> and <em>ü</em> are filed with <em>a</em>, <em>o</em> and <em>u</em>, and <em>Æ</em> with <em>A</em>.</p>
 
 <ul class="letter-index" id="letters"></ul>
 <p id="count" class="muted small"></p>
@@ -63,9 +63,34 @@ scripts:
     const articles = document.getElementById('articles');
     const results = document.getElementById('results');
     let data = null;
-    let subjectsOf = {};
-    let transcribed = new Set();   // headwords whose article is transcribed   // headword → subjects of the Subject Index
+    let transcribed = new Set();   // headwords whose article is transcribed
     const wantedHw = new URLSearchParams(location.search).get('h');
+
+    // Go to a headword in the list and mark it (?h=Eid, or a click on a cross-reference)
+    function goTo(hw, push) {
+        let li = [...results.querySelectorAll('li[data-hw]')].find(x => x.dataset.hw === hw);
+        if (!li && (q.value || articles.checked)) {          // hidden by the search or the checkbox
+            q.value = ''; articles.checked = false; draw();
+            li = [...results.querySelectorAll('li[data-hw]')].find(x => x.dataset.hw === hw);
+        }
+        if (!li) return false;
+        results.querySelectorAll('li.is-target').forEach(x => x.classList.remove('is-target'));
+        li.classList.add('is-target');
+        li.scrollIntoView({ block: 'center', behavior: push ? 'smooth' : 'auto' });
+        if (push) history.pushState({ h: hw }, '', '?h=' + encodeURIComponent(hw));
+        const a = li.querySelector('a.headword'); if (a) a.focus({ preventScroll: true });
+        return true;
+    }
+    results.addEventListener('click', ev => {
+        const a = ev.target.closest('.sg-see a');
+        if (!a || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+        const hw = new URLSearchParams(a.getAttribute('href').split('?')[1]).get('h');
+        if (hw && goTo(hw, true)) ev.preventDefault();
+    });
+    window.addEventListener('popstate', () => {
+        const hw = new URLSearchParams(location.search).get('h');
+        if (hw) goTo(hw, false);
+    });
 
     function draw() {
         const t = fold(q.value.trim());
@@ -85,8 +110,7 @@ scripts:
             <ul class="entry-list sg-list">${byLetter[l].map(e => {
                 const url = data.scan.replace('{page}', e.page);
                 const pages = e.to ? `pp. ${e.page}–${e.to}` : `p. ${e.page}`;
-                const subj = subjectsOf[e.hw] || [];
-                return `<li data-hw="${esc(e.hw)}"${e.ref ? ' class="sg-ref"' : ''}>${e.ref ? '<span class="sg-dagger" title="Refers to other articles">†</span>' : ''}<a class="headword" href="${esc(url)}" target="_blank" rel="noopener">${e.html}</a>${e.en ? ` <span class="sg-en">(${esc(e.en)})</span>` : ''}${transcribed.has(e.hw) ? ` <a class="sg-text-badge" href="${root}sachglossar-article.html?h=${encodeURIComponent(e.hw)}" title="Read the transcribed article">Text</a>` : ''} <span class="muted small">${pages}</span>${subj.length ? ` <span class="sg-subjects small">→ ${subj.map(x => `<a href="${root}subjects.html?k=${encodeURIComponent(x)}">${esc(x)}</a>`).join(', ')}</span>` : ''}</li>`;
+                return `<li data-hw="${esc(e.hw)}"${e.ref ? ' class="sg-ref"' : ''}>${e.ref ? '<span class="sg-dagger" title="Refers to other articles">†</span>' : ''}<a class="headword" href="${esc(url)}" target="_blank" rel="noopener">${e.html}</a>${e.en ? ` <span class="sg-en">(${esc(e.en)})</span>` : ''}${transcribed.has(e.hw) ? ` <a class="sg-text-badge" href="${root}sachglossar-article.html?h=${encodeURIComponent(e.hw)}" title="Read the transcribed article">Text</a>` : ''} <span class="muted small">${pages}</span>${e.see ? `<span class="sg-see"><em>s.</em> ${e.see}</span>` : ''}</li>`;
             }).join('')}</ul></section>`).join('');
     }
 
@@ -100,20 +124,15 @@ scripts:
 
     Promise.all([
         fetch(root + 'data/sachglossar.json').then(r => r.json()),
-        fetch(root + 'data/subject-sachglossar.json').then(r => r.ok ? r.json() : { links: {} }).catch(() => ({ links: {} })),
         fetch(root + 'data/sachglossar-articles.json').then(r => r.ok ? r.json() : {}).catch(() => ({}))
-    ]).then(([d, sl, arts]) => {
+    ]).then(([d, arts]) => {
         data = d;
         transcribed = new Set(Object.keys(arts));
-        Object.entries(sl.links || {}).forEach(([k, hws]) => hws.forEach(h => (subjectsOf[h] = subjectsOf[h] || []).push(k)));
         const params = new URLSearchParams(location.search);
         if (params.get('q')) q.value = params.get('q');
         draw();
         // ?h=Eid: go to that headword and mark it
-        if (wantedHw) {
-            const li = [...results.querySelectorAll('li[data-hw]')].find(x => x.dataset.hw === wantedHw);
-            if (li) { li.classList.add('is-target'); li.scrollIntoView({ block: 'center' }); }
-        }
+        if (wantedHw) goTo(wantedHw, false);
     }).catch(() => { results.innerHTML = '<p>The headwords could not be loaded.</p>'; });
 })();
 </script>

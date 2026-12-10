@@ -54,6 +54,12 @@ scripts:
                 <div class="meta">${entry.en ? `<span class="sg-en">${esc(entry.en)}</span> · ` : ''}<span>Liebermann, <cite>Gesetze</cite> II.2, ${pageLinks} <span class="muted small">(scan ↗)</span></span></div>
                 ${subjects.length ? `<p class="small">Subject Index: ${subjects.map(k => `<a href="${root}subjects.html?k=${encodeURIComponent(k)}">${esc(k)}</a>`).join(', ')}</p>` : ''}
             </header>`;
+        if (!a && entry.see) {         // a cross-reference: Liebermann's whole entry is the "s." line
+            target.innerHTML = head + `<p class="sg-article" lang="de">${entry.html} <em>s.</em> ${entry.see}</p>
+                <p class="small muted">Liebermann’s entry is only a cross-reference to the articles named.</p>`;
+            target.querySelectorAll('.sg-article a').forEach(x => { x.href = root + x.getAttribute('href'); });
+            return;
+        }
         if (!a) {
             target.innerHTML = head + `<p>This article has not been transcribed yet. Read it in the scan, ${pageLinks}.</p>`;
             return;
