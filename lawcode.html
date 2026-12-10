@@ -241,6 +241,7 @@ scripts:
             : notLiebermann && code.code !== 'Æwb' ? `<p class="code-callout">Liebermann did not edit this text: below are its text and translation as given here (see <em>Witnesses, editions, translations, cited studies</em> above).</p>`
             : ''}
             <p id="list-count" class="muted small" aria-live="polite"></p>
+            <p class="code-clauses-hint muted small">Click a clause to open it on its own page, with every text, translation and note.</p>
             <div class="code-clauses-head">
                 <span></span>
                 <span class="col-text">${esc(textHead)}</span>
@@ -291,6 +292,13 @@ scripts:
 
     // ---- The list, narrowed by the search ----
     function drawList() {
+        // a click anywhere in a clause's row opens the clause (not on a link or a button, nor when text is being selected)
+        $('clauses').addEventListener('click', e => {
+            if (window.__whole || e.target.closest('a, button, summary, details, input, label')) return;
+            if (String(window.getSelection ? getSelection() : '').trim()) return;
+            const li = e.target.closest('#clauses > li[id]');
+            if (li) location.href = clauseUrl(li.id);
+        });
         const ol = $('clauses');
         if (!ol) return;
         const tagOf = window.__tag, [tl, el] = window.__labels;
@@ -333,11 +341,11 @@ scripts:
         document.querySelectorAll('.code-clauses-head').forEach(h => { h.style.gridTemplateColumns = W0 ? (S.show.size === 1 || innerWidth <= 760 ? '1fr' : '1fr 1fr') : S.show.size === 1 ? '6rem 1fr' : ''; const f = h.firstElementChild; if (f) f.hidden = !!W0; });
         // where Liebermann's numbers go out of numerical order (data/clause-order.json): a note before that clause
         // a clause Wulfstan probably added (data/wulfstan.json): its badge under the clause number
-        // and the red "!" where the translations of the clause disagree in sense (data/translation-differences.json)
-        const wulfCol = (c, num) => {
-            const wb = Wulfstan.clauseBadges(c.id, { short: true }), dm = Differ.mark(c.id);
-            return wb || dm ? `<div class="code-clause-numcol">${dm ? `<span class="code-clause-differ">${num} ${dm}</span>` : num}${wb ? `<span class="code-clause-wulf">${wb}</span>` : ''}</div>` : num;
-        };
+        const wulfCol = (c, num) => { const wb = Wulfstan.clauseBadges(c.id, { short: true }); return wb ? `<div class="code-clause-numcol">${num}<span class="code-clause-wulf">${wb}</span></div>` : num; };
+        // the red "!" where the translations of the clause disagree in sense (data/translation-differences.json):
+        // at the start of the English, since it is the translations that differ
+        // (a <details> cannot sit inside a <p>, so the English is a <div>)
+        const differ = c => { const dm = Differ.mark(c.id); return dm ? dm + ' ' : ''; };
         // an entry that only points to where Liebermann prints the passage in full (data/redirects.json)
         const redirLine = r => {
             const links = r.to.slice(0, 4).map(x => `<a href="${clauseUrl(x.id)}">${esc(x.label)}</a>`).join(', ') + (r.to.length > 4 ? ` <span class="muted">and ${r.to.length - 4} more</span>` : '');
@@ -350,9 +358,9 @@ scripts:
                 <li id="${esc(c.id)}">
                     ${window.__whole ? '' : wulfCol(c, `<a class="code-clause-no" href="${clauseUrl(c.id)}" title="Open ${esc(c.citation)}: every text and translation, keywords, dictionary entries and manuscripts">${esc(c.clause || c.citation)}</a>`)}
                     ${!S.show.has('text') ? '' : c.oeLines ? `<div class="code-clause-oe"${ELieb.langAttr(c.oeLang)}>${tagOf(c.oeLabel, tl)}${c.oeLines.map(([n, t]) => `<span class="ms-line"><span class="ms-line__n" title="Line ${esc(n)} of the manuscript">${esc(n)}</span><span class="ms-line__text">${esc(t)}</span></span>`).join('')}</div>` : `<p class="code-clause-oe"${ELieb.langAttr(c.oeLang)}>${tagOf(c.oeLabel, tl)}${esc(c.oe)}</p>`}
-                    ${(window.__redirects || {})[c.id] && !c.gloss ? redirLine(window.__redirects[c.id]) : S.show.has('en') ? `<p class="code-clause-en">${tagOf(c.glossLabel, el)}${esc(c.gloss)}</p>` : ''}
+                    ${(window.__redirects || {})[c.id] && !c.gloss ? redirLine(window.__redirects[c.id]) : S.show.has('en') ? `<div class="code-clause-en">${differ(c)}${tagOf(c.glossLabel, el)}${esc(c.gloss)}</div>` : ''}
                     ${ex ? `<p class="code-clause-also small">${ex.slice(0, 2).map(([label, text, ranges, lang]) => `<span class="hit__label">${esc(label)}</span> ${LawPanel.kwic(text, ranges, lang)}`).join('<br>')}${ex.length > 2 ? ` <span class="muted">and ${ex.length - 2} more</span>` : ''}</p>` : ''}
-                    <a class="code-clause-more" href="${clauseUrl(c.id)}">Open clause<span aria-hidden="true"> ›</span><span class="visually-hidden"> ${esc(c.citation)}</span></a>
+                    ${window.__whole ? `<a class="code-clause-more" href="${clauseUrl(c.id)}">Open clause<span aria-hidden="true"> ›</span><span class="visually-hidden"> ${esc(c.citation)}</span></a>` : '<span class="code-clause-go" aria-hidden="true">›</span>'}
                 </li>`;
         }).join('') : '<li class="muted">Nothing in this law code matches.</li>';
         if (terms.length) W.mark(ol, terms, loose);
