@@ -36,7 +36,7 @@ scripts:
 <div class="laws-main">
 <h1>Liebermann’s <em>Sachglossar</em></h1>
 
-<p class="lede">The <em>Rechts- und Sachglossar</em>, the second part of volume 2 of Liebermann’s <cite>Die Gesetze der Angelsachsen</cite> (1912), is his own subject index to the laws: some 1,300 articles on legal and historical subjects, many of them long essays citing clause after clause, and some 1,250 further headwords that send the reader on to them. Here are all its headwords, as he lists them in his table of contents. Each one links to the page of the scan where it begins, and is followed in grey by an English rendering.</p>
+<p class="lede">The <em>Rechts- und Sachglossar</em>, the second part of volume 2 of Liebermann’s <cite>Die Gesetze der Angelsachsen</cite> (1912), is his own subject index to the laws: some 1,300 articles on legal and historical subjects, many of them long essays citing clause after clause, and some 1,250 further headwords that send the reader on to them. Here are all its headwords, as he lists them in his table of contents. Each one links to the page of the scan where it begins, and is followed in grey by an English rendering. An arrow (→) leads to the matching subject in the Subject Index.</p>
 
 <p class="muted small">The English renderings are provisional and are being checked. Where an Old English or Latin term has a usual form in English editions of the laws, that form is used (<em>wergeld</em>, <em>bookland</em>, <em>hamsocn</em>); where Liebermann’s German is his own analytical term, the English gives the sense (<em>Anefang</em>, attachment of stolen goods). Names that are the same in English are not repeated.</p>
 
@@ -63,6 +63,8 @@ scripts:
     const articles = document.getElementById('articles');
     const results = document.getElementById('results');
     let data = null;
+    let subjectsOf = {};   // headword → subjects of the Subject Index
+    const wantedHw = new URLSearchParams(location.search).get('h');
 
     function draw() {
         const t = fold(q.value.trim());
@@ -82,7 +84,8 @@ scripts:
             <ul class="entry-list sg-list">${byLetter[l].map(e => {
                 const url = data.scan.replace('{page}', e.page);
                 const pages = e.to ? `pp. ${e.page}–${e.to}` : `p. ${e.page}`;
-                return `<li${e.ref ? ' class="sg-ref"' : ''}>${e.ref ? '<span class="sg-dagger" title="Refers to other articles">†</span>' : ''}<a class="headword" href="${esc(url)}" target="_blank" rel="noopener">${e.html}</a>${e.en ? ` <span class="sg-en">(${esc(e.en)})</span>` : ''} <span class="muted small">${pages}</span></li>`;
+                const subj = subjectsOf[e.hw] || [];
+                return `<li data-hw="${esc(e.hw)}"${e.ref ? ' class="sg-ref"' : ''}>${e.ref ? '<span class="sg-dagger" title="Refers to other articles">†</span>' : ''}<a class="headword" href="${esc(url)}" target="_blank" rel="noopener">${e.html}</a>${e.en ? ` <span class="sg-en">(${esc(e.en)})</span>` : ''} <span class="muted small">${pages}</span>${subj.length ? ` <span class="sg-subjects small">→ ${subj.map(x => `<a href="${root}subjects.html?k=${encodeURIComponent(x)}">${esc(x)}</a>`).join(', ')}</span>` : ''}</li>`;
             }).join('')}</ul></section>`).join('');
     }
 
@@ -94,11 +97,20 @@ scripts:
     toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
     window.addEventListener('scroll', () => toTop.classList.toggle('is-shown', document.getElementById('letters').getBoundingClientRect().bottom < 0), { passive: true });
 
-    fetch(root + 'data/sachglossar.json').then(r => r.json()).then(d => {
+    Promise.all([
+        fetch(root + 'data/sachglossar.json').then(r => r.json()),
+        fetch(root + 'data/subject-sachglossar.json').then(r => r.ok ? r.json() : { links: {} }).catch(() => ({ links: {} }))
+    ]).then(([d, sl]) => {
         data = d;
+        Object.entries(sl.links || {}).forEach(([k, hws]) => hws.forEach(h => (subjectsOf[h] = subjectsOf[h] || []).push(k)));
         const params = new URLSearchParams(location.search);
         if (params.get('q')) q.value = params.get('q');
         draw();
+        // ?h=Eid: go to that headword and mark it
+        if (wantedHw) {
+            const li = [...results.querySelectorAll('li[data-hw]')].find(x => x.dataset.hw === wantedHw);
+            if (li) { li.classList.add('is-target'); li.scrollIntoView({ block: 'center' }); }
+        }
     }).catch(() => { results.innerHTML = '<p>The headwords could not be loaded.</p>'; });
 })();
 </script>
