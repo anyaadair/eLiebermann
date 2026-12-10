@@ -1629,6 +1629,10 @@ a.view-switch__tab[href]:hover { background: var(--powder-tint); }
 /* its small copy, laid over the top of the window once the switch has scrolled out of sight (names only) */
 .view-switch--mini { position: fixed; top: 0; z-index: 40; margin: 0; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08); border-top-left-radius: 0; border-top-right-radius: 0; }
 .view-switch--mini[hidden] { display: none; }
+.view-switch--mini { grid-template-columns: repeat(3, 1fr) auto; }
+.view-switch__top { font: inherit; font-weight: 600; font-size: 0.95rem; color: #fff; background: var(--link); border: 0; padding: 0 1rem; cursor: pointer; }
+.view-switch__top:hover { background: var(--link-hover); }
+.view-switch__top:focus-visible { outline: 2px solid var(--navy); outline-offset: -3px; }
 .view-switch--mini .view-switch__hint { display: none; }
 .view-switch--mini .view-switch__tab { padding-top: 0.35rem; padding-bottom: 0.35rem; }
 /* what a link jumps to stops below the switch */
@@ -1636,6 +1640,9 @@ html:has(.view-switch) { scroll-padding-top: 3.5rem; }
 @media (min-width: 60.0625rem) { html:has(.laws-layout .view-switch) { scroll-padding-top: calc(var(--site-top-h, 0px) + 3.5rem); } }
 @media (max-width: 600px) {
     .view-switch { grid-template-columns: repeat(3, 1fr); }
+    .view-switch--mini { grid-template-columns: repeat(3, 1fr) auto; }
+    .view-switch__top { padding: 0 0.85rem; font-size: 1.1rem; }
+    .view-switch__top-word { display: none; }
     .view-switch__hint { display: none; }
     .view-switch__choose { display: none; }
     .view-switch__tab { padding: 0.5rem 0.4rem; text-align: center; }

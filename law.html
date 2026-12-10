@@ -1139,56 +1139,6 @@ scripts:
         return a;
     }
 
-    // "Suggested dates: 1018 (Whitelock, Kennedy, Wormald) · …" and "Place: Oxford", each on its own line. Each
-    // date or place is followed by the scholars who propose it, linked to their works at the foot of the page.
-    // Liebermann's date comes first, then the others in order of publication (as the database gives them).
-    function datePlace(doc, srcs) {
-        const creation = tei(doc, 'creation')[0];
-        if (!creation) return null;
-        const box = el('div');
-        const line = (label, items) => {
-            if (!items.length) return;
-            const p = el('dd');
-            items.forEach((it, i) => {
-                if (i) p.appendChild(el('span', 'clause-dates__sep', ' · '));
-                p.appendChild(document.createTextNode(plainText(it)));
-                const ids = (it.getAttribute('source') || '').split(/\s+/).map(x => x.replace(/^#/, '')).filter(Boolean);
-                // n: the page where each scholar gives the date ("I p. 269|MEL p. 337"), in the order of source
-                const pages = (it.getAttribute('n') || '').split('|');
-                if (ids.length) {
-                    p.appendChild(document.createTextNode(' ('));
-                    ids.forEach((id, j) => {
-                        if (j) p.appendChild(document.createTextNode(pages.some(Boolean) ? '; ' : ', '));
-                        const src = srcs[id] || { id, name: id, bibl: it };
-                        const a = sourceLink(src);
-                        a.textContent = src.name.split(',')[0];
-                        p.appendChild(a);
-                        if (pages[j]) p.appendChild(document.createTextNode(', ' + pages[j]));
-                    });
-                    p.appendChild(document.createTextNode(')'));
-                }
-            });
-            const row = el('div', 'code-facts__row');
-            row.appendChild(el('dt', null, label));
-            row.appendChild(p);
-            box.appendChild(row);
-        };
-        const kids = Array.from(creation.children);
-        line('Suggested dates', kids.filter(n => n.localName === 'date'));
-        line('Place', kids.filter(n => n.localName === 'placeName'));
-        if (!box.children.length) {
-            // Older files: only the spreadsheet's wording.
-            const note = kids.find(n => n.localName === 'note' && n.getAttribute('type') === 'promulgation');
-            if (note && plainText(note)) {
-                const row = el('div', 'code-facts__row');
-                row.appendChild(el('dt', null, 'Date and place'));
-                row.appendChild(el('dd', null, plainText(note)));
-                box.appendChild(row);
-            }
-        }
-        return box.children.length ? Array.from(box.children) : null;
-    }
-
     // A clause of Liebermann's that later editors divide (Abt 1 = Oliver 1–7): the texts mark the parts with
     // the editions' clause numbers; say so, and list them (the concordance note written by tools/merge-parts.py).
     // a note on one part of a divided clause: which part, by the dividing editor's number
@@ -1254,7 +1204,7 @@ scripts:
         const about = el('section', 'code-about clause-about');
         about.setAttribute('aria-label', 'About this clause');
         const facts = el('dl', 'code-facts');
-        (datePlace(doc, allSrcs) || []).forEach(r => facts.appendChild(r));
+        // (no dates or places on a clause page: they are the code's, given on its Introduction and summary; Anya, Dec 2026)
         if (liebPage) {
             const r = el('div', 'code-facts__row');
             r.appendChild(el('dt', null, 'In Liebermann'));

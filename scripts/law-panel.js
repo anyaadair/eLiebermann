@@ -178,10 +178,10 @@
         : view === 'full' ? root + 'law.html?code=' + encodeURIComponent(code) + (id ? '#' + encodeURIComponent(id) : '')
         : root + 'law.html?id=' + encodeURIComponent(id);
     // the third tab always says what a clause page holds (Anya, Dec 2026)
-    const CLAUSE_HINT = 'The full information on one clause: every text and translation, notes, cross-references, keywords, dictionary entries, manuscripts and how to cite it';
+    const CLAUSE_HINT = 'The full information on one clause: every text and translation, notes, cross-references, keywords, dictionary entries, manuscripts, Liebermann’s page scan and how to cite it';
     const VIEWS = [
         ['summary', 'Introduction and summary', 'The code’s introduction, dates and sources, and one text and translation for each clause'],
-        ['full', 'Full text', 'Every text and translation of every clause'],
+        ['full', 'Full text', 'Every available text and translation of all clauses'],
         ['clause', 'Clause', CLAUSE_HINT]
     ];
     function viewSwitch(o) {
@@ -201,6 +201,15 @@
         mini.hidden = true;
         mini.setAttribute('aria-hidden', 'true');
         mini.querySelectorAll('a').forEach(a => a.setAttribute('tabindex', '-1'));
+        // and, at its end, a way back to the top of the page (the code's introduction, the clause's title)
+        const up = document.createElement('button');
+        up.type = 'button';
+        up.className = 'view-switch__top';
+        up.title = 'Back to the top of the page';
+        up.setAttribute('aria-label', 'Back to the top of the page');
+        up.innerHTML = '<span aria-hidden="true">↑</span><span class="view-switch__top-word"> Top</span>';
+        up.addEventListener('click', () => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+        mini.appendChild(up);
         nav._mini = mini;
         requestAnimationFrame(() => {
             if (!nav.parentNode || !('IntersectionObserver' in window)) return;
