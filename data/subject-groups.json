@@ -164,11 +164,11 @@
       ]
     },
     {
-      "id": "society",
-      "title": "Society, property and government",
+      "id": "property",
+      "title": "Property, trade and government",
       "field": "offences",
       "general": [],
-      "intro": "The secular law that is not about crime: property and inheritance, marriage and the family, status, trade and dues, the king's peace and protection, and the making and running of the law.",
+      "intro": "Property, land and inheritance, trade, money and dues, the king's peace and protection, and the making and running of the law.",
       "groups": [
         {
           "name": "Property, land and inheritance",
@@ -182,27 +182,6 @@
             "Lending/leasing",
             "Eviction",
             "Ancestors and descendants"
-          ]
-        },
-        {
-          "name": "Marriage and family",
-          "broad": null,
-          "terms": [
-            "Marriage",
-            "Consanguinity",
-            "Widowhood",
-            "Child maintenance",
-            "Separation and divorce",
-            "Friendship"
-          ]
-        },
-        {
-          "name": "Slavery and status",
-          "broad": null,
-          "terms": [
-            "Slavery",
-            "Manumission",
-            "Freedom of movement"
           ]
         },
         {
@@ -326,32 +305,32 @@
           "broad": "Ecclesiastical orders",
           "auto": [
             "Bishops",
-            "Priest",
+            "Priests",
             "Deacons",
-            "Cleric",
+            "Clerics",
             "Canons",
-            "Monk",
-            "Nun",
-            "Abbot",
-            "Abbess",
-            "Confessor",
+            "Monks",
+            "Nuns",
+            "Abbots",
+            "Abbesses",
+            "Confessors",
             "Pope",
-            "Pilgrim"
+            "Pilgrims"
           ],
           "terms": [
             "Bishops",
-            "Priest",
+            "Priests",
             "Deacons",
-            "Cleric",
+            "Clerics",
             "Canons",
-            "Monk",
-            "Nun",
-            "Abbot",
-            "Abbess",
-            "Confessor",
+            "Monks",
+            "Nuns",
+            "Abbots",
+            "Abbesses",
+            "Confessors",
             "Pope",
             "Teachers",
-            "Pilgrim"
+            "Pilgrims"
           ]
         },
         {
@@ -362,9 +341,9 @@
             "Nobles",
             "Thegns",
             "Ealdormen",
-            "Earl",
+            "Earls",
             "Hold",
-            "Lord",
+            "Lords",
             "Lord's men",
             "Lordless men",
             "Landless men"
@@ -373,7 +352,7 @@
             "Nobles",
             "Thegns",
             "Ealdormen",
-            "Earl",
+            "Earls",
             "Hold",
             "Lord's men"
           ]
@@ -386,14 +365,14 @@
             "Ceorl",
             "Gebur",
             "Esne",
-            "Slave"
+            "Slaves"
           ],
           "auto": [
             "Freemen",
             "Ceorl",
             "Gebur",
             "Esne",
-            "Slave"
+            "Slaves"
           ]
         },
         {
@@ -437,16 +416,16 @@
             "Reeves",
             "Councillors",
             "Judges",
-            "Bailiff",
-            "Chief of hundred",
-            "Chief of tithing",
+            "Bailiffs",
+            "Chiefs of hundreds",
+            "Chiefs of tithings",
             "Chief borough-men",
             "Treasury officials",
             "Customs officials",
-            "Ealdorman's assistant",
+            "Ealdormen's assistants",
             "Messengers",
-            "Advocate",
-            "Arbitrator"
+            "Advocates",
+            "Arbitrators"
           ]
         },
         {
@@ -467,59 +446,59 @@
             "Traders",
             "Moneyers",
             "Die-makers",
-            "Smith",
-            "Shield-maker",
+            "Smiths",
+            "Shield-makers",
             "Herders",
-            "Shepherd",
-            "Swineherd",
-            "Bee-keeper",
-            "Tree-feller",
+            "Shepherds",
+            "Swineherds",
+            "Bee-keepers",
+            "Tree-fellers",
             "Trackers",
             "Guards",
             "Sailors",
-            "Cupbearer",
-            "Gleeman",
+            "Cupbearers",
+            "Gleemen",
             "Prostitutes",
-            "Tenant"
+            "Tenants"
           ],
           "terms": [
             "Traders",
             "Moneyers",
             "Die-makers",
-            "Smith",
-            "Shield-maker",
+            "Smiths",
+            "Shield-makers",
             "Herders",
-            "Shepherd",
-            "Swineherd",
-            "Bee-keeper",
-            "Tree-feller",
+            "Shepherds",
+            "Swineherds",
+            "Bee-keepers",
+            "Tree-fellers",
             "Trackers",
             "Guards",
             "Sailors",
-            "Cupbearer",
-            "Gleeman",
+            "Cupbearers",
+            "Gleemen",
             "Prostitutes",
-            "Tenant"
+            "Tenants"
           ]
         },
         {
           "name": "Owners, buyers and sellers",
           "broad": null,
           "terms": [
-            "Owner of land",
-            "Owner of cattle",
-            "Owner of goods",
-            "Owner of slave",
-            "Owner of esne",
-            "Owner of weapons",
-            "Owner of horses",
-            "Owner of pigs",
-            "Owner of dog",
-            "Buyer of cattle",
-            "Buyer of goods",
-            "Finder of cattle",
-            "Borrower of weapons",
-            "Householder"
+            "Owners of land",
+            "Owners of cattle",
+            "Owners of goods",
+            "Owners of slaves",
+            "Owners of esnes",
+            "Owners of weapons",
+            "Owners of horses",
+            "Owners of pigs",
+            "Owners of dogs",
+            "Buyers of cattle",
+            "Buyers of goods",
+            "Finders of cattle",
+            "Borrowers of weapons",
+            "Householders"
           ]
         },
         {
@@ -527,28 +506,28 @@
           "broad": null,
           "terms": [
             "Kin",
-            "Wife",
-            "Husband",
-            "Widow",
-            "Widower",
-            "Bride",
-            "Bridegroom",
-            "Betrothal-leader",
-            "Divorced woman",
-            "Deserted woman",
+            "Wives",
+            "Husbands",
+            "Widows",
+            "Widowers",
+            "Brides",
+            "Bridegrooms",
+            "Betrothal-leaders",
+            "Divorced women",
+            "Deserted women",
             "Children",
-            "Son",
-            "Daughter",
-            "Mother",
-            "Father",
-            "Brother",
-            "Sister",
-            "Orphan",
+            "Sons",
+            "Daughters",
+            "Mothers",
+            "Fathers",
+            "Brothers",
+            "Sisters",
+            "Orphans",
             "Heirs",
             "Spiritual kin",
-            "Godfather",
-            "Godson",
-            "Guardian"
+            "Godfathers",
+            "Godsons",
+            "Guardians"
           ]
         },
         {
@@ -556,13 +535,13 @@
           "broad": null,
           "terms": [
             "Women",
-            "Maiden",
-            "Pregnant woman",
+            "Maidens",
+            "Pregnant women",
             "the Old",
             "the Young",
             "the Sick",
             "the Healthy",
-            "Deaf-mute"
+            "Deaf-mutes"
           ]
         },
         {
@@ -570,7 +549,7 @@
           "broad": null,
           "terms": [
             "Friends",
-            "Guest",
+            "Guests",
             "the Loved",
             "the Hated"
           ]
@@ -581,18 +560,18 @@
           "terms": [
             "Witnesses",
             "Oath-helpers",
-            "Guarantor",
+            "Guarantors",
             "Trustworthy men",
             "Untrustworthy men",
             "Accomplices",
             "Associates",
-            "Harbourer",
-            "Informer",
-            "Captor of thief",
-            "Avenger of thief",
+            "Harbourers",
+            "Informers",
+            "Captors of thieves",
+            "Avengers of thieves",
             "Hostages",
-            "Prisoner",
-            "Asylum seeker",
+            "Prisoners",
+            "Asylum seekers",
             "N(ame)"
           ]
         },
@@ -600,22 +579,22 @@
           "name": "Offenders",
           "broad": "Capital offenders",
           "terms": [
-            "Thief",
+            "Thieves",
             "Sexual offenders",
-            "Fugitive",
-            "Outlaw",
-            "Perjurer",
+            "Fugitives",
+            "Outlaws",
+            "Perjurers",
             "Oath-breakers",
-            "Traitor",
+            "Traitors",
             "Conspirators",
-            "Deserter",
+            "Deserters",
             "Marauders",
-            "Abductor",
-            "Arsonist",
-            "Slanderer",
+            "Abductors",
+            "Arsonists",
+            "Slanderers",
             "Prior offenders",
             "Excommunicants",
-            "Apostate",
+            "Apostates",
             "Sorcerers",
             "Witches",
             "Wizards",
@@ -668,7 +647,7 @@
             "Army",
             "Host",
             "Horsemen",
-            "Spear-carrier"
+            "Spear-carriers"
           ]
         },
         {
@@ -841,7 +820,7 @@
           "terms": [
             "Christians",
             "Heathens",
-            "Communicant"
+            "Communicants"
           ]
         },
         {
@@ -860,11 +839,32 @@
     },
     {
       "id": "everyday",
-      "title": "Everyday life",
+      "title": "Society and everyday life",
       "field": "offences",
       "general": [],
-      "intro": "The world the laws regulate: animals and farming, food and drink, health and the body, and the sea.",
+      "intro": "Marriage and the family, freedom and slavery, and the world the laws regulate: animals and farming, food and drink, health and the body, and the sea.",
       "groups": [
+        {
+          "name": "Marriage and family",
+          "broad": null,
+          "terms": [
+            "Marriage",
+            "Consanguinity",
+            "Widowhood",
+            "Child maintenance",
+            "Separation and divorce",
+            "Friendship"
+          ]
+        },
+        {
+          "name": "Slavery and status",
+          "broad": null,
+          "terms": [
+            "Slavery",
+            "Manumission",
+            "Freedom of movement"
+          ]
+        },
         {
           "name": "Animals and farming",
           "broad": "Livestock",
