@@ -1709,6 +1709,11 @@ html:has(.view-switch) { scroll-padding-top: 3.5rem; }
 /* the "!" beside the heading "Translations" (full text): its note in ordinary type */
 .clause-col h3 .differ-mini { text-transform: none; letter-spacing: normal; font-weight: normal; vertical-align: 0.05em; }
 .clause-col h3:has(.differ-mini) { position: relative; }
+/* the clause page: the badge beside "Translations"; its note opens under the heading */
+.clause-col__head { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.6rem; }
+.clause-col__head > h3 { margin-right: 0; }
+.clause-col__head .differ-badge { margin: 0; }
+.clause-col__head + .differ-badge__body { margin: 0.2rem 0 0.8rem; }
 .clause-col h3 .differ-mini { position: static; }
 .clause-col h3 .differ-mini__body { left: 0; top: 100%; width: min(28rem, 100%); }
 /* Laws page, "Choose law codes…": the codes associated with Wulfstan, above the groups */
