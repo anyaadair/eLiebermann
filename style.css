@@ -1120,6 +1120,8 @@ a.timeline-bar:focus-visible { outline: 2px solid var(--link-hover); outline-off
 .timeline-empty > span { height: 2px; background: var(--rule); border-radius: 0; }
 .timeline-other .timeline-bars { border-bottom-style: dashed; }
 .timeline-other .timeline-bar > span { background: #7f93ad; }
+/* a shared bar taller than the scale (all the ordeal rituals together): cut off, with a break near the top */
+.timeline-bar.timeline-cut > span { border-radius: 0; background-image: linear-gradient(to bottom, transparent 0.6rem, var(--paper, #fff) 0.6rem, var(--paper, #fff) 0.85rem, transparent 0.85rem); }
 .timeline-label { font-size: 0.72rem; line-height: 1.25; color: var(--muted); padding: 0.3rem 0 0 3px; border-left: 1px solid var(--rule); }
 .subject-code-meta { font-family: var(--sans); font-size: 0.85rem; font-weight: 400; color: var(--muted); margin-left: 0.3rem; }
 .timeline-scale { margin: 0.4rem 0 0; }

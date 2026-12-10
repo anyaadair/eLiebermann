@@ -65,8 +65,27 @@ scripts:
 
     // The law codes in the order of the timeline: the kings in turn, then the
     // undated and other texts at the end.
+    // The ordeal rituals and excommunications come after the other texts.
+    const ORDEALS = 'Ordeal rituals and excommunication formulae';
     function timelineOrder(codes) {
-        return codes.filter(c => c.group !== OTHER).concat(codes.filter(c => c.group === OTHER));
+        const kingly = c => c.group !== OTHER && c.group !== ORDEALS;
+        return codes.filter(kingly).concat(codes.filter(c => c.group === OTHER), codes.filter(c => c.group === ORDEALS));
+    }
+    // On the timeline (only there), all the ordeal rituals share one bar and all the excommunication
+    // formulae another; the rest (the duel ritual) keep a bar each.
+    const BUNDLES = [
+        { re: /^Iud Dei /, code: 'Iud Dei', name: 'Iudicium Dei: the ordeal rituals (I–XVI)' },
+        { re: /^Excom /, code: 'Excom', name: 'Excommunicatio: the excommunication formulae (I–XIII)' }
+    ];
+    function timelineBars(order) {
+        const out = [];
+        order.forEach(c => {
+            const b = c.group === ORDEALS && BUNDLES.find(x => x.re.test(c.code));
+            if (!b) { out.push({ code: c.code, name: c.name, group: c.group, codes: [c] }); return; }
+            const have = out.find(x => x.code === b.code);
+            if (have) have.codes.push(c); else out.push({ code: b.code, name: b.name, group: c.group, codes: [c] });
+        });
+        return out;
     }
 
     // ---------------------------------------------------------------- the index
@@ -245,7 +264,12 @@ scripts:
         const perCode = {}, sizeOf = {};
         clauses.forEach(c => { sizeOf[c.code] = (sizeOf[c.code] || 0) + 1; });
         mine.forEach(c => { perCode[c.code] = (perCode[c.code] || 0) + 1; });
-        const max = Math.max(1, ...Object.values(perCode));
+        // The bars' scale: the tallest single law code. A shared bar (all the ordeal rituals together) can be
+        // taller than that; it is then drawn at full height and its true number given when pointed to.
+        const barN = b => b.codes.reduce((s, x) => s + (perCode[x.code] || 0), 0);
+        const single = timelineBars(order).filter(b => b.codes.length === 1).map(barN);
+        const max = Math.max(1, ...(single.some(Boolean) ? single : timelineBars(order).map(barN)));
+        let cut = false;
         const inCodes = Object.keys(perCode).length;
         // Short labels for the kings' groups; the bars' own labels name each law code.
         const SHORT = {
@@ -254,28 +278,33 @@ scripts:
             'Edward the Elder': 'Edward', 'Edmund I': 'Edmund', 'Æthelred II': 'Æthelred II'
         };
         SHORT[OTHER] = 'Other texts';
+        SHORT[ORDEALS] = 'Rituals';
         const kings = [];
-        order.forEach(c => {
+        timelineBars(order).forEach(c => {
             const label = SHORT[c.group] || c.group;
             const last = kings[kings.length - 1];
-            if (last && last.name === label) last.codes.push(c); else kings.push({ name: label, other: c.group === OTHER, codes: [c] });
+            if (last && last.name === label) last.codes.push(c); else kings.push({ name: label, other: c.group === OTHER || c.group === ORDEALS, codes: [c] });
         });
         const strip = `
             <figure class="subject-timeline">
                 <figcaption><strong>Through the law codes</strong> <span class="muted">Clauses on this subject in each law code, from the earliest to the latest. Point to a bar for details; click it to go to that law code below.</span></figcaption>
-                <div class="timeline-scroll"><div class="timeline" style="min-width:${order.length * 13}px">${kings.map(g => `
+                <div class="timeline-scroll"><div class="timeline" style="min-width:${timelineBars(order).length * 13}px">${kings.map(g => `
                     <div class="timeline-king${g.other ? ' timeline-other' : ''}" style="flex-grow:${g.codes.length}">
                         <div class="timeline-bars">${g.codes.map(c => {
-                            const n = perCode[c.code] || 0;
-                            const tip = `${c.code} · ${c.name}: ${n ? plural(n, 'clause', 'clauses') + ' of ' + sizeOf[c.code] : 'none'}`;
+                            const n = c.codes.reduce((s, x) => s + (perCode[x.code] || 0), 0);
+                            const size = c.codes.reduce((s, x) => s + (sizeOf[x.code] || 0), 0);
+                            const tip = `${c.code} · ${c.name}: ${n ? plural(n, 'clause', 'clauses') + ' of ' + size : 'none'}`;
+                            // a shared bar goes to the first of its texts that has this subject
+                            const to = (c.codes.find(x => perCode[x.code]) || c.codes[0]).code;
+                            if (n > max) cut = true;
                             return n
-                                ? `<a class="timeline-bar" href="#code-${esc(c.code.replace(/\W+/g, '-'))}" title="${esc(tip)}" aria-label="${esc(tip)}"><span style="height:${Math.max(6, Math.round(n / max * 100))}%"></span></a>`
+                                ? `<a class="timeline-bar${n > max ? ' timeline-cut' : ''}" href="#code-${esc(to.replace(/\W+/g, '-'))}" title="${esc(tip)}" aria-label="${esc(tip)}"><span style="height:${Math.min(100, Math.max(6, Math.round(n / max * 100)))}%"></span></a>`
                                 : `<span class="timeline-bar timeline-empty" title="${esc(tip)}"><span></span></span>`;
                         }).join('')}</div>
                         <div class="timeline-label">${esc(g.name)}</div>
                     </div>`).join('')}
                 </div></div>
-                <p class="timeline-scale small muted">Tallest bar: ${plural(max, 'clause', 'clauses')}.</p>
+                <p class="timeline-scale small muted">Tallest bar: ${plural(max, 'clause', 'clauses')}.${cut ? ' The shared bar for the ordeal rituals or the excommunication formulae is cut off at that height: point to it for its number.' : ''}</p>
             </figure>`;
 
         // Related: the keywords most often indexed together with this one.
