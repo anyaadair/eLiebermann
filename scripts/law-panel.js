@@ -197,16 +197,26 @@
         // stuck there: a marker just above it says when it has (it has gone under the switch).
         requestAnimationFrame(() => {
             if (!nav.parentNode || !('IntersectionObserver' in window)) return;
+            // The smaller switch takes up less room: as much space is added below it, so that nothing on the
+            // page moves. (Otherwise the page moved up, the switch came loose and grew again, the page moved
+            // back, and so on: it flickered when the page was stopped just there.)
+            const base = parseFloat(getComputedStyle(nav).marginBottom) || 0;
+            const stick = on => {
+                if (on === nav.classList.contains('is-stuck')) return;
+                const h0 = nav.offsetHeight;
+                nav.classList.toggle('is-stuck', on);
+                nav.style.marginBottom = on ? (base + h0 - nav.offsetHeight) + 'px' : '';
+            };
             const mark = document.createElement('div');
             mark.className = 'view-switch__mark';
             nav.before(mark);
             const watch = () => {
                 const t = parseFloat(getComputedStyle(nav).top) || 0;
-                return new IntersectionObserver(([e]) => nav.classList.toggle('is-stuck', !e.isIntersecting && e.boundingClientRect.top < t + 1),
+                return new IntersectionObserver(([e]) => stick(!e.isIntersecting && e.boundingClientRect.top < t + 1),
                     { rootMargin: `-${Math.round(t) + 1}px 0px 0px 0px` });
             };
             let io = watch(); io.observe(mark);
-            window.addEventListener('resize', () => { io.disconnect(); io = watch(); io.observe(mark); });
+            window.addEventListener('resize', () => { io.disconnect(); stick(false); io = watch(); io.observe(mark); });
         });
         return nav;
     }
