@@ -249,7 +249,8 @@
    "see": [
     "Theft",
     "Surety",
-    "Commerce"
+    "Commerce",
+    "Vouching to warranty"
    ]
   },
   "Lending/leasing": {
@@ -2246,7 +2247,8 @@
    "see": [
     "Witnesses",
     "Oath and pledge",
-    "Perjury"
+    "Perjury",
+    "Vouching to warranty"
    ],
    "note": "Witnesses to sales and other transactions, testimony and proof, and false witness. Oaths of clearing are under Oath and pledge."
   },
@@ -2389,6 +2391,22 @@
    "see": [
     "Witnesses and evidence"
    ]
+  },
+  "Vouching to warranty": {
+   "also": [
+    "warranty",
+    "warrantor",
+    "vouch",
+    "vouching",
+    "team",
+    "seller"
+   ],
+   "see": [
+    "Attachment",
+    "Witnesses and evidence",
+    "Theft"
+   ],
+   "note": "When goods claimed as stolen are found with someone, he names the person who sold or gave them to him (his warrantor), who must then defend the title in turn."
   }
  }
 }
