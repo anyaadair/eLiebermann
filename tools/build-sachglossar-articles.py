@@ -50,7 +50,7 @@ def render(s):
     # italics and bold first: the clause ids that the links add contain underscores
     s = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', s)
     s = re.sub(r'_(.+?)_', r'<i>\1</i>', s)
-    s = re.sub(r'\[\[([^|\]]+)\|([^\]]+)\]\]', cite, s)
+    s = re.sub(r'\[\[([^|\[\]]+)\|([^\]]+)\]\]', cite, s)
     s = re.sub(r'\{\{([^|}]+)(?:\|([^}]+))?\}\}', xref, s)
     s = s.replace('^N', '<span class="sg-n" title="Norman period">N</span>')
     s = re.sub(r'\^([a-z])', r'<sup>\1</sup>', s)
