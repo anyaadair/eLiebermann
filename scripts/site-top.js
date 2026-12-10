@@ -47,7 +47,10 @@
         b.setAttribute('aria-label', 'Back to the top of the page');
         b.innerHTML = '<span aria-hidden="true">↑</span> Back to top';
         document.body.appendChild(b);
-        const check = () => b.classList.toggle('is-shown', window.scrollY > Math.max(1200, window.innerHeight * 1.5));
+        // on the law pages (with the Introduction and summary · Full text · Clause switch), as soon as the
+        // top of the page is out of sight: the reader often comes to a code's page at a clause, and wants its top
+        const soon = () => !!document.querySelector('.view-switch');
+        const check = () => b.classList.toggle('is-shown', window.scrollY > (soon() ? Math.min(400, window.innerHeight * 0.5) : Math.max(1200, window.innerHeight * 1.5)));
         addEventListener('scroll', check, { passive: true });
         check();
         b.addEventListener('click', () => {

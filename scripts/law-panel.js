@@ -201,6 +201,15 @@
         mini.hidden = true;
         mini.setAttribute('aria-hidden', 'true');
         mini.querySelectorAll('a').forEach(a => a.setAttribute('tabindex', '-1'));
+        // and, at its end, a way back to the top of the page (the code's introduction, the clause's title)
+        const up = document.createElement('button');
+        up.type = 'button';
+        up.className = 'view-switch__top';
+        up.title = 'Back to the top of the page';
+        up.setAttribute('aria-label', 'Back to the top of the page');
+        up.innerHTML = '<span aria-hidden="true">↑</span><span class="view-switch__top-word"> Top</span>';
+        up.addEventListener('click', () => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+        mini.appendChild(up);
         nav._mini = mini;
         requestAnimationFrame(() => {
             if (!nav.parentNode || !('IntersectionObserver' in window)) return;
