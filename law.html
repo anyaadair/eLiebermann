@@ -1799,9 +1799,7 @@ scripts:
         target.appendChild(header);
         const sw = LawPanel.viewSwitch({ root, code, active: 'full', clause: null });
         target.appendChild(sw);
-        const callout = el('p', 'code-callout');
-        callout.innerHTML = `Every text and translation of every clause of ${ELieb.escapeXml(code)}, with Liebermann’s notes and the cross-references. A clause’s keywords, dictionary entries and manuscripts are on its own page: <em>Open clause</em>, beside each clause, or <em>Clause</em> above, for the one you are reading.`;
-        target.appendChild(callout);
+        // (no note on what the page shows: the switch above says it)
 
         const list = el('div', 'full-text');
         const codeNotes = (clauseOrder.codeNotes || {})[code] || [];
