@@ -1892,7 +1892,7 @@ ${translation}
         'In Cn': { href: 'instituta.html', title: 'Instituta Cnuti, read in order',
             note: 'Reassembled in order from the columns where it is printed beside its source passages in Cnut, Alfred, Ine, Edgar and the texts on rank.' },
         'Cons Cn': { href: 'consiliatio.html', title: 'Consiliatio Cnuti, read in order',
-            note: 'Reassembled in order from the columns where it is printed beside its source passages I and II Cnut, VIII Æthelred, Be blaserum, Forfang and the Hundred Ordinance.' }
+            note: 'Reassembled in order from the columns where it is printed beside its source passages in I and II Cnut, VIII Æthelred, Be blaserum, Forfang and the Hundred Ordinance.' }
     };
 
     /**
