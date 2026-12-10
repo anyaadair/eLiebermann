@@ -162,7 +162,7 @@ Codes the spreadsheet has no clauses for, such as the manuscript sigla *G* and *
 
 Each law code has its own page, `lawcode.html?code=Abt`, listing every clause with the opening of Liebermann's text and the first English translation, a box to find a clause or a word in that code, links to the previous and next codes.
 
-**Three ways of reading a code** (Dec 2026). A switch at the top of the page, which stays at the top of the window as the page scrolls, moves between them; each carries the reader's place (`#Ine_23-2`), so the others open at the same clause (`scripts/law-panel.js`, `viewSwitch`):
+**Three ways of reading a code** (Dec 2026). A switch at the top of the page moves between them (once it has scrolled out of sight, a small copy of it is laid over the top of the window; the switch never changes its height, or the page would jump); each carries the reader's place (`#Ine_23-2`), so the others open at the same clause (`scripts/law-panel.js`, `viewSwitch`):
 - *Introduction and summary*, `lawcode.html?code=Ine`: the code's introduction, dates and sources, and one text and translation for each clause.
 - *Full text*, `law.html?code=Ine`: every text and translation of every clause, with Liebermann's notes and the cross-references, and nothing else; each clause has *Open clause →*. The clauses are fetched as they come near the screen, then the rest in the background; the side panel lists the contents and marks the clause being read. Old links (`law.html?id=…&all=1`) open it at that clause. A text of one clause has no full text.
 - *Clause*, `law.html?id=Ine_23-2`: one clause, with its keywords, dictionary entries, manuscripts and editions.

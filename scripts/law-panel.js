@@ -193,41 +193,42 @@
             `<a class="view-switch__tab" data-view="${k}"${k === o.active ? ' aria-current="page"' : ''} title="${esc(hint)}">`
             + `<span class="view-switch__name">${esc(name)}</span><span class="view-switch__hint">${esc(hint)}</span></a>`).join('');
         setSwitchClause(nav, o.clause || null);
-        // The switch stays at the top of the window as the page scrolls (style.css), smaller once it has
-        // stuck there: a marker just above it says when it has (it has gone under the switch).
+        // Once the switch has scrolled up out of sight, a small copy of it (names only) is shown at the top of
+        // the window. The switch itself never changes its size or place, and the copy is laid over the page
+        // (position: fixed), so showing it moves nothing: no browser can be set scrolling to and fro by it.
+        const mini = nav.cloneNode(true);
+        mini.className = 'view-switch view-switch--mini';
+        mini.hidden = true;
+        mini.setAttribute('aria-hidden', 'true');
+        mini.querySelectorAll('a').forEach(a => a.setAttribute('tabindex', '-1'));
+        nav._mini = mini;
         requestAnimationFrame(() => {
             if (!nav.parentNode || !('IntersectionObserver' in window)) return;
-            // The smaller switch takes up less room: as much space is added below it, so that nothing on the
-            // page moves. (Otherwise the page moved up, the switch came loose and grew again, the page moved
-            // back, and so on: it flickered when the page was stopped just there.)
-            const base = parseFloat(getComputedStyle(nav).marginBottom) || 0;
-            const stick = on => {
-                if (on === nav.classList.contains('is-stuck')) return;
-                const h0 = nav.offsetHeight;
-                nav.classList.toggle('is-stuck', on);
-                nav.style.marginBottom = on ? (base + h0 - nav.offsetHeight) + 'px' : '';
-            };
-            const mark = document.createElement('div');
-            mark.className = 'view-switch__mark';
-            nav.before(mark);
-            const watch = () => {
-                const t = parseFloat(getComputedStyle(nav).top) || 0;
-                return new IntersectionObserver(([e]) => stick(!e.isIntersecting && e.boundingClientRect.top < t + 1),
-                    { rootMargin: `-${Math.round(t) + 1}px 0px 0px 0px` });
-            };
-            let io = watch(); io.observe(mark);
-            window.addEventListener('resize', () => { io.disconnect(); stick(false); io = watch(); io.observe(mark); });
+            document.body.appendChild(mini);
+            const place = () => { const r = nav.getBoundingClientRect(); mini.style.left = r.left + 'px'; mini.style.width = r.width + 'px'; };
+            const top = () => (window.ELiebScroll ? ELiebScroll.headHeight() : 0);
+            const watch = () => new IntersectionObserver(([e]) => {
+                const gone = !e.isIntersecting && e.boundingClientRect.bottom < top() + 2;
+                if (gone) place();
+                mini.style.top = top() + 'px';
+                mini.hidden = !gone;
+            }, { rootMargin: `-${Math.round(top())}px 0px 0px 0px` });
+            let io = watch(); io.observe(nav);
+            window.addEventListener('resize', () => { io.disconnect(); io = watch(); io.observe(nav); place(); });
         });
         return nav;
     }
     function setSwitchClause(nav, c) {
         if (!nav) return;
+        if (nav._mini) setSwitchClause(nav._mini, c);
         const { root, code, active } = nav.dataset;
         nav.querySelectorAll('.view-switch__tab').forEach(a => {
             const k = a.dataset.view;
             if (k === 'clause') {
-                a.querySelector('.view-switch__name').textContent = c ? c.citation : 'Clause';
-                a.querySelector('.view-switch__hint').textContent = CLAUSE_HINT + (c ? '' : ' (choose a clause below)');
+                // Only the name changes ("Clause", "Ine 23.2"), on one line, and never the description: the switch
+                // must keep its height, or the page jumps as the reader scrolls past the first clause (Anya, Dec 2026)
+                a.querySelector('.view-switch__name').innerHTML = c ? esc(c.citation) : 'Clause<span class="view-switch__choose"> · choose one below</span>';
+                a.querySelector('.view-switch__hint').textContent = CLAUSE_HINT;
                 if (c && active !== 'clause') { a.href = viewUrl(root, k, code, c.id); a.removeAttribute('aria-disabled'); }
                 else if (!c) { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); }
                 else a.href = viewUrl(root, k, code, c.id);
