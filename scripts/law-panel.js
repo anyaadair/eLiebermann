@@ -180,8 +180,8 @@
     // the third tab always says what a clause page holds (Anya, Dec 2026)
     const CLAUSE_HINT = 'The full information on one clause: every text and translation, notes, cross-references, keywords, dictionary entries, manuscripts, Liebermann’s page scan and how to cite it';
     const VIEWS = [
-        ['summary', 'Introduction and summary', 'The code’s introduction, dates and sources, and one text and translation for each clause'],
-        ['full', 'Full text of code', 'Every available text and translation of all clauses'],
+        ['summary', 'Introduction and summary', 'Editor’s introduction, proposed dates, MS witnesses, editions list, and a single text of the code with facing translation'],
+        ['full', 'Full text of code', 'Every available text and translation of all the clauses, set out as a complete code'],
         ['clause', 'Clause', CLAUSE_HINT]
     ];
     function viewSwitch(o) {
