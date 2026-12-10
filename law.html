@@ -8,6 +8,7 @@ scripts:
   - "ROOT/scripts/law-search.js"
   - "ROOT/scripts/law-panel.js"
   - "ROOT/scripts/suggest-change.js"
+  - "ROOT/scripts/differ.js"
   - "ROOT/scripts/wulfstan.js"
 ---
 <div class="laws-layout">
@@ -1200,6 +1201,8 @@ scripts:
         header.appendChild(meta);
         // Wulfstan's part in the law code or in this clause (data/wulfstan.json), as badges that open
         header.insertAdjacentHTML('beforeend', Wulfstan.badges(row.code, row.id));
+        // the translations of this clause disagree in sense (data/translation-differences.json)
+        header.insertAdjacentHTML('beforeend', Differ.badge(row.id));
         // One box, as on the law-code page: the dates and places, and where Liebermann prints the clause
         const about = el('section', 'code-about clause-about');
         about.setAttribute('aria-label', 'About this clause');
@@ -1768,6 +1771,8 @@ scripts:
             h.appendChild(a);
             const wb = Wulfstan.clauseBadges(c.id);
             if (wb) h.insertAdjacentHTML('beforeend', ' ' + wb);
+            const dm = Differ.mark(c.id);
+            if (dm) h.insertAdjacentHTML('beforeend', ' ' + dm);
             head.appendChild(h);
             const open = el('a', 'full-clause__open', 'Open clause →');
             open.href = '?id=' + encodeURIComponent(c.id);

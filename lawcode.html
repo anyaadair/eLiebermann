@@ -7,6 +7,7 @@ scripts:
   - "ROOT/scripts/eliebermann.js"
   - "ROOT/scripts/law-search.js"
   - "ROOT/scripts/law-panel.js"
+  - "ROOT/scripts/differ.js"
   - "ROOT/scripts/wulfstan.js"
 ---
 <div class="laws-layout">
@@ -332,7 +333,11 @@ scripts:
         document.querySelectorAll('.code-clauses-head').forEach(h => { h.style.gridTemplateColumns = W0 ? (S.show.size === 1 || innerWidth <= 760 ? '1fr' : '1fr 1fr') : S.show.size === 1 ? '6rem 1fr' : ''; const f = h.firstElementChild; if (f) f.hidden = !!W0; });
         // where Liebermann's numbers go out of numerical order (data/clause-order.json): a note before that clause
         // a clause Wulfstan probably added (data/wulfstan.json): its badge under the clause number
-        const wulfCol = (c, num) => { const wb = Wulfstan.clauseBadges(c.id, { short: true }); return wb ? `<div class="code-clause-numcol">${num}<span class="code-clause-wulf">${wb}</span></div>` : num; };
+        // and the red "!" where the translations of the clause disagree in sense (data/translation-differences.json)
+        const wulfCol = (c, num) => {
+            const wb = Wulfstan.clauseBadges(c.id, { short: true }), dm = Differ.mark(c.id);
+            return wb || dm ? `<div class="code-clause-numcol">${dm ? `<span class="code-clause-differ">${num} ${dm}</span>` : num}${wb ? `<span class="code-clause-wulf">${wb}</span>` : ''}</div>` : num;
+        };
         // an entry that only points to where Liebermann prints the passage in full (data/redirects.json)
         const redirLine = r => {
             const links = r.to.slice(0, 4).map(x => `<a href="${clauseUrl(x.id)}">${esc(x.label)}</a>`).join(', ') + (r.to.length > 4 ? ` <span class="muted">and ${r.to.length - 4} more</span>` : '');

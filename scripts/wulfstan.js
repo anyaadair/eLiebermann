@@ -19,7 +19,9 @@
 
     function load(root) {
         const get = f => fetch((root || '') + 'data/' + f).then(r => r.ok ? r.json() : null).catch(() => null);
-        if (!loading) loading = Promise.all([get('wulfstan.json'), get('associations.json')])
+        // the "Translations differ" notes (scripts/differ.js) are loaded with these, for the same pages
+        if (window.Differ) Differ.load(root);
+        if (!loading) loading = Promise.all([get('wulfstan.json'), get('associations.json'), window.Differ ? Differ.load(root) : null])
             .then(([d, a]) => { if (d) data = d; if (a) others = a; return data; });
         return loading;
     }
