@@ -177,25 +177,10 @@
     "*bocland*"
    ],
    "see": [
-    "Boundaries",
+    "Borders and bounds",
     "Inheritance",
     "Heriots"
    ]
-  },
-  "Boundaries": {
-   "also": [
-    "borders",
-    "frontier",
-    "limits",
-    "*mearc*"
-   ],
-   "see": [
-    "Treaty",
-    "Land",
-    "Regional law",
-    "Freedom of movement"
-   ],
-   "note": "Borders and boundaries: the frontier between English and Danes or Welsh, crossing a border or the sea, selling people out of the country, the bounds of a district, estate or field, and fences and enclosures."
   },
   "Inheritance": {
    "also": [
@@ -416,7 +401,8 @@
     "Wergeld",
     "Fines",
     "Personal injury"
-   ]
+   ],
+   "note": "Compensation (Old English bot): payment to the injured person or his kin to make good a wrong; compare Fines (wite), paid to the king, a lord or the bishop."
   },
   "Wergeld": {
    "also": [
@@ -439,7 +425,8 @@
    "see": [
     "Compensation",
     "Forfeiture"
-   ]
+   ],
+   "note": "Fines (Old English wite): payment to the king, a lord or the bishop as penalty for the breach of the law; compare Compensation (bot), paid to the injured person."
   },
   "Capital offences": {
    "also": [
@@ -491,7 +478,8 @@
    ],
    "see": [
     "Banishment",
-    "Fugitive"
+    "Fugitive",
+    "Excommunication"
    ]
   },
   "Imprisonment": {
@@ -653,7 +641,8 @@
    ],
    "see": [
     "Arrest",
-    "Theft"
+    "Theft",
+    "Tracking and pursuit"
    ]
   },
   "Legal responsibility": {
@@ -801,7 +790,7 @@
     "*frið*"
    ],
    "see": [
-    "Boundaries",
+    "Borders and bounds",
     "Hostage-giving"
    ]
   },
@@ -834,7 +823,8 @@
    ],
    "see": [
     "Protections",
-    "Breach of Church peace"
+    "Breach of Church peace",
+    "Church rights"
    ]
   },
   "Breach of Church peace": {
@@ -1824,6 +1814,8 @@
   },
   "Regional law": {
    "also": [
+    "jurisdiction",
+    "jurisdictions",
     "Danish law",
     "English law",
     "Mercian law",
@@ -1835,9 +1827,61 @@
    ],
    "see": [
     "Danelaw",
-    "Boundaries"
+    "Borders and bounds"
    ],
    "note": "Where the law differs from one people or region to another: what holds among the Danes and what among the English, Mercian, Kentish and Northumbrian law, and the wergild tables of the North-people and the Mercians."
+  },
+  "Borders and bounds": {
+   "also": [
+    "boundaries",
+    "borders",
+    "bounds",
+    "frontier",
+    "marches",
+    "limits",
+    "*mearc*"
+   ],
+   "see": [
+    "Treaty",
+    "Land",
+    "Regional law",
+    "Freedom of movement"
+   ],
+   "note": "Borders and boundaries: the frontier between English and Danes or Welsh, crossing a border or the sea, selling people out of the country, the bounds of a district, estate or field, and fences and enclosures."
+  },
+  "Freedom of movement": {
+   "also": [
+    "movement",
+    "moving away",
+    "leaving one's lord",
+    "seeking a lord"
+   ]
+  },
+  "Tracking and pursuit": {
+   "also": [
+    "tracking",
+    "following the track",
+    "hue and cry",
+    "pursuit",
+    "*spor*",
+    "*hream*"
+   ],
+   "see": [
+    "Law enforcement",
+    "Theft",
+    "Livestock"
+   ],
+   "note": "Following the track of stolen cattle from one estate, hundred or shire to the next, the hue and cry, and the duty to join the pursuit of a thief or an outlaw."
+  },
+  "Church rights": {
+   "see": [
+    "Sanctuary"
+   ]
+  },
+  "Excommunication": {
+   "see": [
+    "Outlawry"
+   ]
   }
  }
 }
