@@ -63,7 +63,8 @@ scripts:
     const articles = document.getElementById('articles');
     const results = document.getElementById('results');
     let data = null;
-    let subjectsOf = {};   // headword → subjects of the Subject Index
+    let subjectsOf = {};
+    let transcribed = new Set();   // headwords whose article is transcribed   // headword → subjects of the Subject Index
     const wantedHw = new URLSearchParams(location.search).get('h');
 
     function draw() {
@@ -85,7 +86,7 @@ scripts:
                 const url = data.scan.replace('{page}', e.page);
                 const pages = e.to ? `pp. ${e.page}–${e.to}` : `p. ${e.page}`;
                 const subj = subjectsOf[e.hw] || [];
-                return `<li data-hw="${esc(e.hw)}"${e.ref ? ' class="sg-ref"' : ''}>${e.ref ? '<span class="sg-dagger" title="Refers to other articles">†</span>' : ''}<a class="headword" href="${esc(url)}" target="_blank" rel="noopener">${e.html}</a>${e.en ? ` <span class="sg-en">(${esc(e.en)})</span>` : ''} <span class="muted small">${pages}</span>${subj.length ? ` <span class="sg-subjects small">→ ${subj.map(x => `<a href="${root}subjects.html?k=${encodeURIComponent(x)}">${esc(x)}</a>`).join(', ')}</span>` : ''}</li>`;
+                return `<li data-hw="${esc(e.hw)}"${e.ref ? ' class="sg-ref"' : ''}>${e.ref ? '<span class="sg-dagger" title="Refers to other articles">†</span>' : ''}<a class="headword" href="${esc(url)}" target="_blank" rel="noopener">${e.html}</a>${e.en ? ` <span class="sg-en">(${esc(e.en)})</span>` : ''}${transcribed.has(e.hw) ? ` <a class="sg-text-badge" href="${root}sachglossar-article.html?h=${encodeURIComponent(e.hw)}" title="Read the transcribed article">Text</a>` : ''} <span class="muted small">${pages}</span>${subj.length ? ` <span class="sg-subjects small">→ ${subj.map(x => `<a href="${root}subjects.html?k=${encodeURIComponent(x)}">${esc(x)}</a>`).join(', ')}</span>` : ''}</li>`;
             }).join('')}</ul></section>`).join('');
     }
 
@@ -99,9 +100,11 @@ scripts:
 
     Promise.all([
         fetch(root + 'data/sachglossar.json').then(r => r.json()),
-        fetch(root + 'data/subject-sachglossar.json').then(r => r.ok ? r.json() : { links: {} }).catch(() => ({ links: {} }))
-    ]).then(([d, sl]) => {
+        fetch(root + 'data/subject-sachglossar.json').then(r => r.ok ? r.json() : { links: {} }).catch(() => ({ links: {} })),
+        fetch(root + 'data/sachglossar-articles.json').then(r => r.ok ? r.json() : {}).catch(() => ({}))
+    ]).then(([d, sl, arts]) => {
         data = d;
+        transcribed = new Set(Object.keys(arts));
         Object.entries(sl.links || {}).forEach(([k, hws]) => hws.forEach(h => (subjectsOf[h] = subjectsOf[h] || []).push(k)));
         const params = new URLSearchParams(location.search);
         if (params.get('q')) q.value = params.get('q');
