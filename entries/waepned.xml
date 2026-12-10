@@ -22,6 +22,7 @@
       </listPrefixDef>
     </encodingDesc>
     <revisionDesc>
+      <change when="2026-12-10">Set out in Liebermann's way: substantivised (sbstirt), nominative (no), cited as Æwb; the explanation taken out.</change>
       <change when="2026-12-10">Entry written for eLiebermann (not in Liebermann’s Wörterbuch), at the editor’s request.</change>
     </revisionDesc>
   </teiHeader>
@@ -32,7 +33,7 @@
           <orth>wæpned</orth>
         </form>
         <usg type="notInLiebermann"/>
-        <dictScrap type="editor"><hi rend="bold">wæpned</hi> <hi rend="italic">adj. male; as a noun, a male, man:</hi> se ~ to þam hlaforde <ref type="clause" target="clause:Ymb-Aewbricas_1" n="Æwb">Ymb Æwbricas</ref> (<hi rend="italic">the man, as against</hi> se wifmon, <hi rend="italic">the woman, who goes to the bishop’s see</hi>)</dictScrap>
+        <dictScrap type="editor"><hi rend="bold">wæpned</hi> <hi rend="italic">male; <ref type="abbreviation" target="gram:substantivirt"><abbr>sbstirt</abbr></ref> man, male; <ref type="abbreviation" target="gram:Nominativ"><abbr>no</abbr></ref>:</hi> se ~ <ref type="clause" target="clause:Ymb-Aewbricas_1" n="Æwb">Æwb</ref></dictScrap>
         <xr type="see"><ref target="entry:wif">wif</ref></xr>
         <xr type="see"><ref target="entry:wifman">wifman</ref></xr>
         <xr type="see"><ref target="entry:mann">mann</ref></xr>
