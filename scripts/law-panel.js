@@ -167,7 +167,7 @@
 
     // ---- The three ways of reading a law code (Anya, Dec 2026) ----
     // A switch at the top of the code page, the full text and the clause page:
-    //   Summary    lawcode.html?code=Ine        one text and translation for each clause
+    //   Introduction and summary  lawcode.html?code=Ine   the code's introduction, dates and sources; one text and translation for each clause
     //   Full text  law.html?code=Ine            every text and translation of every clause
     //   Clause     law.html?id=Ine_23-2         one clause, with its keywords, dictionary entries, manuscripts
     // Each tab carries the reader's place (#Ine_23-2), so the other views open at the same clause.
@@ -177,10 +177,12 @@
     const viewUrl = (root, view, code, id) => view === 'summary' ? root + 'lawcode.html?code=' + encodeURIComponent(code) + (id ? '#' + encodeURIComponent(id) : '')
         : view === 'full' ? root + 'law.html?code=' + encodeURIComponent(code) + (id ? '#' + encodeURIComponent(id) : '')
         : root + 'law.html?id=' + encodeURIComponent(id);
+    // the third tab always says what a clause page holds (Anya, Dec 2026)
+    const CLAUSE_HINT = 'The full information on one clause: every text and translation, notes, cross-references, keywords, dictionary entries, manuscripts and how to cite it';
     const VIEWS = [
-        ['summary', 'Summary', 'One text and translation for each clause'],
+        ['summary', 'Introduction and summary', 'The code’s introduction, dates and sources, and one text and translation for each clause'],
         ['full', 'Full text', 'Every text and translation of every clause'],
-        ['clause', 'Clause', 'One clause, with its keywords, dictionary entries and manuscripts']
+        ['clause', 'Clause', CLAUSE_HINT]
     ];
     function viewSwitch(o) {
         const nav = document.createElement('nav');
@@ -215,7 +217,7 @@
             const k = a.dataset.view;
             if (k === 'clause') {
                 a.querySelector('.view-switch__name').textContent = c ? c.citation : 'Clause';
-                a.querySelector('.view-switch__hint').textContent = c ? (active === 'clause' ? 'This clause, with its keywords, dictionary entries and manuscripts' : 'Open this clause, with its keywords, dictionary entries and manuscripts') : 'Choose a clause below';
+                a.querySelector('.view-switch__hint').textContent = CLAUSE_HINT + (c ? '' : ' (choose a clause below)');
                 if (c && active !== 'clause') { a.href = viewUrl(root, k, code, c.id); a.removeAttribute('aria-disabled'); }
                 else if (!c) { a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true'); }
                 else a.href = viewUrl(root, k, code, c.id);
