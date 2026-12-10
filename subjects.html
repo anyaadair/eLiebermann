@@ -1,7 +1,7 @@
 ---
 title: Subjects
 section: laws
-description: Browse the clauses of the Old English laws by subject — legal matters, themes, people and places — and see how each subject runs through the law codes.
+description: Browse the clauses of the Old English laws by subject — legal matters, people, places and themes — and see how each subject runs through the law codes.
 scripts:
   - "ROOT/scripts/eliebermann.js"
 ---
@@ -12,14 +12,15 @@ scripts:
     const root = window.SITE_ROOT || '';
     const target = document.getElementById('subjects');
     const params = new URLSearchParams(location.search);
-    const wanted = params.get('k') || '';
+    const wantedAll = params.getAll('k').flatMap(x => x.split('|')).map(x => x.trim()).filter(Boolean);
+    const wanted = wantedAll[0] || '';
     const esc = ELieb.escapeXml;
     const fold = s => ELieb.slugify(s || '').toLowerCase().replace(/-/g, ' ').trim();
     const plural = (n, one, many) => n.toLocaleString('en-GB') + ' ' + (n === 1 ? one : many);
-    const subjectUrl = k => root + 'subjects.html?k=' + encodeURIComponent(k);
+    const subjectUrl = k => root + 'subjects.html?' + [].concat(k).map(x => 'k=' + encodeURIComponent(x)).join('&');
     const clauseUrl = id => root + 'law.html?id=' + encodeURIComponent(id);
     const codeUrl = code => root + 'lawcode.html?code=' + encodeURIComponent(code);
-    const FIELDS = ['offences', 'themes', 'people', 'places'];
+    const FIELDS = ['offences', 'people', 'places', 'themes'];
     // data/subject-thesaurus.json: other names a reader may search for, see-also links, scope notes
     let THES = {};
     const plainName = x => x.replace(/\*/g, '');
@@ -70,14 +71,18 @@ scripts:
             <section class="subject-section" id="${esc(sec.id)}">
                 <h2>${esc(sec.title)} <span class="subject-section-n">${plural(Object.keys(count[f]).length, 'subject', 'subjects')}</span></h2>
                 <p class="muted">${esc(sec.intro)}${general.length ? ` The broadest keywords, ${general.map(k => `<a href="${subjectUrl(k)}">${esc(k)}</a> (${count[f][k]})`).join(' and ')}, are on too many clauses to browse here.` : ''}</p>
-                <div class="subject-groups">${groups.map(g => {
+                <div class="subject-groups">${groups.map((g, gi) => {
                     const list = sorted(g.terms, f);
+                    // a broad keyword shared by several groups (Secular classes) is given in full only in the first
+                    const firstOfBroad = !g.broad || groups.findIndex(x => x.broad === g.broad) === gi;
                     if (!list.length && !(g.broad && count[f][g.broad])) return '';
                     return `
                     <div class="subject-group">
                         <h3>${esc(g.name)}</h3>
-                        ${g.broad && count[f][g.broad] ? `<p class="subject-broad">All tagged <a href="${subjectUrl(g.broad)}">${esc(g.broad)}</a> <span class="subject-n">${count[f][g.broad]}</span></p>` : ''}
-                        <ul class="subject-terms">${list.map(k => term(k, count[f][k])).join('')}</ul>
+                        ${g.broad && count[f][g.broad] ? (firstOfBroad
+                            ? `<p class="subject-broad"><a href="${subjectUrl(g.broad)}">${esc(g.broad)}</a> <span class="subject-n">${count[f][g.broad]}</span> <span class="muted">(all of them), and within it:</span></p>`
+                            : `<p class="subject-broad small muted">Also within <a href="${subjectUrl(g.broad)}">${esc(g.broad)}</a>:</p>`) : ''}
+                        <ul class="subject-terms${g.broad && count[f][g.broad] ? ' subject-terms--narrower' : ''}">${list.filter(k => k !== g.broad).map(k => term(k, count[f][k])).join('')}</ul>
                     </div>`;
                 }).join('')}
                 </div>
@@ -86,7 +91,7 @@ scripts:
 
         target.innerHTML = `
             <h1>Subjects</h1>
-            <p class="lede">The clauses of the laws have been read and indexed by hand, for this database: the legal matters it deals with, the large themes it is about, the people it concerns, and the places it names. Browse the subjects below to find every clause on a subject, and to see how it runs through the law codes from Æthelberht to Cnut.</p>
+            <p class="lede">The clauses of the laws have been read and indexed by hand, for this database: the legal matters it deals with, the people it concerns, the places it names, and the large themes it is about. Browse the subjects below to find every clause on a subject, and to see how it runs through the law codes from Æthelberht to Cnut.</p>
             <p class="small muted">${plural(total, 'subject', 'subjects')} on ${plural(tagged, 'clause', 'clauses')}. The number after each subject is the number of clauses indexed with it.</p>
             <div class="subject-tools">
                 <input type="search" id="find" placeholder="Find a subject, e.g. Theft, Widow, murder, thrall" aria-label="Find a subject (other names and Old English words find it too)">
@@ -120,10 +125,14 @@ scripts:
 
     // -------------------------------------------------------------- one subject
 
-    function drawSubject(k, data, clauses, codes) {
+    function drawSubject(ks, data, clauses, codes) {
+        // ks: one subject, or several to combine (the clauses indexed with all of them)
+        const k = ks[0], combined = ks.length > 1;
+        const has = (c, x) => FIELDS.some(f => c[f].includes(x));
         const fieldsOf = FIELDS.filter(f => clauses.some(c => c[f].includes(k)));
-        const mine = clauses.filter(c => fieldsOf.some(f => c[f].includes(k)));
-        document.title = k + ' · Subjects · eLiebermann';
+        const mine = clauses.filter(c => ks.every(x => has(c, x)));
+        const countOf = x => clauses.filter(c => has(c, x)).length;
+        document.title = ks.join(' + ') + ' · Subjects · eLiebermann';
 
         // Where it sits: section, group, and the indexer's broader or narrower keywords.
         const places = [];
@@ -177,11 +186,13 @@ scripts:
             </figure>`;
 
         // Related: the keywords most often indexed together with this one.
-        const skip = new Set([k, broader].concat(...data.sections.map(s => s.general)));
+        const skip = new Set(ks.concat([broader], ...data.sections.map(s => s.general)));
         const co = {};
         mine.forEach(c => FIELDS.forEach(f => c[f].forEach(x => { if (!skip.has(x)) co[x] = (co[x] || 0) + 1; })));
         const related = Object.keys(co).sort((a, b) => co[b] - co[a] || a.localeCompare(b)).slice(0, 14);
         const chipList = list => `<span class="chips">${list.map(x => `<a class="chip" href="${subjectUrl(x)}">${esc(x)}</a>`).join('')}</span>`;
+        // with the number of clauses, and a "+" that combines it with the subject(s) shown
+        const chipCount = (list, n) => `<span class="chips">${list.map(x => `<span class="chip-pair"><a class="chip" href="${subjectUrl(x)}">${esc(x)} <span class="subject-n">${n(x)}</span></a><a class="chip chip-plus" href="${subjectUrl(ks.concat(x))}" title="Only the clauses indexed with ${esc(ks.join(' and '))} and ${esc(x)}" aria-label="Combine with ${esc(x)}">+</a></span>`).join('')}</span>`;
 
         // The clauses, by law code in timeline order.
         const byCode = {};
@@ -200,28 +211,47 @@ scripts:
             </section>`).join('');
 
         const seeAlso = ((THES[k] && THES[k].see) || []).filter(x => clauses.some(c => FIELDS.some(f => c[f].includes(x))));
-        const crumbs = places.map(p => `<a href="${root}subjects.html#${esc(p.sec.id)}">${esc(p.sec.title)}</a>${p.g ? ' › ' + esc(p.g.name) : ''}`).join(' · ');
+        // Where it sits: section › group › broader keyword (for a narrower one)
+        const crumbs = combined ? '' : places.map(p => `<a href="${root}subjects.html#${esc(p.sec.id)}">${esc(p.sec.title)}</a>${p.g ? ' › ' + esc(p.g.name) : ''}${p.g && p.g.broad && p.g.broad !== k ? ' › <a href="' + subjectUrl(p.g.broad) + '">' + esc(p.g.broad) + '</a>' : ''}`).join(' · ');
+        const allTerms = [...new Set(clauses.flatMap(c => FIELDS.flatMap(f => c[f])))].sort((a, b) => a.localeCompare(b));
+        const combineBox = `
+            <form class="subject-combine" id="combine">
+                <label for="combine-with">${combined ? 'Add another subject' : 'Combine with another subject'}</label>
+                <input type="search" id="combine-with" list="combine-list" placeholder="e.g. Women, Ordeal, Mercy" autocomplete="off">
+                <datalist id="combine-list">${allTerms.filter(x => !ks.includes(x)).map(x => `<option value="${esc(x)}">`).join('')}</datalist>
+                <button type="submit" class="button">Show the clauses with ${combined ? 'all of them' : 'both'}</button>
+                <span class="small muted">Or click a <b>+</b> beside a subject above.</span>
+            </form>`;
+        const narrowerOn = narrower.filter(x => x !== k && countOf(x));
         target.innerHTML = `
             <p class="breadcrumb small"><a href="${root}subjects.html">Subjects</a>${crumbs ? ' › ' + crumbs : ''}</p>
             <header class="entry-header">
-                <h1>${esc(k)}</h1>
-                <div class="meta"><span>${plural(mine.length, 'clause', 'clauses')} in ${plural(inCodes, 'law code', 'law codes')}</span></div>
-                ${THES[k] && THES[k].note ? `<p class="subject-note">${italics(THES[k].note)}</p>` : ''}
-                ${alsoOf(k).length ? `<p class="subject-also small muted">Also: ${alsoOf(k).map(italics).join(', ')}</p>` : ''}
+                <h1>${combined ? ks.map(x => `<span class="subject-combined">${esc(x)}<a class="subject-drop" href="${subjectUrl(ks.filter(y => y !== x))}" title="Leave out ${esc(x)}" aria-label="Leave out ${esc(x)}">×</a></span>`).join(' <span class="muted">+</span> ') : esc(k)}</h1>
+                <div class="meta"><span>${plural(mine.length, 'clause', 'clauses')} in ${plural(inCodes, 'law code', 'law codes')}${combined ? ' indexed with all of these (' + ks.map(x => esc(x) + ' ' + countOf(x)).join(', ') + ')' : ''}</span></div>
+                ${!combined && THES[k] && THES[k].note ? `<p class="subject-note">${italics(THES[k].note)}</p>` : ''}
+                ${!combined && alsoOf(k).length ? `<p class="subject-also small muted">Also: ${alsoOf(k).map(italics).join(', ')}</p>` : ''}
             </header>
             ${strip}
             <dl class="kw-groups subject-related">
-                ${seeAlso.length ? `<dt>See also</dt><dd>${chipList(seeAlso)}</dd>` : ''}
-                ${broader ? `<dt>Broader</dt><dd>${chipList([broader])}</dd>` : ''}
-                ${narrower.length ? `<dt>Narrower</dt><dd>${chipList(narrower.filter(x => clauses.some(c => FIELDS.some(f => c[f].includes(x)))))}</dd>` : ''}
-                ${related.length ? `<dt>Often with</dt><dd>${chipList(related)}</dd>` : ''}
+                ${!combined && seeAlso.length ? `<dt>See also</dt><dd>${chipList(seeAlso)}</dd>` : ''}
+                ${!combined && broader ? `<dt>Broader</dt><dd>${chipList([broader])}</dd>` : ''}
+                ${!combined && narrowerOn.length ? `<dt>Narrower</dt><dd>${chipCount(narrowerOn.sort((a, b) => countOf(b) - countOf(a)), countOf)}</dd>` : ''}
+                ${related.length ? `<dt>Often with</dt><dd>${chipCount(related, x => co[x])}</dd>` : ''}
             </dl>
+            ${combineBox}
             <div class="subject-list-head">
                 <h2>The clauses</h2>
-                <a class="button" href="${root}laws.html?kw=${encodeURIComponent(k)}">Search within these clauses</a>
+                <a class="button" href="${root}laws.html?kw=${encodeURIComponent(ks.join('|'))}">Search within these clauses</a>
             </div>
             <p class="small muted">Each clause gives the text of the first manuscript in Liebermann’s edition and a semi-literal English rendering (made with an LLM, Claude) of Liebermann’s German, as on the law code pages. Click a clause number, or <em>All texts and translations</em>, for all its texts, manuscripts and translations.</p>
-            ${list}`;
+            ${mine.length ? list : '<p>No clause is indexed with all of these subjects. Leave one out (×) to widen the search.</p>'}`;
+        const form = document.getElementById('combine');
+        form.addEventListener('submit', ev => {
+            ev.preventDefault();
+            const v = document.getElementById('combine-with').value.trim();
+            const x = allTerms.find(t => t === v) || allTerms.find(t => fold(t) === fold(v)) || allTerms.find(t => alsoOf(t).some(a => fold(plainName(a)) === fold(v)));
+            if (x && !ks.includes(x)) location.href = subjectUrl(ks.concat(x));
+        });
         markTarget();
     }
     // The law code a timeline bar (or a link from another page) jumps to: its heading marked, and scrolled to.
@@ -246,13 +276,15 @@ scripts:
         codes = codes.filter(c => clauses.some(x => x.code === c.code));
         if (!wanted) return drawIndex(data, clauses);
         const all = new Set(clauses.flatMap(c => FIELDS.flatMap(f => c[f])));
-        const k = all.has(wanted) ? wanted : [...all].find(x => fold(x) === fold(wanted))
-            || [...all].find(x => alsoOf(x).some(a => fold(plainName(a)) === fold(wanted)));
-        if (!k) {
-            target.innerHTML = `<h1>Subject not found</h1><p>No clause is indexed with “${esc(wanted)}”. <a href="${root}subjects.html">See all the subjects.</a></p>`;
+        const resolve = w => all.has(w) ? w : [...all].find(x => fold(x) === fold(w))
+            || [...all].find(x => alsoOf(x).some(a => fold(plainName(a)) === fold(w)));
+        const ks = [...new Set(wantedAll.map(resolve))];
+        const missing = wantedAll.filter(w => !resolve(w));
+        if (missing.length) {
+            target.innerHTML = `<h1>Subject not found</h1><p>No clause is indexed with “${esc(missing[0])}”. <a href="${root}subjects.html">See all the subjects.</a></p>`;
             return;
         }
-        drawSubject(k, data, clauses, codes);
+        drawSubject(ks, data, clauses, codes);
     }).catch(() => { target.innerHTML = '<p>The subjects could not be loaded.</p>'; });
 })();
 </script>

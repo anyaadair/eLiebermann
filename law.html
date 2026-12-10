@@ -95,7 +95,12 @@ scripts:
     // The printed page a text or translation begins on: <pb n="5"/> at its start (tools/laws-from-database.py);
     // older files have only the edition's page, in its <bibl>.
     function pageOf(a, src) {
-        const pb = a.getElementsByTagNameNS('*', 'pb')[0];      // the first, also inside a part (Abt, merge-parts.py)
+        const pbs = Array.from(a.getElementsByTagNameNS('*', 'pb'));
+        const pb = pbs[0];      // the first, also inside a part (Abt, merge-parts.py)
+        // A modern edition's text running over several pages (Rumble's List of the Burghal Hidage, BH 1):
+        // its first and last page. Liebermann's texts keep the page they begin on, as before.
+        const pages = [...new Set(pbs.map(p => p.getAttribute('n')))];
+        if (pages.length > 1 && pb.getAttribute('ed') !== '#liebermann') return pages[0] + '–' + pages[pages.length - 1];
         return pb ? pb.getAttribute('n') : (src && src.page) || '';
     }
 
@@ -1306,7 +1311,7 @@ scripts:
             s.appendChild(el('h2', null, 'Keywords'));
             s.appendChild(el('p', 'small muted', 'Click a keyword to see every clause indexed with it in the pre-1066 codes.'));
             // Each keyword is a bubble, linking to its page under Subjects.
-            const names = { 'offence-legal-event': 'Legal matters', themes: 'Themes', people: 'People', locations: 'Places' };
+            const names = { 'offence-legal-event': 'Legal matters', people: 'People', locations: 'Places', themes: 'Themes' };
             const dl = el('dl', 'kw-groups');
             kw.forEach(k => {
                 dl.appendChild(el('dt', null, names[k.getAttribute('n')] || k.getAttribute('n') || 'Keywords'));
@@ -1332,7 +1337,11 @@ scripts:
         target.appendChild(dictSec);
         (codeData && codeData.dict ? Promise.resolve((codeData.dict[row.id] || []).map(([id, hw, lang]) => ({ id, hw, lang })))
             : fetch(root + 'data/dict-citations.json').then(r => r.ok ? r.json() : {})
-                .then(map => Object.entries(map).filter(([, v]) => v[2].includes(row.id)).map(([id, v]) => ({ id, hw: v[0], lang: v[1] })))).then(hits => {
+                .then(map => Object.entries(map).filter(([, v]) => v[2].includes(row.id)).map(([id, v]) => ({ id, hw: v[0], lang: v[1] }))))
+            // a text Liebermann did not know keeps its hand-made list even when an entry written for eLiebermann (wæpned) cites it
+            .then(hits => fetch(root + 'data/constructed-headwords.json').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(cmap => [hits, cmap]))
+            .then(([hits, cmap]) => {
+            if (cmap[row.id] && (cmap[row.id].words || []).length) return constructedWords();
             hits = hits
                 .sort((a, b) => { const x = ELieb.alphaKey(a.hw), y = ELieb.alphaKey(b.hw); return x < y ? -1 : x > y ? 1 : 0; });
             if (!hits.length) return constructedWords();
@@ -1350,7 +1359,7 @@ scripts:
             dictSec.appendChild(ul);
             dictSec.hidden = false;
         }).catch(() => {});
-        // A text Liebermann did not know (Ymb æwbricas): no entry cites it, so its words are listed
+        // A text Liebermann did not know (Ymb æwbricas): none of his entries cites it, so its words are listed
         // under the entries where he treats them, matched by hand (data/constructed-headwords.json).
         function constructedWords() {
             return fetch(root + 'data/constructed-headwords.json').then(r => r.ok ? r.json() : {}).then(map => {

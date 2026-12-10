@@ -428,6 +428,7 @@ td.term { font-weight: 600; color: var(--navy-dark); white-space: nowrap; }
 .lang-badge.prop { background: #f7e0e5; }
 .lang-badge.spelling { background: #f4eccd; }
 .lang-badge.xref { background: #e4e8ef; }
+.lang-badge.not-lieb { background: #dcefe6; color: #1f6a4c; }
 /* Wulfstan's part in a law code or clause (scripts/wulfstan.js, data/wulfstan.json) */
 .wulf-badges { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: flex-start; margin: -0.75rem 0 1.25rem; }
 .wulf-badge { font-family: var(--sans); font-size: 0.8rem; }
@@ -1571,3 +1572,16 @@ p.code-callout { max-width: 58rem; margin: 0 0 1.25rem; font-family: var(--sans)
 .lnotes__num + .lnotes__de { display: block; }
 .lnotes__en { margin-top: 0.3em; }
 .lnotes__page { margin: 0.4rem 0 0.6rem; font-family: var(--sans); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* Subjects: a broad keyword's narrower ones, indented under it; combining subjects */
+.subject-terms--narrower { margin-left: 0.9rem; padding-left: 0.6rem; border-left: 2px solid var(--rule); }
+.chip-pair { display: inline-flex; }
+.chip-pair .chip:first-child { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.chip-plus { border-left: 0; border-top-left-radius: 0 !important; border-bottom-left-radius: 0 !important; padding-left: 0.45rem !important; padding-right: 0.45rem !important; font-weight: 600; }
+.kw-groups .chip .subject-n { font-size: 0.8em; }
+.subject-combine { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 1rem 0 1.5rem; padding: 0.75rem 1rem; border: 1px solid var(--rule); border-radius: 6px; }
+.subject-combine label { font-weight: 600; }
+.subject-combine input { flex: 1 1 14rem; min-width: 0; font: inherit; font-size: 1rem; padding: 0.35rem 0.5rem; }
+.subject-combined { white-space: nowrap; }
+.subject-drop { margin-left: 0.2rem; font-size: 0.6em; vertical-align: super; text-decoration: none; color: var(--muted); }
+.subject-drop:hover { color: var(--powder); }
