@@ -11,7 +11,7 @@ Markup inside the text:
   _..._                 italics (Liebermann's Old English, Latin, French and titles)
   ~                     his swung dash, standing for the headword
   ^N                    his bold N: from here on, the Norman period
-  ^g                    a superscript letter (a footnote reference to volume I: I 584^g)
+  ^g                    a superscript letter, † or * (a footnote reference to volume I: I 584^g)
   [[Hn 5,29|5, 29]]     a law citation: the citation in full, then the text as printed;
                         linked to its clause page when the clause is found
   {{Meineid|Mein~}}     a cross-reference to another headword, then the text as printed
@@ -53,7 +53,7 @@ def render(s):
     s = re.sub(r'\[\[([^|\[\]]+)\|([^\]]+)\]\]', cite, s)
     s = re.sub(r'\{\{([^|}]+)(?:\|([^}]+))?\}\}', xref, s)
     s = s.replace('^N', '<span class="sg-n" title="Norman period">N</span>')
-    s = re.sub(r'\^([a-z])', r'<sup>\1</sup>', s)
+    s = re.sub(r'\^([a-z]|†|\*+)', r'<sup>\1</sup>', s)
     s = s.replace('~', '⁓')
     return s
 
