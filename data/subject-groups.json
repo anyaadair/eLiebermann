@@ -77,6 +77,7 @@
           "broad": null,
           "terms": [
             "Legal procedure",
+            "Witnesses and evidence",
             "Courts",
             "Assembly",
             "Accusations",
@@ -190,6 +191,7 @@
           "terms": [
             "Commerce",
             "Coinage",
+            "Debts and loans",
             "Weights and measures",
             "Customs tolls",
             "Taxes",
@@ -216,6 +218,7 @@
           "broad": null,
           "terms": [
             "Written laws/decisions",
+            "Writing, books and charters",
             "Legal principles",
             "Regional law",
             "Public law",
@@ -842,7 +845,7 @@
       "title": "Society and everyday life",
       "field": "offences",
       "general": [],
-      "intro": "Marriage and the family, freedom and slavery, and the world the laws regulate: animals and farming, food and drink, health and the body, and the sea.",
+      "intro": "Marriage and the family, freedom and slavery, and the world the laws regulate: animals, farming and woods, food and drink, health and the body, travel and the sea, and the things people owned and used.",
       "groups": [
         {
           "name": "Marriage and family",
@@ -877,8 +880,7 @@
             "Dogs",
             "Bees",
             "Farming",
-            "Hunting",
-            "Logging"
+            "Hunting"
           ],
           "auto": [
             "Horses",
@@ -888,6 +890,13 @@
             "Goats",
             "Dogs",
             "Bees"
+          ]
+        },
+        {
+          "name": "Woods and trees",
+          "terms": [
+            "Woods, trees and timber",
+            "Logging"
           ]
         },
         {
@@ -908,10 +917,22 @@
           ]
         },
         {
-          "name": "Ships and the sea",
+          "name": "Travel, roads and the sea",
           "broad": null,
           "terms": [
-            "Ships and the sea"
+            "Roads, bridges and travel",
+            "Ships and the sea",
+            "Hospitality and guests"
+          ]
+        },
+        {
+          "name": "Objects and possessions",
+          "terms": [
+            "Tools and implements",
+            "Household goods and vessels",
+            "Locks, keys, doors and gates",
+            "Clothing and cloth",
+            "Gold, silver and treasure"
           ]
         }
       ]
