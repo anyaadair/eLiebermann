@@ -230,6 +230,8 @@ code, pre, textarea.code { font-family: var(--mono); font-size: 0.9em; }
     margin: 1rem 0 2rem;
 }
 .card-grid .card { margin: 0; }
+/* five cards in one row on a wide screen (the About cards on the home page) */
+.card-grid--five { grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr)); }
 .card-grid--fill { grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
 .card-grid h3 { margin-top: 0; }
 .card-grid a.card { display: block; color: inherit; text-decoration: none; }
