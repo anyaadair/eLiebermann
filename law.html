@@ -57,6 +57,8 @@ scripts:
     const id = new URLSearchParams(location.search).get('id') || '';
     const NS = 'http://www.tei-c.org/ns/1.0';
     let catalogue = [];
+    // Texts that are not in Liebermann's Gesetze: "Cite this page" leaves out "after Felix Liebermann …"
+    const NOT_IN_LIEBERMANN = new Set(['BH', 'Æwb', 'Cn 1018']);
     let codeData = null;   // data/clauses/<prefix>.json: this law code's clauses, their openings and the entries citing them
 
     // Liebermann's volume 1 on archive.org, opened at a printed page in a new tab.
@@ -1470,7 +1472,7 @@ scripts:
         const report = el('div', 'suggest-change suggest-change--quiet');
         report.innerHTML = '<p>Spotted a problem on this page (a mistranscription, a mistake in the translation, a missing manuscript reading, something wrong with the layout)? <button type="button" class="link-button" data-open-suggest>Report a problem</button></p>';
         { const pg = (typeof liebPage !== 'undefined' && liebPage) || row.page || '';
-          const holder = el('div'); holder.innerHTML = ELieb.citeThis('clause', row.citation, pg ? 'I, p. ' + pg : 'I');
+          const holder = el('div'); holder.innerHTML = ELieb.citeThis('clause', row.citation, NOT_IN_LIEBERMANN.has(row.code) ? '' : pg ? 'I, p. ' + pg : 'I');
           target.appendChild(holder.firstElementChild); }
         target.appendChild(report);
         if (window.SuggestChange) SuggestChange.attach(report, { headword: row.citation, page: location.href.split('#')[0], section: 'laws', simple: true });
@@ -1539,7 +1541,7 @@ scripts:
                         const codeLinkEl = target.querySelector('.clause-code-link');   // the text's name alone, as under the title: “Episcopus (Episcopal Duties)”
                         const name = (codeLinkEl && codeLinkEl.textContent.trim()) || row.legalText || row.code;
                         const holder = el('div');
-                        holder.innerHTML = ELieb.citeThis('clause', name, lo ? 'I, ' + (hi > lo ? 'pp. ' + lo + '–' + hi : 'p. ' + lo) : 'I',
+                        holder.innerHTML = ELieb.citeThis('clause', name, NOT_IN_LIEBERMANN.has(row.code) ? '' : lo ? 'I, ' + (hi > lo ? 'pp. ' + lo + '–' + hi : 'p. ' + lo) : 'I',
                             ELieb.SITE_URL + 'law.html?id=' + encodeURIComponent(row.id) + '&all=1');
                         oldCite.replaceWith(holder.firstElementChild);
                     }
