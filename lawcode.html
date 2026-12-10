@@ -250,7 +250,7 @@ scripts:
                 ${i < codes.length - 1 ? `<a href="${codeUrl(codes[i + 1].code)}">${esc(codes[i + 1].name)} →</a>` : '<span></span>'}
             </nav>`;
         collapseIntroduction();
-        // Summary · Full text · Clause (scripts/law-panel.js): Clause and Full text open at the clause the reader is at
+        // Introduction and summary · Full text · Clause (scripts/law-panel.js): Clause and Full text open at the clause the reader is at
         const sw = LawPanel.viewSwitch({ root, code: code.code, active: 'summary', clause: null, single: mine.length === 1 });
         $('view-switch-slot').replaceWith(sw);
         const at = id => { const c = mine.find(x => x.id === id); LawPanel.setSwitchClause(sw, c ? { id: c.id, citation: c.citation } : null); };

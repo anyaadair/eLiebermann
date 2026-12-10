@@ -1135,7 +1135,7 @@ scripts:
     function codeLink(row) {
         const a = el('a', null, row.code);
         a.href = root + 'lawcode.html?code=' + encodeURIComponent(row.code) + '#' + encodeURIComponent(row.id);
-        a.title = 'Summary of ' + row.code + ': all its clauses';
+        a.title = 'Introduction and summary of ' + row.code + ': all its clauses';
         return a;
     }
 
@@ -1238,7 +1238,7 @@ scripts:
         if (codeName) {
             const a = el('a', 'clause-code-link', codeName);
             a.href = root + 'lawcode.html?code=' + encodeURIComponent(row.code) + '#' + encodeURIComponent(row.id);
-            a.title = 'Summary of the law code: all its clauses';
+            a.title = 'Introduction and summary of the law code: all its clauses';
             meta.appendChild(el('span')).appendChild(a);
         }
         const reign = isNew && lawBibl ? tei(lawBibl, 'note').find(n => n.getAttribute('type') === 'reign') : null;
@@ -1274,7 +1274,7 @@ scripts:
         const parts = partsNote(row, doc);
         if (parts) about.appendChild(parts);
         target.appendChild(header);
-        // Summary · Full text · Clause (scripts/law-panel.js)
+        // Introduction and summary · Full text · Clause (scripts/law-panel.js)
         target.appendChild(LawPanel.viewSwitch({ root, code: row.code, active: 'clause', clause: { id: row.id, citation: row.citation },
             single: catalogue.filter(c => c.code === row.code).length === 1 }));
         if (about.children.length) target.appendChild(about);
@@ -1519,7 +1519,7 @@ scripts:
         $('p-title').textContent = full ? 'Full text' : row.citation;
         // Back up to the law code's summary: its page from the top, as on a first visit (the clause is not marked)
         $('p-back').href = root + 'lawcode.html?code=' + encodeURIComponent(row.code);
-        $('p-back').lastChild.textContent = ' Summary of ' + row.code;
+        $('p-back').lastChild.textContent = ' Introduction and summary of ' + row.code;
         $('p-back').title = codeName;
         $('p-code').innerHTML = `<a href="${root}lawcode.html?code=${encodeURIComponent(row.code)}">${esc(row.code)}</a>${codeName !== row.code ? ' (' + esc(codeName) + ')' : ''}${full ? ` · ${sameCode.length} clauses` : sameCode.length === 1 && !row.clause ? '' : ` · clause ${sameCode.findIndex(c => c.id === row.id) + 1} of ${sameCode.length}`}`;   // a whole text with no clause number (Ymb æwbricas) is not “clause 1 of 1”
         $('go-label').textContent = 'Go to a clause of ' + row.code;
@@ -1545,7 +1545,7 @@ scripts:
         const drawLinks = () => {
             const dictSec = !full && document.querySelector('.clause-dictionary:not([hidden])');
             $('p-links').innerHTML = [
-                `<li><a href="${LawPanel.viewUrl(root, 'summary', row.code, row.id)}">Summary of ${esc(row.code)}</a> <span class="muted">(one text and translation for each clause)</span></li>`,
+                `<li><a href="${LawPanel.viewUrl(root, 'summary', row.code, row.id)}">Introduction and summary of ${esc(row.code)}</a> <span class="muted">(one text and translation for each clause)</span></li>`,
                 full || sameCode.length === 1 ? '' : `<li><a href="${LawPanel.viewUrl(root, 'full', row.code, row.id)}">Full text of ${esc(row.code)}</a> <span class="muted">(every text and translation)</span></li>`,
                 dictSec ? `<li><a href="#" id="to-dict">In the dictionary</a> <span class="muted">(entries citing this clause)</span></li>` : '',
                 `<li><a href="${root}laws.html?codes=${encodeURIComponent(row.code)}">Search all the laws</a> <span class="muted">(this code chosen)</span></li>`,
@@ -1880,7 +1880,7 @@ scripts:
         const state = { rows, name: info.name, go, loadAll, complete: false };
         window.__full = state;
 
-        // the clause the reader is at: in the switch (Summary and Clause open at it), the address and the contents
+        // the clause the reader is at: in the switch (Introduction and summary, and Clause, open at it), the address and the contents
         const follow = LawPanel.followClause(() => secs, cid => {
             const c = cid ? rows[byId.get(cid)] : null;
             LawPanel.setSwitchClause(sw, c ? { id: c.id, citation: c.citation } : null);
