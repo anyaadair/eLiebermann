@@ -20,7 +20,7 @@ scripts:
     </div>
 
     <div class="panel-sec panel-sec--method" data-method="w">
-        <label class="sidebar-label" for="w">Search by Word</label>
+        <label class="sidebar-label" for="w">By word</label>
         <input type="search" id="w" placeholder="e.g. ceape · ceap* · &quot;gif mon&quot;" autocomplete="off">
         <div class="panel-sub">Match</div>
         <div class="kind-pills kind-pills--small" id="match" role="group" aria-label="How to match the words"></div>
@@ -31,14 +31,14 @@ scripts:
     </div>
 
     <div class="panel-sec panel-sec--method" data-method="d">
-        <label class="sidebar-label" for="d">Search by Wörterbuch Headword</label>
+        <label class="sidebar-label" for="d">By dictionary headword</label>
         <div class="suggest-wrap"><input type="search" id="d" placeholder="e.g. bocland" autocomplete="off"><ul class="suggestions" id="d-list" hidden></ul></div>
         <p class="panel-help">Every clause that the Wörterbuch entry cites.</p>
         <div id="d-chosen" class="chips"></div>
     </div>
 
     <div class="panel-sec panel-sec--method" data-method="kw">
-        <label class="sidebar-label" for="kw">Search by Indexed Keyword</label>
+        <label class="sidebar-label" for="kw">By subject</label>
         <div class="suggest-wrap"><input type="search" id="kw" placeholder="e.g. Theft, Bishops, Churches" autocomplete="off"><ul class="suggestions" id="kw-list" hidden></ul></div>
         <p class="panel-help">The keyword index covers the pre-Conquest law codes only.</p>
         <div id="kw-chosen" class="chips"></div>
@@ -47,23 +47,18 @@ scripts:
 
     <div class="panel-sec panel-sec--shared">
         <div class="sidebar-label">Law codes</div>
-        <div class="kind-pills kind-pills--small" id="presets" role="group" aria-label="Groups of law codes"></div>
         <details class="code-picker" id="code-picker">
             <summary>Choose law codes…</summary>
             <div id="code-tree"></div>
         </details>
         <p class="panel-help" id="code-summary"></p>
+        <div class="panel-sub">Choose language</div>
+        <div class="kind-pills kind-pills--small" id="langs" role="group" aria-label="Language of the text"></div>
     </div>
 
     <div class="panel-sec panel-sec--shared">
         <div class="sidebar-label">Translations</div>
-        <div class="panel-check"><label><input type="checkbox" id="differ"> <span class="differ-mark" aria-hidden="true">!</span> Only clauses whose translations differ</label></div>
-        <p class="panel-help">Where the translators disagree in sense: who pays, what the offence is, the penalty, or the meaning of a key word.</p>
-    </div>
-
-    <div class="panel-sec panel-sec--shared">
-        <div class="sidebar-label">Language of the text</div>
-        <div class="kind-pills kind-pills--small" id="langs" role="group" aria-label="Language of the text"></div>
+        <div class="panel-check"><label><input type="checkbox" id="differ"> <span class="differ-mark" aria-hidden="true">!</span> Only clauses whose translations disagree</label></div>
     </div>
 
     <p><button type="button" class="button button--quiet" id="reset">Clear the search</button></p>
@@ -108,17 +103,9 @@ scripts:
     const TRANSLATORS = [['robertson', 'Robertson'], ['whitelock', 'Whitelock'], ['attenborough', 'Attenborough'], ['rabin', 'Rabin'],
         ['jurasinski-and-oliver', 'Jurasinski and Oliver'], ['oliver', 'Oliver'], ['kennedy', 'Kennedy'], ['gobbitt', 'Gobbitt'],
         ['wormald', 'Wormald'], ['adair', 'Adair'], ['claude', 'English of Liebermann’s German'], ['unattributed', 'Not recorded']];
-    const LANGS = [['ang', 'Old English'], ['la', 'Latin'], ['xno', 'French', 'Anglo-Norman French']];
-    // Groups of law codes, by the groups of the list of law codes (oe-laws/codes.json)
-    const PRESETS = [
-        ['kent', 'Kentish kings', ['Early Kings of Kent']],
-        ['wessex', 'Ine and Alfred', ['Ine of Wessex and Alfred the Great']],
-        ['kings', '10th and 11th c. kings', ['Edward the Elder', 'Æthelstan', 'Edmund I', 'Edgar', 'Æthelred II', 'Cnut']],
-        ['other', 'Anonymous laws and tracts', ['Anonymous laws, legal tracts and fragments']],
-        // every code Wulfstan (d. 1023) composed, edited or reworked, or that has been attributed to him
-        // (disputed), as Rabin sees it (data/wulfstan.json, scripts/wulfstan.js)
-        ['wulfstan', 'Associated with Wulfstan', null]
-    ];
+    const LANGS = [['ang', 'Laws in Old English'], ['la', 'Laws in Latin'], ['xno', 'Laws in French', 'Anglo-Norman French']];
+    // every code Wulfstan (d. 1023) composed, edited or reworked, or that has been attributed to him
+    // (disputed), as Rabin sees it (data/wulfstan.json, scripts/wulfstan.js): a tick box in "Choose law codes…"
     const wulfstanCodes = () => codes.filter(c => Wulfstan.kindsOf(c.code).size).map(c => c.code);
     const S = {
         where: new Set(['orig']), match: 'part',
@@ -208,28 +195,13 @@ scripts:
         $('kw-chosen').innerHTML = S.kws.map(k => `<button type="button" class="chip chip--on" data-del="${esc(k)}" title="Take this keyword away">${esc(k)} <span aria-hidden="true">✕</span></button>`).join('');
         const de = S.dict && dict && dict[S.dict];
         $('d-chosen').innerHTML = S.dict ? `<button type="button" class="chip chip--on" data-deldict="1" title="Take this word away">${esc(de ? de[0] : S.dict)} ${de ? ELieb.languageBadge(de[1], de[0]) : ''} · ${de ? plural(de[2].length, 'clause', 'clauses') : '…'} <span aria-hidden="true">✕</span></button>` : '';
-        pills($('presets'), [['', 'All']].concat(PRESETS.map(([k, label]) => [k, label])), k => {
-            if (!k) return S.codes.size === 0;
-            const cs = presetCodes(k);
-            return S.codes.size > 0 && cs.length > 0 && cs.every(c => S.codes.has(c));
-        }, k => {
-            if (!k) S.codes.clear();
-            else {
-                const cs = presetCodes(k);
-                const on = S.codes.size > 0 && cs.every(c => S.codes.has(c));
-                if (on) cs.forEach(c => S.codes.delete(c)); else cs.forEach(c => S.codes.add(c));
-                if (S.codes.size === codes.length) S.codes.clear();
-            }
-            changed();
-        });
         drawTree();
         $('code-summary').innerHTML = S.codes.size
             ? `Searching ${plural(S.codes.size, 'law code', 'law codes')}: ${esc(codeNames().join(', '))} <button type="button" class="link-button" id="codes-all" title="Search all law codes again">✕ all law codes</button>`
             : `Searching all ${codes.length} law codes.`;
-        setPills($('langs'), LANGS, S.langs, 'All');
+        setPills($('langs'), LANGS, S.langs, 'All languages');
         markPanel();
     }
-    const presetCodes = k => { const p = PRESETS.find(x => x[0] === k); return !p ? [] : p[2] ? codes.filter(c => p[2].includes(c.group)).map(c => c.code) : wulfstanCodes(); };
     // the chosen codes, shortened by group: "Alfred the Great (all)", or the codes themselves
     function codeNames() {
         const out = [];
@@ -244,7 +216,9 @@ scripts:
     // "Choose law codes…": every group with a tick box for all its codes, then its codes.
     function drawTree() {
         const open = new Set([...document.querySelectorAll('#code-tree details[open]')].map(x => x.dataset.g));
-        $('code-tree').innerHTML = groups().map((g, i) => {
+        // first, the codes associated with Wulfstan (data/wulfstan.json), as one tick box
+        const wc = wulfstanCodes(), wn = wc.filter(c => S.codes.has(c)).length;
+        $('code-tree').innerHTML = (wc.length ? `<div class="code-tree__wulf"><label><input type="checkbox" data-wulf="1"${wn === wc.length ? ' checked' : ''}${wn && wn < wc.length ? ' data-mixed="1"' : ''}> Associated with Wulfstan</label> <span class="muted">${wc.length}</span></div>` : '') + groups().map((g, i) => {
             const n = g.items.filter(c => S.codes.has(c.code)).length;
             return `<details class="code-tree__group" data-g="${i}"${open.has(String(i)) ? ' open' : ''}>
                 <summary><label><input type="checkbox" data-group="${i}"${n === g.items.length ? ' checked' : ''}${n && n < g.items.length ? ' data-mixed="1"' : ''}> ${esc(g.name)}</label> <span class="muted">${g.items.length}</span></summary>
@@ -257,7 +231,8 @@ scripts:
         const box = e.target.closest('input[type=checkbox]');
         if (!box) return;
         if (box.closest('summary')) e.stopPropagation();
-        if (box.dataset.group) {
+        if (box.dataset.wulf) wulfstanCodes().forEach(c => { if (box.checked) S.codes.add(c); else S.codes.delete(c); });
+        else if (box.dataset.group) {
             const g = groups()[+box.dataset.group];
             g.items.forEach(c => { if (box.checked) S.codes.add(c.code); else S.codes.delete(c.code); });
         } else if (box.checked) S.codes.add(box.dataset.code); else S.codes.delete(box.dataset.code);
