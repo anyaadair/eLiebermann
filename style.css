@@ -1081,7 +1081,7 @@ a.chip { text-decoration: none; display: inline-block; }
 .subject-jump { margin: 0.3rem 0 0.5rem; }
 .subject-section h2 { font-size: 1.5rem; margin: 1.8em 0 0.2em; border-bottom: 1px solid var(--rule); padding-bottom: 0.2em; }
 .subject-section-n { font-family: var(--sans); font-size: 0.9rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; }
-.subject-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem 1.6rem; margin-top: 0.8rem; }
+.subject-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 2.4rem 1.6rem; margin-top: 0.8rem; }   /* more space between one row of groups and the next (Anya, Dec 2026) */
 .subject-group h3 { font-size: 1.12rem; margin: 0 0 0.3rem; color: var(--navy-dark, var(--ink)); }
 .subject-broad { margin: 0 0 0.35rem; font-size: 0.9rem; color: var(--muted); }
 .subject-terms { list-style: none; margin: 0; padding: 0; }
