@@ -1618,24 +1618,26 @@ p.code-callout { max-width: 58rem; margin: 0 0 1.25rem; font-family: var(--sans)
 .view-switch__tab:first-child { border-left: 0; }
 .view-switch__name { display: block; font-weight: 600; font-size: 1rem; }
 .view-switch__hint { display: block; font-size: 0.8rem; color: var(--muted); line-height: 1.3; }
+/* the clause's name on one line, however long (the switch must not change its height as the reader scrolls) */
+.view-switch__tab[data-view="clause"] .view-switch__name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.view-switch__choose { font-weight: 400; font-size: 0.88rem; }
 a.view-switch__tab[href]:hover { background: var(--powder-tint); }
 .view-switch__tab[aria-current="page"] { background: var(--powder-tint); border-bottom-color: var(--navy); color: var(--ink); }
 .view-switch__tab[aria-current="page"] .view-switch__name { color: var(--navy); }
 .view-switch__tab[aria-disabled="true"] { color: var(--muted); cursor: default; }
 .view-switch__tab:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
-/* it stays at the top of the window, below the site's menus where these stay too (wide screens), names only */
-.view-switch { position: sticky; top: 0; z-index: 40; }
-.view-switch__mark { height: 1px; margin-bottom: -1px; }
-@media (min-width: 60.0625rem) { body:has(.laws-layout) .view-switch { top: var(--site-top-h, 0px); } }
-.view-switch.is-stuck { box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08); border-top-left-radius: 0; border-top-right-radius: 0; }
-.view-switch.is-stuck .view-switch__hint { display: none; }
-.view-switch.is-stuck .view-switch__tab { padding-top: 0.35rem; padding-bottom: 0.35rem; }
+/* its small copy, laid over the top of the window once the switch has scrolled out of sight (names only) */
+.view-switch--mini { position: fixed; top: 0; z-index: 40; margin: 0; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08); border-top-left-radius: 0; border-top-right-radius: 0; }
+.view-switch--mini[hidden] { display: none; }
+.view-switch--mini .view-switch__hint { display: none; }
+.view-switch--mini .view-switch__tab { padding-top: 0.35rem; padding-bottom: 0.35rem; }
 /* what a link jumps to stops below the switch */
 html:has(.view-switch) { scroll-padding-top: 3.5rem; }
 @media (min-width: 60.0625rem) { html:has(.laws-layout .view-switch) { scroll-padding-top: calc(var(--site-top-h, 0px) + 3.5rem); } }
 @media (max-width: 600px) {
     .view-switch { grid-template-columns: repeat(3, 1fr); }
     .view-switch__hint { display: none; }
+    .view-switch__choose { display: none; }
     .view-switch__tab { padding: 0.5rem 0.4rem; text-align: center; }
     .view-switch__name { font-size: 0.92rem; }
 }
