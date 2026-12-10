@@ -62,14 +62,18 @@ scripts:
 
         const sections = data.sections.map(sec => {
             const f = sec.field;
+            // placed in this section or in another of the same kind (Everyday life shares the legal matters' keywords)
             const placed = new Set(sec.general);
-            sec.groups.forEach(g => { g.terms.forEach(k => placed.add(k)); if (g.broad) placed.add(g.broad); });
+            data.sections.filter(s2 => s2.field === f).forEach(s2 => s2.groups.forEach(g => { g.terms.forEach(k => placed.add(k)); if (g.broad) placed.add(g.broad); }));
+            const mineHere = new Set();
+            sec.groups.forEach(g => { g.terms.forEach(k => mineHere.add(k)); if (g.broad) mineHere.add(g.broad); });
             const others = Object.keys(count[f]).filter(k => !placed.has(k));
-            const groups = sec.groups.concat(others.length ? [{ name: 'Other', broad: null, terms: others }] : []);
+            const firstOfField = data.sections.find(s2 => s2.field === f) === sec;
+            const groups = sec.groups.concat(others.length && firstOfField ? [{ name: 'Other', broad: null, terms: others }] : []);
             const general = sec.general.filter(k => count[f][k]);
             return `
             <section class="subject-section" id="${esc(sec.id)}">
-                <h2>${esc(sec.title)} <span class="subject-section-n">${plural(Object.keys(count[f]).length, 'subject', 'subjects')}</span></h2>
+                <h2>${esc(sec.title)} <span class="subject-section-n">${plural(Object.keys(count[f]).filter(k => mineHere.has(k) || (!placed.has(k) && data.sections.find(s2 => s2.field === f) === sec)).length, 'subject', 'subjects')}</span></h2>
                 <p class="muted">${esc(sec.intro)}${general.length ? ` The broadest keywords, ${general.map(k => `<a href="${subjectUrl(k)}">${esc(k)}</a> (${count[f][k]})`).join(' and ')}, are on too many clauses to browse here.` : ''}</p>
                 <div class="subject-groups">${groups.map((g, gi) => {
                     const list = sorted(g.terms, f);
@@ -140,6 +144,10 @@ scripts:
         data.sections.forEach(sec => {
             if (!fieldsOf.includes(sec.field)) return;
             const g = sec.groups.find(g => g.terms.includes(k) || g.broad === k);
+            // a keyword of a kind shown in two sections belongs to the one whose group has it
+            const elsewhere = data.sections.some(s2 => s2 !== sec && s2.field === sec.field && s2.groups.some(x => x.terms.includes(k) || x.broad === k));
+            if (!g && elsewhere) return;
+            if (!g && data.sections.find(s2 => s2.field === sec.field) !== sec) return;
             places.push({ sec, g });
             if (g && g.broad === k) narrower = g.terms;
             else if (g && g.broad) broader = g.broad;
@@ -212,7 +220,7 @@ scripts:
 
         const seeAlso = ((THES[k] && THES[k].see) || []).filter(x => clauses.some(c => FIELDS.some(f => c[f].includes(x))));
         // Where it sits: section › group › broader keyword (for a narrower one)
-        const crumbs = combined ? '' : places.map(p => `<a href="${root}subjects.html#${esc(p.sec.id)}">${esc(p.sec.title)}</a>${p.g ? ' › ' + esc(p.g.name) : ''}${p.g && p.g.broad && p.g.broad !== k ? ' › <a href="' + subjectUrl(p.g.broad) + '">' + esc(p.g.broad) + '</a>' : ''}`).join(' · ');
+        const crumbs = combined ? '' : places.map(p => `<a href="${root}subjects.html#${esc(p.sec.id)}">${esc(p.sec.title)}</a>${p.g ? ' › ' + esc(p.g.name) : ''}${p.g && p.g.broad && p.g.broad !== k && p.g.broad !== p.g.name ? ' › <a href="' + subjectUrl(p.g.broad) + '">' + esc(p.g.broad) + '</a>' : ''}`).join(' · ');
         const allTerms = [...new Set(clauses.flatMap(c => FIELDS.flatMap(f => c[f])))].sort((a, b) => a.localeCompare(b));
         const combineBox = `
             <form class="subject-combine" id="combine">
