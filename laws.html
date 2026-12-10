@@ -421,7 +421,8 @@ scripts:
             (!S.langs.size || clauses.some(x => x.code === c.code && x.langs.some(l => S.langs.has(l))));
         const gs = groups().map(g => Object.assign({}, g, { items: g.items.filter(ok) })).filter(g => g.items.length);
         const n = gs.reduce((a, g) => a + g.items.length, 0);
-        count.textContent = n === codes.length ? `${codes.length} law codes, ${clauses.length} clauses` : `${plural(n, 'law code', 'law codes')} of ${codes.length}`;
+        // the full list needs no count (Anya, Dec 2026); a choice of codes says how many are shown
+        count.textContent = n === codes.length ? '' : `${plural(n, 'law code', 'law codes')} of ${codes.length}`;
         tally.innerHTML = tools.innerHTML = '';
         results.innerHTML = gs.map(g => {
             const heading = `${esc(g.name)}${g.reign && g.items[0].king && !REIGN_PER_CODE.has(g.name) ? ` <span class="code-group-reign">${esc(g.reign)}</span>` : ''}`;
