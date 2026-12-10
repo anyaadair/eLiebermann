@@ -178,10 +178,10 @@
         : view === 'full' ? root + 'law.html?code=' + encodeURIComponent(code) + (id ? '#' + encodeURIComponent(id) : '')
         : root + 'law.html?id=' + encodeURIComponent(id);
     // the third tab always says what a clause page holds (Anya, Dec 2026)
-    const CLAUSE_HINT = 'The full information on one clause: every text and translation, notes, cross-references, keywords, dictionary entries, manuscripts and how to cite it';
+    const CLAUSE_HINT = 'The full information on one clause: every text and translation, notes, cross-references, keywords, dictionary entries, manuscripts, Liebermann’s page scan and how to cite it';
     const VIEWS = [
         ['summary', 'Introduction and summary', 'The code’s introduction, dates and sources, and one text and translation for each clause'],
-        ['full', 'Full text', 'Every text and translation of every clause'],
+        ['full', 'Full text', 'Every available text and translation of all clauses'],
         ['clause', 'Clause', CLAUSE_HINT]
     ];
     function viewSwitch(o) {

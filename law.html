@@ -1174,18 +1174,8 @@ scripts:
             box.appendChild(row);
         };
         const kids = Array.from(creation.children);
-        line('Suggested dates', kids.filter(n => n.localName === 'date'));
+        // (no suggested dates on a clause page: they are the code's, given on its Introduction and summary; Anya, Dec 2026)
         line('Place', kids.filter(n => n.localName === 'placeName'));
-        if (!box.children.length) {
-            // Older files: only the spreadsheet's wording.
-            const note = kids.find(n => n.localName === 'note' && n.getAttribute('type') === 'promulgation');
-            if (note && plainText(note)) {
-                const row = el('div', 'code-facts__row');
-                row.appendChild(el('dt', null, 'Date and place'));
-                row.appendChild(el('dd', null, plainText(note)));
-                box.appendChild(row);
-            }
-        }
         return box.children.length ? Array.from(box.children) : null;
     }
 
