@@ -2,6 +2,7 @@
   liebermannTitle  [title from Liebermann's table of contents, page, running head where different]
   titles           [[title, [who, …]], …]: Liebermann first, then the editions in order of publication,
                    one entry per wording (editors who use the same wording share it), as for the dates.
+An entry with "who" and "year" (and no "editor") names its source in full.
 Run: python3 tools/titles/build.py  (sources: tools/titles/liebermann.py and tools/titles/editions.json)"""
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -22,8 +23,10 @@ for c in codes:
         titles.append([t[0], ['Liebermann, I p. ' + t[1]]])
     else:
         c.pop('liebermannTitle', None)
-    for e in sorted((e for e in ED if e['code'] == c['code']), key=lambda e: WHO[e['editor']][1]):
-        who = WHO[e['editor']][0] + str(e['page'])
+    # an entry may instead name its source in full ("who") with its year, for texts not in the editions above
+    # (the Burghal Hidage, Ymb Æwbricas)
+    for e in sorted((e for e in ED if e['code'] == c['code']), key=lambda e: e['year'] if 'who' in e else WHO[e['editor']][1]):
+        who = e['who'] if 'who' in e else WHO[e['editor']][0] + str(e['page'])
         same = next((x for x in titles[1:] if x[0] == e['title']), None)
         if same: same[1].append(who)
         else: titles.append([e['title'], [who]])

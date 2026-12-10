@@ -9,6 +9,8 @@
         <respStmt><resp>Translation</resp><name ref="#adair-ed">Adair</name></respStmt>
         <respStmt><resp>Translation</resp><name ref="#wormald">Wormald</name></respStmt>
         <respStmt><resp>Cross-references to other clauses</resp><name ref="#wormald-mel">Wormald, MEL</name></respStmt>
+        <respStmt><resp>Title</resp><name ref="#wormald-1996">Wormald in Hill and Rumble</name></respStmt>
+        <respStmt><resp>Title</resp><name ref="#eel">Early English Laws</name></respStmt>
       </titleStmt>
       <publicationStmt>
         <publisher>eLiebermann: An Online Dictionary of Pre-Conquest English Law</publisher>
@@ -25,6 +27,8 @@
           <bibl xml:id="flower" type="edition">Robin Flower, ‘The Text of the Burghal Hidage’, <title>London Mediaeval Studies</title> 1 (1937), 60–64, p. <biblScope unit="page">62</biblScope></bibl>
           <bibl xml:id="wormald" type="translation">Patrick Wormald, <title>The Making of English Law: King Alfred to the Twelfth Century, I</title> (Oxford: Blackwell, 1999), p. <biblScope unit="page">372</biblScope></bibl>
           <bibl xml:id="wormald-mel" type="study">Patrick Wormald, <title>The Making of English Law: King Alfred to the Twelfth Century, I: Legislation and its Limits</title> (Oxford: Blackwell, 1999)</bibl>
+          <bibl xml:id="wormald-1996" type="study">Patrick Wormald, ‘BL Cotton MS. Otho B. xi: A Supplementary Note’, in David Hill and Alexander R. Rumble, eds, <title>The Defence of Wessex: The Burghal Hidage and Anglo-Saxon Fortifications</title> (Manchester: Manchester University Press, 1996), 59–68</bibl>
+          <bibl xml:id="eel" type="study">Early English Laws, ‘Adulterers (Ymb Æwbricas)’, <ref target="https://earlyenglishlaws.ac.uk/laws/texts/ymb-wbricas/">https://earlyenglishlaws.ac.uk/laws/texts/ymb-wbricas/</ref></bibl>
         </listBibl>
         <listWit>
           <witness xml:id="wit-nowell"><abbr>Nowell</abbr> <note type="manuscript">London, British Library, Add. MS 43703, f. 255r, lines 12–19 (reproduced in Hill and Rumble, The Defence of Wessex, p. 41): Laurence Nowell’s transcript (1562) of London, British Library, Cotton MS Otho B.xi, which was badly damaged by fire in 1731. The text follows Alfred–Ine there, and is followed by the Burghal Hidage</note></witness>
@@ -62,6 +66,7 @@
   <change when="2026-12-10">Abbreviated “Æwb” and titled “Ymb Æwbricas”. Anya Adair’s edition and translation repunctuated: a full stop after “to the lord”, and the clause “be it bookland or folkland …” taken with what follows, introduced by þonne. Her notes now numbered footnotes 1–3 (Anya Adair).</change>
   <change when="2026-12-10">Note 3 (on swa þer hit sie) removed (Anya Adair).</change>
   <change when="2026-12-10">One citation for Anya Adair’s edition and translation, as published on this site (Anya Adair).</change>
+      <change when="2026-12-10">Titles given by scholars added to the code’s record (Wormald, MEL p. 372, and in Hill and Rumble, p. 66 n. 1; Early English Laws); Wormald’s chapter in Hill and Rumble added to the sources.</change>
     </revisionDesc>
   </teiHeader>
   <text>
