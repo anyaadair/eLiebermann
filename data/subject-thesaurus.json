@@ -235,7 +235,7 @@
    ],
    "see": [
     "Concealment",
-    "Fugitive"
+    "Fugitives"
    ]
   },
   "Attachment": {
@@ -478,7 +478,7 @@
    ],
    "see": [
     "Banishment",
-    "Fugitive",
+    "Fugitives",
     "Excommunication"
    ]
   },
@@ -708,7 +708,7 @@
    ],
    "see": [
     "Freedom of movement",
-    "Fugitive"
+    "Fugitives"
    ]
   },
   "Breach of king's peace": {
@@ -1006,28 +1006,13 @@
     "Slavery"
    ]
   },
-  "Slave": {
-   "also": [
-    "thrall",
-    "bondman",
-    "serf",
-    "*þeow*",
-    "*þræl*",
-    "*wealh*"
-   ],
-   "see": [
-    "Esne",
-    "Slavery",
-    "Manumission"
-   ]
-  },
   "Esne": {
    "also": [
     "servant",
     "*esne*"
    ],
    "see": [
-    "Slave"
+    "Slaves"
    ]
   },
   "Ceorl": {
@@ -1049,7 +1034,7 @@
    ],
    "see": [
     "Nobles",
-    "Earl"
+    "Earls"
    ]
   },
   "Ealdormen": {
@@ -1058,7 +1043,7 @@
     "*ealdorman*"
    ],
    "see": [
-    "Earl",
+    "Earls",
     "Reeves"
    ]
   },
@@ -1084,17 +1069,6 @@
     "Assembly"
    ]
   },
-  "Lord": {
-   "also": [
-    "*hlaford*",
-    "lord of manor"
-   ],
-   "see": [
-    "Lord's men",
-    "Lordless men",
-    "Custodial responsibility"
-   ]
-  },
   "Lord's men": {
    "also": [
     "retainers",
@@ -1106,7 +1080,7 @@
     "judges' dependant"
    ],
    "see": [
-    "Lord"
+    "Lords"
    ]
   },
   "Weorcmen": {
@@ -1153,47 +1127,9 @@
     "*bearn*"
    ],
    "see": [
-    "Orphan",
+    "Orphans",
     "Child maintenance",
     "Age of responsibility"
-   ]
-  },
-  "Wife": {
-   "also": [
-    "spouse",
-    "*wif*"
-   ],
-   "see": [
-    "Husband",
-    "Marriage",
-    "Widow"
-   ]
-  },
-  "Widow": {
-   "also": [
-    "*wuduwe*"
-   ],
-   "see": [
-    "Widowhood"
-   ]
-  },
-  "Fugitive": {
-   "also": [
-    "runaway",
-    "*flyma*"
-   ],
-   "see": [
-    "Outlaw",
-    "Absconding"
-   ]
-  },
-  "Outlaw": {
-   "also": [
-    "*utlaga*"
-   ],
-   "see": [
-    "Outlawry",
-    "Fugitive"
    ]
   },
   "Oath-helpers": {
@@ -1203,16 +1139,6 @@
    ],
    "see": [
     "Oath and pledge"
-   ]
-  },
-  "Guarantor": {
-   "also": [
-    "warrantor",
-    "*getyma*"
-   ],
-   "see": [
-    "Attachment",
-    "Surety"
    ]
   },
   "Welshmen": {
@@ -1231,15 +1157,6 @@
    ],
    "see": [
     "Danelaw"
-   ]
-  },
-  "Priest": {
-   "also": [
-    "mass-priest",
-    "*mæssepreost*"
-   ],
-   "see": [
-    "Ecclesiastical orders"
    ]
   },
   "Foreigners/strangers": {
@@ -1363,7 +1280,7 @@
    "see": [
     "Homicide",
     "Vendetta",
-    "Thief"
+    "Thieves"
    ],
    "note": "Killing or fighting that the law allows without liability or feud: killing a thief caught in the act, fighting for one's lord or kin, or on finding a man with one's wife or kinswoman."
   },
@@ -1553,7 +1470,7 @@
    ],
    "see": [
     "Loyalty",
-    "Lord",
+    "Lords",
     "Surety"
    ],
    "note": "The bond between lord and man: the lord's duties to his men and his answerability for them, commendation, seeking a new lord or leaving one, lordless men, and treachery against a lord. Given only where this is central to the clause: the idea comes up in many more clauses than are listed here."
@@ -1658,37 +1575,6 @@
     "godmother"
    ]
   },
-  "Buyer of goods": {
-   "also": [
-    "buyer of stolen goods"
-   ]
-  },
-  "Owner of goods": {
-   "also": [
-    "owner of stolen goods"
-   ]
-  },
-  "Harbourer": {
-   "also": [
-    "receiver of stolen goods"
-   ]
-  },
-  "Owner of land": {
-   "also": [
-    "owner of tree",
-    "owner of woods"
-   ]
-  },
-  "Cleric": {
-   "also": [
-    "tonsured man"
-   ]
-  },
-  "Owner of slave": {
-   "also": [
-    "manumitter"
-   ]
-  },
   "Trustworthy men": {
    "also": [
     "oathworthy man"
@@ -1700,25 +1586,9 @@
     "goatherd"
    ]
   },
-  "Smith": {
-   "also": [
-    "leadsmith",
-    "sword-furbisher"
-   ]
-  },
-  "Gleeman": {
-   "also": [
-    "tavernminstrel"
-   ]
-  },
   "Trackers": {
    "also": [
     "guides"
-   ]
-  },
-  "Tenant": {
-   "also": [
-    "leasee"
    ]
   },
   "Sailors": {
@@ -1881,6 +1751,478 @@
   "Excommunication": {
    "see": [
     "Outlawry"
+   ]
+  },
+  "Priests": {
+   "also": [
+    "priest",
+    "mass-priest",
+    "*mæssepreost*"
+   ],
+   "see": [
+    "Ecclesiastical orders"
+   ]
+  },
+  "Clerics": {
+   "also": [
+    "cleric",
+    "tonsured man"
+   ]
+  },
+  "Monks": {
+   "also": [
+    "monk"
+   ]
+  },
+  "Nuns": {
+   "also": [
+    "nun"
+   ]
+  },
+  "Abbots": {
+   "also": [
+    "abbot"
+   ]
+  },
+  "Abbesses": {
+   "also": [
+    "abbess"
+   ]
+  },
+  "Confessors": {
+   "also": [
+    "confessor"
+   ]
+  },
+  "Pilgrims": {
+   "also": [
+    "pilgrim"
+   ]
+  },
+  "Lords": {
+   "also": [
+    "lord",
+    "*hlaford*",
+    "lord of manor"
+   ],
+   "see": [
+    "Lord's men",
+    "Lordless men",
+    "Custodial responsibility"
+   ]
+  },
+  "Earls": {
+   "also": [
+    "earl"
+   ]
+  },
+  "Slaves": {
+   "also": [
+    "slave",
+    "thrall",
+    "bondman",
+    "serf",
+    "*þeow*",
+    "*þræl*",
+    "*wealh*"
+   ],
+   "see": [
+    "Esne",
+    "Slavery",
+    "Manumission"
+   ]
+  },
+  "Bailiffs": {
+   "also": [
+    "bailiff"
+   ]
+  },
+  "Chiefs of hundreds": {
+   "also": [
+    "chief of hundred"
+   ]
+  },
+  "Chiefs of tithings": {
+   "also": [
+    "chief of tithing"
+   ]
+  },
+  "Ealdormen's assistants": {
+   "also": [
+    "ealdorman's assistant"
+   ]
+  },
+  "Advocates": {
+   "also": [
+    "advocate"
+   ]
+  },
+  "Arbitrators": {
+   "also": [
+    "arbitrator"
+   ]
+  },
+  "Smiths": {
+   "also": [
+    "smith",
+    "leadsmith",
+    "sword-furbisher"
+   ]
+  },
+  "Shield-makers": {
+   "also": [
+    "shield-maker"
+   ]
+  },
+  "Shepherds": {
+   "also": [
+    "shepherd"
+   ]
+  },
+  "Swineherds": {
+   "also": [
+    "swineherd"
+   ]
+  },
+  "Bee-keepers": {
+   "also": [
+    "bee-keeper"
+   ]
+  },
+  "Tree-fellers": {
+   "also": [
+    "tree-feller"
+   ]
+  },
+  "Cupbearers": {
+   "also": [
+    "cupbearer"
+   ]
+  },
+  "Gleemen": {
+   "also": [
+    "gleeman",
+    "tavernminstrel"
+   ]
+  },
+  "Tenants": {
+   "also": [
+    "tenant",
+    "leasee"
+   ]
+  },
+  "Owners of land": {
+   "also": [
+    "owner of land",
+    "owner of tree",
+    "owner of woods"
+   ]
+  },
+  "Owners of cattle": {
+   "also": [
+    "owner of cattle"
+   ]
+  },
+  "Owners of slaves": {
+   "also": [
+    "owner of slave",
+    "manumitter"
+   ]
+  },
+  "Owners of esnes": {
+   "also": [
+    "owner of esne"
+   ]
+  },
+  "Owners of dogs": {
+   "also": [
+    "owner of dog"
+   ]
+  },
+  "Owners of goods": {
+   "also": [
+    "owner of goods",
+    "owner of stolen goods"
+   ]
+  },
+  "Owners of weapons": {
+   "also": [
+    "owner of weapons"
+   ]
+  },
+  "Owners of horses": {
+   "also": [
+    "owner of horses"
+   ]
+  },
+  "Owners of pigs": {
+   "also": [
+    "owner of pigs"
+   ]
+  },
+  "Buyers of cattle": {
+   "also": [
+    "buyer of cattle"
+   ]
+  },
+  "Buyers of goods": {
+   "also": [
+    "buyer of goods",
+    "buyer of stolen goods"
+   ]
+  },
+  "Finders of cattle": {
+   "also": [
+    "finder of cattle"
+   ]
+  },
+  "Borrowers of weapons": {
+   "also": [
+    "borrower of weapons"
+   ]
+  },
+  "Householders": {
+   "also": [
+    "householder"
+   ]
+  },
+  "Wives": {
+   "also": [
+    "wife",
+    "spouse",
+    "*wif*"
+   ],
+   "see": [
+    "Husbands",
+    "Marriage",
+    "Widows"
+   ]
+  },
+  "Husbands": {
+   "also": [
+    "husband"
+   ]
+  },
+  "Widows": {
+   "also": [
+    "widow",
+    "*wuduwe*"
+   ],
+   "see": [
+    "Widowhood"
+   ]
+  },
+  "Widowers": {
+   "also": [
+    "widower"
+   ]
+  },
+  "Brides": {
+   "also": [
+    "bride"
+   ]
+  },
+  "Bridegrooms": {
+   "also": [
+    "bridegroom"
+   ]
+  },
+  "Betrothal-leaders": {
+   "also": [
+    "betrothal-leader"
+   ]
+  },
+  "Divorced women": {
+   "also": [
+    "divorced woman"
+   ]
+  },
+  "Deserted women": {
+   "also": [
+    "deserted woman"
+   ]
+  },
+  "Sons": {
+   "also": [
+    "son"
+   ]
+  },
+  "Daughters": {
+   "also": [
+    "daughter"
+   ]
+  },
+  "Mothers": {
+   "also": [
+    "mother"
+   ]
+  },
+  "Fathers": {
+   "also": [
+    "father"
+   ]
+  },
+  "Brothers": {
+   "also": [
+    "brother"
+   ]
+  },
+  "Sisters": {
+   "also": [
+    "sister"
+   ]
+  },
+  "Orphans": {
+   "also": [
+    "orphan"
+   ]
+  },
+  "Godfathers": {
+   "also": [
+    "godfather"
+   ]
+  },
+  "Godsons": {
+   "also": [
+    "godson"
+   ]
+  },
+  "Guardians": {
+   "also": [
+    "guardian"
+   ]
+  },
+  "Maidens": {
+   "also": [
+    "maiden"
+   ]
+  },
+  "Pregnant women": {
+   "also": [
+    "pregnant woman"
+   ]
+  },
+  "Deaf-mutes": {
+   "also": [
+    "deaf-mute"
+   ]
+  },
+  "Guests": {
+   "also": [
+    "guest"
+   ]
+  },
+  "Guarantors": {
+   "also": [
+    "guarantor",
+    "warrantor",
+    "*getyma*"
+   ],
+   "see": [
+    "Attachment",
+    "Surety"
+   ]
+  },
+  "Harbourers": {
+   "also": [
+    "harbourer",
+    "receiver of stolen goods"
+   ]
+  },
+  "Informers": {
+   "also": [
+    "informer"
+   ]
+  },
+  "Captors of thieves": {
+   "also": [
+    "captor of thief"
+   ]
+  },
+  "Avengers of thieves": {
+   "also": [
+    "avenger of thief"
+   ]
+  },
+  "Prisoners": {
+   "also": [
+    "prisoner"
+   ]
+  },
+  "Asylum seekers": {
+   "also": [
+    "asylum seeker"
+   ]
+  },
+  "Thieves": {
+   "also": [
+    "thief"
+   ]
+  },
+  "Fugitives": {
+   "also": [
+    "fugitive",
+    "runaway",
+    "*flyma*"
+   ],
+   "see": [
+    "Outlaws",
+    "Absconding"
+   ]
+  },
+  "Outlaws": {
+   "also": [
+    "outlaw",
+    "*utlaga*"
+   ],
+   "see": [
+    "Outlawry",
+    "Fugitives"
+   ]
+  },
+  "Perjurers": {
+   "also": [
+    "perjurer"
+   ]
+  },
+  "Traitors": {
+   "also": [
+    "traitor"
+   ]
+  },
+  "Deserters": {
+   "also": [
+    "deserter"
+   ]
+  },
+  "Abductors": {
+   "also": [
+    "abductor"
+   ]
+  },
+  "Arsonists": {
+   "also": [
+    "arsonist"
+   ]
+  },
+  "Slanderers": {
+   "also": [
+    "slanderer"
+   ]
+  },
+  "Apostates": {
+   "also": [
+    "apostate"
+   ]
+  },
+  "Spear-carriers": {
+   "also": [
+    "spear-carrier"
+   ]
+  },
+  "Communicants": {
+   "also": [
+    "communicant"
    ]
   }
  }
