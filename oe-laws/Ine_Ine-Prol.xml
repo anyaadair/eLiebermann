@@ -3,7 +3,7 @@
   <teiHeader>
     <fileDesc>
       <titleStmt>
-        <title>Ine Ine Prol.</title>
+        <title>Ine Prol.</title>
         <respStmt><resp>Edition of the text</resp><name ref="#liebermann">Liebermann</name></respStmt>
         <respStmt><resp>Edition of the text</resp><name ref="#attenborough">Attenborough</name></respStmt>
         <respStmt><resp>Edition of the text</resp><name ref="#jurasinski-and-oliver">Jurasinski and Oliver</name></respStmt>
@@ -20,10 +20,10 @@
       <publicationStmt>
         <publisher>eLiebermann: An Online Dictionary of Pre-Conquest English Law</publisher>
         <idno type="slug">Ine_Ine-Prol</idno>
-        <idno type="citation">Ine Ine Prol.</idno>
+        <idno type="citation">Ine Prol.</idno>
         <idno type="lawCode">Ine</idno>
         <idno type="lawCodeAnchor">Ine</idno>
-        <idno type="clause">Ine Prol.</idno>
+        <idno type="clause">Prol.</idno>
         <idno type="citationKey">Ine ineprol.</idno>
       </publicationStmt>
       <sourceDesc>
@@ -74,11 +74,12 @@
       <change when="2026-10" type="checked">Liebermann’s text of MS B added from Gesetze I, p. 88.</change>
       <change when="2026-10" type="checked">The second translation corrected against Attenborough, p. None: “I, Ine, by the grace of God king of Wessex, with the advice and instruction of Cenred, my father, of Hedde, my bishop, and of Erconwald, my bishop, and with all my ealdormen and the chief councillors of my people, and with a great concourse of the servants of God as well, have been taking counsel for the salvation of our souls and the security of our realm, in order that just law and just decrees may be established and ensured throughout our nation, so that no ealdorman nor subject of ours may from henceforth pervert these our decrees.” → “I, Ine, by the grace of God king of Wessex, with the advice and instruction of Cenred, my father, of Hedde, my bishop, and of Erconwald, my bishop, and with all my ealdormen and the chief councillors of my people, and with a great concourse of the servants of God as well, have been taking counsel for the salvation of our souls and the security of our realm, in order that just law and just decrees may be established and ensured throughout our nation, so that no ealdorman nor subject of ours may from henceforth pervert these our decrees. (expanded letters in italics: ealdormen, ealdorman)”.</change>
       <change when="2026-11-02">Liebermann’s marks for his Erklärungen (Gesetze III) placed in the text, from the page images of vol. I.</change>
+      <change when="2026-12-10">Cited as “Ine Prol.”, not “Ine Ine Prol.”: the code’s name was repeated in the clause number.</change>
     </revisionDesc>
   </teiHeader>
   <text>
     <body>
-      <div type="clause" n="Ine Prol.">
+      <div type="clause" n="Prol.">
         <head><ref type="lawCode" target="law:Ine">Ine</ref> Ine Prol.</head>
         <ab type="liebermannText" xml:lang="ang" source="#liebermann" n="Ine Prol." corresp="#wit-e"><ptr type="liebermannNote" n="7" target="#Ine_Ine-Prol.lnote.oe.7-3"/><pb n="88" ed="#liebermann"/>XLIIII. Ic Ine, mid Godes gife<ptr type="liebermannNote" n="8" target="#Ine_Ine-Prol.lnote.oe.8-3"/> Wesseaxna kyning, mid geðeahte<ptr type="liebermannNote" n="9" target="#Ine_Ine-Prol.lnote.oe.9-3"/> ⁊ mid lare<ptr type="liebermannNote" n="10" target="#Ine_Ine-Prol.lnote.oe.10-3"/> Cenredes mines fæder ⁊ Heddes mines biscepes<ptr type="liebermannNote" n="11" target="#Ine_Ine-Prol.lnote.oe.11-3"/> ⁊ Eorcenwoldes mines biscepes<ptr type="liebermannNote" n="12" target="#Ine_Ine-Prol.lnote.oe.12-3"/>, mid eallum minum ealdormonnu<hi rend="italic">m<ptr type="liebermannNote" n="13" target="#Ine_Ine-Prol.lnote.oe.13-3"/></hi> ⁊ þæm<ptr type="liebermannNote" n="14" target="#Ine_Ine-Prol.lnote.oe.14-3"/> ieldstan witum minre ðeode ⁊ éac micelre<ptr type="liebermannNote" n="15" target="#Ine_Ine-Prol.lnote.oe.15-2"/> gesomnunge Godes ðeowa<ptr type="liebermannNote" n="16" target="#Ine_Ine-Prol.lnote.oe.16-2"/>, wæs smeagende be ðære hælo<ptr type="liebermannNote" n="17" target="#Ine_Ine-Prol.lnote.oe.17-2"/> urra sawla ⁊ be ðam staþole ures rices, þætte<ptr type="liebermannNote" n="18" target="#Ine_Ine-Prol.lnote.oe.18"/> ryht æw ⁊ ryhte cynedomas ðurh ure folc gefæstnode<ptr type="liebermannNote" n="19" target="#Ine_Ine-Prol.lnote.oe.19"/> ⁊ getrymede wæron, þætte<ptr type="liebermannNote" n="18" target="#Ine_Ine-Prol.lnote.oe.18"/> nænig ealdormonna<ptr type="liebermannNote" n="13" target="#Ine_Ine-Prol.lnote.oe.13-3"/> ne us undergeðeodedra<ptr type="liebermannNote" n="20" target="#Ine_Ine-Prol.lnote.oe.20"/> æfter þam<ptr type="liebermannNote" n="21" target="#Ine_Ine-Prol.lnote.oe.21"/> wære awendende ðas<ptr type="liebermannNote" n="22" target="#Ine_Ine-Prol.lnote.oe.22"/> ure dómas.</ab>
         <ab type="liebermannText" xml:lang="ang" source="#liebermann" n="Ine Prol." corresp="#wit-bu"><pb n="88" ed="#liebermann"/>. . . . æfter þ . . w . . . ndende þas ure domas.</ab>

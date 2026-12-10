@@ -450,6 +450,10 @@ def read_rows(path, only=None):
         if code == 'Cn 1018':
             # not in Liebermann: Kennedy's numbering (column S), which Rabin follows
             row['clause'] = {'Prologue': 'Prol.'}.get(row['editorNumber'], row['editorNumber'])
+        # the code's name repeated in the clause column ("Ine Prol.", "Grið Inscr."): cited "Ine Prol.", not "Ine Ine Prol."
+        m = re.match(r'^%s\.?\s+(Prol|Inscr)\.?$' % re.escape(code), row['clause'] or '')
+        if m:
+            row['clause'] = m.group(1) + '.'
         rows.append(row)
     rows = in_clause_order(rows)
     check_printed_order(rows)

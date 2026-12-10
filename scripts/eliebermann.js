@@ -1899,7 +1899,7 @@ ${translation}
      * "Cite this page" on dictionary entries and clauses: the form given on the About page, filled in,
      * with a button that copies it. kind: 'entry' or 'clause'; label: the headword or the citation;
      * after: where it is in Liebermann ("II.1, p. 26"); url: the address to cite, when it is not
-     * this page's address without its extra settings (the whole code: law.html?id=…&all=1).
+     * this page's address without its extra settings (the full text of a code: law.html?code=…).
      */
     // (keep the version in step with site_version in _config.yml and the About page)
     const SITE = { version: '0.9', url: 'https://anyaadair.github.io/eLiebermann/' };
