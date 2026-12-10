@@ -762,8 +762,17 @@ scripts:
         const right = col('Translations', 'clause-col--translation');
         // the full text: the red "!" beside "Translations" where they disagree in sense (data/translation-differences.json);
         // the clause page has its badge under the heading instead
-        { const cid = doc.documentElement.getAttribute('xml:id'), dm = FULL_TEXT && cid ? Differ.mark(cid) : '';
-          if (dm) right.firstChild.insertAdjacentHTML('beforeend', ' ' + dm); }
+        // (on a clause page the full badge sits beside "Translations" and opens its note under the heading; Anya, Dec 2026)
+        { const cid = doc.documentElement.getAttribute('xml:id');
+          if (FULL_TEXT) { const dm = cid ? Differ.mark(cid) : ''; if (dm) right.firstChild.insertAdjacentHTML('beforeend', ' ' + dm); }
+          else if (cid && Differ.has(cid)) {
+            const head = el('div', 'clause-col__head'), h = right.firstChild;
+            right.insertBefore(head, h); head.appendChild(h);
+            head.insertAdjacentHTML('beforeend', Differ.badge(cid));
+            const det = head.querySelector('.differ-badge'), body = det.querySelector('.differ-badge__body');
+            body.hidden = !det.open; head.after(body);
+            det.addEventListener('toggle', () => { body.hidden = !det.open; });
+          } }
         const liebTexts = [];
         // an editor's own clause number, not already shown inside the text (a divided clause has a number on
         // each part): always for the editors with a numbering of their own (OWN_NUMBERING), for the others
@@ -812,6 +821,14 @@ scripts:
             const edNum = editorNumber(a, id);
             if (edNum) { p.dataset.num = edNum; p.dataset.numTitle = src.name + '’s clause ' + edNum; placeNum(p); }
             box.appendChild(p);
+            // the editor's note on a misprint in this translation as printed ("Whitelock prints 20, evidently for 12")
+            if (a.getAttribute('type') === 'translation') tei(div, 'note').filter(n => n.getAttribute('type') === 'editorial' && n.getAttribute('subtype') === 'misprint'
+                && (n.getAttribute('source') || '') === '#' + id).forEach(n => {
+                const q = el('p', 'clause-note small no-find');
+                q.appendChild(el('strong', null, 'Editor’s note: '));
+                q.appendChild(inline(n));
+                box.appendChild(q);
+            });
             typeKey(a, p, box);
             // Liebermann's own notes, behind a button: textual notes on his texts (one button, on his first
             // text, for the numbers in all of them), Erklärungen on his German.
@@ -1206,8 +1223,6 @@ scripts:
         header.appendChild(meta);
         // Wulfstan's part in the law code or in this clause (data/wulfstan.json), as badges that open
         header.insertAdjacentHTML('beforeend', Wulfstan.badges(row.code, row.id));
-        // the translations of this clause disagree in sense (data/translation-differences.json)
-        header.insertAdjacentHTML('beforeend', Differ.badge(row.id));
         // One box, as on the law-code page: the dates and places, and where Liebermann prints the clause
         const about = el('section', 'code-about clause-about');
         about.setAttribute('aria-label', 'About this clause');

@@ -1,5 +1,5 @@
 // "Translations differ": clauses whose translations disagree in sense (data/translation-differences.json).
-// A red "!" that opens to say how they differ and who holds which reading: a badge on the clause page,
+// A red "!" that opens to say how they differ and who holds which reading: a badge beside "Translations" on the clause page,
 // a small mark beside the clause in the law-code list (the summary), the full text and the Laws search.
 // Loaded with the Wulfstan badges (scripts/wulfstan.js calls Differ.load).
 (function () {
