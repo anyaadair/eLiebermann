@@ -1466,7 +1466,7 @@ scripts:
         const full = window.__full || null;
         const sameCode = full ? full.rows : catalogue.filter(c => c.code === row.code);
         const codeName = full ? full.name : row.legalText || row.code;
-        $('p-title').textContent = full ? 'Full text' : row.citation;
+        $('p-title').textContent = full ? 'Full text of code' : row.citation;
         // Back up to the law code's summary: its page from the top, as on a first visit (the clause is not marked)
         $('p-back').href = root + 'lawcode.html?code=' + encodeURIComponent(row.code);
         $('p-back').lastChild.textContent = ' Introduction and summary of ' + row.code;
@@ -1734,7 +1734,7 @@ scripts:
         target.textContent = '';
         target.classList.add('full-text-page');
         const crumb = el('p', 'breadcrumb small');
-        crumb.innerHTML = `<a href="${root}laws.html">Laws</a> › <a href="${LawPanel.viewUrl(root, 'summary', code)}">${ELieb.escapeXml(info.name)}</a> › Full text`;
+        crumb.innerHTML = `<a href="${root}laws.html">Laws</a> › <a href="${LawPanel.viewUrl(root, 'summary', code)}">${ELieb.escapeXml(info.name)}</a> › Full text of code`;
         target.appendChild(crumb);
         const header = el('header', 'entry-header code-header');
         const h1 = el('h1', null, info.name);
