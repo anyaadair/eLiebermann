@@ -1924,8 +1924,38 @@ ${translation}
         (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(box.dataset.cite).then(done, select) : (select(), null));
     });
 
+    /**
+     * The subject index's other names (data/subject-thesaurus.json): so that a keyword search for
+     * "murder" offers Homicide. loadThesaurus(root) gives { term: [other names] } (cached);
+     * keywordMatches(terms, typed, also, fold) gives [{ k, via }] for the terms whose own name or
+     * one of whose other names matches what was typed: those that begin with it first, then those
+     * that contain it. via is the other name that matched, if it was not the term's own name.
+     */
+    let thesaurusLoading = null;
+    function loadThesaurus(root) {
+        if (!thesaurusLoading) thesaurusLoading = fetch((root || '') + 'data/subject-thesaurus.json')
+            .then(r => r.ok ? r.json() : { terms: {} }).catch(() => ({ terms: {} }))
+            .then(d => Object.fromEntries(Object.entries(d.terms || {}).map(([k, v]) => [k, (v.also || []).map(a => a.replace(/\*/g, ''))])));
+        return thesaurusLoading;
+    }
+    function keywordMatches(terms, typed, also, fold) {
+        const t = fold(typed);
+        if (!t) return [];
+        const starts = [], has = [];
+        terms.forEach(k => {
+            const own = fold(k);
+            if (own.startsWith(t)) { starts.push({ k }); return; }
+            const other = (also[k] || []).find(a => fold(a).startsWith(t));
+            if (other) { starts.push({ k, via: other }); return; }
+            if (own.includes(t)) { has.push({ k }); return; }
+            const part = (also[k] || []).find(a => fold(a).includes(t));
+            if (part) has.push({ k, via: part });
+        });
+        return starts.concat(has);
+    }
+
     const api = {
-        RECONSTRUCTED, citeThis, SITE_URL: SITE.url,
+        RECONSTRUCTED, citeThis, loadThesaurus, keywordMatches, SITE_URL: SITE.url,
         TEI_NS, LANGUAGES, LANGUAGE_CODES, langAttr, setLang, languageBadge, grammarLangBadge, properNounBadge, isProperNoun, hiddenLanguages, setHiddenLanguages, isShown, KINDS, kindFilter, kindTags,
         useDom, slugify, sortKey, alphaKey, letterOf, ALPHABET, escapeXml, safeUrl,
         linkAbbreviations, loadAbbreviations, extractCitations, linkClauseNumbers, formBefore, expandTilde, jumpLink, citationXr, splitSenses, splitOutline, splitBreaks, sensesXml, detectLanguage, detectHeadword,
