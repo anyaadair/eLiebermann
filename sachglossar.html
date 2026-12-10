@@ -1,0 +1,102 @@
+---
+title: Liebermann’s Sachglossar
+section: subjects
+full_width: true
+description: The headwords of Liebermann’s Rechts- und Sachglossar (Die Gesetze der Angelsachsen, volume 2, part 2, 1912), each linked to its page in the scan.
+scripts:
+  - "ROOT/scripts/eliebermann.js"
+---
+<div class="laws-layout">
+<aside class="laws-panel" id="sg-panel" aria-label="Search the Sachglossar">
+    <h2 class="laws-panel__title">Search the Sachglossar</h2>
+
+    <div class="panel-sec" role="search">
+        <label class="sidebar-label" for="q">Search by Headword</label>
+        <div class="sidebar-search"><input type="search" id="q" placeholder="e.g. Eid" autocomplete="off"></div>
+        <div class="panel-check"><label><input type="checkbox" id="articles"> Hide cross-references (†)</label></div>
+    </div>
+
+    <div class="panel-sec">
+        <h2 class="sidebar-label">Subjects</h2>
+        <ul class="sidebar-links">
+            <li><a href="subjects.html">The Subject Index</a></li>
+            <li><a href="visualisations/subjects-together.html">Subjects Together</a></li>
+        </ul>
+    </div>
+
+    <div class="panel-sec">
+        <h2 class="sidebar-label">The Scan</h2>
+        <ul class="sidebar-links">
+            <li><a href="https://archive.org/details/diegesetzederang02liebuoft/page/n270/mode/2up" target="_blank" rel="noopener">Liebermann’s Vorwort to the Sachglossar&nbsp;<span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+            <li><a href="https://archive.org/details/diegesetzederang02liebuoft/page/262/mode/2up" target="_blank" rel="noopener">His abbreviations (p. 262)&nbsp;<span aria-hidden="true">↗</span><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+    </div>
+</aside>
+
+<div class="laws-main">
+<h1>Liebermann’s <em>Sachglossar</em></h1>
+
+<p class="lede">The <em>Rechts- und Sachglossar</em>, the second part of volume 2 of Liebermann’s <cite>Die Gesetze der Angelsachsen</cite> (1912), is his own subject index to the laws: some 1,300 articles on legal and historical subjects, many of them long essays citing clause after clause, and some 1,250 further headwords that send the reader on to them. Here are all its headwords, as he lists them in his table of contents. Each one links to the page of the scan where it begins.</p>
+
+<p class="muted small">The articles are in German and are not yet transcribed on this site. A dagger (†) marks a headword that, in Liebermann’s words, “only refers to other articles”. The page given is where the headword begins, read from the running heads at the top of Liebermann’s pages; for a headword that is not in a running head (most cross-references and short articles) it is where to start looking, and the headword may be at the top of the next page. The list keeps Liebermann’s order, in which <em>ä</em>, <em>ö</em> and <em>ü</em> are filed with <em>a</em>, <em>o</em> and <em>u</em>, and <em>Æ</em> with <em>A</em>.</p>
+
+<ul class="letter-index" id="letters"></ul>
+<p id="count" class="muted small"></p>
+<div id="results"><p class="loading">Loading the headwords…</p></div>
+<button type="button" class="to-top" id="to-top" aria-label="Back to the letters at the top of the page"><span aria-hidden="true">↑</span> Back to top</button>
+</div>
+</div>
+
+<script>
+(function () {
+    const root = window.SITE_ROOT || '';
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const fold = s => s.toLowerCase().replace(/æ/g, 'ae').replace(/ð/g, 'd').replace(/þ/g, 'th')
+        .normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ß/g, 'ss');
+    const letterOf = hw => {
+        const c = fold(hw.replace(/^[\[\(†\s-]+/, '')).charAt(0).toUpperCase();
+        return /[A-Z]/.test(c) ? c : '#';
+    };
+    const q = document.getElementById('q');
+    const articles = document.getElementById('articles');
+    const results = document.getElementById('results');
+    let data = null;
+
+    function draw() {
+        const t = fold(q.value.trim());
+        const list = data.entries.filter(e => (!articles.checked || !e.ref) && (!t || fold(e.hw).includes(t)));
+        const byLetter = {};
+        list.forEach(e => { (byLetter[letterOf(e.hw)] = byLetter[letterOf(e.hw)] || []).push(e); });
+        const all = [...new Set(data.entries.map(e => letterOf(e.hw)))];
+        document.getElementById('letters').innerHTML = all.map(l =>
+            byLetter[l] ? `<li><a href="#letter-${l}">${l}</a></li>` : `<li><span>${l}</span></li>`).join('');
+        const n = list.length, refs = list.filter(e => e.ref).length;
+        document.getElementById('count').textContent = t || articles.checked
+            ? `${n} of ${data.entries.length} headwords shown.`
+            : `${n} headwords: ${n - refs} articles and ${refs} cross-references.`;
+        if (!n) { results.innerHTML = '<p>No headword matches.</p>'; return; }
+        results.innerHTML = Object.keys(byLetter).map(l => `<section class="dict-letter">
+            <h2 id="letter-${l}">${l}</h2>
+            <ul class="entry-list sg-list">${byLetter[l].map(e => {
+                const url = data.scan.replace('{page}', e.page);
+                const pages = e.to ? `pp. ${e.page}–${e.to}` : `p. ${e.page}`;
+                return `<li${e.ref ? ' class="sg-ref"' : ''}>${e.ref ? '<span class="sg-dagger" title="Refers to other articles">†</span>' : ''}<a class="headword" href="${esc(url)}" target="_blank" rel="noopener">${e.html}</a> <span class="muted small">${pages}</span></li>`;
+            }).join('')}</ul></section>`).join('');
+    }
+
+    let timer;
+    q.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(draw, 150); });
+    articles.addEventListener('change', draw);
+
+    const toTop = document.getElementById('to-top');
+    toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    window.addEventListener('scroll', () => toTop.classList.toggle('is-shown', document.getElementById('letters').getBoundingClientRect().bottom < 0), { passive: true });
+
+    fetch(root + 'data/sachglossar.json').then(r => r.json()).then(d => {
+        data = d;
+        const params = new URLSearchParams(location.search);
+        if (params.get('q')) q.value = params.get('q');
+        draw();
+    }).catch(() => { results.innerHTML = '<p>The headwords could not be loaded.</p>'; });
+})();
+</script>
