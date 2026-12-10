@@ -29,6 +29,7 @@ scripts:
     const FIELDS = ['offences', 'people', 'places', 'themes'];
     // data/subject-thesaurus.json: other names a reader may search for, see-also links, scope notes
     let THES = {};
+    let SG_LINKS = {}, SG_EN = {};   // Liebermann’s Sachglossar: subject → headwords, headword → entry
     const plainName = x => x.replace(/\*/g, '');
     const italics = x => esc(x).replace(/\*([^*]+)\*/g, '<i>$1</i>');
     const alsoOf = k => (THES[k] && THES[k].also) || [];
@@ -321,6 +322,7 @@ scripts:
                 ${!combined && broader ? `<dt>Broader</dt><dd>${chipList([broader])}</dd>` : ''}
                 ${!combined && narrowerOn.length ? `<dt>Narrower</dt><dd>${chipCount(narrowerOn.sort((a, b) => countOf(b) - countOf(a)), countOf)}</dd>` : ''}
                 ${related.length ? `<dt>Often with</dt><dd>${chipCount(related, x => co[x])}</dd>` : ''}
+                ${!combined && (SG_LINKS[k] || []).length ? `<dt>In Liebermann</dt><dd class="sg-links">${SG_LINKS[k].map(h => `<a class="sg-link" href="${root}sachglossar.html?h=${encodeURIComponent(h)}" title="Liebermann’s Sachglossar${SG_EN[h] && SG_EN[h].en ? ': ' + esc(SG_EN[h].en) : ''}"><i>${esc(h)}</i></a>${SG_EN[h] && SG_EN[h].en ? ` <span class="muted small">(${esc(SG_EN[h].en)})</span>` : ''}`).join('<span class="sg-sep"> · </span>')}</dd>` : ''}
             </dl>
             <div class="subject-list-head">
                 <h2>The clauses</h2>
@@ -369,9 +371,13 @@ scripts:
         fetch(root + 'data/subject-groups.json').then(r => r.json()),
         fetch(root + 'data/laws.json').then(r => r.json()),
         fetch(root + 'oe-laws/codes.json').then(r => r.json()),
-        fetch(root + 'data/subject-thesaurus.json').then(r => r.ok ? r.json() : { terms: {} }).catch(() => ({ terms: {} }))
-    ]).then(([data, clauses, codes, thes]) => {
+        fetch(root + 'data/subject-thesaurus.json').then(r => r.ok ? r.json() : { terms: {} }).catch(() => ({ terms: {} })),
+        fetch(root + 'data/subject-sachglossar.json').then(r => r.ok ? r.json() : { links: {} }).catch(() => ({ links: {} })),
+        fetch(root + 'data/sachglossar.json').then(r => r.ok ? r.json() : { entries: [] }).catch(() => ({ entries: [] }))
+    ]).then(([data, clauses, codes, thes, sgl, sg]) => {
         THES = thes.terms || {};
+        SG_LINKS = sgl.links || {};
+        SG_EN = Object.fromEntries((sg.entries || []).map(e => [e.hw, e]));
         THES_ALSO = Object.fromEntries(Object.entries(THES).map(([x, v]) => [x, (v.also || []).map(plainName)]));
         clauses.forEach(c => new Set(FIELDS.flatMap(f => c[f])).forEach(x => { COUNT[x] = (COUNT[x] || 0) + 1; }));
         ALL = Object.keys(COUNT).sort((a, b) => COUNT[b] - COUNT[a] || a.localeCompare(b));

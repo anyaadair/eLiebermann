@@ -422,6 +422,9 @@ td.term { font-weight: 600; color: var(--navy-dark); white-space: nowrap; }
 .sg-list li.sg-ref .headword { font-weight: 400; }
 .sg-dagger { color: var(--muted); margin-right: 0.15rem; }
 .sg-en { color: var(--muted); font-size: 0.95rem; }
+.sg-subjects { white-space: normal; }
+.sg-list li.is-target { background: #fff6d6; outline: 2px solid #e6c65c; }
+.sg-links .sg-link { font-family: var(--serif); }
 .dict-letter { content-visibility: auto; contain-intrinsic-size: auto 3000px; }
 
 .lang-badge {
