@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="PsAf_2">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Ps Af 2</title>
+        <respStmt><resp>Edition of the text</resp><name ref="#liebermann-1894">Liebermann (1894)</name></respStmt>
+        <respStmt><resp>English crib of the text</resp><name ref="#claude-crib">LLM (Latin)</name></respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <publisher>eLiebermann: An Online Dictionary of Pre-Conquest English Law</publisher>
+        <idno type="slug">PsAf_2</idno>
+        <idno type="citation">Ps Af 2</idno>
+        <idno type="lawCode">Ps Af</idno>
+        <idno type="lawCodeAnchor">PsAf</idno>
+        <idno type="clause">2</idno>
+        <idno type="citationKey">PsAf 2</idno>
+      </publicationStmt>
+      <sourceDesc>
+        <bibl type="legalText"><title>Pseudo-Alfred</title></bibl>
+        <listBibl type="sources">
+          <bibl xml:id="liebermann-1894" type="edition"><author>Felix Liebermann</author>, <title>Über die Leges Anglorum saeculo xiii. ineunte Londoniis collectae</title> (Halle: Niemeyer, 1894), p. <biblScope unit="page">19</biblScope></bibl>
+          <bibl xml:id="claude-crib" type="translation">A semi-literal English rendering of the Latin text, created for this database in 2026 with Claude, a large language model made by Anthropic. It is a crib to help the reader with the Latin, and should not be treated as a separate translation. Square brackets mark words supplied for the sense; “[?]” marks a doubtful reading or a name not identified</bibl>
+          <bibl xml:id="claude" type="translation">English renderings of Liebermann’s German notes, created for this database in 2026 with Claude, a large language model made by Anthropic. They are cribs to help the reader with Liebermann’s German, and should not be treated as separate translations</bibl>
+        </listBibl>
+        <listWit>
+          <witness xml:id="wit-lond"><abbr>K2, Co, Or</abbr> <note type="manuscript">Liebermann’s text (1894), from the three early fourteenth-century copies of the London collection that belonged to Andrew Horn: K2, Co and Or</note></witness>
+          <witness xml:id="wit-k2"><abbr>K2</abbr> <note type="manuscript">London, British Library, Cotton MS Claudius D.ii, early fourteenth century (c. 1310), used by Andrew Horn and bequeathed by him to the Guildhall</note></witness>
+          <witness xml:id="wit-co"><abbr>Co</abbr> <note type="manuscript">Cambridge, Corpus Christi College, MSS 70 + 258, early fourteenth century, Andrew Horn’s working copy, given to the Guildhall</note></witness>
+          <witness xml:id="wit-or"><abbr>Or</abbr> <note type="manuscript">Oxford, Oriel College, MS 46, early fourteenth century, probably also Andrew Horn’s work, given to the Guildhall</note></witness>
+        </listWit>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <listPrefixDef>
+        <prefixDef ident="law" matchPattern="(.+)" replacementPattern="lawAbb.html#$1"/>
+        <prefixDef ident="gram" matchPattern="(.+)" replacementPattern="gramAbb.html#$1"/>
+        <prefixDef ident="entry" matchPattern="(.+)" replacementPattern="entry.html?id=$1"/>
+      </listPrefixDef>
+    </encodingDesc>
+    <profileDesc>
+      <creation><date source="#liebermann-1894" n="p. 91">after 1206, probably in part before 1215</date><note type="promulgation">after 1206, probably in part before 1215 (Liebermann, Leges Anglorum p. 91)</note></creation>
+    </profileDesc>
+    <revisionDesc>
+      <change when="2026-12-10">Added from Liebermann, Über die Leges Anglorum (1894), piece 11, p. 19–20: transcribed from the page images, with his small type (words the author took from older texts) and his footnotes; English cribs of the Latin and of the notes drafted with Claude for Anya Adair to check.</change>
+    </revisionDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div type="clause" n="2">
+        <head><ref type="lawCode" target="law:PsAf">Ps Af</ref> 2</head>
+        <ab type="editionText" xml:lang="la" source="#liebermann-1894" corresp="#wit-lond">Universis liberis hominibus totius regni nostri predicti, qui ad minus duas hidas terre possident, firmiter precipimus, ut liberos suos usque ad spacium quindecim annorum etatis sue habeant et teneant litterarum erudicioni ipsosque interim diligenter instruant, ut Deum agnoscant et deinceps sapienciores sint, et melius eis sit<ptr type="editorNote" n="2" target="#PsAf_2.lieb1894.fn.19-2"/>. Verum liberum hominem illiteratum<ptr type="editorNote" n="3" target="#PsAf_2.lieb1894.fn.19-3"/> pro bruto et cephalo<ptr type="editorNote" n="4" target="#PsAf_2.lieb1894.fn.19-4"/> et stulto reputamus.</ab>
+        <ab type="translation" xml:lang="en" source="#claude-crib" ana="#fromLatin" corresp="#wit-lond">We firmly command all free men of our whole aforesaid realm who possess at least two hides of land that they have and keep their children at the learning of letters up to the age of fifteen years, and meanwhile instruct them diligently, so that they may know God and thereafter be wiser, and it may be the better for them. For we count an unlettered free man as a brute and a blockhead [?] and a fool.</ab>
+        <note type="editorNote" subtype="footnote" xml:id="PsAf_2.lieb1894.fn.19-2" n="2" source="#liebermann-1894"><bibl><biblScope unit="page">19</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">ut bene sit eis</hi> Deuter. 5, 29</seg><seg type="translation" xml:lang="en" source="#claude"><hi rend="italic">ut bene sit eis</hi>, Deuteronomy 5:29</seg></note>
+        <note type="editorNote" subtype="footnote" xml:id="PsAf_2.lieb1894.fn.19-3" n="3" source="#liebermann-1894"><bibl><biblScope unit="page">19</biblScope></bibl><seg type="original" xml:lang="de">Vgl. Rad. Dicet. I 148: <hi rend="italic">Rex illiteratus asinus coronatus</hi></seg><seg type="translation" xml:lang="en" source="#claude">Cf. Ralph de Diceto I 148: <hi rend="italic">Rex illiteratus asinus coronatus</hi> (“an unlettered king is a crowned ass”)</seg></note>
+        <note type="editorNote" subtype="footnote" xml:id="PsAf_2.lieb1894.fn.19-4" n="4" source="#liebermann-1894"><bibl><biblScope unit="page">19</biblScope></bibl><seg type="original" xml:lang="de">‘Dickkopf’ versteht Spelman (Ducange), s. v. <hi rend="italic">cephalus</hi>, nur auf diese Stelle hin; allerdings heisst der Fisch <hi rend="italic">capito</hi> auch <hi rend="italic">cephalus</hi>. Vielleicht meinte aber Verf. <hi rend="italic">acephalus</hi>, das er in Leges Henrici 21 copirte mit dem Sinne ‘ohne Herrn und gesellschaftliche Stellung’</seg><seg type="translation" xml:lang="en" source="#claude">Spelman (Ducange), s.v. <hi rend="italic">cephalus</hi>, takes it as ‘blockhead’ on the strength of this passage alone; the fish <hi rend="italic">capito</hi> is indeed also called <hi rend="italic">cephalus</hi>. But perhaps the author meant <hi rend="italic">acephalus</hi>, which he copied in Leges Henrici 21 in the sense ‘without a lord and without social standing’</seg></note>
+        <note type="editorial">Not in Liebermann’s Gesetze. Text as printed by Liebermann in Über die Leges Anglorum (1894), piece 11, 11,2, p. 19, from the London collection of the early thirteenth century. Transcribed from the page images (December 2026).</note>
+      </div>
+    </body>
+  </text>
+</TEI>

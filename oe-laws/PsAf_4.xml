@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="PsAf_4">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Ps Af 4</title>
+        <respStmt><resp>Edition of the text</resp><name ref="#liebermann-1894">Liebermann (1894)</name></respStmt>
+        <respStmt><resp>English crib of the text</resp><name ref="#claude-crib">LLM (Latin)</name></respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <publisher>eLiebermann: An Online Dictionary of Pre-Conquest English Law</publisher>
+        <idno type="slug">PsAf_4</idno>
+        <idno type="citation">Ps Af 4</idno>
+        <idno type="lawCode">Ps Af</idno>
+        <idno type="lawCodeAnchor">PsAf</idno>
+        <idno type="clause">4</idno>
+        <idno type="citationKey">PsAf 4</idno>
+      </publicationStmt>
+      <sourceDesc>
+        <bibl type="legalText"><title>Pseudo-Alfred</title></bibl>
+        <listBibl type="sources">
+          <bibl xml:id="liebermann-1894" type="edition"><author>Felix Liebermann</author>, <title>Über die Leges Anglorum saeculo xiii. ineunte Londoniis collectae</title> (Halle: Niemeyer, 1894), p. <biblScope unit="page">19–20</biblScope></bibl>
+          <bibl xml:id="claude-crib" type="translation">A semi-literal English rendering of the Latin text, created for this database in 2026 with Claude, a large language model made by Anthropic. It is a crib to help the reader with the Latin, and should not be treated as a separate translation. Square brackets mark words supplied for the sense; “[?]” marks a doubtful reading or a name not identified</bibl>
+          <bibl xml:id="claude" type="translation">English renderings of Liebermann’s German notes, created for this database in 2026 with Claude, a large language model made by Anthropic. They are cribs to help the reader with Liebermann’s German, and should not be treated as separate translations</bibl>
+        </listBibl>
+        <listWit>
+          <witness xml:id="wit-lond"><abbr>K2, Co, Or</abbr> <note type="manuscript">Liebermann’s text (1894), from the three early fourteenth-century copies of the London collection that belonged to Andrew Horn: K2, Co and Or</note></witness>
+          <witness xml:id="wit-k2"><abbr>K2</abbr> <note type="manuscript">London, British Library, Cotton MS Claudius D.ii, early fourteenth century (c. 1310), used by Andrew Horn and bequeathed by him to the Guildhall</note></witness>
+          <witness xml:id="wit-co"><abbr>Co</abbr> <note type="manuscript">Cambridge, Corpus Christi College, MSS 70 + 258, early fourteenth century, Andrew Horn’s working copy, given to the Guildhall</note></witness>
+          <witness xml:id="wit-or"><abbr>Or</abbr> <note type="manuscript">Oxford, Oriel College, MS 46, early fourteenth century, probably also Andrew Horn’s work, given to the Guildhall</note></witness>
+        </listWit>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <listPrefixDef>
+        <prefixDef ident="law" matchPattern="(.+)" replacementPattern="lawAbb.html#$1"/>
+        <prefixDef ident="gram" matchPattern="(.+)" replacementPattern="gramAbb.html#$1"/>
+        <prefixDef ident="entry" matchPattern="(.+)" replacementPattern="entry.html?id=$1"/>
+      </listPrefixDef>
+    </encodingDesc>
+    <profileDesc>
+      <creation><date source="#liebermann-1894" n="p. 91">after 1206, probably in part before 1215</date><note type="promulgation">after 1206, probably in part before 1215 (Liebermann, Leges Anglorum p. 91)</note></creation>
+    </profileDesc>
+    <revisionDesc>
+      <change when="2026-12-10">Added from Liebermann, Über die Leges Anglorum (1894), piece 11, p. 19–20: transcribed from the page images, with his small type (words the author took from older texts) and his footnotes; English cribs of the Latin and of the notes drafted with Claude for Anya Adair to check.</change>
+    </revisionDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div type="clause" n="4">
+        <head><ref type="lawCode" target="law:PsAf">Ps Af</ref> 4</head>
+        <ab type="editionText" xml:lang="la" source="#liebermann-1894" corresp="#wit-lond">Nullus supersedeat outhorn<ptr type="editorNote" n="7" target="#PsAf_4.lieb1894.fn.19-7"/> nec outhest<ptr type="editorNote" n="8" target="#PsAf_4.lieb1894.fn.19-8"/> vel burhbotam<ptr type="editorNote" n="9" target="#PsAf_4.lieb1894.fn.19-9"/> vel firdfare nec herebode ore aut cornu iuxta preceptum heretemiorum regni, cum semper expedit et opus adfuerit expeditione pro communi utilitate corone regni Britannie, super weram et wytam et drincelen prima vice; et si secundo id supersedeat, perdat omne quod suum est; et componat<ptr type="editorNote" n="1" target="#PsAf_4.lieb1894.fn.20-1"/> erga regem pro membris.</ab>
+        <ab type="translation" xml:lang="en" source="#claude-crib" ana="#fromLatin" corresp="#wit-lond">Let no one neglect the out-horn or the hue and cry (<hi rend="italic">outhest</hi>) or the repair of boroughs (<hi rend="italic">burhbota</hi>) or army service (<hi rend="italic">firdfare</hi>) or the summons to the army by mouth or horn, according to the command of the army leaders (<hi rend="italic">heretemii</hi>) of the realm, whenever there is need and occasion for an expedition for the common good of the crown of the realm of Britain, on pain of wergild and wite and <hi rend="italic">drincelen</hi> the first time; and if he neglects it a second time, let him lose all that is his; and let him make amends to the king for his limbs.</ab>
+        <note type="editorNote" subtype="footnote" xml:id="PsAf_4.lieb1894.fn.19-7" n="7" source="#liebermann-1894"><bibl><biblScope unit="page">19</biblScope></bibl><seg type="original" xml:lang="de">on thorn nec on thest <hi rend="italic">Co</hi></seg><seg type="translation" xml:lang="en" source="#claude">on thorn nec on thest <hi rend="bold">Co</hi></seg></note>
+        <note type="editorNote" subtype="footnote" xml:id="PsAf_4.lieb1894.fn.19-8" n="8" source="#liebermann-1894"><bibl><biblScope unit="page">19</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">uthest</hi>, Gerüfte, Landgeschrei; Stratmann, Middle Engl. dict.</seg><seg type="translation" xml:lang="en" source="#claude"><hi rend="italic">uthest</hi>, hue and cry, outcry of the country; Stratmann, Middle English Dictionary</seg></note>
+        <note type="editorNote" subtype="footnote" xml:id="PsAf_4.lieb1894.fn.19-9" n="9" source="#liebermann-1894"><bibl><biblScope unit="page">19</biblScope></bibl><seg type="original" xml:lang="de">burhlot. <hi rend="italic">K2. Co. Or.</hi></seg><seg type="translation" xml:lang="en" source="#claude">burhlot. <hi rend="bold">K2</hi>, <hi rend="bold">Co</hi>, <hi rend="bold">Or</hi></seg></note>
+        <note type="editorNote" subtype="footnote" xml:id="PsAf_4.lieb1894.fn.20-1" n="1" source="#liebermann-1894"><bibl><biblScope unit="page">20</biblScope></bibl><seg type="original" xml:lang="de">-nant <hi rend="italic">K2</hi></seg><seg type="translation" xml:lang="en" source="#claude">-nant <hi rend="bold">K2</hi></seg></note>
+        <note type="editorial">Not in Liebermann’s Gesetze. Text as printed by Liebermann in Über die Leges Anglorum (1894), piece 11, 11,4, p. 19–20, from the London collection of the early thirteenth century. Transcribed from the page images (December 2026).</note>
+      </div>
+    </body>
+  </text>
+</TEI>
