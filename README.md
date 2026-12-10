@@ -184,6 +184,16 @@ Then open http://localhost:4000/law/.
     - [x] Link each subject in the Subject Index to Liebermann's headword(s), and back (`data/subject-sachglossar.json`, the "In Liebermann" line on subject pages).
     - [x] **Liebermann's cross-references** (December 2026): what each of the 1,246 † headwords refers to, read from the page images into `docs/sachglossar/crossrefs.txt` and shown after the headword on the list; names that are headwords are linked to them.
     - [ ] Transcribe the articles (in German) from the page images, and link their citations to the clauses. Pilot (December 2026): *Eid*, *Eidbrüder*, *Eidesersatz*; then **all of A** (90 articles, pp. 263–294) and **all of B** (97 articles, pp. 294–339), each transcribed twice independently, the differences settled from the page images, and the result proof-read against the print by a further reader in `docs/sachglossar/articles/` (format described in `tools/build-sachglossar-articles.py`), shown by `sachglossar-article.html?h=…`.
+      - [ ] **Check the citations Liebermann prints that are not in our clause list.** Each is transcribed as printed and shows as plain text, not a link. For each, decide whether it is Liebermann's slip (then add an editor's note ⟦…⟧ and point the link at the right clause) or a clause our edition divides differently:
+        - [ ] *Bürgschaft* §3: Ine 22, 1 (the passage quoted is Ine 22)
+        - [ ] *bescholten* §10a: Northu 7, 1 (we have only Northu 7)
+        - [ ] *Beweis* §8i: IV Atr 8, 2 (we have only IV Atr 8)
+        - [ ] *Beweis* §9: Iud Dei XII 23 (our XII stops at 22, 3)
+        - [ ] *Beweisurteil* opening and §2: ECf 38, 4 (our ECf 38 stops at 38, 3a)
+        - [ ] *Beihilfe* §2a: Iud Dei VII 13, 4 (we have VII 13 and 13A; the word quoted, _geþwærudest_, is in 13A)
+        - [ ] *Bürgerkrieg* §2: Quadr II Praef 4 (the clause exists, but our citation list has no spelling for Quadr II Praef)
+        - [ ] *Adel* §30b: Hn 30, 1 (we have only Hn 30)
+        - [ ] *altes Recht* §4: VI Atr 22, 5 (our VI Atr 22 stops at 22, 4)
 8. **The Old English laws database** (`oe-laws/`, 2,293 TEI files made from the laws spreadsheet; see [docs/OE-LAWS.md](docs/OE-LAWS.md)). It has a Laws tab (search and one page per clause), and the dictionary entries for the letter A link to it. To do:
     - Link the citations in the entries for the other letters to their clauses (`tools/link-citations.py --letter B`, and so on), through each file's `citationKey`.
     - Find out why citations to *Ger*, *Hl*, *Abt*, *Af* and *Wi* so often find no clause.
