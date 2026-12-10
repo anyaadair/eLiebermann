@@ -1703,3 +1703,8 @@ html:has(.view-switch) { scroll-padding-top: 3.5rem; }
 @media (hover: none) { .code-clause-go { opacity: 0.45; } }
 .code-clauses-hint { margin: 0.2rem 0 0; }
 .code-clause-en .differ-mini { margin-right: 0.15rem; }
+/* the "!" beside the heading "Translations" (full text): its note in ordinary type */
+.clause-col h3 .differ-mini { text-transform: none; letter-spacing: normal; font-weight: normal; vertical-align: 0.05em; }
+.clause-col h3:has(.differ-mini) { position: relative; }
+.clause-col h3 .differ-mini { position: static; }
+.clause-col h3 .differ-mini__body { left: 0; top: 100%; width: min(28rem, 100%); }

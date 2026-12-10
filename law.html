@@ -62,6 +62,7 @@ scripts:
     let catalogue = [];
     // Texts that are not in Liebermann's Gesetze: "Cite this page" leaves out "after Felix Liebermann …"
     const NOT_IN_LIEBERMANN = new Set(['BH', 'Æwb', 'Cn 1018', 'I Ps Ine', 'II Ps Ine', 'Ps Af', 'Ps Cn prol']);
+    let FULL_TEXT = false;   // the full text of a code (all its clauses), not one clause's page
     let codeData = null;   // data/clauses/<prefix>.json: this law code's clauses, their openings and the entries citing them
 
     // Liebermann's volume 1 on archive.org, opened at a printed page in a new tab.
@@ -759,6 +760,10 @@ scripts:
         const headLang = (byEditor(main)[0] && langOf(byEditor(main)[0])) || (hasOE ? 'ang' : hasFrench ? 'xno' : 'la');
         const left = col(texts.length && onlyQ(texts) ? 'Latin text (Quadripartitus)' : LANG_HEAD[headLang] || 'Text', 'clause-col--text');
         const right = col('Translations', 'clause-col--translation');
+        // the full text: the red "!" beside "Translations" where they disagree in sense (data/translation-differences.json);
+        // the clause page has its badge under the heading instead
+        { const cid = doc.documentElement.getAttribute('xml:id'), dm = FULL_TEXT && cid ? Differ.mark(cid) : '';
+          if (dm) right.firstChild.insertAdjacentHTML('beforeend', ' ' + dm); }
         const liebTexts = [];
         // an editor's own clause number, not already shown inside the text (a divided clause has a number on
         // each part): always for the editors with a numbering of their own (OWN_NUMBERING), for the others
@@ -1736,6 +1741,7 @@ scripts:
         document.documentElement.style.overflowAnchor = 'none';   // the page keeps its place by itself (fill, below)
         target.textContent = '';
         target.classList.add('full-text-page');
+        FULL_TEXT = true;
         const crumb = el('p', 'breadcrumb small');
         crumb.innerHTML = `<a href="${root}laws.html">Laws</a> › <a href="${LawPanel.viewUrl(root, 'summary', code)}">${ELieb.escapeXml(info.name)}</a> › Full text of code`;
         target.appendChild(crumb);
@@ -1771,8 +1777,6 @@ scripts:
             h.appendChild(a);
             const wb = Wulfstan.clauseBadges(c.id);
             if (wb) h.insertAdjacentHTML('beforeend', ' ' + wb);
-            const dm = Differ.mark(c.id);
-            if (dm) h.insertAdjacentHTML('beforeend', ' ' + dm);
             head.appendChild(h);
             const open = el('a', 'full-clause__open', 'Open clause →');
             open.href = '?id=' + encodeURIComponent(c.id);
