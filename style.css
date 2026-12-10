@@ -1659,3 +1659,23 @@ html:has(.view-switch) { scroll-padding-top: 3.5rem; }
 .full-clause__wait { min-height: 9rem; color: var(--muted); font-size: 0.9rem; }
 .clause-wheel--contents { max-height: 50vh; overflow-y: auto; margin: 0; padding: 0 0.1rem; }
 .clause-wheel--contents li.current > a { background: var(--surface); box-shadow: inset 3px 0 0 var(--link); }
+
+/* "Translations differ" (scripts/differ.js): a red "!" that opens to say how the translations disagree */
+.differ-mark { display: inline-flex; align-items: center; justify-content: center; width: 1.1em; height: 1.1em; border-radius: 50%;
+    background: var(--error); color: #fff; font: 700 0.75em/1 var(--sans); vertical-align: 0.12em; flex: none; }
+.differ-badge { font-family: var(--sans); font-size: 0.8rem; margin: 0.4rem 0; }
+.differ-badge > summary { display: inline-flex; align-items: center; gap: 0.4em; cursor: pointer; list-style: none;
+    border: 1px solid #e3b3ae; background: #fbeceb; color: #8c1d18; border-radius: 999px; padding: 0.1rem 0.65rem; }
+.differ-badge > summary::-webkit-details-marker { display: none; }
+.differ-badge__body { margin-top: 0.4rem; padding: 0.6rem 0.8rem; border-left: 3px solid #b3261e; background: var(--paper); font-family: var(--serif, inherit); font-size: 0.95rem; max-width: 46rem; }
+.differ-badge__body p { margin: 0 0 0.4rem; }
+.differ-src { font-family: var(--sans); font-size: 0.75rem; color: var(--muted); }
+.differ-mini { display: inline-block; position: relative; font-family: var(--sans); }
+.differ-mini > summary { list-style: none; cursor: pointer; display: inline; }
+.differ-mini > summary::-webkit-details-marker { display: none; }
+.differ-mini__body { position: absolute; z-index: 20; left: 0; top: 1.5em; width: min(26rem, 80vw); padding: 0.55rem 0.7rem;
+    background: var(--surface); color: var(--ink); border: 1px solid #e3b3ae; border-left: 3px solid #b3261e;
+    border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,0.12); font-size: 0.85rem; line-height: 1.45; font-weight: normal; }
+.code-clause-differ { display: inline-flex; align-items: center; gap: 0.3em; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .differ-badge > summary { background: #3a1a18; color: #f2b8b5; border-color: #7a2e29; } }
+:root[data-theme="dark"] .differ-badge > summary { background: #3a1a18; color: #f2b8b5; border-color: #7a2e29; }

@@ -240,3 +240,11 @@ Liebermann prints each passage of the Instituta Cnuti (In Cn) once only: as a La
 
 Each law code's page has a **Titles** line at the top (Liebermann first, then the editions in order of publication, each with its page) and, under the blue box above the clauses, **Liebermann's title** from his table of contents (*Gesetze* I, pp. IX–X), with the running head over the text where it says something different. Both come from `oe-laws/codes.json` (`titles`, `liebermannTitle`), written by `python3 tools/titles/build.py` from `tools/titles/liebermann.py` (Liebermann, read from the page images; ditto marks written out, dates left out) and `tools/titles/editions.json` (the heading over each text in Attenborough 1922, Robertson 1925, Whitelock *EHD* I 1979, Rabin *Political Writings* 2015 and Rabin *Old English Legal Writings* 2020, with page; the table-of-contents form and notes are kept there too). Not yet: Oliver 2002, Jurasinski and Oliver 2021, Kennedy, Gobbitt. Liebermann's table of contents misprints Wihtræd as "Withræd"; the running head has Wihtræd.
 
+
+## Translations differ (data/translation-differences.json)
+
+Clauses whose translations disagree in sense get a red “!”: a “Translations differ” badge on the clause page, a mark beside the clause in the law-code list, the full text and the Laws search, and a filter on the Laws page (“Only clauses whose translations differ”, `?diff=1`). Shown by `scripts/differ.js`, loaded with the Wulfstan badges.
+
+- **What counts:** a difference in who acts, pays or receives; what the offence or act is; the penalty, amount or how it is reckoned; a person’s status; or the meaning of a key term where that changes one of these. Wording, register, synonyms and agreeing bracketed additions do not count.
+- **The note** names who holds which reading, quoting no more than a word or two of a translation, so that it can stay when in-copyright translations are taken off the site.
+- **How it is made:** Claude reads every translation of each clause (Liebermann's from his German) and writes the note; the editor checks samples. Pilot (Dec 2026): the Kentish laws (Abt, Hl, Wi), 14 clauses of 163.
