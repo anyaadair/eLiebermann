@@ -1708,3 +1708,6 @@ html:has(.view-switch) { scroll-padding-top: 3.5rem; }
 .clause-col h3:has(.differ-mini) { position: relative; }
 .clause-col h3 .differ-mini { position: static; }
 .clause-col h3 .differ-mini__body { left: 0; top: 100%; width: min(28rem, 100%); }
+/* Laws page, "Choose law codes…": the codes associated with Wulfstan, above the groups */
+.code-tree__wulf { margin: 0.25rem 0 0.35rem 0.2rem; padding-bottom: 0.35rem; border-bottom: 1px solid var(--rule); font-size: 0.86rem; }
+.code-tree__wulf label { cursor: pointer; }
