@@ -54,7 +54,7 @@ def render(s):
     s = re.sub(r'\[\[([^|\[\]]+)\|([^\]]+)\]\]', cite, s)
     s = re.sub(r'\{\{([^|}]+)(?:\|([^}]+))?\}\}', xref, s)
     s = s.replace('^N', '<span class="sg-n" title="Norman period">N</span>')
-    s = re.sub(r'\^([a-z]|†|\*+)', r'<sup>\1</sup>', s)
+    s = re.sub(r'\^([a-z]|†+|\*+)', r'<sup>\1</sup>', s)
     s = re.sub(r'⟦(.*?)⟧', r'<span class="sg-ed" title="Editor’s note, not Liebermann’s">[Ed.: \1]</span>', s)
     s = s.replace('~', '⁓')
     return s
