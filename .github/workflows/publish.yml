@@ -12,8 +12,6 @@ name: Publish the public site
 
 on:
   workflow_dispatch:
-  push:   # TEMPORARY, for testing before the merge
-    branches: ["publish-button"]
 
 permissions:
   contents: read
