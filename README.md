@@ -183,7 +183,7 @@ Then open http://localhost:4000/law/.
     - [x] **Headword list** (December 2026): `sachglossar.html`, from `data/sachglossar.json`, built by `tools/build-sachglossar.py` from two transcriptions made from the page images (the OCR is too poor): Liebermann's table of contents (`docs/sachglossar/contents.txt`, 2,541 headwords, † for those that only refer on) and the running head of every page (`docs/sachglossar/running-heads.txt`, pp. 263–756). Each headword links to the page of the scan where it begins.
     - [x] Link each subject in the Subject Index to Liebermann's headword(s), and back (`data/subject-sachglossar.json`, the "In Liebermann" line on subject pages).
     - [x] **Liebermann's cross-references** (December 2026): what each of the 1,246 † headwords refers to, read from the page images into `docs/sachglossar/crossrefs.txt` and shown after the headword on the list; names that are headwords are linked to them.
-    - [ ] Transcribe the articles (in German) from the page images, and link their citations to the clauses. Pilot (December 2026): *Eid*, *Eidbrüder*, *Eidesersatz*; then **all of A** (90 articles, pp. 263–294) **all of B** (97 articles, pp. 294–339), **all of C, D, E and F** (215 articles, pp. 339–420) **all of G, H, I and J** (212 articles, pp. 420–529) **all of K** (104 articles, pp. 529–563) and **all of L, M and N** (147 articles, pp. 563–600), each transcribed twice independently, the differences settled from the page images, and the result proof-read against the print by a further reader in `docs/sachglossar/articles/` (format described in `tools/build-sachglossar-articles.py`), shown by `sachglossar-article.html?h=…`.
+    - [ ] Transcribe the articles (in German) from the page images, and link their citations to the clauses. Pilot (December 2026): *Eid*, *Eidbrüder*, *Eidesersatz*; then **all of A** (90 articles, pp. 263–294) **all of B** (97 articles, pp. 294–339), **all of C, D, E and F** (215 articles, pp. 339–420) **all of G, H, I and J** (212 articles, pp. 420–529) **all of K** (104 articles, pp. 529–563), **all of L, M and N** (147 articles, pp. 563–600) and **all of O and P** (73 articles, pp. 600–622), each transcribed twice independently, the differences settled from the page images, and the result proof-read against the print by a further reader in `docs/sachglossar/articles/` (format described in `tools/build-sachglossar-articles.py`), shown by `sachglossar-article.html?h=…`.
       - [ ] **Check the citations Liebermann prints that are not in our clause list.** Each is transcribed as printed and shows as plain text, not a link. For each, decide whether it is Liebermann's slip (then add an editor's note ⟦…⟧ and point the link at the right clause) or a clause our edition divides differently:
         - [ ] *Bürgschaft* §3: Ine 22, 1 (the passage quoted is Ine 22)
         - [ ] *bescholten* §10a: Northu 7, 1 (we have only Northu 7)
@@ -218,6 +218,9 @@ Then open http://localhost:4000/law/.
         - [ ] *Mercier-Schilling* §4: Af 10, 1 (we have only Af 10)
         - [ ] *London* §15: Hn 2 (our Hn goes from 1 to 3)
         - [ ] *Moral* §8: "VI 11, 1 = II Cn 11, 1", linked to VI Atr 11 (we have only VI Atr 11)
+        - [ ] *Petrus* §3: VI Atr 1, 3 (we have only VI Atr 1 and 1, 1)
+        - [ ] *Prozessualpfand* §4: Hn 34, 14 (our Hn 34 stops at 34, 8); §9: Hn 52, 7 (our Hn 52 stops at 52, 3)
+        - [ ] *Pferd* §2: Rect 2a, and *Partikularrecht* §3b: Rect 2b (our Rect 2 is not subdivided; both linked to Rect 2; the Wörterbuch also cites "Rect 2b")
         - [ ] *Königspflicht* §4a: "Quadr II Præf 6 ff. 16, I 543": the "16" is left plain (our Quadr II Praef stops at 14)
       - [ ] **Probable misprints in Liebermann, linked to the clause he seems to mean but shown as printed** (each could have an editor's note):
         - [ ] *Canterbury* §4: "I Cn 32G" linked to I Cn 3, 2
@@ -239,6 +242,9 @@ Then open http://localhost:4000/law/.
         - [ ] *Münzfälschung* §7f: "IV Atr 5, 4. 16": the "16" linked to III Atr 16 (as in §7c: III Atr 8. 16 = IV 5, 4)
         - [ ] *Meile*, opening: "(aber s. 6b)", where the passage meant is §6d
         - [ ] *Mord* §11a: "Swegen (o. 7b)", where Swegen is in §7c
+        - [ ] *Polizei* §2: "VI As 20, 3" linked to II As 20, 3 (the words paraphrased are there; VI As has no chapter 20)
+        - [ ] *Pönitenz* §9a and §9h: "II Cn 4a; 1": the "1" linked to II Cn 4, 1 (there is no 4a, 1)
+        - [ ] *Psalmen* §4: "VIIa 6, 3. 6": the "6" linked to VIIa Atr 6 (there is no VIIa Atr 6, 6)
       - [ ] **Oddities in the print, kept as printed** (decide whether any deserve an editor's note ⟦…⟧):
         - [ ] *Fuss*: two sections numbered 8c (the second probably 8d)
         - [ ] *Eineid*: two sections numbered 2a
@@ -275,6 +281,12 @@ Then open http://localhost:4000/law/.
         - [ ] *London* §49: "Lundoniæ vicu concilium"
         - [ ] *Nonne* §12: "Synode a .943"
         - [ ] *Locken*: a bracket "[_hwitloccedu_ …" that is never closed; *Mannschaftseid* §2: the oath's quotation mark is never closed
+        - [ ] *Pacht* §4: "Herrschaftguts" (as in *Mausefallen*)
+        - [ ] *Partikularrecht* §10a: "Schilling ⅙ weniger" (4 pence against 5 is ⅕ less)
+        - [ ] *Pferd* §10: "verbindet sich der ritterlich-kriegerischen Stellung" (a "mit" seems to be missing); §9a: "Birch 1174. 1306. 1317. 1132" out of order
+        - [ ] *Priorität* §6a: "(d. s. 11)" for "s. d."
+        - [ ] *Polizei* §1G: a second closing bracket "… Pol Mai II 476.]" with no opening one
+        - [ ] *Ordal* §1: "(n. 5a)" in roman type (perhaps "u. 5a")
 8. **The Old English laws database** (`oe-laws/`, 2,293 TEI files made from the laws spreadsheet; see [docs/OE-LAWS.md](docs/OE-LAWS.md)). It has a Laws tab (search and one page per clause), and the dictionary entries for the letter A link to it. To do:
     - Link the citations in the entries for the other letters to their clauses (`tools/link-citations.py --letter B`, and so on), through each file's `citationKey`.
     - Find out why citations to *Ger*, *Hl*, *Abt*, *Af* and *Wi* so often find no clause.
