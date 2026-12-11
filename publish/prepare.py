@@ -9,7 +9,9 @@ unless it is told that the folder is a throwaway copy:
     python3 publish/prepare.py --throwaway-copy
 
 What it does (the list of what to leave out is publish/rules.txt):
-  1. leaves out editions and translations ("source" rules) from the clause files;
+  0. replaces the texts of works still in copyright (data/in-copyright.json) by
+     where to find them, and leaves out their notes;
+  1. leaves out editions and translations entirely ("source" rules: drafts);
   2. leaves out whole clause files ("clause" rules);
   3. leaves out pages and folders ("file" and "folder" rules), and their menu items;
   4. makes the public changes: the site's address, no "View the TEI file" or
@@ -161,6 +163,83 @@ def strip_sources(ids):
     say(f'Sources left out ({", ".join(ids)}): {removed_total} elements removed from {changed} clause files.')
 
 
+# ---- 1b. Works in copyright (data/in-copyright.json) ------------------------
+# Their texts become an empty <ab type="withheldText" subtype="editionText|translation">
+# that keeps only the page breaks, so the clause page can say where to find them
+# (law.html, withheldBox). Their footnotes and notes go. Dates, places and the
+# cross-references cited from them stay, and so does the <bibl> with the reference.
+# law.html's withholdInCopyright() does the same in the browser (the "public view"
+# on the test site): keep the two the same.
+
+WITHHELD_TEXTS = ('editionText', 'translation')
+WITHHELD_NOTES = ('editorNote', 'textual', 'translator')
+
+
+def withhold_in_copyright():
+    works = json.loads(read('data/in-copyright.json'))['works']
+    ids = set(works)
+    pattern = re.compile(r'source="#(%s)"' % '|'.join(re.escape(i) for i in ids))
+    files = texts = notes = 0
+    for name in sorted(os.listdir(path('oe-laws'))):
+        if not name.endswith('.xml'):
+            continue
+        p = path('oe-laws', name)
+        with open(p, encoding='utf-8') as f:
+            if not pattern.search(f.read()):
+                continue
+        tree = etree.parse(p)
+        root = tree.getroot()
+        gone = set()
+        changed = False
+        for el in list(root.iter('{%s}ab' % TEI, '{%s}note' % TEI)):
+            src = (el.get('source') or '').split()
+            if len(src) != 1 or src[0].lstrip('#') not in ids:
+                continue
+            kind = el.get('type')
+            if etree.QName(el).localname == 'ab' and kind in WITHHELD_TEXTS:
+                pbs = [etree.fromstring(etree.tostring(pb, with_tail=False)) for pb in el.iter('{%s}pb' % TEI)]
+                tail = el.tail
+                el.clear()
+                el.tail = tail
+                el.set('type', 'withheldText')
+                el.set('subtype', kind)
+                el.set('source', src[0])
+                for pb in pbs:
+                    el.append(pb)
+                texts += 1
+                changed = True
+            elif etree.QName(el).localname == 'note' and kind in WITHHELD_NOTES:
+                for d in el.iter():
+                    if d.get(XMLID):
+                        gone.add(d.get(XMLID))
+                parent = el.getparent()
+                if el.tail:
+                    prev = el.getprevious()
+                    if prev is not None:
+                        prev.tail = (prev.tail or '') + el.tail
+                    else:
+                        parent.text = (parent.text or '') + el.tail
+                parent.remove(el)
+                notes += 1
+                changed = True
+        for ptr in list(root.iter('{%s}ptr' % TEI)):
+            targets = [t.lstrip('#') for t in (ptr.get('target') or '').split()]
+            if targets and all(t in gone for t in targets):
+                parent = ptr.getparent()
+                if ptr.tail:
+                    prev = ptr.getprevious()
+                    if prev is not None:
+                        prev.tail = (prev.tail or '') + ptr.tail
+                    else:
+                        parent.text = (parent.text or '') + ptr.tail
+                parent.remove(ptr)
+        if changed:
+            tree.write(p, xml_declaration=True, encoding='UTF-8')
+            files += 1
+    say(f'Works in copyright ({len(ids)}, data/in-copyright.json): {texts} texts and translations '
+        f'replaced by their references, {notes} of their notes left out, in {files} clause files.')
+
+
 # ---- 2. Clause files ---------------------------------------------------------
 
 def strip_clauses(ids):
@@ -282,6 +361,7 @@ def main():
     if '--throwaway-copy' not in sys.argv:
         sys.exit(__doc__)
     rules = read_rules()
+    withhold_in_copyright()
     strip_sources(rules['source'])
     strip_clauses(rules['clause'])
     strip_files(rules['file'], rules['folder'])

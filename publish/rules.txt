@@ -15,12 +15,10 @@
 #   search-engines yes|no   whether search engines may list the site
 
 
-# --- Texts still in copyright (see docs/TODO.md) -------------------------
-# Rumble's Burghal Hidage (1996): Version A, Version B, translation
-source rumble-a
-source rumble-b
-source rumble
-# Version B's appendix is Rumble's text only
+# --- Texts still in copyright ----------------------------------------------
+# The list of works in copyright is data/in-copyright.json: their texts are
+# replaced by where to find them, not left out. Rules here are for more.
+# Rumble's Burghal Hidage, Version B's appendix: his text only, so the whole clause goes
 clause BH_3
 
 # --- Drafts not yet checked ------------------------------------------------

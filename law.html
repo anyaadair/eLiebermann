@@ -83,9 +83,42 @@ scripts:
     };
     const first = (doc, sel) => doc.querySelector(sel);
     const tei = (doc, name) => [...doc.getElementsByTagNameNS(NS, name)];
-    const fetchXml = file => fetch(root + 'oe-laws/' + file)
-        .then(r => { if (!r.ok) throw new Error('missing'); return r.text(); })
-        .then(t => new DOMParser().parseFromString(t, 'application/xml'));
+    // Works still in copyright (data/in-copyright.json). On the public site their texts are already
+    // gone from the files (publish/prepare.py). On the test site, law.html?…&public=1 shows a clause as
+    // the public will see it, by doing the same here (withholdInCopyright: keep it the same as prepare.py).
+    const PUBLIC_SITE = {{ site.public_site | default: false | jsonify }};
+    const PUBLIC_VIEW = !PUBLIC_SITE && new URLSearchParams(location.search).get('public') === '1';
+    const inCopyright = PUBLIC_VIEW
+        ? fetch(root + 'data/in-copyright.json').then(r => r.json()).then(j => new Set(Object.keys(j.works || {}))).catch(() => new Set())
+        : Promise.resolve(null);
+    function withholdInCopyright(doc, ids) {
+        if (!ids || !ids.size) return doc;
+        const idOf = n => n.getAttribute('xml:id') || n.getAttributeNS('http://www.w3.org/XML/1998/namespace', 'id');
+        const one = n => { const s = (n.getAttribute('source') || '').split(/\s+/).filter(Boolean); return s.length === 1 && ids.has(s[0].replace(/^#/, '')) ? s[0] : ''; };
+        const gone = new Set();
+        [...doc.getElementsByTagNameNS(NS, 'ab')].forEach(a => {
+            const src = one(a), kind = a.getAttribute('type');
+            if (!src || !/^(editionText|translation)$/.test(kind)) return;
+            const pbs = [...a.getElementsByTagNameNS(NS, 'pb')].map(pb => pb.cloneNode(false));
+            while (a.firstChild) a.removeChild(a.firstChild);
+            [...a.attributes].map(x => x.name).forEach(n => a.removeAttribute(n));
+            a.setAttribute('type', 'withheldText'); a.setAttribute('subtype', kind); a.setAttribute('source', src);
+            pbs.forEach(pb => a.appendChild(pb));
+        });
+        [...doc.getElementsByTagNameNS(NS, 'note')].forEach(n => {
+            if (!one(n) || !/^(editorNote|textual|translator)$/.test(n.getAttribute('type'))) return;
+            [n, ...n.getElementsByTagName('*')].forEach(d => { if (idOf(d)) gone.add(idOf(d)); });
+            n.remove();
+        });
+        [...doc.getElementsByTagNameNS(NS, 'ptr')].forEach(p => {
+            const ts = (p.getAttribute('target') || '').split(/\s+/).filter(Boolean).map(x => x.replace(/^#/, ''));
+            if (ts.length && ts.every(x => gone.has(x))) p.remove();
+        });
+        return doc;
+    }
+    const fetchXml = file => Promise.all([fetch(root + 'oe-laws/' + file)
+        .then(r => { if (!r.ok) throw new Error('missing'); return r.text(); }), inCopyright])
+        .then(([t, ids]) => withholdInCopyright(new DOMParser().parseFromString(t, 'application/xml'), ids));
 
     const LABELS = [
         ['selectedText', 'Text'],
@@ -886,6 +919,41 @@ scripts:
             left.appendChild(el('h3', 'clause-subhead', LANG_HEAD[l]));
             byEditor(main).filter(a => langOf(a) === l).forEach(a => addText(a, false));
         });
+        // texts still in copyright: where to find them (data/in-copyright.json)
+        const withheld = abs.filter(a => a.getAttribute('type') === 'withheldText');
+        const withheldBox = (column, a) => {
+            const id = (a.getAttribute('source') || '').replace(/^#/, '');
+            const src = srcs[id] || { id, name: id, bibl: a, page: '' };
+            const isTr = a.getAttribute('subtype') === 'translation';
+            const box = el('div', 'clause-reading clause-reading--withheld');
+            const label = el('p', 'clause-source no-find');
+            label.appendChild(sourceLink(src));
+            const pg = pageOf(a, src);
+            if (pg) { label.appendChild(document.createTextNode(' · ')); label.appendChild(el('span', 'muted', (/[–-]/.test(pg) ? 'pp. ' : 'p. ') + pg)); }
+            box.appendChild(label);
+            const p = el('p', 'clause-reading-text clause-withheld muted no-find');
+            p.appendChild(document.createTextNode((isTr ? 'This translation' : 'This edition') + ' is still in copyright, so it is not shown here.'));
+            if (!FULL_TEXT && src.bibl && src.bibl.localName === 'bibl') {
+                p.appendChild(document.createTextNode(' It is in '));
+                const ref = el('span');
+                ref.appendChild(inline(src.bibl));
+                // the reference ends with the page of the work's first text in this clause: give this text's own page
+                const tn = [], w = document.createTreeWalker(ref, NodeFilter.SHOW_TEXT);
+                while (w.nextNode()) tn.push(w.currentNode);
+                const m = /(pp?\.)\s*([\d–-]+)\s*$/.exec(tn.map(n => n.nodeValue).join(''));
+                if (pg && m && m[2] !== pg && /[\d–-]+\s*$/.test(tn[tn.length - 1].nodeValue)) {
+                    tn[tn.length - 1].nodeValue = tn[tn.length - 1].nodeValue.replace(/[\d–-]+(\s*)$/, pg + '$1');
+                    const want = /[–-]/.test(pg) ? 'pp.' : 'p.';
+                    const pn = tn.slice().reverse().find(n => /pp?\.\s*([\d–-]+\s*)?$/.test(n.nodeValue));
+                    if (pn && want !== m[1]) pn.nodeValue = pn.nodeValue.replace(/pp?\.(\s*(?:[\d–-]+\s*)?)$/, want + '$1');
+                }
+                p.appendChild(ref);
+                p.appendChild(document.createTextNode('.'));
+            }
+            box.appendChild(p);
+            column.appendChild(box);
+        };
+        withheld.filter(a => a.getAttribute('subtype') !== 'translation').forEach(a => withheldBox(left, a));
         if (quad.length) {
             left.appendChild(el('h3', 'clause-subhead', onlyQ(quad) ? 'Quadripartitus' : 'Latin versions'));
             byEditor(quad).forEach(a => addText(a, false));
@@ -914,7 +982,8 @@ scripts:
             const crib = CRIB_OF[a.getAttribute('ana')];
             add(right, a, [crib || '', crib && textCount < 2 ? '' : msLabel(a, wits, 'of MS '), pageOf(a, src) ? 'p. ' + pageOf(a, src) : '']);
         });
-        if (!trans.length) { right.remove(); grid.classList.add('clause-grid--single'); }
+        withheld.filter(a => a.getAttribute('subtype') === 'translation').forEach(a => withheldBox(right, a));
+        if (!trans.length && !withheld.some(a => a.getAttribute('subtype') === 'translation')) { right.remove(); grid.classList.add('clause-grid--single'); }
         wrap.appendChild(grid);
         // Where Liebermann's numbers are out of numerical order (Alfred 25.1, 29 … 31.1, 26), or a manuscript
         // has the clause elsewhere: a short note above the texts (data/clause-order.json)
@@ -1151,7 +1220,7 @@ scripts:
         const div = tei(doc, 'div').find(d => d.getAttribute('type') === 'clause');
         if (!div) return wrap;
         // Files built from the laws database (Liebermann's texts and the editors'); Cn 1018 has only editors' texts.
-        if (tei(div, 'ab').some(a => /^(liebermannText|editionText)$/.test(a.getAttribute('type')))) return newTexts(doc, div, heading);
+        if (tei(div, 'ab').some(a => /^(liebermannText|editionText|withheldText)$/.test(a.getAttribute('type')))) return newTexts(doc, div, heading);
         wrap.appendChild(heading);
         LABELS.forEach(([type, label]) => {
             tei(div, 'ab').filter(a => a.getAttribute('type') === type).forEach(a => {
@@ -1214,7 +1283,7 @@ scripts:
         const header = el('header', 'entry-header');
         header.appendChild(h1);
         const meta = el('div', 'meta');
-        const isNew = tei(doc, 'ab').some(a => /^(liebermannText|editionText)$/.test(a.getAttribute('type')));
+        const isNew = tei(doc, 'ab').some(a => /^(liebermannText|editionText|withheldText)$/.test(a.getAttribute('type')));
         const lawBibl = tei(doc, 'bibl').find(b => b.getAttribute('type') === 'legalText');
         // under the title: the law code (a link to its page) and its reign
         const codeName = (isNew && lawBibl && tei(lawBibl, 'title')[0]) ? plainText(tei(lawBibl, 'title')[0]) : row.legalText;
@@ -1226,6 +1295,15 @@ scripts:
         }
         const reign = isNew && lawBibl ? tei(lawBibl, 'note').find(n => n.getAttribute('type') === 'reign') : null;
         if (reign) meta.appendChild(el('span', null, plainText(reign)));
+        // the test site only: see the clause as on the public site, without the works in copyright
+        if (!PUBLIC_SITE && !FULL_TEXT) {
+            const u = new URL(location.href);
+            if (PUBLIC_VIEW) u.searchParams.delete('public'); else u.searchParams.set('public', '1');
+            const a = el('a', 'public-view-switch', PUBLIC_VIEW ? 'Public view: on (show everything)' : 'Show as on the public site');
+            a.href = u.toString();
+            a.title = PUBLIC_VIEW ? 'Show the texts still in copyright again' : 'Hide the texts still in copyright, as eliebermann.org will';
+            meta.appendChild(el('span')).appendChild(a);
+        }
         const allSrcs = sources(doc);
         const lieb = allSrcs.liebermann;
         const liebPage = isNew ? (lieb ? lieb.page : '') : row.page;

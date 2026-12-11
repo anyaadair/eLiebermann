@@ -1,0 +1,23 @@
+{
+ "_about": "Editions and translations still in copyright. Keys are the xml:id of the <bibl> in the clause files (oe-laws/). On the public site (eliebermann.org) their texts, footnotes and notes are not shown: each clause page shows instead where the text can be found (the full reference). Dates, places and cross-references cited from them stay. The Publish button removes them from its copy (publish/prepare.py); law.html?…&public=1 on the test site shows a clause as the public will see it. To hide another work, add its id here; to show one again, move it to out_of_copyright.",
+ "works": {
+  "whitelock": "Dorothy Whitelock, English Historical Documents I (1955; 2nd edn 1979)",
+  "rabin-doml": "Andrew Rabin, Old English Legal Writings: Wulfstan (2020)",
+  "rabin": "Andrew Rabin, The Political Writings of Archbishop Wulfstan of York (2015)",
+  "jurasinski-and-oliver": "Stefan Jurasinski and Lisi Oliver, The Laws of Alfred (2021)",
+  "oliver": "Lisi Oliver, The Beginnings of English Law (2002)",
+  "kennedy": "A. G. Kennedy, ‘Cnut’s Law Code of 1018’ (1983)",
+  "gobbitt": "Thom Gobbitt, Rectitudines and Gerefa, Early English Laws (online)",
+  "wormald": "Patrick Wormald, The Making of English Law I (1999)",
+  "rumble": "Alexander R. Rumble, Burghal Hidage, translation (1996)",
+  "rumble-a": "Alexander R. Rumble, Burghal Hidage, Version A (1996)",
+  "rumble-b": "Alexander R. Rumble, Burghal Hidage, Version B (1996)"
+ },
+ "out_of_copyright": {
+  "robertson": "A. J. Robertson (d. 1959), The Laws of the Kings of England from Edmund to Henry I (1925): out of copyright in Hong Kong (life + 50 years); Anya, 11 Dec 2026",
+  "attenborough": "F. L. Attenborough (d. 1973), The Laws of the Earliest English Kings (1922): out of copyright in Hong Kong (life + 50 years); Anya, 11 Dec 2026",
+  "flower": "Robin Flower (d. 1946), ‘The Text of the Burghal Hidage’ (1937)",
+  "liebermann": "Felix Liebermann (d. 1925)",
+  "liebermann-1894": "Felix Liebermann (d. 1925)"
+ }
+}
