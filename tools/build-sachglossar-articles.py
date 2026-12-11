@@ -16,6 +16,8 @@ Markup inside the text:
                         linked to its clause page when the clause is found
   {{Meineid|Mein~}}     a cross-reference to another headword, then the text as printed
   ⟦...⟧                 an editor's note (ours, not Liebermann's): shown as [Ed.: ...]
+  | a | b |             lines starting with "|" form a table (Markdown pipe table: a row
+                        above a |---| line is a header; empty rows are skipped), added to the section before it
 """
 import importlib.util, json, os, re, glob, html
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -65,8 +67,22 @@ for path in sorted(glob.glob(os.path.join(ROOT, 'docs', 'sachglossar', 'articles
     hw = lines[0].lstrip('# ').strip()
     pages = [int(x) for x in re.findall(r'\d+', lines[1])]
     assert hw in heads, hw
-    head, sections = '', []
-    for l in lines[2:]:
+    head, sections, rows = '', [], []
+    body = lines[2:] + ['']
+    for l in body:
+        if l.startswith('|'):
+            cells = [c.strip() for c in l.strip().strip('|').split('|')]
+            if all(re.fullmatch(r':?-+:?', c) for c in cells):
+                if len(rows) == 1: rows[0] = ('th', rows[0][1])   # the row above a |---| line is a header
+            elif any(cells):
+                rows.append(('td', cells))
+            continue
+        if rows:
+            t = '<table class="sg-table">' + ''.join('<tr>' + ''.join(f'<{k}>{render(c)}</{k}>' for c in r) + '</tr>' for k, r in rows) + '</table>'
+            rows = []
+            if sections: sections[-1]['html'] += t
+            else: head += t
+        if not l: continue
         m = re.match(r'§(\S+)\)\s*(.*)', l)
         if m:
             sections.append({'n': m.group(1), 'html': render(m.group(2))})

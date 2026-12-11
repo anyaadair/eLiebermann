@@ -126,7 +126,7 @@ class Clauses:
         except OSError:
             pass
         # texts in the database that have no Anchor of their own in the catalogue
-        CODE_ANCHOR = {'VI Atr Lat': 'VIAtrLat'}
+        CODE_ANCHOR = {'VI Atr Lat': 'VIAtrLat', 'Quadr II Praef': 'QuadrIIPraef'}
         # the rubrics of Alfred and Ine: catalogued as "Af Rb" / "Ine Rb" with no
         # anchor; cited "Af Rb 44", which is Af (the code) + "Rb 44"
         RUBRICS = {'Af Rb': 'Af', 'Ine Rb': 'Ine'}
