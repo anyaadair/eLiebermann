@@ -1732,3 +1732,6 @@ html:has(.view-switch) { scroll-padding-top: 3.5rem; }
 .code-tree__wulf label { cursor: pointer; }
 #done-list, #done { max-height: 18rem; overflow-y: auto; }
 .sg-ed { font-family: var(--sans); font-size: 0.85em; color: #6b5a2e; background: #f6efd9; border-radius: 3px; padding: 0 0.25em; }
+.sg-table { border-collapse: collapse; margin: 0.6em 0; font-size: 0.92em; }
+.sg-table td, .sg-table th { padding: 0.15em 0.6em; border-bottom: 1px solid #e4ded0; vertical-align: top; }
+.sg-table th { font-weight: 600; text-align: left; font-family: var(--sans); font-size: 0.9em; }

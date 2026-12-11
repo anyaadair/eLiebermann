@@ -183,7 +183,7 @@ Then open http://localhost:4000/law/.
     - [x] **Headword list** (December 2026): `sachglossar.html`, from `data/sachglossar.json`, built by `tools/build-sachglossar.py` from two transcriptions made from the page images (the OCR is too poor): Liebermann's table of contents (`docs/sachglossar/contents.txt`, 2,541 headwords, † for those that only refer on) and the running head of every page (`docs/sachglossar/running-heads.txt`, pp. 263–756). Each headword links to the page of the scan where it begins.
     - [x] Link each subject in the Subject Index to Liebermann's headword(s), and back (`data/subject-sachglossar.json`, the "In Liebermann" line on subject pages).
     - [x] **Liebermann's cross-references** (December 2026): what each of the 1,246 † headwords refers to, read from the page images into `docs/sachglossar/crossrefs.txt` and shown after the headword on the list; names that are headwords are linked to them.
-    - [ ] Transcribe the articles (in German) from the page images, and link their citations to the clauses. Pilot (December 2026): *Eid*, *Eidbrüder*, *Eidesersatz*; then **all of A** (90 articles, pp. 263–294) **all of B** (97 articles, pp. 294–339) and **all of C, D, E and F** (215 articles, pp. 339–420), each transcribed twice independently, the differences settled from the page images, and the result proof-read against the print by a further reader in `docs/sachglossar/articles/` (format described in `tools/build-sachglossar-articles.py`), shown by `sachglossar-article.html?h=…`.
+    - [ ] Transcribe the articles (in German) from the page images, and link their citations to the clauses. Pilot (December 2026): *Eid*, *Eidbrüder*, *Eidesersatz*; then **all of A** (90 articles, pp. 263–294) **all of B** (97 articles, pp. 294–339), **all of C, D, E and F** (215 articles, pp. 339–420) and **all of G, H, I and J** (212 articles, pp. 420–529), each transcribed twice independently, the differences settled from the page images, and the result proof-read against the print by a further reader in `docs/sachglossar/articles/` (format described in `tools/build-sachglossar-articles.py`), shown by `sachglossar-article.html?h=…`.
       - [ ] **Check the citations Liebermann prints that are not in our clause list.** Each is transcribed as printed and shows as plain text, not a link. For each, decide whether it is Liebermann's slip (then add an editor's note ⟦…⟧ and point the link at the right clause) or a clause our edition divides differently:
         - [ ] *Bürgschaft* §3: Ine 22, 1 (the passage quoted is Ine 22)
         - [ ] *bescholten* §10a: Northu 7, 1 (we have only Northu 7)
@@ -191,21 +191,38 @@ Then open http://localhost:4000/law/.
         - [ ] *Beweis* §9: Iud Dei XII 23 (our XII stops at 22, 3)
         - [ ] *Beweisurteil* opening and §2: ECf 38, 4 (our ECf 38 stops at 38, 3a)
         - [ ] *Beihilfe* §2a: Iud Dei VII 13, 4 (we have VII 13 and 13A; the word quoted, _geþwærudest_, is in 13A)
-        - [ ] *Bürgerkrieg* §2: Quadr II Praef 4 (the clause exists, but our citation list has no spelling for Quadr II Praef)
         - [ ] *Adel* §30b: Hn 30, 1 (we have only Hn 30)
         - [ ] *altes Recht* §4: VI Atr 22, 5 (our VI Atr 22 stops at 22, 4)
         - [ ] *Denalagu* §1c: EGu 6—6, 9 (our EGu 6 stops at 6, 7)
         - [ ] *Diebstahl* §23b: Iud Dei IV 9, 3
-        - [ ] *England* §1a: Quadr II Praef 2 (no spelling for Quadr II Praef, as above)
         - [ ] *Feuerordal* §8a: VII 8 (our VII Atr stops at 7, 1; VIIa Atr has an 8)
         - [ ] *Finanz* §7: II Atr 4, 3 and III Eg 4, 1 (we have only II Atr 4 and III Eg 4)
-        - [ ] *Frieden* §8b: Quadr II Praef 14, 1 (plain text); §1a and §4: II Ew Pro (linked to II Ew 1, as we have no separate prologue)
+        - [ ] *Frieden* §1a and §4: II Ew Pro (linked to II Ew 1, as we have no separate prologue)
         - [ ] *Friedlichkeit* §1: VI 1, 2 (we have only VI Atr 1 and 1, 1; plain text)
+        - [ ] *Gefolge* §2b and *Gerichtsbarkeit* §36a, §38b: Hn 58, 1 (we have only Hn 58)
+        - [ ] *Genossenschaft* §3: Hn 75, 12 (our Hn 75 stops at 75, 11)
+        - [ ] *Gerechtigkeit* §8: Iudex 15, 7 (we have only Iudex 15 and 15, 1)
+        - [ ] *Gericht* §11b: Hn 1, 5 (we have only Hn 1; Hn 7, 5 is about joining hundreds)
+        - [ ] *Gerichtsbarkeit* §26b: ECf 21, 5 (we have only ECf 21 and 21, 1)
+        - [ ] *Gerichtsversäumnis* §2: II Ew 2, 1 (we have only II Ew 2)
+        - [ ] *Gesetz* §7b: III Eg Pro and I Cn 26, 5 (our I Cn 26 stops at 26, 4); §12e: IV Atr Pro
+        - [ ] *Hand* §7: Iud Dei XVI 10, 1; §9: EGu 6, 8 (our EGu 6 stops at 6, 7)
+        - [ ] *Hehlerei* §2: Ine 46, 3 (our Ine 46 stops at 46, 2)
+        - [ ] *Heilige* §2: Excom XI 12 (our Excom XI stops at 11)
+        - [ ] *Horen* §2: I Cn 1, 1; 3 (we have no sections of I Cn 1; perhaps I Cn 4, 1; 4, 3)
+        - [ ] *hundred* §18b: IV Eg 2, 11 and Hu 8, 1
+        - [ ] *Johannes d. Ev.*: Iud Dei VI 1, 4; *Jungfrau* §1: Iud Dei VIII 16 (our Iud Dei VI and VIII are divided less finely)
       - [ ] **Probable misprints in Liebermann, linked to the clause he seems to mean but shown as printed** (each could have an editor's note):
         - [ ] *Canterbury* §4: "I Cn 32G" linked to I Cn 3, 2
         - [ ] *Cölibat*: "In Cn III 63" linked to In Cn III 60
         - [ ] *Feiertag* §8b: "II Cn 17, 2" linked to I Cn 17, 2 (the parallels V Atr 19 = VI 25, 1 = Hn 62, 1)
         - [ ] *Fasten* §7c: "(I Cn 16a; 1)": the "1" is linked to I Cn 16, 1
+        - [ ] *Geistliche* §21a: "II Cn 5, 2b" linked to I Cn 5, 2b (the parallel VIII Atr 22 = I Cn 5, 2a)
+        - [ ] *Gewicht* §1: "I Eg 9 Q." linked to Hu 9 (the Hundred Ordinance; Q's "LX solidos")
+        - [ ] *Gliederbussen* §9: "Hu 93, 3" linked to Hn 93, 3
+        - [ ] *Gott* §4, §5 and *Heidentum* §8: "IX Expl." linked to IX Atr 1, where the Explicit is printed
+        - [ ] *Haar* §2: "Iud Dei XI 21, 2" linked to Iud Dei X 21, 2 (where the quoted words are)
+        - [ ] *hundred* §25i: "Hu 7, 2" linked to Hn 7, 2 (the quoted list is Hn 7, 2)
       - [ ] **Oddities in the print, kept as printed** (decide whether any deserve an editor's note ⟦…⟧):
         - [ ] *Fuss*: two sections numbered 8c (the second probably 8d)
         - [ ] *Eineid*: two sections numbered 2a
@@ -216,6 +233,16 @@ Then open http://localhost:4000/law/.
         - [ ] *Frieden* §3a: a bracket "(s. Dänen 1; …" that is never closed
         - [ ] *Forst* §6f: the Old English reads _and gealte mannan heora wudas_; check the Anglo-Saxon Chronicle (1087/1088), which may read _geatte_
         - [ ] *dreimalig*: listed in the index of headwords but has no article in the print
+        - [ ] *Gefolge*, heading list: "Entlassnng"
+        - [ ] *Gefängnis* §9 and *Heer* §6: "ed. Horgrove" (the editor is Hargrove)
+        - [ ] *Gericht* §1m: "Earlo 447" (Earle)
+        - [ ] *Gerste* §1: a barleycorn is "⅛ Zoll" (it is ⅓ inch); §4: "axymo" (azymo)
+        - [ ] *Gesetz* §15: "Witam" (Witan); §15k: "König und ~ neben einander", where Witan seems meant
+        - [ ] *Gewährbürge* §4: "Bekagter" (Beklagter)
+        - [ ] *Goldmünze* §1a: "¹/₈₂ Römerpfund" (Constantine's solidus is ¹/₇₂)
+        - [ ] *Hochverrat* §7a: "þyder mit flotan com" (OE mid)
+        - [ ] *Hosen* §1: "rerum etiam" (verum)
+        - [ ] *Geldrechnung* and *Heergewäte* §9c: tables printed across the columns, shown as tables
 8. **The Old English laws database** (`oe-laws/`, 2,293 TEI files made from the laws spreadsheet; see [docs/OE-LAWS.md](docs/OE-LAWS.md)). It has a Laws tab (search and one page per clause), and the dictionary entries for the letter A link to it. To do:
     - Link the citations in the entries for the other letters to their clauses (`tools/link-citations.py --letter B`, and so on), through each file's `citationKey`.
     - Find out why citations to *Ger*, *Hl*, *Abt*, *Af* and *Wi* so often find no clause.
