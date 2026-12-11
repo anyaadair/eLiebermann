@@ -25,6 +25,7 @@
       <change when="2026-12-09">Release and corrections moved to the end; the use of a large language model joined to Rights, code and data; no link to GitHub.</change>
   <change when="2026-12-10">Acknowledgement of Junicode, the typeface of the logos (Anya Adair).</change>
   <change when="2026-12-10">Citing: material not in Liebermann’s Gesetze, with an example (Anya Adair).</change>
+      <change when="2026-12-11">The Subject Index added as a fourth part of the project; the logos of the Subject Index, Bibliography and Visualisation Tools named under Rights.</change>
     </revisionDesc>
   </teiHeader>
   <text>
@@ -32,7 +33,7 @@
       <div type="page">
         <head>About the eLiebermann Project</head>
         <p>eLiebermann is a digital research resource for the laws and legal language of early England. Its foundation is Felix Liebermann’s <title>Die Gesetze der Angelsachsen</title> (1903–16). The project grows out of research on the language and composition of the earliest English law codes. Its aims are to open Liebermann’s foundational work to more scholars, and to make possible new research on the earliest English written laws.</p>
-        <p>It has three parts:</p>
+        <p>It has four parts:</p>
         <list>
           <item><hi rend="bold">The eLiebermann Lawcodes Database</hi> presents the laws clause by clause, according to Liebermann’s own editorial divisions and in his order. It contains:
             <list>
@@ -53,6 +54,12 @@
               <item>a link from every law he cites to the clause in the Lawcodes Database;</item>
               <item>links to full titles for the works he cites;</item>
               <item>external links to the corresponding entries in Bosworth–Toller and the <title>Dictionary of Old English</title> (work in progress).</item>
+            </list>
+          </item>
+          <item><hi rend="bold">The eLiebermann Subject Index</hi> gives two ways into the laws by subject. It contains:
+            <list>
+              <item>a new keyword index, made for this database, of every clause of the pre-1066 codes from Æthelberht to Cnut, by the people, places, legal matters and themes it concerns;</item>
+              <item>Liebermann’s <title>Rechts- und Sachglossar</title> (volume II, part 2), his own glossary of legal and historical subjects: all its headwords, with provisional English renderings and links to the scans, and its articles as they are transcribed, for now in Liebermann’s German only.</item>
             </list>
           </item>
           <item><hi rend="bold">The eLiebermann Guide to the Gesetze</hi> expands and translates the apparatus of the <title>Gesetze</title>, including Liebermann’s sigla for the law codes; his list of manuscripts; his grammatical terms and abbreviations; the authors and works he cites; his own account of how to read the dictionary; and his forewords, in German and English. It also contains guides to reading and using the Dictionary and Lawcodes Database.</item>
@@ -102,7 +109,7 @@
         <p>The site’s code and data are on GitHub: the dictionary entries and clauses as TEI XML, the authority lists of law codes, manuscripts, abbreviations and works cited, the scripts that build the site, and the reports of collation and checking.</p>
         <p>Parts of the work of building this database were done with the assistance of Claude, a large language model developed by Anthropic: this included a second, independent transcription of the <title>Wörterbuch</title> from page images, collated word by word with the project team’s own manual transcriptions; the English cribs of Liebermann’s German and of some Latin texts (these are labelled as LLM cribs everywhere they appear); and some automated work of creating links. All of this work was directed and reviewed by the editor.</p>
 
-        <p>The eLiebermann logos are set in Peter S. Baker’s Junicode typeface, and uses Baker's insular letterforms in the names of the Dictionary, Lawcodes Database and Guide. Junicode is free under the SIL Open Font License. With gratitude to Peter Baker for these fonts!</p>      </div>
+        <p>The eLiebermann logos are set in Peter S. Baker’s Junicode typeface, and uses Baker's insular letterforms in the names of the Dictionary, Lawcodes Database, Guide, Subject Index, Bibliography and Visualisation Tools. Junicode is free under the SIL Open Font License. With gratitude to Peter Baker for these fonts!</p>      </div>
       <div type="section" xml:id="version">
         <head>Release and corrections</head>
         <p>eLiebermann is in public beta (version 0.9, November 2026). All of Liebermann’s laws and the whole of the <title>Wörterbuch</title> are on the site, but the checking of transcriptions and links is still under way, and material is added and corrected continuously.</p>
