@@ -70,7 +70,19 @@
         <a class="site-brand" href="{{ root }}abbreviations.html">
             <img class="site-lockup" src="{{ root }}images/eliebermann-guides.svg" alt="eLiebermann: guide to the Gesetze" width="511" height="112">
         </a>
-        {%- elsif page.section == "about" or page.section == "bibliography" or page.section == "editorial" or page.section == "visualisations" or page.section == "subjects" %}
+        {%- elsif page.section == "subjects" %}
+        <a class="site-brand" href="{{ root }}subjects.html">
+            <img class="site-lockup" src="{{ root }}images/eliebermann-subjects.svg" alt="eLiebermann: index of subjects" width="511" height="113">
+        </a>
+        {%- elsif page.section == "bibliography" %}
+        <a class="site-brand" href="{{ root }}bibliography.html">
+            <img class="site-lockup" src="{{ root }}images/eliebermann-bibliography.svg" alt="eLiebermann: site bibliography" width="510" height="112">
+        </a>
+        {%- elsif page.section == "visualisations" %}
+        <a class="site-brand" href="{{ root }}visualisations/index.html">
+            <img class="site-lockup" src="{{ root }}images/eliebermann-visualisations.svg" alt="eLiebermann: visualisation tools" width="511" height="110">
+        </a>
+        {%- elsif page.section == "about" or page.section == "editorial" %}
         <a class="site-brand" href="{{ root }}index.html">
             <img class="site-lockup site-lockup--name" src="{{ root }}images/eliebermann.svg" alt="eLiebermann" width="510" height="74">
         </a>
