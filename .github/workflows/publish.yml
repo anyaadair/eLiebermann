@@ -1,0 +1,68 @@
+# The Publish button: builds the public version of the site and copies it into
+# the shop-window project, anyaadair/eliebermann-site (the site at eliebermann.org).
+#
+# It runs only when you press it: Actions tab → "Publish the public site" → Run workflow.
+# What the public version leaves out or changes is listed in publish/rules.txt.
+# The workshop's own test site (anyaadair.github.io/eLiebermann) is not touched.
+#
+# Needs the secret SITE_PUSH_TOKEN (Settings → Secrets and variables → Actions): a
+# fine-grained token with Contents: Read and write on anyaadair/eliebermann-site.
+# When the token expires this stops at "Copy into eliebermann-site"; make a new one.
+name: Publish the public site
+
+on:
+  workflow_dispatch:
+  push:   # TEMPORARY, for testing before the merge
+    branches: ["publish-button"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "publish"
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Setup Python
+        run: python3 -m pip install --quiet lxml
+      - name: Make the public changes (publish/rules.txt)
+        run: python3 publish/prepare.py --throwaway-copy
+      - name: List dictionary entries
+        run: node tools/build-index.js
+      - name: List law clauses
+        run: node tools/build-laws-index.js
+      - name: Build with Jekyll
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Copy into eliebermann-site
+        env:
+          TOKEN: ${{ secrets.SITE_PUSH_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo "The secret SITE_PUSH_TOKEN is missing."; exit 1; fi
+          sudo chown -R "$(id -u):$(id -g)" _site
+          cd _site
+          # the files are already built: GitHub Pages should serve them as they are
+          touch .nojekyll
+          printf '%s\n' \
+            '# eliebermann-site' '' \
+            'The public version of eLiebermann. Do not edit these files here:' \
+            'they are replaced every time the Publish button is pressed in the' \
+            'workshop project (anyaadair/eLiebermann).' > README.md
+          git init -q -b main
+          git config user.name "eLiebermann publish"
+          git config user.email "publish@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Published from eLiebermann ${GITHUB_SHA::7}"
+          git push --force "https://anyaadair:${TOKEN}@github.com/anyaadair/eliebermann-site.git" main
+          echo "Copied $(git ls-files | wc -l) files into anyaadair/eliebermann-site." >> "$GITHUB_STEP_SUMMARY"

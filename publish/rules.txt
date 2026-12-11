@@ -1,0 +1,38 @@
+# What the public site (eliebermann.org) leaves out or changes.
+#
+# The Publish button (.github/workflows/publish.yml) reads this file.
+# It changes only the copy it builds: nothing here touches the workshop
+# files or the test site at anyaadair.github.io/eLiebermann.
+#
+# One rule per line. A line starting with # is a note and is ignored.
+#
+#   source ID      leave out an edition or translation: the <bibl> with this
+#                  xml:id in the clause files, and every text, footnote and
+#                  page break that cites it (source="#ID")
+#   clause ID      leave out a whole clause file (oe-laws/ID.xml)
+#   file PATH      leave out a page or other file of the site
+#   folder PATH    leave out a whole folder of the site
+#   search-engines yes|no   whether search engines may list the site
+
+
+# --- Texts still in copyright (see docs/TODO.md) -------------------------
+# Rumble's Burghal Hidage (1996): Version A, Version B, translation
+source rumble-a
+source rumble-b
+source rumble
+# Version B's appendix is Rumble's text only
+clause BH_3
+
+# --- Drafts not yet checked ------------------------------------------------
+# Allan Adair's draft translations, already hidden on the page
+source adair-draft
+
+# --- Working tools, not for visitors --------------------------------------
+file import.html
+file StatutaVetera/tei-gen.html
+# the old addresses of the visualisation tools
+folder experiments
+
+# --- Search engines -------------------------------------------------------
+# "no" until the public site is ready to launch
+search-engines no
