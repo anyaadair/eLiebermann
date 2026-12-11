@@ -206,6 +206,16 @@ Then open http://localhost:4000/law/.
         - [ ] *Cölibat*: "In Cn III 63" linked to In Cn III 60
         - [ ] *Feiertag* §8b: "II Cn 17, 2" linked to I Cn 17, 2 (the parallels V Atr 19 = VI 25, 1 = Hn 62, 1)
         - [ ] *Fasten* §7c: "(I Cn 16a; 1)": the "1" is linked to I Cn 16, 1
+      - [ ] **Oddities in the print, kept as printed** (decide whether any deserve an editor's note ⟦…⟧):
+        - [ ] *Fuss*: two sections numbered 8c (the second probably 8d)
+        - [ ] *Eineid*: two sections numbered 2a
+        - [ ] *friedlos* §1c and §4a: the same charter, Kemble 1312, dated a. 986 and a. 985
+        - [ ] *Erbnehmer*: a closing bracket after "Toller" with no opening bracket
+        - [ ] *Frau* §7: ";." after "Eideshelferin"
+        - [ ] *Frist* §6i: "Weinachten"
+        - [ ] *Frieden* §3a: a bracket "(s. Dänen 1; …" that is never closed
+        - [ ] *Forst* §6f: the Old English reads _and gealte mannan heora wudas_; check the Anglo-Saxon Chronicle (1087/1088), which may read _geatte_
+        - [ ] *dreimalig*: listed in the index of headwords but has no article in the print
 8. **The Old English laws database** (`oe-laws/`, 2,293 TEI files made from the laws spreadsheet; see [docs/OE-LAWS.md](docs/OE-LAWS.md)). It has a Laws tab (search and one page per clause), and the dictionary entries for the letter A link to it. To do:
     - Link the citations in the entries for the other letters to their clauses (`tools/link-citations.py --letter B`, and so on), through each file's `citationKey`.
     - Find out why citations to *Ger*, *Hl*, *Abt*, *Af* and *Wi* so often find no clause.
