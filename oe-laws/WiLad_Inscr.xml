@@ -57,8 +57,8 @@
     <body>
       <div type="clause" n="Inscr.">
         <head><ref type="lawCode" target="law:WiLad">Wl lad</ref> Inscr.</head>
-        <ab type="liebermannText" xml:lang="ang" source="#liebermann" corresp="#wit-h"><pb n="483" ed="#liebermann"/>Willelmes<ptr type="liebermannNote" n="b" target="#WiLad_Inscr.lnote.oe.b"/> cyninges asetnysse.</ab>
-        <ab type="liebermannText" xml:lang="la" source="#liebermann" corresp="#wit-q"><pb n="483" ed="#liebermann"/>Institutio<ptr type="liebermannNote" n="1" target="#WiLad_Inscr.lnote.oe.1"/> regis<ptr type="liebermannNote" n="2" target="#WiLad_Inscr.lnote.oe.2"/> Willelmi.</ab>
+        <ab type="liebermannText" xml:lang="ang" source="#liebermann" corresp="#wit-h"><ptr type="liebermannNote" n="a" target="#WiLad_Inscr.lnote.oe.a"/><pb n="483" ed="#liebermann"/>Willelmes<ptr type="liebermannNote" n="b" target="#WiLad_Inscr.lnote.oe.b"/> cyninges asetnysse.</ab>
+        <ab type="liebermannText" xml:lang="la" source="#liebermann" corresp="#wit-q"><ptr type="liebermannNote" n="a" target="#WiLad_Inscr.lnote.oe.a-2"/><pb n="483" ed="#liebermann"/>Institutio<ptr type="liebermannNote" n="1" target="#WiLad_Inscr.lnote.oe.1"/> regis<ptr type="liebermannNote" n="2" target="#WiLad_Inscr.lnote.oe.2"/> Willelmi.</ab>
         <ab type="editionText" xml:lang="ang" source="#robertson" n="Inscr." corresp="#wit-h"><pb n="232" ed="#robertson"/>Willelmes cyninges asetnysse.</ab>
         <ab type="translation" xml:lang="de" source="#liebermann"><ptr type="liebermannNote" n="1" target="#WiLad_Inscr.lnote.de.1"/><pb n="483" ed="#liebermann"/>(König Wilhelms Satzungen<ptr type="liebermannNote" n="2" target="#WiLad_Inscr.lnote.de.2"/>).</ab>
         <ab type="translation" xml:lang="en" source="#claude" ana="#fromGerman">(King William's ordinances).</ab>
