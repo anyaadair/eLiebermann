@@ -401,7 +401,7 @@
         };
 
         textNodes.forEach((node, i) => {
-            if (node.parentElement.closest('a, strong, b, [data-page]')) return;
+            if (node.parentElement.closest('a, strong, b, [data-page], .lcorr')) return;
             if (languageMarker && languageMarker.contains(node)) return;
             if (titleNodes.has(node)) return;
             const whole = node.nodeValue;
@@ -1740,24 +1740,31 @@ ${translation}
     //   <del resp="#liebermann" source="III 354">old</del>      (a deletion)
     // source = the volume and page of the Berichtigungen.
     // ------------------------------------------------------------------
-    const BERICHTIGUNGEN_SCAN = {
-        I: 'https://archive.org/details/diegesetzederang01liebuoft/page/{page}/mode/2up',
-        II: 'https://archive.org/details/diegesetzederang02liebuoft/page/{page}/mode/2up',
-        III: 'https://archive.org/details/diegesetzederang03liebuoft/page/{page}/mode/2up'
-    };
+    // The scan of the page where Liebermann printed the correction. Vol. III's scan on archive.org
+    // is addressed by leaf (n361 = the spread showing pp. 352–353), not by printed page.
+    function berichtigungenScan(vol, page) {
+        const p = parseInt(page, 10);
+        if (vol === 'III' && p) return `https://archive.org/details/diegesetzederang03liebuoft/page/n${p - (p % 2) + 9}/mode/2up`;
+        if (vol === 'I') return `https://archive.org/details/diegesetzederang01liebuoft/page/${encodeURIComponent(page)}/mode/2up`;
+        if (vol === 'II') return `https://archive.org/details/diegesetzederang02liebuoft/page/${encodeURIComponent(page)}/mode/2up`;
+        return '';
+    }
     const ROMAN_YEAR = { I: '1903', II: '1906–12', III: '1916' };
-    /** The tag and its note, as HTML. kind: 'corr' | 'add' | 'del'; old: the text as first printed (plain). */
-    function lcorrTag(kind, source, old) {
+    /** The tag and its note, as HTML. kind: 'corr' | 'add' | 'del' | 'delmark';
+        old: the words as first printed, now: the words as corrected (both plain text). */
+    function lcorrTag(kind, source, old, now) {
         const m = /^\s*(I{1,3})\s+([0-9IVXLCivxlc]+)/.exec(source || '');
         const vol = m ? m[1] : '', page = m ? m[2] : '';
-        const where = vol ? `his <i>Berichtigungen</i>, <cite>Gesetze</cite> ${vol} (${ROMAN_YEAR[vol]}), p. ${escapeXml(page)}` : 'his <i>Berichtigungen</i>';
-        const q = t => `“${escapeXml(String(t || '').replace(/\s+/g, ' ').trim())}”`;
+        const see = vol ? `See his <i>Berichtigungen</i>, <cite>Gesetze</cite> ${vol} (${ROMAN_YEAR[vol]}), p. ${escapeXml(page)}.` : 'See his <i>Berichtigungen</i>.';
+        const clean = t => String(t || '').replace(/\s+/g, ' ').trim();
+        // in the quote, leave out the joining punctuation round an addition ("; ", " — ")
+        const q = t => `“${escapeXml(clean(t).replace(/^[\s;,:—–-]+/, '').replace(/[\s;,:—–-]+$/, ''))}”`;
         let head, body;
-        if (kind === 'add') { head = 'Added by Liebermann'; body = `Liebermann added these words in ${where}.`; }
-        else if (kind === 'delmark') { head = 'Deleted by Liebermann'; body = `The first printing had a footnote mark${old ? ' ' + escapeXml(old) : ''} here; Liebermann struck it out in ${where}.`; }
-        else if (kind === 'del') { head = 'Deleted by Liebermann'; body = (String(old || '').trim() ? `The first printing had ${q(old)} here; ` : '') + `Liebermann struck it out in ${where}.`; }
-        else { head = 'Corrected by Liebermann'; body = (old ? `The first printing had ${q(old)}. ` : '') + `Liebermann corrected it in ${where}.`; }
-        const url = vol && BERICHTIGUNGEN_SCAN[vol] ? BERICHTIGUNGEN_SCAN[vol].replace('{page}', encodeURIComponent(page)) : '';
+        if (kind === 'add') { head = 'Added by Liebermann'; body = `Liebermann added ${q(now)}. ${see}`; }
+        else if (kind === 'delmark') { head = 'Deleted by Liebermann'; body = `The first printing had a footnote mark${old ? ' ' + escapeXml(clean(old)) : ''} here; Liebermann struck it out. ${see}`; }
+        else if (kind === 'del') { head = 'Deleted by Liebermann'; body = (clean(old) ? `The first printing had ${q(old)} here; Liebermann struck it out. ` : 'Liebermann struck out words here. ') + see; }
+        else { head = 'Corrected by Liebermann'; body = (clean(old) ? `The first printing had ${q(old)}. ` : '') + `Liebermann corrected it to ${q(now)}. ${see}`; }
+        const url = berichtigungenScan(vol, page);
         const link = url ? `<span class="lcorr-pop__link"><a href="${escapeXml(url)}" target="_blank" rel="noopener">See the correction in the scan ↗</a></span>` : '';
         return `<span class="lcorr" tabindex="0" role="button" aria-label="${escapeXml(head)}: ${escapeXml(body.replace(/<[^>]+>/g, ''))}">L. corr.<span class="lcorr-pop" role="tooltip"><span class="lcorr-pop__head">${head}</span>${body}${link}</span></span>`;
     }
@@ -1783,7 +1790,7 @@ ${translation}
             const corr = [...node.children].find(c => c.localName === 'corr');
             const sic = [...node.children].find(c => c.localName === 'sic');
             if (!byL(corr)) return null;
-            return { kind: 'corr', source: corr.getAttribute('source') || '', old: sic ? sic.textContent : '', keep: corr };
+            return { kind: 'corr', source: corr.getAttribute('source') || '', old: sic ? sic.textContent : '', now: corr.textContent, keep: corr };
         }
         if ((name === 'add' || name === 'del') && byL(node)) {
             // a deleted footnote mark: a <ptr> or a superscript and nothing else
@@ -1791,7 +1798,7 @@ ${translation}
             const onlyMark = name === 'del' && els.length === 1 && (els[0].localName === 'ptr' || els[0].getAttribute('rend') === 'superscript')
                 && [...node.childNodes].every(c => c.nodeType !== 3 || !c.nodeValue.trim());
             if (onlyMark) return { kind: 'delmark', source: node.getAttribute('source') || '', old: els[0].localName === 'ptr' ? (els[0].getAttribute('n') || '') : txt, keep: null };
-            return { kind: name, source: node.getAttribute('source') || '', old: name === 'del' ? node.textContent : '', keep: name === 'add' ? node : null };
+            return { kind: name, source: node.getAttribute('source') || '', old: name === 'del' ? node.textContent : '', now: name === 'add' ? node.textContent : '', keep: name === 'add' ? node : null };
         }
         return null;
     }
@@ -1803,7 +1810,7 @@ ${translation}
         const inner = () => renderTei(node, root);
         const attr = a => node.getAttribute(a) || '';
         const lc = lcorrOf(node);
-        if (lc) return (lc.keep ? renderTei(lc.keep, root) : '') + lcorrTag(lc.kind, lc.source, lc.old);
+        if (lc) return (lc.keep ? renderTei(lc.keep, root) : '') + lcorrTag(lc.kind, lc.source, lc.old, lc.now);
         switch (name) {
             case 'hi': {
                 const rend = attr('rend');

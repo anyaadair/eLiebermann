@@ -241,7 +241,7 @@ scripts:
             if (lc) {
                 if (lc.keep) frag.appendChild(inline(lc.keep, opts));
                 const t = document.createElement('template');
-                t.innerHTML = ELieb.lcorrTag(lc.kind, lc.source, lc.old);
+                t.innerHTML = ELieb.lcorrTag(lc.kind, lc.source, lc.old, lc.now);
                 frag.appendChild(t.content);
                 return;
             }
