@@ -417,7 +417,7 @@ scripts:
             const fold = FOLDED_GROUPS.has(g.name);
             const open = !fold || S.codes.size || openFolds.has(g.name);
             return `
-            ${fold ? `<details class="code-group code-group--fold" data-group="${esc(g.name)}"${open ? ' open' : ''}>
+            ${fold ? `<details class="code-group code-group--fold" data-group="${esc(g.name)}"${FOLD_IDS[g.name] ? ` id="${FOLD_IDS[g.name]}"` : ''}${open ? ' open' : ''}>
                 <summary><h2>${heading}</h2> <span class="code-fold-count">${esc(plural(g.items.length, 'text', 'texts'))}<span class="code-fold-hint"></span></span></summary>` : `<section class="code-group">
                 <h2>${heading}</h2>`}
                 <ul class="code-list">${g.items.map(c => `
@@ -430,10 +430,19 @@ scripts:
         results.querySelectorAll('details.code-group--fold').forEach(d => d.addEventListener('toggle', () => {
             d.open ? openFolds.add(d.dataset.group) : openFolds.delete(d.dataset.group);
         }));
+        // laws.html#ordeals (from the Manuscripts page): the folded group opened, and scrolled to, once
+        if (!jumpedToFold && location.hash) {
+            jumpedToFold = true;
+            const d = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+            if (d && d.matches('details.code-group--fold')) requestAnimationFrame(() => d.scrollIntoView({ block: 'start' }));
+        }
     }
     // groups shown folded on the list of law codes (the many short ordeal and excommunication texts)
     const FOLDED_GROUPS = new Set(['Ordeal rituals and excommunication formulae']);
-    const openFolds = new Set();
+    // a folded group can be linked to: laws.html#ordeals opens it
+    const FOLD_IDS = { 'Ordeal rituals and excommunication formulae': 'ordeals' };
+    const openFolds = new Set(Object.keys(FOLD_IDS).filter(g => location.hash === '#' + FOLD_IDS[g]));
+    let jumpedToFold = false;
 
     // A reconstructed continuous text (ELieb.RECONSTRUCTED) is listed under its code as an extra.
     function reconstructedRow(code) {

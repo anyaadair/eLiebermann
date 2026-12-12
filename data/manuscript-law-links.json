@@ -1,0 +1,240 @@
+{
+ "aliases": {
+  "Norðgrið": "Nor Grið",
+  "Norðleod": "Norðleoda",
+  "Sacr cor": "Prom. Reg.",
+  "VII a Atr": "VIIa Atr",
+  "Wl art Franz": "Wl art Fz",
+  "ECf retr Franz": "ECf retr",
+  "Wl art Lond retr": "Wl art retr",
+  "Lond ECf": "ECf",
+  "ECf retr Lond interp": "ECf retr",
+  "ECf retr Lond interpol": "ECf retr",
+  "Praef ad CHn cor": "CHn cor",
+  "Quadr": "Quadr Ded"
+ },
+ "series": {
+  "O": {
+   "Excom": [
+    "III"
+   ]
+  },
+  "Cn": {
+   "Excom": [
+    "II"
+   ]
+  },
+  "Et": {
+   "Excom": [
+    "II"
+   ]
+  },
+  "Mm": {
+   "Excom": [
+    "II"
+   ]
+  },
+  "Ci": {
+   "Excom": [
+    "IV"
+   ],
+   "Iud Dei": [
+    "I",
+    "II",
+    "III",
+    "VII"
+   ]
+  },
+  "H": {
+   "Excom": [
+    "VIII",
+    "IX"
+   ],
+   "Iud Dei": [
+    "I",
+    "II",
+    "III"
+   ]
+  },
+  "Ti": {
+   "Excom": [
+    "I"
+   ]
+  },
+  "Cx": {
+   "Excom": [
+    "VII"
+   ]
+  },
+  "Ca": {
+   "Excom": [
+    "V",
+    "VI"
+   ],
+   "Iud Dei": [
+    "I",
+    "II",
+    "III",
+    "VIII"
+   ]
+  },
+  "Ym": {
+   "Excom": [
+    "XIII"
+   ]
+  },
+  "Q": {
+   "Excom": [
+    "XII"
+   ]
+  },
+  "Vu": {
+   "Excom": [
+    "XI"
+   ]
+  },
+  "Vd": {
+   "Excom": [
+    "X"
+   ]
+  },
+  "Ps": {
+   "Iud Dei": [
+    "I",
+    "II",
+    "III"
+   ]
+  },
+  "Pt": {
+   "Iud Dei": [
+    "I",
+    "II",
+    "III"
+   ]
+  },
+  "Rj": {
+   "Iud Dei": [
+    "I",
+    "II",
+    "III",
+    "IX"
+   ]
+  },
+  "Ch": {
+   "Iud Dei": [
+    "I",
+    "II",
+    "III",
+    "IX"
+   ]
+  },
+  "Vt": {
+   "Iud Dei": [
+    "I",
+    "II",
+    "III",
+    "VI",
+    "VII",
+    "IX"
+   ]
+  },
+  "Du": {
+   "Iud Dei": [
+    "IV",
+    "V",
+    "VI"
+   ]
+  },
+  "Co": {
+   "Iud Dei": [
+    "I",
+    "XV",
+    "XVI"
+   ]
+  },
+  "Vt 2": {
+   "Iud Dei": [
+    "XI",
+    "XII",
+    "XIII",
+    "XIV"
+   ]
+  },
+  "Tr": {
+   "Iud Dei": [
+    "XI",
+    "XII",
+    "XIII",
+    "XIV"
+   ]
+  },
+  "Mg": {
+   "Iud Dei": [
+    "XI",
+    "XII",
+    "XIII",
+    "XIV"
+   ]
+  },
+  "Ll": {
+   "Iud Dei": [
+    "XI",
+    "XII"
+   ]
+  },
+  "Tb": {
+   "Iud Dei": [
+    "XI",
+    "XII"
+   ]
+  },
+  "Ma": {
+   "Iud Dei": [
+    "X",
+    "XIV"
+   ]
+  },
+  "Al": {
+   "Iud Dei": [
+    "X"
+   ]
+  },
+  "Bc": {
+   "Iud Dei": [
+    "X"
+   ]
+  }
+ },
+ "special": {
+  "G": {
+   "Af": {
+    "code": "Af",
+    "title": "G has Alfred’s introduction only, breaking off within it, and the rubric list",
+    "extra": [
+     {
+      "label": "Rb",
+      "code": "Af Rb",
+      "title": "Alfred’s rubric list, which G has in full"
+     }
+    ]
+   },
+   "Ine": {
+    "code": "Ine Rb",
+    "title": "G has Ine’s rubric list only, not his laws"
+   }
+  },
+  "D": {
+   "VI Atr": {
+    "code": "VI Atr",
+    "title": "Liebermann prints D beside VI Atr; the text is Cn 1018",
+    "extra": [
+     {
+      "label": "Cn 1018",
+      "code": "Cn 1018",
+      "title": "Wulfstan’s text for the agreement of 1018, which is what D has"
+     }
+    ]
+   }
+  }
+ }
+}
