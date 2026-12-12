@@ -67,6 +67,7 @@
       <change when="2026-10" type="checked">Liebermann’s text checked against <title>Die Gesetze der Angelsachsen</title> I, p. 282.</change>
       <change when="2026-10" type="checked">Liebermann’s text of MS In added from Gesetze I, p. 283.</change>
       <change when="2026-11-01">Liebermann’s round brackets in the Instituta Cnuti text marked as the second recension (&lt;seg type="recension"&gt;; Vorrede p. V); brackets marked by Claude.</change>
+      <change when="2026-12-12">Liebermann’s correction (Gesetze III, p. 352) applied: marginal cross-reference “ebd. 4,” → “ebd. 4, 1” (VIII Atr 4.1).</change>
     </revisionDesc>
   </teiHeader>
   <text>
@@ -84,8 +85,8 @@
         <ab type="translation" xml:lang="en" source="#claude" ana="#fromGerman">let compensation first be paid to the [violated] church for the breach of protection, according to what the deed is and according to the rank of the church.</ab>
         <ab type="translation" xml:lang="en" source="#robertson" corresp="#wit-g-a"><pb n="157" ed="#robertson"/>In the first instance, amends for breach of its protection shall be made to the church, in accordance with the nature of the offence and also in proportion to the status of the church.</ab>
         <ab type="translation" xml:lang="en" source="#rabin-doml" corresp="#wit-g-a"><pb n="235" ed="#rabin-doml"/>Penance for the violation of sanctuary is to be made first to the church according to the nature of the deed and likewise according to the status of the church.</ab>
-        <note type="comparison" source="#liebermann" n="283"><ref target="clause:VIIIAtr_4">VIII Atr 4</ref></note>
-        <note type="comparisonPrinted" source="#liebermann">ebd. 4,</note>
+        <note type="comparison" source="#liebermann" n="283"><choice><sic><ref target="clause:VIIIAtr_4">VIII Atr 4</ref></sic><corr resp="#liebermann" source="III 352"><ref target="clause:VIIIAtr_4-1">VIII Atr 4.1</ref></corr></choice></note>
+        <note type="comparisonPrinted" source="#liebermann">ebd. <choice><sic>4,</sic><corr resp="#liebermann" source="III 352">4, 1</corr></choice></note>
         <note type="editorial">Liebermann compares VIII Atr 4.1.; BR: added from Gesetze I p. 283, October 2026 (MS Cons); AX: pages in Rabin (text / translation), checked against Rabin (translation on the facing page), October 2026 (e.g. was “234”, now “234 / 235”; 16 rows of I Cn)</note>
         <note type="liebermannNote" subtype="textual" xml:id="ICn_3a.lnote.oe.13" n="13" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">282</biblScope></bibl><seg type="original" xml:lang="de">mon <hi rend="italic">Ld</hi></seg><seg type="translation" xml:lang="en" source="#claude">mon Ld</seg></note>
         <note type="liebermannNote" subtype="textual" xml:id="ICn_3a.lnote.oe.14" n="14" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">282</biblScope></bibl><seg type="original" xml:lang="de">þonne <hi rend="italic">Ld</hi></seg><seg type="translation" xml:lang="en" source="#claude">þonne Ld</seg></note>

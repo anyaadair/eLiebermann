@@ -27,6 +27,7 @@
     <revisionDesc>
       <change when="2026-10-13">Transcribed by Claude from the page scan; not yet checked against the print.</change>
       <change when="2026-11-20">Link to the Dictionary of Old English added (E11063; guessed from the DOE headword list, same spelling).</change>
+      <change when="2026-12-12">Liebermann’s correction (Gesetze III, p. 353) applied: “Ine 42 H¹⁴” cited.</change>
     </revisionDesc>
   </teiHeader>
   <text>
@@ -35,11 +36,12 @@
         <form type="lemma">
           <orth>gafolland</orth>
         </form>
-        <dictScrap type="liebermann"><hi rend="bold">gafolland</hi> <hi rend="italic">Zinsland;</hi> gafulland: terra censaria <ref type="lawCode" target="law:AGu">AGu</ref> 2 <ref type="lawCode" target="law:Quadr">Q</ref>; <hi rend="italic"><ref type="abbreviation" target="gram:Variante"><abbr>Var.</abbr></ref>:</hi> gauell~ | <hi rend="italic"><ref type="abbreviation" target="gram:Dativ"><abbr>dt</abbr></ref>:</hi> ~de <ref type="lawCode" target="law:AGu">AGu</ref> 2</dictScrap>
+        <dictScrap type="liebermann"><hi rend="bold">gafolland</hi> <hi rend="italic">Zinsland;</hi> <add resp="#liebermann" source="III 353"><ref type="lawCode" target="law:Ine">Ine</ref> 42 <ref type="lawCode" target="law:H">H</ref><hi rend="superscript">14</hi>; </add>gafulland: terra censaria <ref type="lawCode" target="law:AGu">AGu</ref> 2 <ref type="lawCode" target="law:Quadr">Q</ref>; <hi rend="italic"><ref type="abbreviation" target="gram:Variante"><abbr>Var.</abbr></ref>:</hi> gauell~ | <hi rend="italic"><ref type="abbreviation" target="gram:Dativ"><abbr>dt</abbr></ref>:</hi> ~de <ref type="lawCode" target="law:AGu">AGu</ref> 2</dictScrap>
         <xr type="bosworthToller"><ref target="https://bosworthtoller.com/13185">gafol-land</ref></xr>
         <xr type="bosworthToller"><ref target="https://bosworthtoller.com/46880">gafol-land (Supplement)</ref></xr>
         <xr type="doe"><ref target="https://indiv.dictionary.doe.utoronto.ca/doe/?E11063">gafol-land</ref></xr>
         <xr type="lawCode"><ref target="clause:AGu_2">AGu 2</ref></xr>
+        <xr type="lawCode"><ref target="clause:Ine_42">Ine 42</ref></xr>
       </entry>
     </body>
   </text>

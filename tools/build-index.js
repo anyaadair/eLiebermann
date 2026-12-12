@@ -14,6 +14,8 @@ const repo = path.resolve(__dirname, '..');
 const dir = path.join(repo, 'entries');
 
 const decode = s => s
+    // Liebermann's corrections (Berichtigungen): search the corrected words, not the words first printed
+    .replace(/<sic\b[^>]*>[\s\S]*?<\/sic>/g, '').replace(/<del\b[^>]*resp="#liebermann"[^>]*>[\s\S]*?<\/del>/g, '')
     .replace(/<[^>]+>/g, '')
     .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&')
     .replace(/\s+/g, ' ')

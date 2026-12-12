@@ -28,6 +28,7 @@
       <change when="2026-10-13">Transcribed by Claude from the page scan; not yet checked against the print.</change>
       <change when="2026-10-13">Page corrected from 139 to 140 (the page turns inside man), as in the team transcription (mægenþrymmas - minutus.docx).</change>
       <change when="2026-10-17">Ordinary German words in Liebermann’s definitions unlinked from the abbreviations list (reviewed list, October 2026).</change>
+      <change when="2026-12-12">Liebermann’s correction (Gesetze III, p. 353) applied: citations “Hn 55,1a. 91,2; 3; vgl. mansio” added.</change>
     </revisionDesc>
   </teiHeader>
   <text>
@@ -36,8 +37,12 @@
         <form type="lemma">
           <orth>manerium</orth>
         </form>
-        <dictScrap type="liebermann"><lbl type="language">L</lbl> <hi rend="bold">manerium</hi> <hi rend="italic">Lehengut</hi> <ref type="lawCode" target="law:Hn">Hn</ref> 19,2 <ref type="abbreviation" target="gram:folgende"><abbr>f.</abbr></ref> — 20,2 | ~ <hi rend="italic">als Wirtschaftseinheit zerfällt in</hi> dominium <hi rend="italic">und Boden der</hi> homines (<hi rend="italic">Hintersassen</hi>) 56,1; 3 <ref type="abbreviation" target="gram:folgende"><abbr>f.</abbr></ref> | dapifer vel minister ~rii 92,18</dictScrap>
+        <dictScrap type="liebermann"><lbl type="language">L</lbl> <hi rend="bold">manerium</hi> <hi rend="italic">Lehengut</hi> <ref type="lawCode" target="law:Hn">Hn</ref> 19,2 <ref type="abbreviation" target="gram:folgende"><abbr>f.</abbr></ref> — 20,2<add resp="#liebermann" source="III 353">. <ref type="clause" target="clause:Hn_55-1a" n="Hn 55,1a">55,1a</ref>. <ref type="clause" target="clause:Hn_91-2" n="Hn 91,2">91,2</ref>; <ref type="clause" target="clause:Hn_91-3" n="Hn 91,3">3</ref>; <hi rend="italic"><ref type="abbreviation" target="gram:vergleiche"><abbr>vgl</abbr></ref>.</hi> <ref type="entry" target="entry:mansio">mansio</ref></add> | ~ <hi rend="italic">als Wirtschaftseinheit zerfällt in</hi> dominium <hi rend="italic">und Boden der</hi> homines (<hi rend="italic">Hintersassen</hi>) 56,1; 3 <ref type="abbreviation" target="gram:folgende"><abbr>f.</abbr></ref> | dapifer vel minister ~rii 92,18</dictScrap>
         <xr type="lawCode"><ref target="clause:Hn_19-2">Hn 19,2</ref></xr>
+        <xr type="compare"><ref target="entry:mansio">mansio</ref></xr>
+        <xr type="lawCode"><ref target="clause:Hn_55-1a">Hn 55,1a</ref></xr>
+        <xr type="lawCode"><ref target="clause:Hn_91-2">Hn 91,2</ref></xr>
+        <xr type="lawCode"><ref target="clause:Hn_91-3">Hn 91,3</ref></xr>
       </entry>
     </body>
   </text>

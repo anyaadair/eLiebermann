@@ -258,6 +258,7 @@ Then open http://localhost:4000/law/.
         - [ ] *Sonntag* §5: "VI Atr 22, 11" linked to VI Atr 22, 1 (Sunday work; _servile opus_ in the Latin)
         - [ ] *Stand* §15: "Ine 39, 1" linked to Ine 34, 1 (the scale of compensation; Ine 39 is about leaving one's lord)
         - [ ] *Strafe* §11e: "I As 1, 1" linked to II As 1, 1 (the thief's penalty is not lessened)
+        - [ ] *Schutz* §2 (in Liebermann’s own correction, Gesetze III p. 355): “VI Atr 35 L” linked to VI Atr Lat 34, where _munitio_ stands for _mund_ (the Wörterbuch, s.v. munitio, also cites 34)
         - [ ] *Strafvollzug* §5a: "IV Atr 6, 7" linked to IV As 6, 7 (slaves stoning or burning a fellow slave; IV Atr 6 is about coins)
         - [ ] *unfrei* §7: "Abt 24" linked to Abt 88 (binding someone's _esne_, 6 shillings; Abt 24 is binding a free man, and §20c cites "Abt 24. 88" correctly); §17e: "o. 7b", where the point is in §7c
         - [ ] *Urteilschelte* §3b: "II Cn 83, 1; 1 f." (83, 1 cited twice; perhaps "2 f." is meant)
@@ -359,6 +360,13 @@ Then open http://localhost:4000/law/.
     - [ ] **About 1,700 entries have no match**: spelling and sound notes (*-cch*, *Æl-*), many names, and words Bosworth-Toller lacks. Most need nothing; check the names.
     - [ ] **Ask Bosworth-Toller for a newer copy** of their data through the contact form on their site (the dump is from 2021), and credit the dataset on the About page.
     - The Dictionary of Old English has the same problem (its addresses are codes such as `?E03539`) and covers only part of the alphabet, so it needs its own list.
+11. **Liebermann's introductions to the codes** (vol. III, *Einleitung zu jedem Stück*; about 120 pages, some 100,000 words of German). Not transcribed: the Editorial Principles explain why they are left out.
+    - [ ] Add a link to where each introduction begins in the scan of vol. III, say at the foot of the editor's introduction on each law code page, so readers can go to it without our transcribing or translating it.
+12. **Liebermann's Berichtigungen** (his lists of corrections to the *Gesetze*), applied to the site one by one. Each is marked in the text with a small amber “L. corr.” tag, whose note gives the words first printed and the page where Liebermann corrected them (TEI: `<choice><sic>…</sic><corr resp="#liebermann" source="III 354">…</corr></choice>`, `<add>` and `<del>` with the same attributes; Sachglossar articles: `⟨L III 354‖new‖old⟩`).
+    - [ ] Vol. III, pp. 352–356 (corrections to all three volumes)
+    - [ ] Vol. I, p. LXII
+    - [ ] Vol. II, pp. VII–VIII (corrections to vol. I, and to the Wörterbuch)
+    - [ ] Vol. II, pp. 757–758 (corrections to vols. I and II)
 
 ## Statuta Vetera (a separate project)
 

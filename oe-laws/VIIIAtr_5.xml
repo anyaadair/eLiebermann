@@ -61,6 +61,7 @@
       <change when="2026-10" type="checked">Liebermann’s text checked against <title>Die Gesetze der Angelsachsen</title> I, p. 264.</change>
       <change when="2026-10" type="checked">Robertson’s text checked and corrected against her edition, p. 118.</change>
       <change when="2026-10" type="checked">Liebermann’s text added from <title>Die Gesetze der Angelsachsen</title> I, p. 264.</change>
+      <change when="2026-12-12">Back-link from I Cn 3.2 moved to VIII Atr 5.1, after Liebermann’s correction (Gesetze III, p. 352) of the margin of I Cn 3, 2.</change>
     </revisionDesc>
   </teiHeader>
   <text>
@@ -76,7 +77,7 @@
         <ab type="translation" xml:lang="en" source="#robertson" corresp="#wit-d"><ptr type="editorNote" n="1" target="#VIIIAtr_5.robnote.n.1"/><pb n="119" ed="#robertson"/>Not all churches are to be regarded as possessing the same status in civil law, though from the side of religion they all possess the same sanctity.</ab>
         <ab type="translation" xml:lang="en" source="#whitelock" corresp="#wit-d"><pb n="455" ed="#whitelock"/>All churches are not entitled to the same status in a temporal sense, although they have the same consecration in regard to religion.</ab>
         <ab type="translation" xml:lang="en" source="#rabin-doml" corresp="#wit-d"><pb n="193" ed="#rabin-doml"/>Not all churches are to be considered alike in worldly status, although they all possess the same spiritual sanctity.</ab>
-        <note type="comparedBy" source="#liebermann"><ref target="clause:ICn_3-1">I Cn 3.1</ref>; <ref target="clause:ICn_3-2">I Cn 3.2</ref></note>
+        <note type="comparedBy" source="#liebermann"><ref target="clause:ICn_3-1">I Cn 3.1</ref></note>
         <note type="comparedBy" source="#wormald-mel" n="388"><label>from</label> <ref target="clause:ICn_3-1">I Cn 3.1</ref> <quote>I Cn 3:1 (from VIII Atr 5)</quote></note>
         <note type="liebermannNote" subtype="textual" xml:id="VIIIAtr_5.lnote.oe.3" n="3" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">264</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">so</hi></seg><seg type="translation" xml:lang="en" source="#claude">sic</seg></note>
         <note type="liebermannNote" subtype="erklaerung" xml:id="VIIIAtr_5.lnote.de.1" n="1" source="#liebermann-erkl"><bibl><biblScope unit="volume">3</biblScope><biblScope unit="page">183</biblScope><biblScope unit="column">2</biblScope></bibl><seg type="original" xml:lang="de">Wiederholt I Cn 3, 1. Derselbe Gedanke Grið 3</seg><seg type="translation" xml:lang="en" source="#claude">Repeated in I Cn 3, 1. The same idea in Grið 3</seg></note>

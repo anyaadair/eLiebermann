@@ -1731,12 +1731,79 @@ ${translation}
         return safeUrl(target);
     }
 
+
+    // ------------------------------------------------------------------
+    // Liebermann's own corrections (his Berichtigungen), shown in the text
+    // with a small "L. corr." tag. In TEI:
+    //   <choice><sic>old</sic><corr resp="#liebermann" source="III 354">new</corr></choice>
+    //   <add resp="#liebermann" source="III 354">new</add>      (an addition)
+    //   <del resp="#liebermann" source="III 354">old</del>      (a deletion)
+    // source = the volume and page of the Berichtigungen.
+    // ------------------------------------------------------------------
+    const BERICHTIGUNGEN_SCAN = {
+        I: 'https://archive.org/details/diegesetzederang01liebuoft/page/{page}/mode/2up',
+        II: 'https://archive.org/details/diegesetzederang02liebuoft/page/{page}/mode/2up',
+        III: 'https://archive.org/details/diegesetzederang03liebuoft/page/{page}/mode/2up'
+    };
+    const ROMAN_YEAR = { I: '1903', II: '1906–12', III: '1916' };
+    /** The tag and its note, as HTML. kind: 'corr' | 'add' | 'del'; old: the text as first printed (plain). */
+    function lcorrTag(kind, source, old) {
+        const m = /^\s*(I{1,3})\s+([0-9IVXLCivxlc]+)/.exec(source || '');
+        const vol = m ? m[1] : '', page = m ? m[2] : '';
+        const where = vol ? `his <i>Berichtigungen</i>, <cite>Gesetze</cite> ${vol} (${ROMAN_YEAR[vol]}), p. ${escapeXml(page)}` : 'his <i>Berichtigungen</i>';
+        const q = t => `“${escapeXml(String(t || '').replace(/\s+/g, ' ').trim())}”`;
+        let head, body;
+        if (kind === 'add') { head = 'Added by Liebermann'; body = `Liebermann added these words in ${where}.`; }
+        else if (kind === 'delmark') { head = 'Deleted by Liebermann'; body = `The first printing had a footnote mark${old ? ' ' + escapeXml(old) : ''} here; Liebermann struck it out in ${where}.`; }
+        else if (kind === 'del') { head = 'Deleted by Liebermann'; body = (String(old || '').trim() ? `The first printing had ${q(old)} here; ` : '') + `Liebermann struck it out in ${where}.`; }
+        else { head = 'Corrected by Liebermann'; body = (old ? `The first printing had ${q(old)}. ` : '') + `Liebermann corrected it in ${where}.`; }
+        const url = vol && BERICHTIGUNGEN_SCAN[vol] ? BERICHTIGUNGEN_SCAN[vol].replace('{page}', encodeURIComponent(page)) : '';
+        const link = url ? `<span class="lcorr-pop__link"><a href="${escapeXml(url)}" target="_blank" rel="noopener">See the correction in the scan ↗</a></span>` : '';
+        return `<span class="lcorr" tabindex="0" role="button" aria-label="${escapeXml(head)}: ${escapeXml(body.replace(/<[^>]+>/g, ''))}">L. corr.<span class="lcorr-pop" role="tooltip"><span class="lcorr-pop__head">${head}</span>${body}${link}</span></span>`;
+    }
+    // Open the note of an "L. corr." tag leftwards when it would run off the right of the screen.
+    if (typeof document !== 'undefined' && document.addEventListener) {
+        const place = e => {
+            const tag = e.target && e.target.closest && e.target.closest('.lcorr');
+            if (!tag) return;
+            const pop = tag.querySelector('.lcorr-pop');
+            if (!pop) return;
+            tag.classList.remove('lcorr--left');
+            const r = tag.getBoundingClientRect(), w = Math.min(336, window.innerWidth * 0.8);
+            if (r.left + w > document.documentElement.clientWidth - 8) tag.classList.add('lcorr--left');
+        };
+        document.addEventListener('mouseover', place);
+        document.addEventListener('focusin', place);
+    }
+    /** For TEI <choice>/<add>/<del> by Liebermann: { kind, source, old, keep } or null. */
+    function lcorrOf(node) {
+        const name = node.localName;
+        const byL = el => el && /(^|\s)#liebermann(\s|$)/.test(el.getAttribute('resp') || '');
+        if (name === 'choice') {
+            const corr = [...node.children].find(c => c.localName === 'corr');
+            const sic = [...node.children].find(c => c.localName === 'sic');
+            if (!byL(corr)) return null;
+            return { kind: 'corr', source: corr.getAttribute('source') || '', old: sic ? sic.textContent : '', keep: corr };
+        }
+        if ((name === 'add' || name === 'del') && byL(node)) {
+            // a deleted footnote mark: a <ptr> or a superscript and nothing else
+            const els = [...node.children], txt = node.textContent.trim();
+            const onlyMark = name === 'del' && els.length === 1 && (els[0].localName === 'ptr' || els[0].getAttribute('rend') === 'superscript')
+                && [...node.childNodes].every(c => c.nodeType !== 3 || !c.nodeValue.trim());
+            if (onlyMark) return { kind: 'delmark', source: node.getAttribute('source') || '', old: els[0].localName === 'ptr' ? (els[0].getAttribute('n') || '') : txt, keep: null };
+            return { kind: name, source: node.getAttribute('source') || '', old: name === 'del' ? node.textContent : '', keep: name === 'add' ? node : null };
+        }
+        return null;
+    }
+
     function renderNode(node, root) {
         if (node.nodeType === 3) return escapeXml(node.nodeValue);
         if (node.nodeType !== 1) return '';
         const name = node.localName;
         const inner = () => renderTei(node, root);
         const attr = a => node.getAttribute(a) || '';
+        const lc = lcorrOf(node);
+        if (lc) return (lc.keep ? renderTei(lc.keep, root) : '') + lcorrTag(lc.kind, lc.source, lc.old);
         switch (name) {
             case 'hi': {
                 const rend = attr('rend');
@@ -1987,7 +2054,7 @@ ${translation}
         useDom, slugify, sortKey, alphaKey, letterOf, ALPHABET, escapeXml, safeUrl,
         linkAbbreviations, loadAbbreviations, extractCitations, linkClauseNumbers, formBefore, expandTilde, jumpLink, citationXr, splitSenses, splitOutline, splitBreaks, sensesXml, detectLanguage, detectHeadword,
         inlineToTei, isEmptyHtml, buildEntryXml,
-        renderTei, resolveTarget, readEntry
+        renderTei, resolveTarget, readEntry, lcorrTag, lcorrOf
     };
 
     if (typeof module !== 'undefined' && module.exports) module.exports = api;

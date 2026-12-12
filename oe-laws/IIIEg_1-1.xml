@@ -69,6 +69,7 @@
       <change when="2026-10" type="checked">Liebermann’s text of MS D added from Gesetze I, p. 200.</change>
       <change when="2026-11-01">Manuscript sigla that Liebermann prints run together in his notes (“MHkBr”, “HB”) spaced for reading (“M Hk Br”, “H B”).</change>
       <change when="2026-12-12">Witness So: Nowell’s transcript, later Somner’s (Wormald, MEL, p. 262 n. 380), not Somner’s transcript of Otho B.xi.</change>
+      <change when="2026-12-12">Back-link from VII Atr 6.1 added, after Liebermann’s correction (Gesetze III, p. 352) adding “III Eg 1, 1” to the margin of VII Atr 6, 1.</change>
     </revisionDesc>
   </teiHeader>
   <text>
@@ -88,7 +89,7 @@
         <ab type="translation" xml:lang="en" source="#rabin-doml" corresp="#wit-g-a"><pb n="355" ed="#rabin-doml"/>This is foremost: I command that every person, rich or poor, be granted their rights under civil law and granted just judgments.</ab>
         <note type="comparison" source="#liebermann" n="201"><ref target="clause:IIEw_8">II Ew 8</ref>; <ref target="clause:IEw_Prol">I Ew Pr.</ref></note>
         <note type="comparisonPrinted" source="#liebermann">Vgl. II Ew. 8 I Ew. Pr.</note>
-        <note type="comparedBy" source="#liebermann"><ref target="clause:VIAtr_8-1">VI Atr 8.1</ref>; <ref target="clause:IICn_1-1">II Cn 1.1</ref></note>
+        <note type="comparedBy" source="#liebermann"><ref target="clause:VIAtr_8-1">VI Atr 8.1</ref>; <ref target="clause:VIIAtr_6-1">VII Atr 6.1</ref>; <ref target="clause:IICn_1-1">II Cn 1.1</ref></note>
         <note type="comparison" source="#wormald-mel" n="316"><label>brings together</label> <ref target="clause:IEw_Prol">I Ew Prol.</ref> <quote>He brought together what Edward, Æthelstan and the 'Hundred Ordinance' said about judicial time-tabling, corrupt officials, and precipitate resort to the king</quote></note>
         <note type="comparison" source="#wormald-mel" n="316"><label>brings together</label> <ref target="clause:IEw_2">I Ew 2–2.1</ref> <quote>He brought together what Edward, Æthelstan and the 'Hundred Ordinance' said about judicial time-tabling, corrupt officials, and precipitate resort to the king</quote></note>
         <note type="comparison" source="#wormald-mel" n="316"><label>brings together</label> <ref target="clause:IIEw_1-2">II Ew 1.2–2</ref> <quote>He brought together what Edward, Æthelstan and the 'Hundred Ordinance' said about judicial time-tabling, corrupt officials, and precipitate resort to the king</quote></note>
