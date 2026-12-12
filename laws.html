@@ -205,7 +205,7 @@ scripts:
             ? `Searching ${plural(S.codes.size, 'law code', 'law codes')}: ${esc(codeNames().join(', '))} <button type="button" class="link-button" id="codes-all" title="Search all law codes again">✕ all law codes</button>`
             : `Searching all ${codes.length} law codes.`;
         // "Choose language…" and "Choose manuscript…": tick boxes, like the law codes, each with a line saying what is chosen
-        $('langs').innerHTML = LANGS.map(([k, label, title]) => `<li><label${title ? ` title="${esc(title)}"` : ''}><input type="checkbox" data-lang="${esc(k)}"${S.langs.has(k) ? ' checked' : ''}> ${esc(label.replace(/^Laws in /, ''))}</label></li>`).join('');
+        $('langs').innerHTML = LANGS.map(([k, label, title]) => `<li><label${title ? ` title="${esc(title)}"` : ''}><input type="checkbox" data-language="${esc(k)}"${S.langs.has(k) ? ' checked' : ''}> ${esc(label.replace(/^Laws in /, ''))}</label></li>`).join('');
         $('lang-summary').innerHTML = S.langs.size
             ? `${esc(LANGS.filter(([k]) => S.langs.has(k)).map(([, l]) => l.replace(/^Laws in /, '')).join(', '))} only <button type="button" class="link-button" id="langs-all" title="Search texts in every language again">✕ all languages</button>`
             : 'All languages.';
@@ -219,7 +219,7 @@ scripts:
         markPanel();
     }
     $('langs').addEventListener('change', e => {
-        const k = e.target.dataset.lang;
+        const k = e.target.dataset.language;
         if (!k) return;
         if (e.target.checked) S.langs.add(k); else S.langs.delete(k);
         if (S.langs.size === LANGS.length) S.langs.clear();
