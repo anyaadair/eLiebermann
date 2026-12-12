@@ -1748,3 +1748,16 @@ html:has(.view-switch) { scroll-padding-top: 3.5rem; }
 .sg-table { border-collapse: collapse; margin: 0.6em 0; font-size: 0.92em; }
 .sg-table td, .sg-table th { padding: 0.15em 0.6em; border-bottom: 1px solid #e4ded0; vertical-align: top; }
 .sg-table th { font-weight: 600; text-align: left; font-family: var(--sans); font-size: 0.9em; }
+
+/* Liebermann's own corrections (his Berichtigungen): a small amber "L. corr." tag after the
+   corrected words; its note opens on hover, or on click / keyboard focus. */
+.lcorr { position: relative; display: inline-block; margin-left: 0.25em; padding: 0.12em 0.38em; font-family: var(--sans); font-size: 0.68rem; font-style: normal; font-weight: 400; line-height: 1; letter-spacing: 0; text-indent: 0; vertical-align: 0.15em; color: #633806; background: #FAEEDA; border: 0.5px solid #EF9F27; border-radius: 4px; cursor: pointer; white-space: nowrap; }
+.lcorr:focus { outline: 2px solid #EF9F27; outline-offset: 1px; }
+.lcorr-pop { display: none; position: absolute; z-index: 50; left: 0; top: calc(100% + 4px); width: 21rem; max-width: 80vw; padding: 0.55rem 0.7rem; font-size: 0.82rem; line-height: 1.5; white-space: normal; color: var(--ink); background: var(--surface); border: 1px solid #EF9F27; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,0.12); cursor: auto; }
+.lcorr:hover .lcorr-pop, .lcorr:focus .lcorr-pop, .lcorr:focus-within .lcorr-pop { display: block; }
+.lcorr-pop__head { display: block; font-weight: 600; color: #633806; margin-bottom: 0.2rem; }
+.lcorr-pop__link { display: block; margin-top: 0.35rem; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .lcorr { background: #412402; color: #FAC775; border-color: #854F0B; } :root:not([data-theme="light"]) .lcorr-pop__head { color: #FAC775; } }
+:root[data-theme="dark"] .lcorr { background: #412402; color: #FAC775; border-color: #854F0B; }
+:root[data-theme="dark"] .lcorr-pop__head { color: #FAC775; }
+.lcorr--left .lcorr-pop { left: auto; right: 0; }

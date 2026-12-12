@@ -16,6 +16,10 @@ Markup inside the text:
                         linked to its clause page when the clause is found
   {{Meineid|Mein~}}     a cross-reference to another headword, then the text as printed
   ⟦...⟧                 an editor's note (ours, not Liebermann's): shown as [Ed.: ...]
+  ⟨L III 354‖new‖old⟩    a correction Liebermann made in his Berichtigungen (here vol. III, p. 354):
+                        the corrected text, then the words as first printed. An addition leaves
+                        "old" empty (⟨L III 354‖new‖⟩), a deletion leaves "new" empty. Shown as the
+                        new text and a small "L. corr." tag whose note gives the old.
   | a | b |             lines starting with "|" form a table (Markdown pipe table: a row
                         above a |---| line is a header; empty rows are skipped), added to the section before it
 """
@@ -48,7 +52,51 @@ def xref(m):
         return f'<a class="sg-xref" href="sachglossar-article.html?h={html.escape(target)}">{shown}</a>'
     return shown
 
+BER_SCAN = {'I': 'https://archive.org/details/diegesetzederang01liebuoft/page/{page}/mode/2up',
+            'II': 'https://archive.org/details/diegesetzederang02liebuoft/page/{page}/mode/2up',
+            'III': 'https://archive.org/details/diegesetzederang03liebuoft/page/{page}/mode/2up'}
+BER_YEAR = {'I': '1903', 'II': '1906–12', 'III': '1916'}
+
+def plain(t):
+    """Liebermann's words as first printed, for the note: markup taken out."""
+    t = re.sub(r'\[\[[^|\]]*\|([^\]]*)\]\]', r'\1', t)
+    t = re.sub(r'\{\{([^|}]*)(?:\|([^}]*))?\}\}', lambda m: m.group(2) or m.group(1), t)
+    t = re.sub(r'\*\*|_|\^', '', t).replace('~', '⁓')
+    return ' '.join(t.split())
+
+def lcorr_tag(kind, source, old):
+    """The "L. corr." tag and its note (mirrors ELieb.lcorrTag in scripts/eliebermann.js)."""
+    vol, _, page = source.partition(' ')
+    where = f'his <i>Berichtigungen</i>, <cite>Gesetze</cite> {vol} ({BER_YEAR.get(vol, "")}), p. {html.escape(page)}'
+    q = '“' + html.escape(old) + '”'
+    if kind == 'add':
+        head, body = 'Added by Liebermann', f'Liebermann added these words in {where}.'
+    elif kind == 'delmark':
+        head, body = 'Deleted by Liebermann', f'The first printing had a footnote mark {html.escape(old)} here; Liebermann struck it out in {where}.'
+    elif kind == 'del':
+        head, body = 'Deleted by Liebermann', f'The first printing had {q} here; Liebermann struck it out in {where}.'
+    else:
+        head, body = 'Corrected by Liebermann', (f'The first printing had {q}. ' if old else '') + f'Liebermann corrected it in {where}.'
+    url = BER_SCAN.get(vol, '').replace('{page}', page)
+    link = f'<span class="lcorr-pop__link"><a href="{html.escape(url)}" target="_blank" rel="noopener">See the correction in the scan ↗</a></span>' if url else ''
+    label = html.escape(head + ': ' + re.sub(r'<[^>]+>', '', body), quote=True)
+    return (f'<span class="lcorr" tabindex="0" role="button" aria-label="{label}">L. corr.'
+            f'<span class="lcorr-pop" role="tooltip"><span class="lcorr-pop__head">{head}</span>{body}{link}</span></span>')
+
 def render(s):
+    tags = []
+    def lc(m):
+        source, new, old = m.group(1).strip(), m.group(2), m.group(3)
+        kind = 'del' if not new.strip() else 'add' if not old.strip() else 'corr'
+        if kind == 'del' and re.fullmatch(r'\s*\^\S+\s*', old):     # only a footnote mark struck out
+            kind = 'delmark'
+        tags.append(lcorr_tag(kind, source, plain(old)))
+        return new + f'\x00{len(tags) - 1}\x00'
+    s = re.sub(r'⟨L ([IV]+ [0-9IVXLC]+)‖(.*?)‖(.*?)⟩', lc, s)
+    s = _render(s)
+    return re.sub(r'\x00(\d+)\x00', lambda m: tags[int(m.group(1))], s)
+
+def _render(s):
     s = html.escape(s, quote=False)
     # italics and bold first: the clause ids that the links add contain underscores
     s = re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', s)

@@ -236,6 +236,15 @@ scripts:
             if (n.nodeType === 3) { frag.appendChild(document.createTextNode(n.nodeValue)); return; }
             if (n.nodeType !== 1) return;
             const name = n.localName;
+            // a correction Liebermann made in his Berichtigungen: the corrected words, then the "L. corr." tag
+            const lc = ELieb.lcorrOf(n);
+            if (lc) {
+                if (lc.keep) frag.appendChild(inline(lc.keep, opts));
+                const t = document.createElement('template');
+                t.innerHTML = ELieb.lcorrTag(lc.kind, lc.source, lc.old);
+                frag.appendChild(t.content);
+                return;
+            }
             if (name === 'ptr' && /^(liebermannNote|editorNote)$/.test(n.getAttribute('type'))) {
                 if (opts && opts.notes) frag.appendChild(noteRef(n));
                 return;

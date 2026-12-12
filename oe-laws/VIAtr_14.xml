@@ -65,6 +65,7 @@
       <change when="2026-10" type="checked">Robertson’s text checked and corrected against her edition, p. 96.</change>
       <change when="2026-10" type="checked">Liebermann’s text of MS K added from Gesetze I, p. 250.</change>
       <change when="2026-10-27">Liebermann’s marginal cross-reference (Gesetze I p. 250) read by Claude from Anya Adair’s photograph of the page in a printed copy: “Vgl. E Gu. 1”.</change>
+      <change when="2026-12-12">Liebermann’s correction (Gesetze III, p. 352) applied: German translation “der Mauern und” → “der Wände und”.</change>
     </revisionDesc>
   </teiHeader>
   <text>
@@ -75,7 +76,7 @@
         <ab type="liebermannText" xml:lang="ang" source="#liebermann" n="14" corresp="#wit-k"><pb n="250" ed="#liebermann"/>K. <ptr type="liebermannNote" n="*" target="#VIAtr_14.lnote.oe.star"/>⁊ sy ælc cyricgrið binnan wagum ⁊ cyninges handgrið efen unwemme.</ab>
         <ab type="editionText" xml:lang="ang" source="#robertson" n="14" corresp="#wit-k"><pb n="96" ed="#robertson"/>⁊ sy ælc cyricgrið binnan wagum ⁊ cyninges handgrið efen unwemme.</ab>
         <ab type="editionText" xml:lang="ang" source="#rabin-doml" corresp="#wit-k"><pb n="166" ed="#rabin-doml"/>And sy ælc cyricgrið binnan wagum and cyninges handgrið efenunwemme.</ab>
-        <ab type="translation" xml:lang="de" source="#liebermann"><pb n="250" ed="#liebermann"/>Und jeder<ptr type="liebermannNote" n="1" target="#VIAtr_14.lnote.de.1"/> Kirchenfriede innerhalb der Mauern und des Königs Handfriede bestehe gleich unverletzlich.</ab>
+        <ab type="translation" xml:lang="de" source="#liebermann"><pb n="250" ed="#liebermann"/>Und jeder<ptr type="liebermannNote" n="1" target="#VIAtr_14.lnote.de.1"/> Kirchenfriede innerhalb der <choice><sic>Mauern</sic><corr resp="#liebermann" source="III 352">Wände</corr></choice> und des Königs Handfriede bestehe gleich unverletzlich.</ab>
         <ab type="translation" xml:lang="en" source="#claude" ana="#fromGerman">And let every church's protection within its walls and the king's personally given protection be equally inviolable.</ab>
         <ab type="translation" xml:lang="en" source="#robertson" corresp="#wit-k"><ptr type="editorNote" n="1" target="#VIAtr_14.robnote.n.1"/><pb n="97" ed="#robertson"/>And every right of sanctuary within the walls of a church, and the protection granted by the king in person shall remain equally inviolate.</ab>
         <ab type="translation" xml:lang="en" source="#rabin-doml" corresp="#wit-k"><pb n="167" ed="#rabin-doml"/>And all sanctuary within church walls and the sanctuary received from the hand of a Christian king are to remain equally inviolable.</ab>

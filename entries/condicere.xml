@@ -26,6 +26,7 @@
     </encodingDesc>
     <revisionDesc>
       <change when="2026-10-13">Transcribed by Claude from the page scan; not yet checked against the print.</change>
+      <change when="2026-12-12">Liebermann’s correction (Gesetze III, p. 353) applied: “Termin setzen Hn 26,1” added.</change>
     </revisionDesc>
   </teiHeader>
   <text>
@@ -34,9 +35,10 @@
         <form type="lemma">
           <orth>condicere</orth>
         </form>
-        <dictScrap type="liebermann"><lbl type="language">L</lbl> <hi rend="bold">condicere</hi> <hi rend="italic">bestimmen</hi> <ref type="lawCode" target="law:EGu">EGu</ref> Pro <ref type="lawCode" target="law:Quadr">Q</ref>, gecweðan <hi rend="italic"><ref type="abbreviation" target="gram:ubersetzend"><abbr>übsnd</abbr></ref>;</hi> <ref type="lawCode" target="law:IIAs">II As</ref> 11 <ref type="lawCode" target="law:Quadr">Q</ref></dictScrap>
+        <dictScrap type="liebermann"><lbl type="language">L</lbl> <hi rend="bold">condicere</hi> <hi rend="italic">bestimmen</hi> <ref type="lawCode" target="law:EGu">EGu</ref> Pro <ref type="lawCode" target="law:Quadr">Q</ref>, gecweðan <hi rend="italic"><ref type="abbreviation" target="gram:ubersetzend"><abbr>übsnd</abbr></ref>;</hi> <ref type="lawCode" target="law:IIAs">II As</ref> 11 <ref type="lawCode" target="law:Quadr">Q</ref><add resp="#liebermann" source="III 353">; <hi rend="italic">Termin setzen</hi> <ref type="lawCode" target="law:Hn">Hn</ref> 26,1</add></dictScrap>
         <xr type="lawCode"><ref target="clause:EGu_Prol">EGu Pro</ref></xr>
         <xr type="lawCode"><ref target="clause:IIAs_11">II As 11</ref></xr>
+        <xr type="lawCode"><ref target="clause:Hn_26-1">Hn 26,1</ref></xr>
       </entry>
     </body>
   </text>

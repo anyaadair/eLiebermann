@@ -26,6 +26,7 @@
     </encodingDesc>
     <revisionDesc>
       <change when="2026-10-13">Transcribed by Claude from the page scan; not yet checked against the print.</change>
+      <change when="2026-12-12">Liebermann’s correction (Gesetze III, p. 353) applied: citation “Rect 21,4” added.</change>
     </revisionDesc>
   </teiHeader>
   <text>
@@ -34,7 +35,7 @@
         <form type="lemma">
           <orth>[ie]rð</orth>
         </form>
-        <dictScrap type="liebermann"><hi rend="bold">[ie]rð</hi> <hi rend="italic">Pflügearbeit; <ref type="abbreviation" target="gram:Genitiv"><abbr>gn</abbr></ref>:</hi> yrðe tima <ref type="lawCode" target="law:Ger">Ger</ref> 1 | <hi rend="italic"><ref type="abbreviation" target="gram:accusativus"><abbr>ac</abbr></ref>:</hi> yrðe 10; yrde<ref type="abbreviation" target="gram:sic"><abbr>!</abbr></ref> 8. — <hi rend="italic"><ref type="abbreviation" target="gram:Derivativ"><abbr>Der.</abbr></ref>:</hi> <ref type="entry" target="entry:ben-ie-rd">beni~</ref>, <ref type="entry" target="entry:gaersierd">gærsi~</ref></dictScrap>
+        <dictScrap type="liebermann"><hi rend="bold">[ie]rð</hi> <hi rend="italic">Pflügearbeit; <ref type="abbreviation" target="gram:Genitiv"><abbr>gn</abbr></ref>:</hi> yrðe tima <ref type="lawCode" target="law:Ger">Ger</ref> 1 | <hi rend="italic"><ref type="abbreviation" target="gram:accusativus"><abbr>ac</abbr></ref>:</hi> yrðe 10; yrde<ref type="abbreviation" target="gram:sic"><abbr>!</abbr></ref> 8<add resp="#liebermann" source="III 353">; <ref type="lawCode" target="law:Rect">Rect</ref> <ref type="clause" target="clause:Rect_21-4" n="Rect 21,4">21,4</ref></add>. — <hi rend="italic"><ref type="abbreviation" target="gram:Derivativ"><abbr>Der.</abbr></ref>:</hi> <ref type="entry" target="entry:ben-ie-rd">beni~</ref>, <ref type="entry" target="entry:gaersierd">gærsi~</ref></dictScrap>
         <xr type="derivative"><ref target="entry:ben-ie-rd">ben[ie]rð</ref></xr>
         <xr type="derivative"><ref target="entry:gaersierd">gærsierð</ref></xr>
         <xr type="bosworthToller"><ref target="https://bosworthtoller.com/20797">irþ</ref></xr>
@@ -42,6 +43,7 @@
         <xr type="lawCode"><ref target="clause:Ger_1">Ger 1</ref></xr>
         <xr type="lawCode"><ref target="clause:Ger_10">Ger 10</ref></xr>
         <xr type="lawCode"><ref target="clause:Ger_8">Ger 8</ref></xr>
+        <xr type="lawCode"><ref target="clause:Rect_21-4">Rect 21,4</ref></xr>
       </entry>
     </body>
   </text>

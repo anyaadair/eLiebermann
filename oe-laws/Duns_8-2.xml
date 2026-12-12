@@ -54,6 +54,7 @@
       <change when="2026-10" type="checked">Liebermann’s text checked against <title>Die Gesetze der Angelsachsen</title> I, p. 378.</change>
       <change when="2026-10" type="checked">Liebermann’s text corrected against Gesetze I, p. 378: “⁊ se ðe hit tyme, sylle ana ðone að, þæt he hit to ðære handa tyme, þe him sealde.” → “⁊ se ðe hit tyme, sylle ana ðone að, þæt he hit to ðære handa tyme, þe him sealde. (expanded letters in italics: æt)”.</change>
         <change when="2026-11-24">Draft English translation (translator not recorded; Allan Adair, with machine translation) withheld from the site until checked (Anya Adair). Liebermann’s German and its English crib are shown.</change>
+      <change when="2026-12-12">Liebermann’s correction (Gesetze III, p. 352) applied: margin cross-reference ‘ebd. 3, 1’ → ‘ebd. 3, 2’ (Swer 3.2).</change>
     </revisionDesc>
   </teiHeader>
   <text>
@@ -65,9 +66,9 @@
         <ab type="translation" xml:lang="de" source="#liebermann"><pb n="379" ed="#liebermann"/>Und wer es zur Gewähr schiebt, leiste für sich allein<ptr type="liebermannNote" n="1" target="#Duns_8-2.lnote.de.1"/> folgenden Eid: ‘dass er es<ptr type="liebermannNote" n="2" target="#Duns_8-2.lnote.de.2"/> zu dér Hand schiebe, die [es] ihm veräussert<ptr type="liebermannNote" n="3" target="#Duns_8-2.lnote.de.3"/> hat’.</ab>
         <ab type="translation" xml:lang="en" source="#claude" ana="#fromGerman">And let whoever vouches it to warranty give the following oath alone: ‘that he vouches it to the hand which sold [it] to him’.</ab>
         <ab type="translationWithheld" xml:lang="en" source="#adair-draft" corresp="#wit-b">And he who guarantees it [the security sworn to] must swear alone the oath: that he warrants that sold the cattle to the person (accuser).</ab>
-        <note type="comparison" source="#liebermann" n="379"><ref target="clause:Swer_3-1">Swer 3.1</ref></note>
-        <note type="comparisonPrinted" source="#liebermann">ebd. 3, 1</note>
-        <note type="editorial">U: translator unrecorded: check; Liebermann compares Swer 3.1.</note>
+        <note type="comparison" source="#liebermann" n="379"><choice><sic><ref target="clause:Swer_3-1">Swer 3.1</ref></sic><corr resp="#liebermann" source="III 352"><ref target="clause:Swer_3-2">Swer 3.2</ref></corr></choice></note>
+        <note type="comparisonPrinted" source="#liebermann"><choice><sic>ebd. 3, 1</sic><corr resp="#liebermann" source="III 352">ebd. 3, 2</corr></choice></note>
+        <note type="editorial">U: translator unrecorded: check; Liebermann compares Swer 3.2 (corrected from 3.1 in his Berichtigungen, III p. 352).</note>
         <note type="liebermannNote" subtype="textual" xml:id="Duns_8-2.lnote.oe.14" n="14" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">378</biblScope></bibl><seg type="original" xml:lang="de">aþe <hi rend="italic">Ld</hi></seg><seg type="translation" xml:lang="en" source="#claude">aþe Ld</seg></note>
         <note type="liebermannNote" subtype="textual" xml:id="Duns_8-2.lnote.oe.17" n="17" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">379</biblScope></bibl><seg type="original" xml:lang="de">Quique ad. <hi rend="italic">M Hk</hi></seg><seg type="translation" xml:lang="en" source="#claude">Quique ad. M Hk</seg></note>
         <note type="liebermannNote" subtype="textual" xml:id="Duns_8-2.lnote.oe.18" n="18" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">379</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">fehlt Hk</hi></seg><seg type="translation" xml:lang="en" source="#claude">lacking in <hi rend="bold">Hk</hi></seg></note>

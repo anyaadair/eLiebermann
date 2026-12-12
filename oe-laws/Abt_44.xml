@@ -58,6 +58,7 @@
     <revisionDesc>
       <change when="2026-10-19">Generated from row 59 of the spreadsheet OE_Laws_Database - Updated by Claude.xlsx.</change>
       <change when="2026-10" type="checked">Liebermann’s text checked against <title>Die Gesetze der Angelsachsen</title> I, p. 5.</change>
+      <change when="2026-12-12">Liebermann’s correction (Gesetze III, p. 352) applied: c. 44 “verletzt” → “schief”.</change>
     </revisionDesc>
   </teiHeader>
   <text>
@@ -67,8 +68,8 @@
         <ab type="liebermannText" xml:lang="ang" source="#liebermann" n="44" corresp="#wit-h"><pb n="5" ed="#liebermann"/>Gif muð oþþe eage woh weorðeþ, XII scill' gebete.</ab>
         <ab type="editionText" xml:lang="ang" source="#attenborough" corresp="#wit-h"><pb n="8" ed="#attenborough"/>Gif muð oþþe eage woh weorðeþ, XII scill' gebete.</ab>
         <ab type="editionText" xml:lang="ang" source="#oliver" n="43" corresp="#wit-h"><pb n="70" ed="#oliver"/>Gif muð oþþe eage woh weorðeþ, XII sciƚƚ gebete.</ab>
-        <ab type="translation" xml:lang="de" source="#liebermann"><pb n="5" ed="#liebermann"/>Wenn Mund<ptr type="liebermannNote" n="1" target="#Abt_44.lnote.de.1"/> oder Auge<ptr type="liebermannNote" n="2" target="#Abt_44.lnote.de.2"/> verletzt<ptr type="liebermannNote" n="3" target="#Abt_44.lnote.de.3"/> wird, büsse er 12 Schill.</ab>
-        <ab type="translation" xml:lang="en" source="#claude" ana="#fromGerman">If the mouth or an eye is injured, let him pay 12 shillings.</ab>
+        <ab type="translation" xml:lang="de" source="#liebermann"><pb n="5" ed="#liebermann"/>Wenn Mund<ptr type="liebermannNote" n="1" target="#Abt_44.lnote.de.1"/> oder Auge<ptr type="liebermannNote" n="2" target="#Abt_44.lnote.de.2"/> <choice><sic>verletzt</sic><corr resp="#liebermann" source="III 352">schief<ptr type="liebermannNote" n="3" target="#Abt_44.lnote.de.3"/></corr></choice> wird, büsse er 12 Schill.</ab>
+        <ab type="translation" xml:lang="en" source="#claude" ana="#fromGerman">If the mouth or an eye becomes crooked, let him pay 12 shillings.</ab>
         <ab type="translation" xml:lang="en" source="#attenborough" corresp="#wit-h"><pb n="9" ed="#attenborough"/>If the mouth or an eye is disfigured, 12 shillings shall be paid as compensation.</ab>
         <ab type="translation" xml:lang="en" source="#oliver" corresp="#wit-h"><pb n="71" ed="#oliver"/>If mouth or eye becomes damaged, let him pay [with] 12 shillings.</ab>
         <note type="comparedBy" source="#jurasinski-and-oliver" n="353"><label>cf.</label> <ref target="clause:Af_48">Af 48</ref> <quote>Æthelberht here has both nose and mouth (§§43–44 [L44–45]).</quote></note>

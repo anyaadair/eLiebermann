@@ -26,6 +26,7 @@
     </encodingDesc>
     <revisionDesc>
       <change when="2026-10-13">Transcribed by Claude from the page scan; not yet checked against the print.</change>
+      <change when="2026-12-12">Liebermann’s correction (Gesetze III, p. 353) applied: “Reisemühe Lond ECf 32 B 13” added.</change>
     </revisionDesc>
   </teiHeader>
   <text>
@@ -34,13 +35,14 @@
         <form type="lemma">
           <orth>fatigatio</orth>
         </form>
-        <dictScrap type="liebermann"><lbl type="language">L</lbl> <hi rend="bold">fatigatio</hi> <hi rend="bold">1</hi>) <hi rend="italic">Belästigung, Chicane</hi> <ref type="lawCode" target="law:Hn">Hn</ref> 7,1 <hi rend="bold">2</hi>) <hi rend="italic">Kräfteverfall</hi> <ref type="lawCode" target="law:Hn">Hn</ref> 70,11a</dictScrap>
+        <dictScrap type="liebermann"><lbl type="language">L</lbl> <hi rend="bold">fatigatio</hi> <hi rend="bold">1</hi>) <hi rend="italic">Belästigung, Chicane</hi> <ref type="lawCode" target="law:Hn">Hn</ref> 7,1 <hi rend="bold">2</hi>) <hi rend="italic">Kräfteverfall</hi> <ref type="lawCode" target="law:Hn">Hn</ref> 70,11a<add resp="#liebermann" source="III 353">; <hi rend="italic">Reisemühe</hi> <ref type="lawCode" target="law:Lond">Lond</ref> <ref type="lawCode" target="law:ECf">ECf</ref> 32 B 13</add></dictScrap>
         <dictScrap type="senses">
           <sense n="1"><hi rend="italic">Belästigung, Chicane</hi> <ref type="lawCode" target="law:Hn">Hn</ref> 7,1</sense>
-          <sense n="2"><hi rend="italic">Kräfteverfall</hi> <ref type="lawCode" target="law:Hn">Hn</ref> 70,11a</sense>
+          <sense n="2"><hi rend="italic">Kräfteverfall</hi> <ref type="lawCode" target="law:Hn">Hn</ref> 70,11a<add resp="#liebermann" source="III 353">; <hi rend="italic">Reisemühe</hi> <ref type="lawCode" target="law:Lond">Lond</ref> <ref type="lawCode" target="law:ECf">ECf</ref> 32 B 13</add></sense>
         </dictScrap>
         <xr type="lawCode"><ref target="clause:Hn_7-1">Hn 7,1</ref></xr>
         <xr type="lawCode"><ref target="clause:Hn_70-11a">Hn 70,11a</ref></xr>
+        <xr type="lawCode"><ref target="clause:ECf_32-B-13">ECf 32 B 13</ref></xr>
       </entry>
     </body>
   </text>
