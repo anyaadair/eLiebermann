@@ -120,6 +120,11 @@
             // the manuscripts: Liebermann's own entries (Gesetze I, pp. xviii–xlii) come from a file of their own
             .then(rows => kind !== 'ms' ? rows : fetch(root() + 'data/manuscripts-liebermann.json').then(r => r.ok ? r.json() : {}).catch(() => ({}))
                 .then(texts => { rows.forEach(r => { if (r.Id && texts[r.Id]) r.__lieb = texts[r.Id]; }); return rows; }))
+            // the manuscripts' laws link to the codes: the list of codes, and what cannot be worked out (tools/build-ms-law-links.py)
+            .then(rows => kind !== 'ms' ? rows : Promise.all([
+                fetch(root() + 'oe-laws/codes.json').then(r => r.ok ? r.json() : []).catch(() => []),
+                fetch(root() + 'data/manuscript-law-links.json').then(r => r.ok ? r.json() : {}).catch(() => ({}))
+            ]).then(([codes, links]) => { lawLinks.codes = new Set(codes.map(c => c.code)); Object.assign(lawLinks, links); return rows; }))
             .then(rows => {
                 // the manuscripts' dates and laws note are searchable too ("Everything")
                 // a manuscript's other sigla (K and Kb for K1) are rows of their own for the links: not shown here
@@ -296,6 +301,52 @@
         ${(e.editor_notes || []).map(x => `<p class="gl-correction"><span class="gl-by">Editor:</span> ${esc(x)}</p>`).join('')}
     </div>`;
     const byLine = (x, cls) => `<p class="${cls || ''}"><span class="gl-by">${esc(x.by)}${x.kind === 'correction' ? ', correcting Liebermann' : ''}:</span> ${t(x.text)}${x.ref ? ` <span class="gl-ref">(${esc(x.ref)})</span>` : ''}</p>`;
+    // The laws in a manuscript, each linked to its code's Introduction and summary (Anya, Dec 2026).
+    // Liebermann's list ("Laws in it") is kept as he gives it; where his name for a text is not the
+    // site's, data/manuscript-law-links.json says where it goes:
+    //   "Norðleod" and the like: the site's name for the code; "Quadr": its beginning (the Dedication)
+    //   "Cn": I and II Cn, shown as "I–II Cn" with each half linked, as in the dictionary
+    //   "Iud Dei", "Excom": the numbered texts the manuscript has, each number linked; where the
+    //       site does not say which, the ordeal texts on the list of law codes (laws.html#ordeals)
+    //   G and D: the editor's decisions for one manuscript (see the tool)
+    // Wormald's note on the laws has its codes linked too, a range such as "I–II Cn" as two links.
+    const lawLinks = { codes: new Set(), aliases: {}, series: {}, special: {} };
+    const codeHref = (code, id) => root() + 'lawcode.html?code=' + encodeURIComponent(code) + (id ? '#' + encodeURIComponent(id) : '');
+    const codeA = (code, label, title, cls) => `<a class="gl-lawlink${cls ? ' ' + cls : ''}" href="${codeHref(code)}"${title ? ` title="${esc(title)}"` : ''}>${esc(label)}</a>`;
+    function lawsInIt(r) {
+        const sig = r['Gesetze Text'] || '';
+        const special = (lawLinks.special || {})[sig] || {};
+        const series = (lawLinks.series || {})[sig] || {};
+        return String(r['Laws in it'] || '').split(/\s*,\s*/).filter(Boolean).map(tok => {
+            const sp = special[tok];
+            if (sp) return codeA(sp.code, tok, sp.title) + (sp.extra || []).map(x => ` <span class="gl-lawextra">(${codeA(x.code, x.label, x.title)})</span>`).join('');
+            if (tok === 'Cn' && lawLinks.codes.has('I Cn')) return `${codeA('I Cn', 'I', 'I Cn')}–${codeA('II Cn', 'II Cn')}`;
+            if (tok === 'Iud Dei' || tok === 'Excom') {
+                const nums = series[tok];
+                if (nums && nums.length) return esc(tok) + ' ' + nums.map(n => codeA(tok + ' ' + n, n, tok + ' ' + n)).join(', ');
+                return `<a class="gl-lawlink" href="${root()}laws.html#ordeals" title="The ordeal rituals and excommunication formulae, on the list of law codes">${esc(tok)}</a>`;
+            }
+            const code = (lawLinks.aliases || {})[tok] || tok;
+            return lawLinks.codes.has(code) ? codeA(code, tok, code !== tok ? code : '') : esc(tok);
+        }).join(', ');
+    }
+    // codes named in a note (already escaped): the longest names first, so that "II Cn" is not read as "Cn"
+    let codeRe = null;
+    function linkCodesIn(html) {
+        if (!lawLinks.codes.size) return html;
+        if (!codeRe) {
+            const names = [...lawLinks.codes, ...Object.keys(lawLinks.aliases || {})].sort((a, b) => b.length - a.length).map(c => esc(c).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+            codeRe = new RegExp(`(?<![\\p{L}\\d])(?:([IVX]+)–)?(${names.join('|')})(?![\\p{L}\\d])`, 'gu');
+        }
+        return html.replace(codeRe, (m, from, code) => {
+            const name = code.replace(/&amp;/g, '&');
+            const target = (lawLinks.aliases || {})[name] || name;
+            // "I–II Cn": the first half is I Cn, linked on its own
+            const base = name.replace(/^[IVX]+a?\s+/, '');
+            const first = from && base !== name && lawLinks.codes.has(from + ' ' + base) ? codeA(from + ' ' + base, from, from + ' ' + base) + '–' : (from ? from + '–' : '');
+            return first + codeA(target, name, target !== name ? target : '');
+        });
+    }
     function drawMs(list) {
         const seen = new Set();
         return `<table class="glossary glossary--ms">
@@ -312,12 +363,12 @@
                     ? lieb + (notes ? `<div class="gl-later"><p class="gl-part">Since Liebermann</p>${notes}</div>` : '')
                     : [r['German Expansion'] ? `<p><span class="gl-by">Liebermann:</span> <span lang="de">${esc(r['German Expansion'])}</span></p>` : '', notes].join('');
                 const dates = r.Dates ? r.Dates.map(x => `<span class="gl-dateline"><span class="gl-by">${esc(x.by)}:</span> ${t(x.text)}${x.ref ? ` <span class="gl-ref">(${esc(x.ref)})</span>` : ''}</span>`).join('') : esc(r['Date (Liebermann)'] || '');
-                const lawsNote = r['Laws note'] ? `<span class="gl-lawsnote"><span class="gl-by">${esc(r['Laws note'].by)}:</span> ${t(r['Laws note'].text)}${r['Laws note'].ref ? ` <span class="gl-ref">(${esc(r['Laws note'].ref)})</span>` : ''}</span>` : '';
+                const lawsNote = r['Laws note'] ? `<span class="gl-lawsnote"><span class="gl-by">${esc(r['Laws note'].by)}:</span> ${linkCodesIn(t(r['Laws note'].text))}${r['Laws note'].ref ? ` <span class="gl-ref">(${esc(r['Laws note'].ref)})</span>` : ''}</span>` : '';
                 return `<tr${id}>
                     <td class="gl-term">${(r['Also anchors'] || []).map(a => `<span id="${esc(a)}" class="gl-alias-anchor"></span>`).join('')}${esc(r.Label || r['Gesetze Text'])}</td>
                     <td class="gl-en">${t(r['English Translation'])}${r['Link to'] ? ` <a class="gl-linkto" href="${esc(r['Link to'])}">See the List of Law Codes</a>` : ''}${tag}${more ? `<details class="gl-more"><summary>Description and notes</summary>${more}</details>` : ''}</td>
                     <td class="gl-date">${dates}</td>
-                    <td class="gl-laws">${esc(r['Laws in it'] || '')}${lawsNote}</td>
+                    <td class="gl-laws">${lawsInIt(r)}${lawsNote}</td>
                     <td class="num">${esc(r['Liebermann I, page'] || '')}</td>
                 </tr>`;
             }).join(''))}</tbody></table>`;
