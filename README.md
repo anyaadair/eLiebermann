@@ -359,6 +359,13 @@ Then open http://localhost:4000/law/.
     - [ ] **About 1,700 entries have no match**: spelling and sound notes (*-cch*, *Æl-*), many names, and words Bosworth-Toller lacks. Most need nothing; check the names.
     - [ ] **Ask Bosworth-Toller for a newer copy** of their data through the contact form on their site (the dump is from 2021), and credit the dataset on the About page.
     - The Dictionary of Old English has the same problem (its addresses are codes such as `?E03539`) and covers only part of the alphabet, so it needs its own list.
+11. **Liebermann's introductions to the codes** (vol. III, *Einleitung zu jedem Stück*; about 120 pages, some 100,000 words of German). Not transcribed: the Editorial Principles explain why they are left out.
+    - [ ] Add a link to where each introduction begins in the scan of vol. III, say at the foot of the editor's introduction on each law code page, so readers can go to it without our transcribing or translating it.
+12. **Liebermann's Berichtigungen** (his lists of corrections to the *Gesetze*), applied to the site one by one, each marked with a small tag saying where Liebermann made the correction. The lists and their progress are in [docs/berichtigungen/](docs/berichtigungen/).
+    - [ ] Vol. III, pp. 352–356 (corrections to all three volumes)
+    - [ ] Vol. I, p. LXII
+    - [ ] Vol. II, pp. VII–VIII (corrections to vol. I, and to the Wörterbuch)
+    - [ ] Vol. II, pp. 757–758 (corrections to vols. I and II)
 
 ## Statuta Vetera (a separate project)
 
