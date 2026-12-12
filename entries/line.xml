@@ -34,7 +34,8 @@
         <form type="lemma">
           <orth>[-line]</orth>
         </form>
-        <dictScrap type="liebermann"><hi rend="bold">[-line]</hi> <hi rend="italic"><ref type="abbreviation" target="gram:Derivativ"><abbr>Der.</abbr></ref>:</hi> fleaxl~</dictScrap>
+        <dictScrap type="liebermann"><hi rend="bold">[-line]</hi> <hi rend="italic"><ref type="abbreviation" target="gram:Derivativ"><abbr>Der.</abbr></ref>:</hi> <ref type="entry" target="entry:flexlinan">fleaxl~</ref></dictScrap>
+        <xr type="derivative"><ref target="entry:flexlinan">flexlinan</ref></xr>
       </entry>
     </body>
   </text>

@@ -1,5 +1,140 @@
 {
   "_about": "Words to highlight on a dictionary entry's clause links, added by hand where the rules can't tell. Keyed by entry id, then by the citation as listed under the entry. 'find' replaces the form the rules choose; every word in 'mark' is marked too, wherever it is found in the clause (other manuscripts' spellings). 'only': true marks just these words, with no other spellings guessed on the clause page (for a look-alike word wrongly marked). Read by entry.html; law.html marks them (its mark= parameter). An entry may also have '_forms': the forms of a verb that do not look like its headword (beon: bið, is, sie, wæs), in groups that stand for one another; any of them before a citation is the form cited, and its link looks for its whole group (scripts/eliebermann.js).",
+  "lof": {
+    "Iud Dei VIII 2,4": {
+      "find": "love"
+    }
+  },
+  "losian": {
+    "Ine 72": {
+      "find": "losige",
+      "mark": [
+        "losie"
+      ]
+    }
+  },
+  "Loth": {
+    "Iud Dei V 1,3": {
+      "find": "Loht"
+    }
+  },
+  "Lundenwic": {
+    "Hl 16,2": {
+      "find": "wic"
+    },
+    "II As 14,2": {
+      "find": "Lundenbyrig"
+    },
+    "VI As Pro": {
+      "find": "Lundenbyrig"
+    },
+    "III Eg 8,1": {
+      "find": "Lundenbyrig"
+    },
+    "I Em Pro": {
+      "find": "Lundenbirig",
+      "mark": [
+        "Lundenbyrig"
+      ]
+    },
+    "CHn cor Dat": {
+      "find": "Londoniam"
+    },
+    "Wl art Lond retr 9": {
+      "find": "Claudia",
+      "mark": [
+        "Londra"
+      ]
+    },
+    "Wl Lond Lat 1": {
+      "find": "Londonias"
+    },
+    "ECf 32 B 12": {
+      "find": "Londoniae,Lundonie,Londonie"
+    }
+  },
+  "Lundoniensis": {
+    "ECf Pro 1": {
+      "find": "Londoniensis"
+    },
+    "ECf 34,1a": {
+      "find": "Mauricius"
+    }
+  },
+  "lufian": {
+    "I Cn 1": {
+      "find": "lufian"
+    }
+  },
+  "lytel": {
+    "VI As 4": {
+      "find": "læsse"
+    },
+    "VI As 12,3": {
+      "find": "læsse"
+    },
+    "Rect 3,3": {
+      "find": "læsse",
+      "mark": [
+        "lytel"
+      ]
+    },
+    "Ger 18,1": {
+      "find": "læsse"
+    },
+    "Ger 3": {
+      "find": "læsse"
+    },
+    "VIII Atr 5,1": {
+      "find": "læssan"
+    },
+    "I Cn 3,2": {
+      "find": "lytel",
+      "mark": [
+        "læssan"
+      ]
+    },
+    "VI As 12,1": {
+      "find": "læssan"
+    },
+    "VI Atr 51": {
+      "find": "læssan"
+    },
+    "II As 25": {
+      "find": "læs"
+    },
+    "II Atr 9": {
+      "find": "læsse",
+      "mark": [
+        "læs"
+      ]
+    },
+    "Iud Dei V 2,1": {
+      "find": "læsse",
+      "mark": [
+        "læs"
+      ]
+    },
+    "Iud Dei V 2,3": {
+      "find": "læs"
+    },
+    "II Atr 9,1": {
+      "find": "les"
+    },
+    "Ine 21": {
+      "find": "nallæs",
+      "mark": [
+        "nalæs",
+        "nalles",
+        "na læs"
+      ],
+      "only": true
+    },
+    "I As 3": {
+      "find": "læst",
+      "only": true
+    }
+  },
   "latrocinium": {
     "V As 3,1": {
       "find": "gestale"

@@ -33,7 +33,8 @@
         <form type="lemma">
           <orth>[-gecwide]</orth>
         </form>
-        <dictScrap type="liebermann"><hi rend="bold">[-gecwide]</hi> <hi rend="italic"><ref type="abbreviation" target="gram:Derivativ"><abbr>Der.</abbr></ref>:</hi> wordg~</dictScrap>
+        <dictScrap type="liebermann"><hi rend="bold">[-gecwide]</hi> <hi rend="italic"><ref type="abbreviation" target="gram:Derivativ"><abbr>Der.</abbr></ref>:</hi> <ref type="entry" target="entry:wordgecwydu">wordg~</ref></dictScrap>
+        <xr type="derivative"><ref target="entry:wordgecwydu">wordgecwydu</ref></xr>
       </entry>
     </body>
   </text>

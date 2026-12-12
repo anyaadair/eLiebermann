@@ -141,9 +141,44 @@ scripts:
     // In the grammatical entries (Declination, Conjugation…), a case or number
     // heading after "|" or "‖" ("| Genetiv", "‖ Plural Nominativ") and a Greek
     // sub-list (α), β)) also start a new line: see ELieb.splitBreaks.
+    // A long dash followed by a bold word or label that is not a numbered meaning ("— <b>Adv:</b>",
+    // "— <b>Oðer healf</b>", "— <b>bet</b>"): Liebermann starts a new part of the entry there (the
+    // adverb, the comparative, a phrase), so on the page it gets its own small heading line. The dash
+    // stays in the text, hidden, as at the meanings (Anya, Dec 2026).
+    const SUBHEAD = /\s*—\s*(<strong>(?:(?!<\/?strong>)[\s\S]){1,200}?<\/strong>)(?!\s*\))/g;
+    function subheads(rows) {
+        const out = [];
+        rows.forEach(r => {
+            let last = 0, m, cur = r;
+            SUBHEAD.lastIndex = 0;
+            const html = r.html, pieces = [];
+            while ((m = SUBHEAD.exec(html))) {
+                const label = m[1].replace(/<[^>]+>/g, '').trim();
+                if (/^[0-9IVXa-dA-D]{1,4}$/.test(label)) continue;          // a numbered meaning
+                const before = html.slice(0, m.index);
+                const opened = (before.match(/<[A-Za-z][^>]*[^/]>|<[A-Za-z]>/g) || []).length;
+                const closed = (before.match(/<\/[^>]+>/g) || []).length;
+                if (opened !== closed) continue;                                 // inside a bracket or link
+                pieces.push({ at: m.index, end: m.index + m[0].length, label: m[1] });
+            }
+            if (!pieces.length) return out.push(r);
+            out.push({ ...r, html: html.slice(0, pieces[0].at).trim() + ' <span class="outline-dash">—</span>' });
+            pieces.forEach((pc, i) => {
+                const rest = html.slice(pc.end, i + 1 < pieces.length ? pieces[i + 1].at : html.length).trim().replace(/^[,;]\s*/, '');
+                const tail = i + 1 < pieces.length ? ' <span class="outline-dash">—</span>' : '';
+                out.push({ html: `<span class="entry-subhead">${pc.label}</span>`, depth: r.depth, cls: 'sense sense--subhead', kind: 'subhead' });
+                out.push({ html: rest + tail, depth: r.depth, cls: 'sense sense--subtext', kind: 'subtext' });
+            });
+        });
+        return out;
+    }
+
     function paragraphs(html, grammatical) {
         const { head, parts } = ELieb.splitOutline(html);
-        if (!parts.length) return html;
+        if (!parts.length) {
+            const rows = subheads([{ html: html.trim(), depth: 0, cls: '' }]);
+            return rows.length === 1 ? html : rows.filter(r => r.html).map(r => `<p class="${r.cls} sense--depth-${Math.min(r.depth, 4)}">${r.html}</p>`).join('');
+        }
         // "… Ld! [5) dt für … H]": a bracket opened just before a marker goes with it
         parts.forEach((s, i) => {
             const m = /\[\s*$/.exec(s.body);
@@ -233,7 +268,7 @@ scripts:
         // new line, which does the dash's work, so a dash left at the end of a line is not shown (it stays in
         // the text, where the links read it)
         rows.forEach(r => { r.html = r.html.replace(/\s*—\s*$/, ' <span class="outline-dash">—</span>'); });
-        return rows.filter(r => r.html).map(r => `<p class="${r.cls} sense--depth-${Math.min(r.depth, 4)}">${r.html}</p>`).join('');
+        return subheads(rows).filter(r => r.html).map(r => `<p class="${r.cls} sense--depth-${Math.min(r.depth, 4)}">${r.html}</p>`).join('');
     }
 
     // A note by the eLiebermann editors. One with an xml:id has a marker in

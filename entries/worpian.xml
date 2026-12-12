@@ -33,7 +33,8 @@
         <form type="lemma">
           <orth>[worpian]</orth>
         </form>
-        <dictScrap type="liebermann"><hi rend="bold">[worpian]</hi> <hi rend="italic"><ref type="abbreviation" target="gram:Derivativ"><abbr>Der.</abbr></ref>:</hi> ofw~</dictScrap>
+        <dictScrap type="liebermann"><hi rend="bold">[worpian]</hi> <hi rend="italic"><ref type="abbreviation" target="gram:Derivativ"><abbr>Der.</abbr></ref>:</hi> <ref type="entry" target="entry:ofworpen">ofw~</ref></dictScrap>
+        <xr type="derivative"><ref target="entry:ofworpen">ofworpen</ref></xr>
         <xr type="bosworthToller"><ref target="https://bosworthtoller.com/36511">worpian</ref></xr>
       </entry>
     </body>

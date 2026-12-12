@@ -628,15 +628,15 @@
     const QUALIFIERS = new Set(['El', 'Rb', 'retr']);
     // Texts that the laws database keeps as one clause: cited by name alone ("Pax"), they go to it.
     const SINGLE_CLAUSE = new Set(['Pax', 'Wal', 'Erc']);
-    // A passage: 41, 2,1, 70,21a, Insc., Prol., Test. (the witnesses at the end of a writ), or a line (Zeile) of a text
+    // A passage: 41, 2,1, 70,21a, Insc., Prol., Test. (the witnesses at the end of a writ), Expl. (the closing words: IX Atr Expl, Ps Cn for Expl), or a line (Zeile) of a text
     // Liebermann numbers by lines, such as Nor grið Z. 6.
-    const PASSAGE = String.raw`(?:\d+[a-z]{0,2}(?:,\d+[a-z]{0,2})*|Inscr?\.?|Prol? \d+[a-z]?(?:,\d+[a-z]?)*(?![\d,])|Pro[lt]?\.?|Epil\.?|Test\.?|Z\.\s?\d+)`;
+    const PASSAGE = String.raw`(?:\d+[a-z]{0,2}(?:,\d+[a-z]{0,2})*|Inscr?\.?|Prol? \d+[a-z]?(?:,\d+[a-z]?)*(?![\d,])|Pro[lt]?\.?|Epil\.?|Expl\.?|Test\.?|Z\.\s?\d+)`;
     // A spelling (or phrase of up to three words) then a passage of the code already
     // running: see scanCitations. Groups: 1 everything before the number, 2 the
     // spelling, 3 the number. The number must end the citation.
     // a word of the spelling, or Liebermann's "verschr." (miswritten) after it: "þæt verschr. 24,1 A"
     // (an apostrophe within a word, as in Old French "l’ewe", is part of it)
-    const SPELLING_WORD = String.raw`(?:verschr\.|[\p{Ll}~æðþǣ][\p{L}~\-]*(?:[’'][\p{L}~\-]+)*)`;
+    const SPELLING_WORD = String.raw`(?:verschr\.|[\p{Ll}~æðþǣ][\p{L}~\-]*(?:[’'][\p{L}~\-]+)*[’']?)`;   // (an abbreviated spelling ends in an apostrophe: lib' 3,2, MD #186)
     const SPELLING_PASSAGE = new RegExp(String.raw`^(\s*(?:;|\|(?:\s*[\p{L}\d .]{1,15}:)?|(?:\s*u\.\s*oft|\s*[;|]\s*` + SPELLING_WORD + String.raw`)?\s*\d{1,2}[a-z]?\)[^;|:()\[\]\u0001-\u0004]{0,40}:)\s*(` + SPELLING_WORD + String.raw`(?:\s+(?:\[[^\]\d]*\]\s+)?` + SPELLING_WORD + String.raw`:?){0,5}(?:\s+\[[^\]\d]*\])?)\s+)(` + PASSAGE + String.raw`)(?![\p{L}\d])(?=\s*(?:$|[;|‖=\[\u0001\u0004]|\.\s*(?:$|[\d;|‖(—\u0001\u0004])|\((?!\d)|ff?\.|—|,\s|u\.\s*(?:oft|öfter)|\d{1,2}[a-z]?\)|\p{L}\)|[IVX]+\)))`, 'u');
 
     // a numbered meaning, its German (in italic) and a spelling (not in italic), then a passage
@@ -761,8 +761,10 @@
         // run: the passages of the code just named, in a row ("VI Atr 32. 32,1"), so that an
         // "L" after them makes them all the Latin version's
         let run = [];
+        const hist = [];   // every passage found, with its code: for a bracket that closes (closeBracket)
         const add = (text, start, end, inRow = true, rangeFrom = '') => {
             last = { text: text.replace(/\s+/g, ' ').trim(), anchor: code.anchor, start, end };
+            hist.push({ last, code: { anchor: code.anchor, label: code.label } });
             if (code.fresh || !inRow) run = [];
             run.push(last);
             found(last.text, last.anchor, start, end, false, rangeFrom);
@@ -817,6 +819,21 @@
             }
             return i;
         };
+        // "Leis Wl 29,1 (30); de lour cense 29": a bracket after a passage closes, and the run goes on (MD, #202).
+        // -> true when the ")" at position at is such a bracket.
+        const closeBracket = (rest, at) => {
+            if (!last || !/^\)(?=\s*[;|.,])/.test(rest)) return false;
+            const o = flat.lastIndexOf('(', at);
+            if (o < 0 || flat.lastIndexOf(')', at - 1) > o || last.start < o) return false;
+            const before = [...hist].reverse().find(h => h.last.start < o);
+            if (!before || flat.slice(before.last.end, o).replace(/[\s.]|ff?\.|\u0004/g, '') !== '') return false;
+            // only where the bracket cites the same code ("29,1 (30)"): after "(= I Cn 19,3)" Liebermann may go on
+            // with either code ("EGu 6—8 (= II Cn 45,3). 46. 48" is II Cn), so the run stops there, as before
+            if (before.code.anchor !== last.anchor) return false;
+            code = { anchor: before.code.anchor, label: before.code.label, fresh: false };
+            last = before.last;
+            return true;
+        };
         const passages = (text, pos) => {
             let rest = text, at = pos, m;
             if (code && code.anchor === 'ECf' && code.fresh) {
@@ -839,6 +856,8 @@
                 code = null;   // a code with no passage after it, e.g. "VI As" in a sentence
             }
             for (;;) {
+                // "Leis Wl 29,1 (30); de lour cense 29": the bracket round a passage closes, and the run goes on (MD, #202)
+                if (closeBracket(rest, at)) { rest = rest.slice(1); at += 1; continue; }
                 // "Rect 4,1c—3", "II Cn 71a—71,4": a range; its end is cited too, written out
                 // (4,1c—3 ends at 4,3; 71a—71,4 at 71,4). Not the dash before a numbered meaning ("Forf 3,2 — 1)").
                 let rg;
@@ -859,6 +878,7 @@
                     add(code.label + ' ' + line + n, s, s + n.length);
                     rest = rest.slice(m[0].length); at += m[0].length;
                 }
+                if (closeBracket(rest, at)) { rest = rest.slice(1); at += 1; continue; }   // the bracket closes (above)
                 // a range after a passage that follows the first ("EGu 6. 6,1—4"): back to the range rule above
                 if (code && last && last.anchor === code.anchor && new RegExp(`^\\s*[—–]\\s*(?:${PASSAGE})(?![\\p{L}\\d)\\u0001-\\u0008])`, 'u').test(rest)) continue;   // (not "— 1)", a numbered meaning)
                 // Liebermann's "58,1; 2" is 58,1 and 58,2: after a clause with a comma, a
@@ -949,7 +969,8 @@
                 break;
             }
             // a footnote mark after the last passage ("48⁵ A³. 61,1") does not end the run
-            const restS = /^\u0004\s*$/.test(rest) ? ' ' : /^\s*ff?\.\s*$/.test(rest) && last && LATIN_VERSION[last.anchor] ? ' ' : rest;
+            // nor does "f." / "ff." (and following) before a manuscript ("3,2 f. I (Var. liveres). 42,1", MD #186)
+            const restS = /^\u0004\s*$/.test(rest) ? ' ' : /^\s*ff?\.\s*$/.test(rest) && last ? ' ' : rest;
             open = !!last && !(code && code.fresh) && /^\s*$/.test(restS);
             if (!open && !(code && code.fresh)) code = code && (/^[\s.]*$/.test(restS) || (last && last.anchor === code.anchor && SPELLING_BEFORE_SIGLUM.test(restS))) ? code : null;
         };
@@ -1028,6 +1049,12 @@
             }
             if (QUALIFIERS.has(anchor)) {
                 if (code && (code.fresh || open)) { code = { anchor: code.anchor, label: code.label + ' ' + label, fresh: true }; last = null; }
+                // "ECf 35,1d; retr 35,1e", "Wl art 2. retr 2": after passages of ECf or Wl art, "retr" is the revised
+                // text of the same code (ECf retr, Wl art retr), not a continuation (MD, #182)
+                else if (anchor === 'retr' && !(code && code.fresh) && (code || last) && /^(?:ECf|WlArt)$/.test((code || last).anchor) && !/retr/.test((code || last).label || (code || last).text || '')) {
+                    const base = (code || last).anchor;
+                    code = { anchor: base + 'Retr', label: base === 'ECf' ? 'ECf retr' : 'Wl art retr', fresh: true }; last = null;
+                }
                 passages(text, pos);
                 continue;
             }

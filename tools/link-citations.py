@@ -337,7 +337,8 @@ def main():
 
         def link(m):
             nonlocal changed_here
-            fixed = corrections.get((slug, html.unescape(m.group('text'))))
+            # (a row with "entry": "*" holds for every entry)
+            fixed = corrections.get((slug, html.unescape(m.group('text')))) or corrections.get(('*', html.unescape(m.group('text'))))
             how, clause_id = ('correction', fixed) if fixed else clauses.find(m.group('anchor'), html.unescape(m.group('text')))
             label = labels.get((slug, html.unescape(m.group('text'))))
             # The end of a range written as a bare number after a subsection ("Leis Wl 11,1—13", "V Atr 1,1—5")

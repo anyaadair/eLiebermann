@@ -1024,6 +1024,9 @@ h2.result-code .code-abbr { min-width: 0; margin-left: 0.4rem; }
 .liebermann-text p.sense--strong { margin-top: 1.8em; padding-top: 0.6em; border-top: 1px solid rgba(0,0,0,0.08); }
 .liebermann-text p.sense--strong + p.sense--case { margin-top: 0.3em; border-top: 0; padding-top: 0; }
 .liebermann-text p.sense--greek { margin-top: 0.2em; }
+/* a new part of an entry after "— <b>Adv:</b>" and the like: the bold word on a line of its own, as a small heading */
+.liebermann-text p.sense--subhead { margin: 1.1em 0 0.15em; padding-top: 0.5em; border-top: 1px solid rgba(0,0,0,0.08); font-size: 0.95em; }
+.liebermann-text p.sense--subtext { margin-top: 0; }
 .liebermann-text p.sense--depth-0 + p.sense--depth-1, .liebermann-text p.sense--depth-1 + p.sense--depth-2 { margin-top: 0; }
 @media (max-width: 600px) {
     .liebermann-text p.sense--depth-1 { margin-left: 0.9em; }

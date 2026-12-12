@@ -33,7 +33,9 @@
         <form type="lemma">
           <orth>[wemman]</orth>
         </form>
-        <dictScrap type="liebermann"><hi rend="bold">[wemman]</hi> <hi rend="italic"><ref type="abbreviation" target="gram:Derivativ"><abbr>Der.</abbr></ref>:</hi> gew~, tow~, unwemmed</dictScrap>
+        <dictScrap type="liebermann"><hi rend="bold">[wemman]</hi> <hi rend="italic"><ref type="abbreviation" target="gram:Derivativ"><abbr>Der.</abbr></ref>:</hi> <ref type="entry" target="entry:gewemme">gew~</ref>, <ref type="entry" target="entry:towemad">tow~</ref>, unwemmed</dictScrap>
+        <xr type="derivative"><ref target="entry:gewemme">gewemme</ref></xr>
+        <xr type="derivative"><ref target="entry:towemad">towemað</ref></xr>
         <xr type="bosworthToller"><ref target="https://bosworthtoller.com/35053">wemman</ref></xr>
       </entry>
     </body>
