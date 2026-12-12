@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="Prom-Reg_Inscr">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Prom. Reg. Inscr.</title>
+        <respStmt><resp>Edition of the text</resp><name ref="#liebermann">Liebermann</name></respStmt>
+        <respStmt><resp>Edition of the text</resp><name ref="#robertson">Robertson</name></respStmt>
+        <respStmt><resp>Edition of the text</resp><name ref="#rabin-doml">Rabin</name></respStmt>
+        <respStmt><resp>Translation</resp><name ref="#liebermann">Liebermann</name></respStmt>
+        <respStmt><resp>Translation</resp><name ref="#claude">Claude</name></respStmt>
+        <respStmt><resp>Translation</resp><name ref="#robertson">Robertson</name></respStmt>
+        <respStmt><resp>Translation</resp><name ref="#rabin-doml">Rabin</name></respStmt>
+        <respStmt><resp>Date and place</resp><name ref="#wormald-mel">Wormald, MEL</name></respStmt>
+        <respStmt><resp>Transcription and English translation of Liebermann’s notes</resp><name ref="#claude">Claude</name></respStmt>
+        <respStmt><resp>Transcription of Robertson’s notes</resp><name ref="#claude">Claude</name></respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <publisher>eLiebermann: An Online Dictionary of Pre-Conquest English Law</publisher>
+        <idno type="slug">Prom-Reg_Inscr</idno>
+        <idno type="citation">Prom. Reg. Inscr.</idno>
+        <idno type="lawCode">Prom. Reg.</idno>
+        <idno type="lawCodeAnchor">SacrCor</idno>
+        <idno type="clause">Inscr.</idno>
+        <idno type="citationKey">SacrCor inscr.</idno>
+      </publicationStmt>
+      <sourceDesc>
+        <bibl type="legalText"><title>Promissio Regis (Coronation Oath)</title></bibl>
+        <listBibl type="sources">
+          <bibl xml:id="liebermann" type="edition"><author>Felix Liebermann</author>, <title>Die Gesetze der Angelsachsen</title>, vol. <biblScope unit="volume">1</biblScope> (Halle: Niemeyer, 1903), p. <biblScope unit="page">214</biblScope></bibl>
+          <bibl xml:id="robertson" type="edition">A. J. Robertson, <title>The Laws of the Kings of England from Edmund to Henry I</title> (Cambridge: Cambridge University Press, 1925), p. <biblScope unit="page">42</biblScope></bibl>
+          <bibl xml:id="rabin-doml" type="edition">Andrew Rabin, ed. and trans., <title>Old English Legal Writings: Wulfstan</title>, Dumbarton Oaks Medieval Library (Cambridge, MA: Harvard University Press, 2020), p. <biblScope unit="page">34</biblScope></bibl>
+          <bibl xml:id="claude" type="translation">A semi-literal English rendering of Liebermann’s German, created for this database in 2026 with Claude, a large language model made by Anthropic. It is a crib to help the reader with Liebermann’s German, and should not be treated as a separate translation</bibl>
+          <bibl xml:id="wormald-mel" type="study">Patrick Wormald, <title>The Making of English Law: King Alfred to the Twelfth Century, I: Legislation and its Limits</title> (Oxford: Blackwell, 1999)</bibl>
+          <bibl xml:id="liebermann-erkl" type="commentary"><author>Felix Liebermann</author>, <title>Die Gesetze der Angelsachsen</title>, vol. <biblScope unit="volume">3</biblScope>: <title>Einleitung zu jedem Stück; Erklärungen zu einzelnen Stellen</title> (Halle: Niemeyer, 1916)</bibl>
+        </listBibl>
+        <listWit>
+          <witness xml:id="wit-cp" rend="bold"><abbr>Cp</abbr> <note type="manuscript">London, British Library, Cotton Cleopatra B.xiii</note></witness>
+          <witness xml:id="wit-ju"><abbr>Ju</abbr> <note type="manuscript">Oxford, Bodleian Library, MS Junius 60</note></witness>
+        </listWit>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <listPrefixDef>
+        <prefixDef ident="law" matchPattern="(.+)" replacementPattern="lawAbb.html#$1"/>
+        <prefixDef ident="gram" matchPattern="(.+)" replacementPattern="gramAbb.html#$1"/>
+        <prefixDef ident="entry" matchPattern="(.+)" replacementPattern="entry.html?id=$1"/>
+      </listPrefixDef>
+    </encodingDesc>
+    <profileDesc>
+      <creation><date source="#liebermann" n="I p. 214">975 or 978, 14 April</date><date source="#robertson">978 or 979</date><date source="#wormald-mel" n="MEL pp. 447–8">at Æthelred's consecration</date><placeName source="#robertson">Kingston, if 978–9</placeName><note type="promulgation">975 or 978, 14 April (Liebermann, I p. 214); 978 or 979 (Robertson); at Æthelred's consecration (Wormald, MEL pp. 447–8); Kingston, if 978–9 (Robertson)</note></creation>
+      <textClass>
+        <keywords n="offence-legal-event"><term>Written laws/decisions</term><term>Sacramental rites</term><term>Ritual</term><term>Oath and pledge</term><term>Assembly</term><term>Christian obligations</term><term>Church rights</term><term>Writing, books and charters</term></keywords>
+        <keywords n="people"><term>King</term><term>Bishops</term><term>Nobles</term><term>St Dunstan</term><term>Christ</term><term>Named individuals</term></keywords>
+        <keywords n="locations"><term>Kingston</term><term>Churches</term><term>Buildings</term></keywords>
+        <keywords n="themes"><term>Kingship</term></keywords>
+      </textClass>
+    </profileDesc>
+    <revisionDesc>
+      <change when="2026-10-19">Generated from row 1911 of the spreadsheet OE_Laws_Database - Updated by Claude.xlsx.</change>
+      <change when="2026-10" type="checked">Liebermann’s text added from <title>Die Gesetze der Angelsachsen</title> I, p. 214.</change>
+      <change when="2026-10" type="checked">Liebermann’s text corrected against Gesetze I, p. 214: “∅” → “Promissio regis.”.</change>
+      <change when="2026-10" type="checked">Liebermann’s German translation corrected against Gesetze I, p. 214: “∅; Buchstaben” → “Versprechen des Königs.; Buchstabe”.</change>
+      <change when="2026-11-02">Liebermann’s marks for his Erklärungen (Gesetze III) placed in the text, from the page images of vol. I.</change>
+    </revisionDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div type="clause" n="Inscr.">
+        <head><ref type="lawCode" target="law:SacrCor">Prom. Reg.</ref> Inscr.</head>
+        <ab type="liebermannText" xml:lang="ang" source="#liebermann" n="Inscr." corresp="#wit-cp"><pb n="214" ed="#liebermann"/><ptr type="liebermannNote" n="1" target="#Prom-Reg_Inscr.lnote.oe.1"/>Promissio<ptr type="liebermannNote" n="2" target="#Prom-Reg_Inscr.lnote.oe.2"/> regis.</ab>
+        <ab type="translation" xml:lang="de" source="#liebermann"><pb n="215" ed="#liebermann"/><ptr type="liebermannNote" n="1" target="#Prom-Reg_Inscr.lnote.de.1-2"/>Versprechen<ptr type="liebermannNote" n="2" target="#Prom-Reg_Inscr.lnote.de.2-2"/> des Königs.</ab>
+        <ab type="translation" xml:lang="en" source="#claude" ana="#fromGerman">Promise of the king.</ab>
+        <note type="editorial">Heading moved here from the start of Prom-Reg Sacr-cor-Prol (December 2026), so that the manuscripts’ headings stand in a heading clause as elsewhere.</note>
+        <note type="liebermannNote" subtype="textual" xml:id="Prom-Reg_Inscr.lnote.oe.2" n="2" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">214</biblScope></bibl><seg type="original" xml:lang="de">Sacramentum uel Pr. r. in consecratione <hi rend="italic">Ju, aber</hi> (<hi rend="italic">laut Wanley in Hickes</hi> Thesaur. lit. sept. III 241) <hi rend="italic">nicht aus Cv</hi></seg><seg type="translation" xml:lang="en" source="#claude">Sacramentum uel Pr. r. in consecratione <hi rend="bold">Ju</hi>, but (according to Wanley in Hickes <hi rend="italic">Thesaur. lit. sept.</hi> III 241) not from Cv</seg></note>
+        <note type="liebermannNote" subtype="textual" xml:id="Prom-Reg_Inscr.lnote.oe.1" n="1" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">214</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">Hs. Cotton Cleopatra B XIII, vom XI. Jh., f.</hi> 56 (<hi rend="italic">das ursprünglich neue Lage begann</hi>), <hi rend="italic">verglichen mit Hs.</hi> Cv (<hi rend="italic">Cotton Vitellius A VII, vom XI. Jh.</hi>), <hi rend="italic">welche verbrannt, aber in</hi> Ju (<hi rend="italic">Hs. Oxford Bodley Junius</hi> 60) <hi rend="italic">copirt ist.</hi></seg><seg type="translation" xml:lang="en" source="#claude">MS Cotton Cleopatra B XIII, 11th century, f. 56 (which originally began a new gathering), collated with MS Cv (Cotton Vitellius A VII, 11th century), which was burnt but is copied in Ju (MS Oxford, Bodleian, Junius 60).</seg></note>
+        <note type="liebermannNote" subtype="erklaerung" xml:id="Prom-Reg_Inscr.lnote.de.1-2" n="1" source="#liebermann-erkl" rend="wholeClause"><bibl><biblScope unit="volume">3</biblScope><biblScope unit="page">145</biblScope><biblScope unit="column">1</biblScope></bibl><seg type="original" xml:lang="de">Überschrift und Prolog gehören nicht dem Lateinischen Original. Letzterer ist verfasst nach Eadgars Krönung 973 und vor Dunstans Tode 988</seg><seg type="translation" xml:lang="en" source="#claude">The heading and prologue do not belong to the Latin original. The prologue was composed after Eadgar's coronation in 973 and before Dunstan's death in 988</seg></note>
+        <note type="liebermannNote" subtype="erklaerung" xml:id="Prom-Reg_Inscr.lnote.de.2-2" n="2" source="#liebermann-erkl" rend="wholeClause"><bibl><biblScope unit="volume">3</biblScope><biblScope unit="page">145</biblScope><biblScope unit="column">1</biblScope></bibl><seg type="original" xml:lang="de">Als Eid bezeichnet das Versprechen nur der moderne Abschreiber Ju <hi rend="italic">o</hi>. I 214²; doch geschah es mit Anrufung der Gottheit (laut 1) und galt im 12. Jh. als Eid; <hi rend="italic">s. Gl</hi> Krönungseid 2a. In der Form der Antworten auf Fragen des weihenden Erzbischofs, die in Ritualien seit 14. Jh. überliefert sind, meldet das Versprechen schon Oswalds Biograph um 1000; <hi rend="italic">ebd</hi>. 2</seg><seg type="translation" xml:lang="en" source="#claude">Only the modern transcriber Ju above I 214² describes the promise as an oath; it was, however, made with invocation of the Deity (according to 1) and was regarded as an oath in the 12th cent.; see <hi rend="italic">Gl</hi> Krönungseid 2a. The promise in the form of answers to questions put by the consecrating archbishop, which are transmitted in rituals from the 14th cent. onwards, is already reported by Oswald's biographer c. 1000; ibid. 2</seg></note>
+      </div>
+    </body>
+  </text>
+</TEI>

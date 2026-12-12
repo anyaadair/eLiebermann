@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="Rect_Inscr">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Rect Inscr.</title>
+        <respStmt><resp>Edition of the text</resp><name ref="#liebermann">Liebermann</name></respStmt>
+        <respStmt><resp>Edition of the text</resp><name ref="#gobbitt">Gobbitt</name></respStmt>
+        <respStmt><resp>Edition of the text</resp><name ref="#rabin-doml">Rabin</name></respStmt>
+        <respStmt><resp>Translation</resp><name ref="#liebermann">Liebermann</name></respStmt>
+        <respStmt><resp>Translation</resp><name ref="#claude">Claude</name></respStmt>
+        <respStmt><resp>Translation</resp><name ref="#gobbitt">Gobbitt</name></respStmt>
+        <respStmt><resp>Translation</resp><name ref="#rabin-doml">Rabin</name></respStmt>
+        <respStmt><resp>Cross-references to other clauses</resp><name ref="#wormald-mel">Wormald, MEL</name></respStmt>
+        <respStmt><resp>Transcription and English translation of Liebermann’s notes</resp><name ref="#claude">Claude</name></respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <publisher>eLiebermann: An Online Dictionary of Pre-Conquest English Law</publisher>
+        <idno type="slug">Rect_Inscr</idno>
+        <idno type="citation">Rect Inscr.</idno>
+        <idno type="lawCode">Rect</idno>
+        <idno type="lawCodeAnchor">Rect</idno>
+        <idno type="clause">Inscr.</idno>
+        <idno type="citationKey">Rect inscr.</idno>
+      </publicationStmt>
+      <sourceDesc>
+        <bibl type="legalText"><title>Rectitudines Singularum Personarum</title></bibl>
+        <listBibl type="sources">
+          <bibl xml:id="liebermann" type="edition"><author>Felix Liebermann</author>, <title>Die Gesetze der Angelsachsen</title>, vol. <biblScope unit="volume">1</biblScope> (Halle: Niemeyer, 1903), p. <biblScope unit="page">444</biblScope></bibl>
+          <bibl xml:id="gobbitt" type="edition">Thom Gobbitt, ed., ‘Rectitudines singularum personarum’ and ‘Gerefa’, <title>Early English Laws</title> (earlyenglishlaws.ac.uk)</bibl>
+          <bibl xml:id="rabin-doml" type="edition">Andrew Rabin, ed. and trans., <title>Old English Legal Writings: Wulfstan</title>, Dumbarton Oaks Medieval Library (Cambridge, MA: Harvard University Press, 2020), p. <biblScope unit="page">316</biblScope></bibl>
+          <bibl xml:id="claude" type="translation">A semi-literal English rendering of Liebermann’s German, created for this database in 2026 with Claude, a large language model made by Anthropic. It is a crib to help the reader with Liebermann’s German, and should not be treated as a separate translation</bibl>
+          <bibl xml:id="wormald-mel" type="study">Patrick Wormald, <title>The Making of English Law: King Alfred to the Twelfth Century, I: Legislation and its Limits</title> (Oxford: Blackwell, 1999)</bibl>
+          <bibl xml:id="liebermann-erkl" type="commentary"><author>Felix Liebermann</author>, <title>Die Gesetze der Angelsachsen</title>, vol. <biblScope unit="volume">3</biblScope>: <title>Einleitung zu jedem Stück; Erklärungen zu einzelnen Stellen</title> (Halle: Niemeyer, 1916)</bibl>
+        </listBibl>
+        <listWit>
+          <witness xml:id="wit-b" rend="bold"><abbr>B</abbr> <note type="manuscript">Cambridge, Corpus Christi College, MS 383</note></witness>
+          <witness xml:id="wit-q"><abbr>Q</abbr> <note type="manuscript">Quadripartitus (Latin translation, c. 1114), as edited by Liebermann</note> <note type="sigla">Lond; K; Co; Or; Dm; T; R; M; Hk; Br</note></witness>
+        </listWit>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <listPrefixDef>
+        <prefixDef ident="law" matchPattern="(.+)" replacementPattern="lawAbb.html#$1"/>
+        <prefixDef ident="gram" matchPattern="(.+)" replacementPattern="gramAbb.html#$1"/>
+        <prefixDef ident="entry" matchPattern="(.+)" replacementPattern="entry.html?id=$1"/>
+      </listPrefixDef>
+    </encodingDesc>
+    <profileDesc>
+      <creation><date source="#liebermann" n="I p. 444">960 (c.1025?)–1060</date><placeName source="#wormald-mel" n="MEL p. 389">?Bath Abbey</placeName><note type="promulgation">960 (c.1025?)–1060 (Liebermann, I p. 444); ?Bath Abbey (Wormald, MEL p. 389)</note></creation>
+      <textClass>
+        <keywords n="offence-legal-event"><term>Service</term><term>Written laws/decisions</term><term>Military operations</term><term>Land</term><term>Writing, books and charters</term><term>Roads, bridges and travel</term></keywords>
+        <keywords n="people"><term>Thegns</term><term>Nobles</term></keywords>
+      </textClass>
+    </profileDesc>
+    <revisionDesc>
+      <change when="2026-10-19">Generated from row 2087 of the spreadsheet OE_Laws_Database - Updated by Claude.xlsx.</change>
+      <change when="2026-10" type="checked">Liebermann’s text checked against <title>Die Gesetze der Angelsachsen</title> I, p. 444.</change>
+      <change when="2026-10" type="checked">Liebermann’s text corrected against Gesetze I, p. 444: “7; 7; 7” → “⁊; ⁊; ⁊”.</change>
+      <change when="2026-10" type="checked">Liebermann’s German translation corrected against Gesetze I, p. 444: “Thegn [als Herrn des Grossguts].; [d. h. des Vorrechtes, welches ihm der König verbrieft hat in der Urkunde, kraft welcher er ihm das Gut bestätigte oder verlieh]” → “Thegn.; ∅”.</change>
+      <change when="2026-11-01">Manuscript sigla that Liebermann prints run together in his notes (“MHkBr”, “HB”) spaced for reading (“M Hk Br”, “H B”).</change>
+      <change when="2026-11-02">Liebermann’s marks for his Erklärungen (Gesetze III) placed in the text, from the page images of vol. I.</change>
+    </revisionDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div type="clause" n="Inscr.">
+        <head><ref type="lawCode" target="law:Rect">Rect</ref> Inscr.</head>
+        <ab type="liebermannText" xml:lang="ang" source="#liebermann" n="Inscr." corresp="#wit-b"><pb n="444" ed="#liebermann"/><ptr type="liebermannNote" n="a" target="#Rect_Inscr.lnote.oe.a"/><ptr type="liebermannNote" n="b" target="#Rect_Inscr.lnote.oe.b"/>. . . . . . . . . . . .</ab>
+        <ab type="liebermannText" xml:lang="la" source="#liebermann" n="Inscr." corresp="#wit-q"><pb n="444" ed="#liebermann"/><ptr type="liebermannNote" n="*" target="#Rect_Inscr.lnote.oe.star"/>De<ptr type="liebermannNote" n="1" target="#Rect_Inscr.lnote.oe.1-inscr"/> dignitate hominum (Rectitudines singularum personarum).</ab>
+        <ab type="translation" xml:lang="de" source="#liebermann"><pb n="444" ed="#liebermann"/><ptr type="liebermannNote" n="1" target="#Rect_Inscr.lnote.de.1-2"/>Gerechtsame der Leute [des Edelguts].</ab>
+        <ab type="translation" xml:lang="en" source="#claude" ana="#fromGerman"><pb n="444" ed="#liebermann"/>Rights of the people [of the great estate].</ab>
+        <note type="editorial">Heading moved here from the start of Rect 1 (December 2026), so that the manuscripts’ headings stand in a heading clause as elsewhere.</note>
+        <note type="liebermannNote" subtype="textual" xml:id="Rect_Inscr.lnote.oe.a" n="a" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">444</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">Hs. Cambridge Corpus</hi> 383 <hi rend="italic">p.</hi> 96, <hi rend="italic">hinter</hi> Dunsæte (<hi rend="italic">o. S.</hi> 378²¹) <hi rend="italic">in derselben Hand um</hi> 1125, <hi rend="italic">damals dem Londoner Dom gehörig</hi></seg><seg type="translation" xml:lang="en" source="#claude">MS Cambridge Corpus 383 p. 96, after <hi rend="italic">Dunsæte</hi> (above p. <hi rend="italic">378²¹</hi>) in the same hand, c. 1125, at that time belonging to the cathedral of London</seg><note type="remark" resp="#claude">Liebermann’s note on the head of the column (the manuscript)</note></note>
+        <note type="liebermannNote" subtype="textual" xml:id="Rect_Inscr.lnote.oe.b" n="b" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">444</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">ergänze aus Quadr., der</hi> rectitudo <hi rend="italic">oft für</hi> riht <hi rend="italic">setzt,</hi> Be manna gerihtum <hi rend="italic">oder ähnlich. — Verfasser ist geistlich geschulter Amtmann</hi> (gerefa) <hi rend="italic">eines einem Thegn vom König verbrieften Grossguts. Er schreibt spätes Westsächsisch [nicht in Kent oder der</hi> Dena lagu <hi rend="italic">laut der Ausdrücke für Landmasse, Stände, Münze], nicht nahe an Meer, Bergwerk, Hafen oder Markt, da er von Salz, Erz, Handel und Zoll schweigt; nach</hi> 960, <hi rend="italic">da sogar für die Kirche originale Privatarbeiten erst später in so entwickelter Englischer Prosa vorkommen, und da er das Nordische Lehnwort</hi> lagu <hi rend="italic">in Zusammensetzungen und sogar schon zu alliterirender Sentenz</hi> 21, 3 <hi rend="italic">verwendet und die Einrichtung der</hi> sæweard <hi rend="italic">als altgewohnt kennt, jedoch vor</hi> 1066, <hi rend="italic">da er</hi> 2. 4, 1b <hi rend="italic">benutzt scheint vom Hofrecht Tidenham’s [vgl. S.</hi> 445ª] <hi rend="italic">und keine Spur der Normannenzeit verräth. [Spätere Sprachformen verschuldet hier wie sonst Schreiber B.] Zu den Wirren</hi> 991—1017 <hi rend="italic">stimmt nicht die klagenlose Schilderung friedlicher Wirthschaft; eher auf die Zeit nachher als vorher deuten vielleicht die Gliederung der Berufe, die Arbeitsorganisation und die nur noch durch den Gutsherrn vermittelte Beziehung der freien Hintersassen zum Staat.</hi> <hi rend="italic">Als Fortsetzung hierzu erscheint</hi> Gerefa (<hi rend="italic">s. u. S.</hi> 453), <hi rend="italic">laut der Überlieferung in B, der Standesgleichheit des Verfassers, der Ähnlichkeit des Inhalts, Zweckes, Stils, herrschaftlichen Standpunkts und Gedankenkreises; auch behandelt</hi> Ger. <hi rend="italic">gerade die</hi> Rect. <hi rend="italic">fehlende Gutsperson: den Amtmann.</hi></seg><seg type="translation" xml:lang="en" source="#claude">supply from Quadr., which often puts rectitudo for riht: Be manna gerihtum or similar. — The author is an ecclesiastically trained reeve (gerefa) of a great estate granted to a thegn by royal charter. He writes late West Saxon [not in Kent or the Danelaw, to judge by his terms for land, ranks and coinage], not near the sea, a mine, a harbour or a market, since he says nothing of salt, ore, trade or toll; after 960, since original private works in such developed English prose appear only later even for the Church, and since he uses the Norse loanword lagu in compounds and even in an alliterating maxim (21, 3), and knows the institution of the sæweard as long established; but before 1066, since his 2 and 4, 1b seem to have been used by the Tidenham custumal [cf. p. 445, note a] and he betrays no trace of the Norman period. [Later linguistic forms are, here as elsewhere, the fault of scribe B.] The untroubled description of a peaceful economy does not fit the troubles of 991–1017; the division of occupations, the organisation of labour, and the free tenants’ relation to the state, now mediated only through the lord, perhaps point to the time after rather than before. Gerefa (see below, p. 453) appears as its continuation, to judge by the transmission in B, the equal standing of the authors, and the likeness of content, purpose, style, lordly standpoint and range of ideas; and Ger. deals with exactly the estate officer missing from Rect.: the reeve.</seg><note type="remark" resp="#claude">Liebermann’s B heading is lost (he prints only dots, marked b); there is no separate heading clause for Rect. here, so the note is attached at the start of the B column. Transcribed from Gesetze I p. 444.</note></note>
+        <note type="liebermannNote" subtype="textual" xml:id="Rect_Inscr.lnote.oe.star" n="*" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">444</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">hinter</hi> Gethingtho <hi rend="italic">TMHk; hinter</hi> II Wl <hi rend="italic">R; fehlt LondBr</hi></seg><seg type="translation" xml:lang="en" source="#claude">after <hi rend="italic">Gethingtho</hi> <hi rend="bold">T</hi> <hi rend="bold">M</hi> <hi rend="bold">Hk</hi>; after II Wl <hi rend="bold">R</hi>; missing in <hi rend="bold">Lond</hi> <hi rend="bold">Br</hi></seg><note type="remark" resp="#claude">Liebermann’s note on the head of the column (the manuscript)</note></note>
+        <note type="liebermannNote" subtype="textual" xml:id="Rect_Inscr.lnote.oe.1-inscr" n="1" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">444</biblScope></bibl><seg type="original" xml:lang="de">De d. h. <hi rend="italic">R;</hi> R. s. p. <hi rend="italic">MHk; die Worte</hi> sing. pers. <hi rend="italic">führt zweite Quadr.-Ausgabe auch in die Überschrift zu</hi> Norðleod <hi rend="italic">ein; Inscr. fehlt T</hi></seg><seg type="translation" xml:lang="en" source="#claude">De d. h. R; R. s. p. MHk; the second edition of the Quadripartitus also brings the words sing. pers. into the heading of Norðleod; the heading is missing in T</seg><note type="remark" resp="#claude">This note is on the Quadripartitus heading, “De¹ dignitate hominum (Rectitudines singularum personarum).”, which is not in this database as a separate clause; the note is attached at the start of the Q column. Transcribed from Gesetze I p. 444.</note></note>
+        <note type="liebermannNote" subtype="erklaerung" xml:id="Rect_Inscr.lnote.de.1-2" n="1" source="#liebermann-erkl" rend="wholeClause"><bibl><biblScope unit="volume">3</biblScope><biblScope unit="page">247</biblScope><biblScope unit="column">1</biblScope></bibl><seg type="original" xml:lang="de">Oftmals geben die verschiedenen Rezensionen des Q mehrfache Übersetzungsversuche zu Einem Angelsächs. Texte. Vielleicht lautete dieser hier <hi rend="italic">Be manna gerihtum</hi>, was Q <hi rend="italic">De dignitate</hi> (später darüber <hi rend="italic">rectitudines</hi>) <hi rend="italic">hominum</hi> übersetzte. Die Wörter <hi rend="italic">singularum personarum</hi> dagegen gehören nur dem Rubrikator letzter Ausgabe selbst, da er sie vor Norðleod I 459¹ ebenfalls als Überschrift setzt</seg><seg type="translation" xml:lang="en" source="#claude">The various recensions of Q often give several attempts at translating a single Anglo-Saxon text. Perhaps the text here read <hi rend="italic">Be manna gerihtum</hi>, which Q translated <hi rend="italic">De dignitate</hi> (later, written above it, <hi rend="italic">rectitudines</hi>) <hi rend="italic">hominum</hi>. The words <hi rend="italic">singularum personarum</hi>, on the other hand, belong only to the rubricator of the last edition himself, since he likewise sets them as a heading before Norðleod I 459¹</seg></note>
+      </div>
+    </body>
+  </text>
+</TEI>

@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="Ath_Inscr">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Að Inscr.</title>
+        <respStmt><resp>Edition of the text</resp><name ref="#liebermann">Liebermann</name></respStmt>
+        <respStmt><resp>Edition of the text</resp><name ref="#rabin-doml">Rabin</name></respStmt>
+        <respStmt><resp>Translation</resp><name ref="#liebermann">Liebermann</name></respStmt>
+        <respStmt><resp>Translation</resp><name ref="#claude">Claude</name></respStmt>
+        <respStmt><resp>Translation</resp><name ref="#whitelock">Whitelock</name></respStmt>
+        <respStmt><resp>Translation</resp><name ref="#rabin-doml">Rabin</name></respStmt>
+        <respStmt><resp>Transcription and English translation of Liebermann’s notes</resp><name ref="#claude">Claude</name></respStmt>
+        <respStmt><resp>Transcription of Whitelock’s notes</resp><name ref="#claude">Claude</name></respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <publisher>eLiebermann: An Online Dictionary of Pre-Conquest English Law</publisher>
+        <idno type="slug">Ath_Inscr</idno>
+        <idno type="citation">Að Inscr.</idno>
+        <idno type="lawCode">Að</idno>
+        <idno type="lawCodeAnchor">Ath</idno>
+        <idno type="clause">Inscr.</idno>
+        <idno type="citationKey">Ath inscr.</idno>
+      </publicationStmt>
+      <sourceDesc>
+        <bibl type="legalText"><title>Að (Oaths)</title></bibl>
+        <listBibl type="sources">
+          <bibl xml:id="liebermann" type="edition"><author>Felix Liebermann</author>, <title>Die Gesetze der Angelsachsen</title>, vol. <biblScope unit="volume">1</biblScope> (Halle: Niemeyer, 1903), p. <biblScope unit="page">464</biblScope></bibl>
+          <bibl xml:id="rabin-doml" type="edition">Andrew Rabin, ed. and trans., <title>Old English Legal Writings: Wulfstan</title>, Dumbarton Oaks Medieval Library (Cambridge, MA: Harvard University Press, 2020), p. <biblScope unit="page">16</biblScope></bibl>
+          <bibl xml:id="whitelock" type="translation">Dorothy Whitelock, ed., <title>English Historical Documents, I: c. 500–1042</title> (London: Eyre &amp; Spottiswoode, 1955; 2nd edn, London: Eyre Methuen, 1979); page numbers are those of the Taylor &amp; Francis e-Library edition (2007), p. <biblScope unit="page">478</biblScope></bibl>
+          <bibl xml:id="claude" type="translation">A semi-literal English rendering of Liebermann’s German, created for this database in 2026 with Claude, a large language model made by Anthropic. It is a crib to help the reader with Liebermann’s German, and should not be treated as a separate translation</bibl>
+          <bibl xml:id="liebermann-erkl" type="commentary"><author>Felix Liebermann</author>, <title>Die Gesetze der Angelsachsen</title>, vol. <biblScope unit="volume">3</biblScope>: <title>Einleitung zu jedem Stück; Erklärungen zu einzelnen Stellen</title> (Halle: Niemeyer, 1916)</bibl>
+        </listBibl>
+        <listWit>
+          <witness xml:id="wit-d" rend="bold"><abbr>D</abbr> <note type="manuscript">Cambridge, Corpus Christi College, MS 201</note></witness>
+          <witness xml:id="wit-o"><abbr>O</abbr> <note type="manuscript">Cambridge, Corpus Christi College, MS 190</note></witness>
+          <witness xml:id="wit-h"><abbr>H</abbr> <note type="manuscript">Strood, Medway Archive and Local Studies Centre, MS DRc/R1 (Textus Roffensis; formerly Rochester, Cathedral Library, A.3.5), c. 1120–25</note></witness>
+          <witness xml:id="wit-ld"><abbr>Ld</abbr> <note type="manuscript">William Lambarde, Archaionomia (London, 1568), printed largely from Laurence Nowell’s 16th-century transcripts (Liebermann thought from manuscripts now lost)</note></witness>
+          <witness xml:id="wit-q"><abbr>Q</abbr> <note type="manuscript">Quadripartitus (Latin translation, c. 1114), as edited by Liebermann</note> <note type="sigla">Lond; K; Co; Or; Dm; T; R; M; Hk; Br</note></witness>
+          <witness xml:id="wit-in"><abbr>In</abbr> <note type="manuscript">Instituta Cnuti (Latin translation of Anglo-Saxon laws, c. 1100), as printed by Liebermann</note></witness>
+          <witness xml:id="wit-lq"><abbr>lq</abbr> <note type="manuscript">Posited by Liebermann: his siglum for the readings Ld and the Quadripartitus share; in his German translation, “lq” after words in round brackets marks words found in both</note></witness>
+        </listWit>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <listPrefixDef>
+        <prefixDef ident="law" matchPattern="(.+)" replacementPattern="lawAbb.html#$1"/>
+        <prefixDef ident="gram" matchPattern="(.+)" replacementPattern="gramAbb.html#$1"/>
+        <prefixDef ident="entry" matchPattern="(.+)" replacementPattern="entry.html?id=$1"/>
+      </listPrefixDef>
+    </encodingDesc>
+    <profileDesc>
+      <creation><date source="#liebermann" n="I p. 464">c.950–c.1050</date><date source="#whitelock" n="EHD p. 475">1002–23</date><date source="#rabin-doml">1006–8</date><note type="promulgation">c.950–c.1050 (Liebermann, I p. 464); 1002–23 (Whitelock, EHD p. 475); 1006–8 (Rabin)</note></creation>
+      <textClass>
+        <keywords n="offence-legal-event"><term>Wergeld</term><term>Oath and pledge</term><term>Regional law</term></keywords>
+        <keywords n="people"><term>Mercians</term><term>1200-wer man</term><term>Ceorl</term></keywords>
+      </textClass>
+    </profileDesc>
+    <revisionDesc>
+      <change when="2026-10-19">Generated from row 2182 of the spreadsheet OE_Laws_Database - Updated by Claude.xlsx.</change>
+      <change when="2026-10" type="checked">Liebermann’s text checked against <title>Die Gesetze der Angelsachsen</title> I, p. 464.</change>
+      <change when="2026-10" type="checked">Liebermann’s text of MS D added from Gesetze I, p. 464.</change>
+      <change when="2026-10" type="checked">Liebermann’s text of MS O added from Gesetze I, p. 464.</change>
+      <change when="2026-10" type="checked">Liebermann’s text corrected against Gesetze I, p. 464: “7” → “⁊”.</change>
+      <change when="2026-10" type="checked">Liebermann’s German translation corrected against Gesetze I, p. 464: “(Vom Mercischen Eide D; Vom Mercier-Recht falsch O). Der Eid eines 1200 [Schilling-]Mannes vertritt an Werth den Eid 6 Gemeinfreier; denn wenn man den 1200 [Schilling-]Mann rächen müsste, so ist er voll gerächt in [Erschlagung von] 6 Gemeinfreien, und sein Wergeld ist das Wergeld (-der Ld) von 6 Gemeinfreien.” → “(Vom Mercischen Eide D; Vom Mercier-Recht falsch O). Der Eid eines 1200 [Schilling-]Mannes vertritt an Werth den Eid 6 Gemeinfreier; denn wenn man den 1200 [Schilling-]Mann rächen müsste, so ist er voll gerächt in [Erschlagung von] 6 Gemeinfreien, und sein Wergeld ist das Wergeld (-der Ld) von 6 Gemeinfreien. (expanded letters in italics: D, falsch O, Ld)”.</change>
+      <change when="2026-10" type="checked">Liebermann’s text of MS Ld added from Gesetze I, p. 465.</change>
+      <change when="2026-10" type="checked">Liebermann’s text of MS In added from Gesetze I, p. 465.</change>
+      <change when="2026-10" type="checked">The modern editor’s translation corrected against Whitelock, p. 478: “∅” → “(Að)”.</change>
+      <change when="2026-11-01">The Instituta Cnuti text marked as Latin (it had been taken for Old English because of the English words it keeps).</change>
+      <change when="2026-11-01" type="incn-type">Liebermann’s bold, spaced and smaller type in the Instituta Cnuti text marked by Claude from the page images; to be checked against the print.</change>
+    </revisionDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div type="clause" n="Inscr.">
+        <head><ref type="lawCode" target="law:Ath">Að</ref> Inscr.</head>
+        <ab type="liebermannText" xml:lang="ang" source="#liebermann" n="Inscr." corresp="#wit-d"><ptr type="liebermannNote" n="a" target="#Ath_Inscr.lnote.oe.a"/><pb n="464" ed="#liebermann"/>Be Mirciscan<ptr type="liebermannNote" n="b" target="#Ath_Inscr.lnote.oe.b"/> aðe.</ab>
+        <ab type="liebermannText" xml:lang="ang" source="#liebermann" n="Inscr." corresp="#wit-o"><ptr type="liebermannNote" n="a" target="#Ath_Inscr.lnote.oe.a-2"/><pb n="464" ed="#liebermann"/>Be Mercena lage.</ab>
+        <ab type="liebermannText" xml:lang="la" source="#liebermann" n="Inscr." corresp="#wit-q"><ptr type="liebermannNote" n="a" target="#Ath_Inscr.lnote.oe.q-a"/><pb n="465" ed="#liebermann"/>(De<ptr type="liebermannNote" n="1" target="#Ath_Inscr.lnote.oe.1-2"/> weregildo tƿelfhindes<ptr type="liebermannNote" n="2" target="#Ath_Inscr.lnote.oe.2-2"/>.)</ab>
+        <ab type="translation" xml:lang="de" source="#liebermann"><ptr type="liebermannNote" n="1" target="#Ath_Inscr.lnote.de.1"/><pb n="464" ed="#liebermann"/>(Vom Mercischen Eide<ptr type="liebermannNote" n="2" target="#Ath_Inscr.lnote.de.2"/> <hi rend="italic">D</hi>; Vom Mercier-Recht <hi rend="italic">falsch O</hi>).</ab>
+        <ab type="translation" xml:lang="en" source="#claude" ana="#fromGerman">(Of the Mercian oath, D; Of Mercian law, wrongly, O).</ab>
+        <note type="editorial">Heading moved here from the start of Ath 1 (December 2026), so that the manuscripts’ headings stand in a heading clause as elsewhere.</note>
+        <note type="liebermannNote" subtype="textual" xml:id="Ath_Inscr.lnote.oe.a" n="a" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">464</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">Hs. Cambridge Corpus</hi> 201, <hi rend="italic">f.</hi> 102 <hi rend="italic">hinter</hi> Mirce, <hi rend="italic">in derselben Hand um</hi> 1060, <hi rend="italic">mit beiden vorigen Stücken wohl auch innerlich zusammenhängend. Cap.</hi>2 <hi rend="italic">verbindet sich dem folgenden</hi> (<hi rend="italic">ursprünglich selbständigen</hi>) Had</seg><seg type="translation" xml:lang="en" source="#claude">MS Cambridge Corpus 201, f. 102, after <hi rend="italic">Mirce</hi>, in the same hand, c. 1060, probably connected in substance too with both preceding pieces. Cap. 2 joins on to the following (originally independent) <hi rend="italic">Had</hi></seg></note>
+        <note type="liebermannNote" subtype="textual" xml:id="Ath_Inscr.lnote.oe.b" n="b" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">464</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">Diese örtliche Beschränkung auf</hi> Mercien, <hi rend="italic">der c.</hi> 2 <hi rend="italic">widerspricht, ist vielleicht nicht original, sondern erst vom Compilator eingeführt: vielleicht weil er das Stück hinter</hi> Mirce <hi rend="italic">vorfand.</hi></seg><seg type="translation" xml:lang="en" source="#claude">This restriction to Mercia, which c. 2 contradicts, is perhaps not original but introduced by the compiler: perhaps because he found the piece after Mirce.</seg></note>
+        <note type="liebermannNote" subtype="textual" xml:id="Ath_Inscr.lnote.oe.a-2" n="a" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">464</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">Hs. Cambridge Corpus</hi> 190, <hi rend="italic">p.</hi> 418 <hi rend="italic">hinter</hi> Mirce, <hi rend="italic">in derselben Hand um</hi> 1070</seg><seg type="translation" xml:lang="en" source="#claude">MS Cambridge Corpus 190, p. 418, after <hi rend="italic">Mirce</hi>, in the same hand, c. 1070</seg></note>
+        <note type="liebermannNote" subtype="textual" xml:id="Ath_Inscr.lnote.oe.q-a" n="a" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">465</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">hinter</hi> Mirce</seg><seg type="translation" xml:lang="en" source="#claude">after Mirce</seg></note>
+        <note type="liebermannNote" subtype="textual" xml:id="Ath_Inscr.lnote.oe.1-2" n="1" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">465</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">Überschrift aus Lond; fehlt übr.</hi></seg><seg type="translation" xml:lang="en" source="#claude">heading from Lond; missing in the others</seg></note>
+        <note type="liebermannNote" subtype="textual" xml:id="Ath_Inscr.lnote.oe.2-2" n="2" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">465</biblScope></bibl><seg type="original" xml:lang="de">tye. <hi rend="italic">Co Or;</hi> -dis <hi rend="italic">K</hi></seg><seg type="translation" xml:lang="en" source="#claude">tye. Co Or; -dis K</seg></note>
+        <note type="liebermannNote" subtype="erklaerung" xml:id="Ath_Inscr.lnote.de.1" n="1" source="#liebermann-erkl"><bibl><biblScope unit="volume">3</biblScope><biblScope unit="page">262</biblScope><biblScope unit="column">1</biblScope></bibl><seg type="original" xml:lang="de">Die Überschrift in O deckt sich mit der des vorigen Stückes, passt also nicht hierher; auch die in D trifft nicht zu; <hi rend="italic">s</hi>. Einl. 3</seg><seg type="translation" xml:lang="en" source="#claude">The heading in O coincides with that of the preceding piece and so does not fit here; the one in D is not apposite either; see Einl. 3</seg></note>
+        <note type="liebermannNote" subtype="erklaerung" xml:id="Ath_Inscr.lnote.de.2" n="2" source="#liebermann-erkl"><bibl><biblScope unit="volume">3</biblScope><biblScope unit="page">262</biblScope><biblScope unit="column">2</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">Vgl. Gl</hi> Eideswert 1. 6. 8</seg><seg type="translation" xml:lang="en" source="#claude">Cf. <hi rend="italic">Gl</hi> Eideswert 1. 6. 8</seg></note>
+      </div>
+    </body>
+  </text>
+</TEI>
