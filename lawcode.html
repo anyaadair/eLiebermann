@@ -35,13 +35,13 @@ scripts:
     <div class="panel-sec panel-sec--method" data-method="d">
         <label class="sidebar-label" for="d">By dictionary headword</label>
         <div class="suggest-wrap"><input type="search" id="d" placeholder="e.g. bot" autocomplete="off"><ul class="suggestions" id="d-list" hidden></ul></div>
-        <p class="panel-help">The clauses of this code that the dictionary entry cites.</p>
+        <p class="panel-help">The clauses of this code that Liebermann’s Wörterbuch entry cites.</p>
         <div id="d-chosen" class="chips"></div>
     </div>
 
     <div class="panel-sec panel-sec--method" data-method="kw">
         <label class="sidebar-label" for="kw">By subject</label>
-        <div class="suggest-wrap"><input type="search" id="kw" placeholder="The subjects of this law code" autocomplete="off"><ul class="suggestions" id="kw-list" hidden></ul></div>
+        <div class="suggest-wrap"><input type="search" id="kw" placeholder="e.g. Theft (in this code only)" autocomplete="off"><ul class="suggestions" id="kw-list" hidden></ul></div>
         <p class="panel-help">The subject index covers the pre-Conquest codes only.</p>
         <div id="kw-chosen" class="chips"></div>
         <div class="kind-pills kind-pills--small" id="kwmode" role="group" aria-label="Several keywords" hidden></div>
@@ -262,7 +262,6 @@ scripts:
         window.__tag = tag; window.__labels = [textLabel, enLabel];
         // the panel: this law code, and links
         $('panel-links').innerHTML = [
-            mine.length > 1 ? `<li><a href="${LawPanel.viewUrl(root, 'full', code.code)}">Full text of ${esc(code.code)}</a> <span class="muted">(every text and translation)</span></li>` : '',
             `<li><a href="${root}laws.html?codes=${encodeURIComponent(code.code)}">Search all the laws</a> <span class="muted">(this code chosen)</span></li>`,
             `<li><a href="${root}laws.html">All law codes</a></li>`,
             i > 0 ? `<li><a href="${codeUrl(codes[i - 1].code)}">← ${esc(codes[i - 1].name)}</a></li>` : '',
