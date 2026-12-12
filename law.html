@@ -55,6 +55,14 @@ scripts:
 (function () {
     const root = window.SITE_ROOT || '';
     const target = document.getElementById('clause');
+    // Clauses that held only one of Liebermann's bracketed titles were folded into the next clause
+    // (Dec 2026, PRs #436–437): old links go to the clause that now carries the title.
+    const MOVED_IDS = { ECf_Inscr: 'ECf_Prol', QuadrDed_Inscr: 'QuadrDed_1', InCn_Title: 'InCn_Inscr',
+        ConsCn_Title: 'ConsCn_Inscr', PsCnFor_Title: 'PsCnFor_Inscr', LibLond_Title: 'LibLond_1' };
+    {
+        const q = new URLSearchParams(location.search), was = q.get('id');
+        if (was && MOVED_IDS[was]) { q.set('id', MOVED_IDS[was]); history.replaceState(null, '', location.pathname + '?' + q + location.hash); }
+    }
     const id = new URLSearchParams(location.search).get('id') || '';
     // the full text (law.html?code=…): the panel is its contents and search (named on the phone's button to open it)
     if (!id && new URLSearchParams(location.search).get('code')) document.getElementById('panel').setAttribute('aria-label', 'Contents and search');
