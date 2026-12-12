@@ -68,6 +68,25 @@ for line in open(os.path.join(SRC, 'additions.txt'), encoding='utf-8'):
         _, hw, words, source = f
         EXTRA[hw] = (words, source)
 tocnorms = {norm(x) for x in toc}
+EN = {re.sub(r'[_†]', '', t): e.strip() for t, (_, e) in zip(toc, eng)}   # headword -> its English
+
+# English for cross-reference names that link to no headword of that name (crossref-english.txt)
+XEN = [l.rstrip('\n').split('|', 1) for l in open(os.path.join(SRC, 'crossref-english.txt'), encoding='utf-8')
+       if l.strip() and not l.startswith('#')]
+
+def unlinked_en(item):
+    """An unlinked reference, escaped, with the English after its name where one is given."""
+    for words, en in XEN:
+        at = item.find(words)
+        if at >= 0 and (at == 0 or not item[at - 1].isalpha()) and not item[at + len(words):at + len(words) + 1].isalpha():
+            end = at + len(words)
+            return esc(item[:end]) + f' <span class="sg-en">({esc(en)})</span>' + esc(item[end:])
+    return esc(item)
+
+def en_of(target):
+    """The English after a linked cross-reference, as after the headword itself (none for names)."""
+    e = EN.get(target, '')
+    return f' <span class="sg-en">({esc(e)})</span>' if e else ''
 anchors, prev_last = [], FIRST_PAGE
 for i, e in enumerate(toc):
     n, hit = norm(e), None
@@ -181,9 +200,9 @@ def link_item(item, hw, prev):
                     break
         if target and target != hw:
             tail = ' '.join(words[j:])
-            return esc(lead) + f'<a href="sachglossar.html?h={quote(target)}">{esc(name)}</a>' + (' ' + esc(tail) if tail else ''), (target if not name.startswith('-') else prev)
+            return esc(lead) + f'<a href="sachglossar.html?h={quote(target)}">{esc(name)}</a>' + en_of(target) + (' ' + esc(tail) if tail else ''), (target if not name.startswith('-') else prev)
     base = words[0].strip('.,')
-    return esc(item), (base if not base.startswith('-') else prev)
+    return unlinked_en(item), (base if not base.startswith('-') else prev)
 
 def link_targets(text, hw):
     parts, cur, depth = [], '', 0              # split at , and ; outside brackets
@@ -207,7 +226,7 @@ def link_targets(text, hw):
             t = next((find(pre + nxt[n:]) for n in range(len(nxt) - 2) if find(pre + nxt[n:])), None)
             if t and t != hw:
                 lead = p[:p.rstrip().rfind(pre)]
-                out.append(esc(lead) + f'<a href="sachglossar.html?h={quote(t)}">{esc(pre)}-</a>')
+                out.append(esc(lead) + f'<a href="sachglossar.html?h={quote(t)}">{esc(pre)}-</a>' + en_of(t))
                 continue
         html_, prev = link_item(p, hw, prev)
         out.append(html_)
