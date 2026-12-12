@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Horatius</title>
+      </titleStmt>
+      <publicationStmt>
+        <publisher>eLiebermann: An Online Dictionary of Pre-Conquest English Law</publisher>
+        <idno type="slug">Horatius</idno>
+      </publicationStmt>
+      <sourceDesc>
+        <bibl>
+          <author>Felix Liebermann</author>, <title>Die Gesetze der Angelsachsen</title>, <biblScope unit="volume">2.1</biblScope> (Wörterbuch), <biblScope unit="page">117</biblScope>: an entry he added in vol. 3 (Berichtigungen), p. 353
+            <ptr type="facsimile" target="https://archive.org/details/diegesetzederang03liebuoft/page/n362/mode/2up"/>
+        </bibl>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <listPrefixDef>
+        <prefixDef ident="law" matchPattern="(.+)" replacementPattern="lawAbb.html#$1"/>
+        <prefixDef ident="gram" matchPattern="(.+)" replacementPattern="gramAbb.html#$1"/>
+        <prefixDef ident="entry" matchPattern="(.+)" replacementPattern="entry.html?id=$1"/>
+      </listPrefixDef>
+    </encodingDesc>
+    <revisionDesc>
+      <change when="2026-12-12">Added from Liebermann’s Berichtigungen (Gesetze III, p. 353): “S. 117, Sp. 1, Z. 16 setze: Horatius s. Or~”. He gives it no entry in the Wörterbuch itself; it belongs on vol. II.1, p. 117.</change>
+    </revisionDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <entry xml:lang="la" type="xref">
+        <form type="lemma">
+          <orth>Horatius</orth>
+        </form>
+        <usg type="addedByLiebermann" n="III 353" source="II.1 117"/>
+        <dictScrap type="liebermann"><lbl type="language">L</lbl> <add resp="#liebermann" source="III 353"><hi rend="bold">Horatius</hi> <hi rend="italic"><ref type="abbreviation" target="gram:siehe"><abbr>s.</abbr></ref></hi> <ref type="entry" target="entry:Oratianum">Or~</ref></add></dictScrap>
+        <xr type="see"><ref target="entry:Oratianum">Oratianum</ref></xr>
+      </entry>
+    </body>
+  </text>
+</TEI>

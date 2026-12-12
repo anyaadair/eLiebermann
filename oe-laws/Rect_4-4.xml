@@ -57,13 +57,14 @@
       <change when="2026-10" type="checked">Liebermann’s text checked against <title>Die Gesetze der Angelsachsen</title> I, p. 447.</change>
       <change when="2026-10" type="checked">Liebermann’s text corrected against Gesetze I, p. 447: “Deos” → “Ðeos”.</change>
       <change when="2026-10" type="checked">Liebermann’s German translation corrected against Gesetze I, p. 447: “einem” → “eínem”.</change>
+      <change when="2026-12-12">Liebermann’s correction (Gesetze III, p. 352: “S. 447, Sp. 1, c. 4, 4 lies: Ðeos”) marked with the L. corr. tag; the reading “Ðeos” was already in place.</change>
     </revisionDesc>
   </teiHeader>
   <text>
     <body>
       <div type="clause" n="4.4">
         <head><ref type="lawCode" target="law:Rect">Rect</ref> 4.4</head>
-        <ab type="liebermannText" xml:lang="ang" source="#liebermann" n="4.4" corresp="#wit-b"><pb n="447" ed="#liebermann"/>[4.4] <ptr type="liebermannNote" n="6" target="#Rect_4-4.lnote.oe.6"/>Ðeos landlagu stænt on suman lande; gehwar hit is, swa ic ær cwæð, hefigre, gehwar ea[c<ptr type="liebermannNote" n="1" target="#Rect_4-4.lnote.oe.1"/>] leohtre; forðam ealle landsida ne syn gelice.</ab>
+        <ab type="liebermannText" xml:lang="ang" source="#liebermann" n="4.4" corresp="#wit-b"><pb n="447" ed="#liebermann"/>[4.4] <ptr type="liebermannNote" n="6" target="#Rect_4-4.lnote.oe.6"/><choice><sic>Deos</sic><corr resp="#liebermann" source="III 352">Ðeos</corr></choice> landlagu stænt on suman lande; gehwar hit is, swa ic ær cwæð, hefigre, gehwar ea[c<ptr type="liebermannNote" n="1" target="#Rect_4-4.lnote.oe.1"/>] leohtre; forðam ealle landsida ne syn gelice.</ab>
         <ab type="liebermannText" xml:lang="la" source="#liebermann" n="4.4" corresp="#wit-q"><pb n="447" ed="#liebermann"/>Hęc consuetudo stat in quibusdam<ptr type="liebermannNote" n="17" target="#Rect_4-4.lnote.oe.17"/> locis, et alicubi est, sicut prediximus, grauior et alicubi leuior; quia omnium terrarum instituta non sunt equalia.</ab>
         <ab type="editionText" xml:lang="ang" source="#gobbitt" n="5" corresp="#wit-b">ðEOS LANDlagu stænt on suman lande . ge hwar hit is swa ic ær cwæð hefigre gehwar ea leohtre . forðam ealle landsida ne syn gelice.</ab>
         <ab type="editionText" xml:lang="ang" source="#rabin-doml" corresp="#wit-b"><pb n="320" ed="#rabin-doml"/>Ðeos landlagu stænt on suman lande. Gehwar hit is, swa ic ær cwæð, hefigre, gehwar eac leohtre, forðam ealle landsida ne syn gelice.</ab>

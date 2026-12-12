@@ -1750,7 +1750,7 @@ ${translation}
         return '';
     }
     const ROMAN_YEAR = { I: '1903', II: '1906–12', III: '1916' };
-    /** The tag and its note, as HTML. kind: 'corr' | 'add' | 'del' | 'delmark';
+    /** The tag and its note, as HTML. kind: 'corr' | 'add' | 'addmark' | 'del' | 'delmark';
         old: the words as first printed, now: the words as corrected (both plain text). */
     function lcorrTag(kind, source, old, now) {
         const m = /^\s*(I{1,3})\s+([0-9IVXLCivxlc]+)/.exec(source || '');
@@ -1758,9 +1758,10 @@ ${translation}
         const see = vol ? `See his <i>Berichtigungen</i>, <cite>Gesetze</cite> ${vol} (${ROMAN_YEAR[vol]}), p. ${escapeXml(page)}.` : 'See his <i>Berichtigungen</i>.';
         const clean = t => String(t || '').replace(/\s+/g, ' ').trim();
         // in the quote, leave out the joining punctuation round an addition ("; ", " — ")
-        const q = t => `“${escapeXml(clean(t).replace(/^[\s;,:—–-]+/, '').replace(/[\s;,:—–-]+$/, ''))}”`;
+        const q = t => `“${escapeXml(clean(t).replace(/^[\s;,:—–-]+/, '').replace(/[\s;,:—–]+$/, ''))}”`;
         let head, body;
         if (kind === 'add') { head = 'Added by Liebermann'; body = `Liebermann added ${q(now)}. ${see}`; }
+        else if (kind === 'addmark') { head = 'Added by Liebermann'; body = `The first printing left out the footnote mark${now ? ' ' + escapeXml(clean(now)) : ''} here; Liebermann added it. ${see}`; }
         else if (kind === 'delmark') { head = 'Deleted by Liebermann'; body = `The first printing had a footnote mark${old ? ' ' + escapeXml(clean(old)) : ''} here; Liebermann struck it out. ${see}`; }
         else if (kind === 'del') { head = 'Deleted by Liebermann'; body = (clean(old) ? `The first printing had ${q(old)} here; Liebermann struck it out. ` : 'Liebermann struck out words here. ') + see; }
         else { head = 'Corrected by Liebermann'; body = (clean(old) ? `The first printing had ${q(old)}. ` : '') + `Liebermann corrected it to ${q(now)}. ${see}`; }
@@ -1797,6 +1798,10 @@ ${translation}
             const els = [...node.children], txt = node.textContent.trim();
             const onlyMark = name === 'del' && els.length === 1 && (els[0].localName === 'ptr' || els[0].getAttribute('rend') === 'superscript')
                 && [...node.childNodes].every(c => c.nodeType !== 3 || !c.nodeValue.trim());
+            // an added footnote mark (one the first printing left out)
+            const onlyAddMark = name === 'add' && els.length === 1 && (els[0].localName === 'ptr' || els[0].getAttribute('rend') === 'superscript')
+                && [...node.childNodes].every(c => c.nodeType !== 3 || !c.nodeValue.trim());
+            if (onlyAddMark) return { kind: 'addmark', source: node.getAttribute('source') || '', old: '', now: els[0].localName === 'ptr' ? (els[0].getAttribute('n') || '') : txt, keep: node };
             if (onlyMark) return { kind: 'delmark', source: node.getAttribute('source') || '', old: els[0].localName === 'ptr' ? (els[0].getAttribute('n') || '') : txt, keep: null };
             return { kind: name, source: node.getAttribute('source') || '', old: name === 'del' ? node.textContent : '', now: name === 'add' ? node.textContent : '', keep: name === 'add' ? node : null };
         }
@@ -1931,6 +1936,8 @@ ${translation}
             spelling: childrenNamed(entry, 'usg').some(u => u.getAttribute('type') === 'dom' && u.textContent.trim() === 'spelling'),
             // An entry written for eLiebermann, not in Liebermann's Wörterbuch (<usg type="notInLiebermann"/>)
             notInLiebermann: childrenNamed(entry, 'usg').some(u => u.getAttribute('type') === 'notInLiebermann'),
+            // An entry Liebermann added in his Berichtigungen (<usg type="addedByLiebermann" n="III 353"/>): where he printed it
+            addedBy: (childrenNamed(entry, 'usg').find(u => u.getAttribute('type') === 'addedByLiebermann') || { getAttribute: () => '' }).getAttribute('n') || '',
             // Notes by the eLiebermann editors (<note type="editorial">), e.g. where Liebermann's pointer needs correcting.
             editorNotes: childrenNamed(entry, 'note').filter(n => n.getAttribute('type') === 'editorial'),
             slug: idno ? idno.textContent.trim() : '',

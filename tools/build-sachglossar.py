@@ -12,6 +12,9 @@ Sources, both transcribed from the page images of the Internet Archive scan:
                                       page of the Sachglossar (pp. 263-756)
   docs/sachglossar/crossrefs.txt      headword|targets: what each † headword refers
                                       to, as printed after "s." in the body
+  docs/sachglossar/additions.txt      Liebermann's own additions to the list, from his
+                                      Berichtigungen (Gesetze III): new headwords and
+                                      extra references, each shown with the "L. corr." tag
 
 A cross-reference's targets go into "see" as HTML, each name that is itself a
 headword linked to it on the list page (sachglossar.html?h=...).
@@ -21,7 +24,9 @@ cross-references) lie between two such headwords, so they get the page where
 the one before them ends (or on the next page). "to" is the last page
 of an article that the running heads show running over several pages.
 """
-import json, re, os, unicodedata
+import json, re, os, sys, unicodedata
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from lcorr import lcorr_tag  # noqa: E402
 from urllib.parse import quote
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'docs', 'sachglossar')
@@ -47,6 +52,21 @@ toc = [l.rstrip('\n') for l in open(os.path.join(SRC, 'contents.txt'), encoding=
 # english.txt: one line per headword, in the same order: headword|English
 eng = [l.rstrip('\n').split('|', 1) for l in open(os.path.join(SRC, 'english.txt'), encoding='utf-8') if l.strip()]
 assert len(eng) == len(toc) and all(g == t for (g, _), t in zip(eng, toc)), 'english.txt is out of step with contents.txt'
+# Liebermann's additions (additions.txt): new headwords go in after the one he names
+ADDED, EXTRA = {}, {}
+for line in open(os.path.join(SRC, 'additions.txt'), encoding='utf-8'):
+    if line.startswith('#') or not line.strip():
+        continue
+    f = line.rstrip('\n').split('|')
+    if f[0] == 'new':
+        _, hw, en, targets, source, page, after = f
+        at = next(i for i, t in enumerate(toc) if re.sub(r'[_†]', '', t) == re.sub(r'[_†]', '', after))
+        toc.insert(at + 1, ('†' if targets else '') + hw)
+        eng.insert(at + 1, [('†' if targets else '') + hw, en])
+        ADDED[re.sub(r'_', '', hw)] = (source, int(page), targets)
+    else:
+        _, hw, words, source = f
+        EXTRA[hw] = (words, source)
 tocnorms = {norm(x) for x in toc}
 anchors, prev_last = [], FIRST_PAGE
 for i, e in enumerate(toc):
@@ -108,7 +128,7 @@ ALIAS = {'Poenitentiale': 'Pönitentialbuch', 'Bittfahrt': 'Bittfahrtstage', 'Ta
          'Zauberei': 'Zauber', 'Abendmahl(swein)': 'Abendmahlswein', 'Königs-Domäne': 'Königsdomäne',
          'Halbpf.': 'Halbpfennig', 'ehel. Güterrecht': 'eheliches Güterrecht', 'sceat': 'sceatt',
          'Cö-': 'Cölibat', 'Einzel~': 'Einzelverkauf', 'York: Erzbischof': 'York', 'infangen-': 'infangenþeof',
-         'Pseudo~': 'Pseudo-Theodor', 'Bürge': 'Bürgschaft', 'Geistl.': ''}
+         'Pseudo~': 'Pseudo-Theodor', 'Bürge': 'Bürgschaft', 'Geistl.': '', 'Mannschaft': 'Mannschaftseid'}
 
 def find(name):
     name = name.strip()
@@ -199,6 +219,9 @@ for line in open(os.path.join(SRC, 'crossrefs.txt'), encoding='utf-8'):
         continue
     h, t = line.rstrip('\n').split('|', 1)
     xref[h] = t
+for h, (_, _, t) in ADDED.items():
+    if t:
+        xref[h] = t
 missing = [re.sub(r'[_†]', '', t) for t in toc if t.startswith('†') and re.sub(r'[_†]', '', t) not in xref]
 assert not missing, f'crossrefs.txt lacks {missing[:5]}'
 
@@ -225,6 +248,15 @@ for i, e in enumerate(toc):
     if ref:
         item['ref'] = True
         item['see'] = link_targets(xref[item['hw']], item['hw'])
+    if item['hw'] in ADDED:                 # a headword Liebermann added in his Berichtigungen
+        source, item['page'], targets = ADDED[item['hw']]
+        item.pop('to', None)
+        item['added'] = source
+        if ref:
+            item['see'] += lcorr_tag('add', source, '', item['hw'] + ' s. ' + targets)
+    if item['hw'] in EXTRA:                 # words he added to a cross-reference
+        words, source = EXTRA[item['hw']]
+        item['see'] += link_targets(words, item['hw']) + lcorr_tag('add', source, '', words)
     out.append(item)
 
 head = {'note': 'Headwords of Liebermann, Gesetze der Angelsachsen II.2 (Rechts- und Sachglossar), with the printed page each starts on. Built by tools/build-sachglossar.py.',

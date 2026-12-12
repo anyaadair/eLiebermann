@@ -71,6 +71,7 @@
       <change when="2026-10" type="checked">Liebermann’s text corrected against Gesetze I, p. 90: “∅; wite” → “XLVII.; wite.”.</change>
       <change when="2026-10" type="checked">Liebermann’s text of MS B added from Gesetze I, p. 90.</change>
       <change when="2026-12-12">Witness So: Nowell’s transcript, later Somner’s (Wormald, MEL, p. 262 n. 380), not Somner’s transcript of Otho B.xi.</change>
+      <change when="2026-12-12">Wi 9 added to the clauses that compare this one, after Liebermann’s new margin reference at Wi 9 (Berichtigungen, Gesetze III, p. 352), with the L. corr. tag.</change>
     </revisionDesc>
   </teiHeader>
   <text>
@@ -89,7 +90,7 @@
         <ab type="translation" xml:lang="en" source="#attenborough" corresp="#wit-e"><pb n="37" ed="#attenborough"/>If a slave works on Sunday by his lord's command, he shall become free, and the lord shall pay a fine of 30 shillings.</ab>
         <ab type="translation" xml:lang="en" source="#whitelock"><pb n="400" ed="#whitelock"/>If a slave works on Sunday at his master’s command, he is to be free, and the master is to pay 30 shillings as a fine.</ab>
         <ab type="translation" xml:lang="en" source="#jurasinski-and-oliver" corresp="#wit-e"><pb n="373" ed="#jurasinski-and-oliver"/>If a slave works on Sunday at his lord’s command, let him be free, and the lord must pay 30 shillings as fine.</ab>
-        <note type="comparedBy" source="#liebermann"><ref target="clause:IIEg_5">II Eg 5</ref>; <ref target="clause:IICn_45-3">II Cn 45.3</ref></note>
+        <note type="comparedBy" source="#liebermann"><ref target="clause:IIEg_5">II Eg 5</ref>; <ref target="clause:IICn_45-3">II Cn 45.3</ref>; <add resp="#liebermann" source="III 352"><ref target="clause:Wi_9">Wi 9</ref></add></note>
         <note type="comparison" source="#jurasinski-and-oliver" n="372"><label>compare</label> <ref target="clause:Wi_9">Wi 9–11</ref> <quote>Compare to Wihtred §8 [L9, 10, 11].</quote></note>
         <note type="comparison" source="#jurasinski-and-oliver" n="373"><label>similarly</label> <ref target="clause:Wi_9">Wi 9–11</ref> <quote>Wihtred §8 [L9, 10, 11] similarly prohibits working on Sunday.</quote></note>
         <note type="comparison" source="#jurasinski-and-oliver" n="391"><label>parallel</label> <ref target="clause:Wi_9">Wi 9</ref> <quote>Ine §3 discusses the penalty when a slave works on Sunday; the parallel in Wihtred §8 [L9] concerns an esne</quote></note>
