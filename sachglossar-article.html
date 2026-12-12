@@ -10,10 +10,6 @@ scripts:
 <aside class="laws-panel" id="sga-panel" aria-label="Liebermann’s Sachglossar">
     <a class="panel-back" href="sachglossar.html"><span aria-hidden="true">←</span> All headwords</a>
     <div class="panel-sec">
-        <h2 class="sidebar-label">Transcribed articles</h2>
-        <ul class="sidebar-links" id="done"></ul>
-    </div>
-    <div class="panel-sec">
         <h2 class="sidebar-label">Reading an article</h2>
         <p class="small muted">⁓ stands for the headword. <span class="sg-n">N</span> marks where Liebermann turns to the Norman period. Law citations are linked to their clauses; other headwords are linked to their articles. The scan of each page is linked at the top, for checking. <span class="sg-ed">[Ed.: …]</span> marks a note of ours, not Liebermann’s.</p>
     </div>
@@ -37,9 +33,6 @@ scripts:
     ]).then(([sg, arts, sl]) => {
         const entry = sg.entries.find(e => e.hw === hw);
         const scan = p => sg.scan.replace('{page}', p);
-        const names = sg.entries.map(e => e.hw).filter(h => arts[h]);   // in Liebermann's order
-        document.getElementById('done').innerHTML = names.map(n =>
-            `<li>${n === hw ? `<strong>${esc(n)}</strong>` : `<a href="${root}sachglossar-article.html?h=${encodeURIComponent(n)}">${esc(n)}</a>`}</li>`).join('');
         if (!entry) { target.innerHTML = `<h1>Not found</h1><p>Liebermann has no headword “${esc(hw)}”. <a href="${root}sachglossar.html">See all the headwords.</a></p>`; return; }
         document.title = hw + ' · Liebermann’s Sachglossar · eLiebermann';
         const subjects = Object.entries(sl.links || {}).filter(([, hws]) => hws.includes(hw)).map(([k]) => k);
@@ -61,7 +54,7 @@ scripts:
             return;
         }
         if (!a) {
-            target.innerHTML = head + `<p>This article has not been transcribed yet. Read it in the scan, ${pageLinks}.</p>`;
+            target.innerHTML = head + `<p>Liebermann lists this headword in his table of contents, but the print has no article for it. See the scan, ${pageLinks}.</p>`;
             return;
         }
         target.innerHTML = head + `<div class="sg-article" lang="de">

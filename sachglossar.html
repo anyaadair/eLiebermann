@@ -17,12 +17,6 @@ scripts:
     </div>
 
     <div class="panel-sec">
-        <h2 class="sidebar-label">Articles transcribed</h2>
-        <p class="small muted" id="done-count"></p>
-        <ul class="sidebar-links" id="done-list"></ul>
-    </div>
-
-    <div class="panel-sec">
         <h2 class="sidebar-label">Subjects</h2>
         <ul class="sidebar-links">
             <li><a href="subjects.html">The Subject Index</a></li>
@@ -42,11 +36,11 @@ scripts:
 <div class="laws-main">
 <h1>Liebermann’s <em>Sachglossar</em></h1>
 
-<p class="lede">The <em>Rechts- und Sachglossar</em>, the second part of volume 2 of Liebermann’s <cite>Die Gesetze der Angelsachsen</cite> (1912), is his own subject index to the laws: some 1,300 articles on legal and historical subjects, many of them long essays citing clause after clause, and some 1,250 further headwords that send the reader on to them. Here are all its headwords, as he lists them in his table of contents. Click a headword to open its page; the page number after it opens the scan. Each is followed in grey by an English rendering, and a <span class="sg-text-badge">Text</span> label marks an article whose German text is transcribed here. After a cross-reference (†) come the articles Liebermann sends you on to, as he prints them after <em>s.</em> (<em>siehe</em>, “see”); click one to go to it in the list.</p>
+<p class="lede">The <em>Rechts- und Sachglossar</em>, the second part of volume 2 of Liebermann’s <cite>Die Gesetze der Angelsachsen</cite> (1912), is his own subject index to the laws: some 1,300 articles on legal and historical subjects, many of them long essays citing clause after clause, and some 1,250 further headwords that send the reader on to them. Here are all its headwords, as he lists them in his table of contents. Click a headword to open its page; the page number after it opens the scan. Each is followed in grey by an English rendering. After a cross-reference (†) come the articles Liebermann sends you on to, as he prints them after <em>s.</em> (<em>siehe</em>, “see”); click one to go to it in the list.</p>
 
 <p class="muted small">The English renderings are provisional and are being checked. Where an Old English or Latin term has a usual form in English editions of the laws, that form is used (<em>wergeld</em>, <em>bookland</em>, <em>hamsocn</em>); where Liebermann’s German is his own analytical term, the English gives the sense (<em>Anefang</em>, attachment of stolen goods). Names that are the same in English are not repeated.</p>
 
-<p class="muted small">The transcription of the articles (in German) is under way, starting with A. A dagger (†) marks a headword that, in Liebermann’s words, “only refers to other articles”: the dagger is his, from his table of contents; in the body of the book these entries simply read “X <em>s.</em> Y”. The numbers after a name are the numbered sections of that article; a swung dash (~) stands for the headword. The page given is where the headword begins, read from the running heads at the top of Liebermann’s pages; for a headword that is not in a running head (most cross-references and short articles) it is where to start looking, and the headword may be at the top of the next page. The list keeps Liebermann’s order, in which <em>ä</em>, <em>ö</em> and <em>ü</em> are filed with <em>a</em>, <em>o</em> and <em>u</em>, and <em>Æ</em> with <em>A</em>.</p>
+<p class="muted small">A dagger (†) marks a headword that, in Liebermann’s words, “only refers to other articles”: the dagger is his, from his table of contents; in the body of the book these entries simply read “X <em>s.</em> Y”. The numbers after a name are the numbered sections of that article; a swung dash (~) stands for the headword. The page given is where the headword begins, read from the running heads at the top of Liebermann’s pages; for a headword that is not in a running head (most cross-references and short articles) it is where to start looking, and the headword may be at the top of the next page. The list keeps Liebermann’s order, in which <em>ä</em>, <em>ö</em> and <em>ü</em> are filed with <em>a</em>, <em>o</em> and <em>u</em>, and <em>Æ</em> with <em>A</em>.</p>
 
 <ul class="letter-index" id="letters"></ul>
 <p id="count" class="muted small"></p>
@@ -69,7 +63,6 @@ scripts:
     const articles = document.getElementById('articles');
     const results = document.getElementById('results');
     let data = null;
-    let transcribed = new Set();   // headwords whose article is transcribed
     const wantedHw = new URLSearchParams(location.search).get('h');
 
     // Go to a headword in the list and mark it (?h=Eid, or a click on a cross-reference)
@@ -117,7 +110,7 @@ scripts:
                 const url = data.scan.replace('{page}', e.page);
                 const page = `${root}sachglossar-article.html?h=${encodeURIComponent(e.hw)}`;
                 const pages = e.to ? `pp. <a href="${esc(url)}" target="_blank" rel="noopener" title="The page in the scan">${e.page}</a>–${e.to}` : `p. <a href="${esc(url)}" target="_blank" rel="noopener" title="The page in the scan">${e.page}</a>`;
-                return `<li data-hw="${esc(e.hw)}"${e.ref ? ' class="sg-ref"' : ''}>${e.ref ? '<span class="sg-dagger" title="Refers to other articles">†</span>' : ''}<a class="headword" href="${page}">${e.html}</a>${e.en ? ` <span class="sg-en">(${esc(e.en)})</span>` : ''}${transcribed.has(e.hw) ? ` <span class="sg-text-badge" title="The article is transcribed: click the headword to read it">Text</span>` : ''} <span class="muted small">${pages}</span>${e.see ? `<span class="sg-see"><em>s.</em> ${e.see}</span>` : ''}</li>`;
+                return `<li data-hw="${esc(e.hw)}"${e.ref ? ' class="sg-ref"' : ''}>${e.ref ? '<span class="sg-dagger" title="Refers to other articles">†</span>' : ''}<a class="headword" href="${page}">${e.html}</a>${e.en ? ` <span class="sg-en">(${esc(e.en)})</span>` : ''} <span class="muted small">${pages}</span>${e.see ? `<span class="sg-see"><em>s.</em> ${e.see}</span>` : ''}</li>`;
             }).join('')}</ul></section>`).join('');
     }
 
@@ -130,19 +123,9 @@ scripts:
     window.addEventListener('scroll', () => toTop.classList.toggle('is-shown', document.getElementById('letters').getBoundingClientRect().bottom < 0), { passive: true });
 
     Promise.all([
-        fetch(root + 'data/sachglossar.json').then(r => r.json()),
-        fetch(root + 'data/sachglossar-articles.json').then(r => r.ok ? r.json() : {}).catch(() => ({}))
-    ]).then(([d, arts]) => {
+        fetch(root + 'data/sachglossar.json').then(r => r.json())
+    ]).then(([d]) => {
         data = d;
-        transcribed = new Set(Object.keys(arts));
-        const done = d.entries.filter(e => transcribed.has(e.hw));   // in Liebermann's order
-        // 'dreimalig' is listed in the index of headwords but has no article in the print
-        const total = d.entries.filter(e => !e.ref && e.hw !== 'dreimalig').length;
-        document.getElementById('done-count').textContent = done.length >= total
-            ? `All ${done.length} articles transcribed.`
-            : `${done.length} of ${total} articles so far.`;
-        document.getElementById('done-list').innerHTML = done.map(e =>
-            `<li><a href="${root}sachglossar-article.html?h=${encodeURIComponent(e.hw)}">${e.html}</a></li>`).join('');
         const params = new URLSearchParams(location.search);
         if (params.get('q')) q.value = params.get('q');
         draw();
