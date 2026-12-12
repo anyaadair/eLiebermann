@@ -52,8 +52,17 @@ scripts:
             <div id="code-tree"></div>
         </details>
         <p class="panel-help" id="code-summary"></p>
-        <div class="panel-sub">Choose language</div>
-        <div class="kind-pills kind-pills--small" id="langs" role="group" aria-label="Language of the text"></div>
+        <details class="code-picker" id="lang-picker">
+            <summary>Choose language…</summary>
+            <ul class="pick-list" id="langs"></ul>
+        </details>
+        <p class="panel-help" id="lang-summary"></p>
+        <details class="code-picker" id="ms-picker">
+            <summary>Choose manuscript…</summary>
+            <ul class="pick-list" id="mss"></ul>
+            <p class="panel-help">Liebermann’s Old English manuscripts with the most clauses. A word search looks only in the chosen manuscripts’ own texts, and in Liebermann’s notes on their readings.</p>
+        </details>
+        <p class="panel-help" id="ms-summary"></p>
     </div>
 
     <div class="panel-sec panel-sec--shared">
@@ -103,6 +112,9 @@ scripts:
     const TRANSLATORS = [['robertson', 'Robertson'], ['whitelock', 'Whitelock'], ['attenborough', 'Attenborough'], ['rabin', 'Rabin'],
         ['jurasinski-and-oliver', 'Jurasinski and Oliver'], ['oliver', 'Oliver'], ['kennedy', 'Kennedy'], ['gobbitt', 'Gobbitt'],
         ['wormald', 'Wormald'], ['adair', 'Adair'], ['claude', 'English of Liebermann’s German'], ['unattributed', 'Not recorded']];
+    // "Choose manuscript…" (data/search-manuscripts.json) and how many clauses each has (data/laws.json: mss)
+    let MSS = [];
+    const msCount = {};
     const LANGS = [['ang', 'Laws in Old English'], ['la', 'Laws in Latin'], ['xno', 'Laws in French', 'Anglo-Norman French']];
     // every code Wulfstan (d. 1023) composed, edited or reworked, or that has been attributed to him
     // (disputed), as Rabin sees it (data/wulfstan.json, scripts/wulfstan.js): a tick box in "Choose law codes…"
@@ -110,6 +122,7 @@ scripts:
     const S = {
         where: new Set(['orig']), match: 'part',
         dict: '', kws: [], kwMode: 'all', codes: new Set(), langs: new Set(),
+        mss: new Set(),   // manuscripts (data/search-manuscripts.json), by Liebermann's siglum
         differ: false   // only the clauses whose translations differ (data/translation-differences.json)
     };
 
@@ -125,6 +138,7 @@ scripts:
         S.kwMode = p.get('kwm') === 'any' ? 'any' : 'all';
         S.codes = new Set((p.get('codes') || p.get('law') || '').split('|').filter(Boolean));
         S.langs = new Set((p.get('lang') || '').split(',').filter(Boolean));
+        S.mss = new Set((p.get('ms') || '').split(',').filter(Boolean));
         S.differ = p.get('diff') === '1';
         $('differ').checked = S.differ;
         // an old link with the Archbishop Wulfstan choice (?wulf=…): the codes associated with him
@@ -145,6 +159,7 @@ scripts:
         if (S.kws.length) { p.set('kw', S.kws.join('|')); if (S.kwMode === 'any' && S.kws.length > 1) p.set('kwm', 'any'); }
         if (S.codes.size) p.set('codes', [...S.codes].join('|'));
         if (S.langs.size) p.set('lang', [...S.langs].join(','));
+        if (S.mss.size) p.set('ms', [...S.mss].join(','));
         if (S.differ) p.set('diff', '1');
         history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : ''));
     }
@@ -154,16 +169,6 @@ scripts:
     function pills(el, items, isOn, onClick) {
         el.innerHTML = items.map(([k, label, title]) => `<button type="button" class="kind-pill" data-k="${esc(k)}" aria-pressed="${isOn(k)}"${title ? ` title="${esc(title)}"` : ''}>${esc(label)}</button>`).join('');
         el.onclick = e => { const b = e.target.closest('[data-k]'); if (b) onClick(b.dataset.k); };
-    }
-    // A set with "All" first: from All, a choice shows only that one; then each adds or takes away.
-    function setPills(el, items, set, allLabel) {
-        pills(el, [['', allLabel]].concat(items), k => k ? set.size > 0 && set.has(k) : set.size === 0, k => {
-            if (!k) set.clear();
-            else if (set.has(k)) set.delete(k);
-            else set.add(k);
-            if (set.size === items.length) set.clear();
-            changed();
-        });
     }
     // The kind of search in use (typed in, or with the cursor in it) stands out, with the
     // choices that apply to every search (law codes, language, date, order); the other kinds
@@ -199,9 +204,35 @@ scripts:
         $('code-summary').innerHTML = S.codes.size
             ? `Searching ${plural(S.codes.size, 'law code', 'law codes')}: ${esc(codeNames().join(', '))} <button type="button" class="link-button" id="codes-all" title="Search all law codes again">✕ all law codes</button>`
             : `Searching all ${codes.length} law codes.`;
-        setPills($('langs'), LANGS, S.langs, 'All languages');
+        // "Choose language…" and "Choose manuscript…": tick boxes, like the law codes, each with a line saying what is chosen
+        $('langs').innerHTML = LANGS.map(([k, label, title]) => `<li><label${title ? ` title="${esc(title)}"` : ''}><input type="checkbox" data-language="${esc(k)}"${S.langs.has(k) ? ' checked' : ''}> ${esc(label.replace(/^Laws in /, ''))}</label></li>`).join('');
+        $('lang-summary').innerHTML = S.langs.size
+            ? `${esc(LANGS.filter(([k]) => S.langs.has(k)).map(([, l]) => l.replace(/^Laws in /, '')).join(', '))} only <button type="button" class="link-button" id="langs-all" title="Search texts in every language again">✕ all languages</button>`
+            : 'All languages.';
+        $('mss').innerHTML = MSS.map(m => `<li><label title="${esc(m.shelfmark)}"><input type="checkbox" data-ms="${esc(m.siglum)}"${S.mss.has(m.siglum) ? ' checked' : ''}> <span class="code-abbr">${esc(m.siglum)}</span> <span class="muted">${esc(m.name)}</span></label> <span class="muted">${msCount[m.siglum] || ''}</span></li>`).join('');
+        $('ms-summary').innerHTML = S.mss.size
+            ? `Manuscript${S.mss.size > 1 ? 's' : ''}: ${MSS.filter(m => S.mss.has(m.siglum)).map(m => `${esc(m.siglum)} <a href="${root}msAbb.html#${encodeURIComponent(m.guide)}" title="${esc(m.shelfmark)}: in the list of manuscripts">(${esc(m.name)})</a>`).join(', ')} <button type="button" class="link-button" id="mss-all" title="Search every manuscript and edition again">✕ all manuscripts</button>`
+            : 'All manuscripts and editions.';
+        // a manuscript settles where a word search looks: its own texts and Liebermann's notes on its readings
+        $('where').classList.toggle('is-disabled', S.mss.size > 0);
+        $('where').title = S.mss.size ? 'A manuscript is chosen: the search looks only in its own texts and in Liebermann’s notes on its readings' : '';
         markPanel();
     }
+    $('langs').addEventListener('change', e => {
+        const k = e.target.dataset.language;
+        if (!k) return;
+        if (e.target.checked) S.langs.add(k); else S.langs.delete(k);
+        if (S.langs.size === LANGS.length) S.langs.clear();
+        changed();
+    });
+    $('mss').addEventListener('change', e => {
+        const k = e.target.dataset.ms;
+        if (!k) return;
+        if (e.target.checked) S.mss.add(k); else S.mss.delete(k);
+        // one manuscript: its Old English (Anya, Dec 2026); with several, the language is left as it is
+        if (e.target.checked && S.mss.size === 1) S.langs = new Set(['ang']);
+        changed();
+    });
     // the chosen codes, shortened by group: "Alfred the Great (all)", or the codes themselves
     function codeNames() {
         const out = [];
@@ -243,6 +274,8 @@ scripts:
     $('code-tree').addEventListener('click', e => { if (e.target.matches('summary input')) e.stopPropagation(); }, true);
     document.addEventListener('click', e => {
         if (e.target.id === 'codes-all') { S.codes.clear(); changed(); }
+        if (e.target.id === 'langs-all') { S.langs.clear(); changed(); }
+        if (e.target.id === 'mss-all') { S.mss.clear(); changed(); }
         const del = e.target.closest('[data-del]');
         if (del) { S.kws = S.kws.filter(k => k !== del.dataset.del); changed(); }
         if (e.target.closest('[data-deldict]')) { S.dict = ''; changed(); }
@@ -250,7 +283,7 @@ scripts:
     $('reset').addEventListener('click', () => {
         q.value = w.value = d.value = kw.value = '';
         tol.checked = $('differ').checked = false;
-        Object.assign(S, { where: new Set(['orig']), match: 'part', dict: '', kws: [], kwMode: 'all', codes: new Set(), langs: new Set(), differ: false });
+        Object.assign(S, { where: new Set(['orig']), match: 'part', dict: '', kws: [], kwMode: 'all', codes: new Set(), langs: new Set(), mss: new Set(), differ: false });
         changed();
     });
 
@@ -308,6 +341,12 @@ scripts:
         const t = texts && texts[c.id];
         if (!t) return [];
         const out = [];
+        // a manuscript chosen: only its own texts, and its readings in Liebermann's textual notes
+        if (S.mss.size) {
+            t.t.forEach(([lang, label, text, ms]) => { if (ms && S.mss.has(ms) && (!S.langs.size || S.langs.has(lang))) out.push([label, text, lang]); });
+            Object.entries(t.r || {}).forEach(([ms, text]) => { if (S.mss.has(ms)) out.push(['Liebermann’s notes, readings of MS ' + ms, text, 'ms-notes']); });
+            return out;
+        }
         if (S.where.has('orig')) t.t.forEach(([lang, label, text]) => { if (!S.langs.size || S.langs.has(lang)) out.push([label, text, lang]); });
         if (S.where.has('en')) t.e.forEach(([src, text]) => out.push([(TR_NAME[src] || src) + ' (English)', text, 'en']));
         if (S.where.has('de') && t.g) out.push(['Liebermann (German)', t.g, 'de']);
@@ -338,7 +377,7 @@ scripts:
         let out = '', at = s;
         inside.forEach(([a, b]) => { if (a < at) return; out += esc(text.slice(at, a)) + '<mark>' + esc(text.slice(a, b)) + '</mark>'; at = b; });
         out += esc(text.slice(at, e));
-        const l = lang && !/^(en|de|notes)$/.test(lang) ? ELieb.langAttr(lang) : '';
+        const l = lang && !/^(en|de|notes|ms-notes)$/.test(lang) ? ELieb.langAttr(lang) : '';
         return `${s > 0 ? '… ' : ''}<span${l}>${out}</span>${e < text.length ? ' …' : ''}`;
     }
     function loadTexts() {
@@ -458,10 +497,11 @@ scripts:
     function draw() {
         drawPanel();
         const hasWords = !!w.value.trim();
-        const searching = q.value.trim() || hasWords || S.dict || S.kws.length || S.differ;
+        const searching = q.value.trim() || hasWords || S.dict || S.kws.length || S.differ || S.mss.size;
         if (!searching) return drawCodes();
-        if (hasWords && (!texts || (S.where.has('notes') && !notesLoaded))) {
-            if (S.where.has('notes')) loadNotes(); else loadTexts();
+        const needNotes = S.where.has('notes') && !S.mss.size;
+        if ((hasWords || S.mss.size) && (!texts || (needNotes && !notesLoaded))) {
+            if (needNotes) loadNotes(); else loadTexts();
             count.textContent = 'Loading the texts for the word search…'; results.innerHTML = ''; tally.innerHTML = tools.innerHTML = ''; return;
         }
         if (S.dict && !dict) { loadDict(); count.textContent = 'Loading the dictionary’s citations…'; return; }
@@ -479,6 +519,9 @@ scripts:
         let list = clauses.filter(c => {
             if (S.codes.size && !S.codes.has(c.code)) return false;
             if (S.langs.size && !c.langs.some(l => S.langs.has(l))) return false;
+            // in a chosen manuscript: a text of its own there, or its readings in Liebermann's notes
+            if (S.mss.size && !(c.mss || []).some(m => S.mss.has(m))) return false;
+            if (S.mss.size && S.langs.size && !hasWords && !msText(c)) return false;
             if (term && !byCite(c)) return false;
             if (kwFold.length && !(S.kwMode === 'any' ? kwFold.some(k => c._kwList.includes(k)) : kwFold.every(k => c._kwList.includes(k)))) return false;
             if (S.dict && !(dictIds && dictIds.has(c.id))) return false;
@@ -526,6 +569,10 @@ scripts:
                     `<span class="hit"><span class="hit__label">${esc(label)}</span> ${kwic(text, ranges, lang)}</span>`).join('') +
                     (m.length > 3 ? `<span class="hit muted small">and ${m.length - 3} more</span>` : '') +
                     (m.every(x => x[3] !== 'en') && c.gloss ? `<span class="hit hit--gloss"><span class="hit__label">${esc(c.glossLabel || 'English')}</span> ${esc(c.gloss)}</span>` : '')
+                    : S.mss.size && msText(c)
+                        // a manuscript chosen, no words: its own text here (or its readings in Liebermann's notes)
+                        ? (([label, text, lang]) => `<span class="hit"><span class="hit__label">${esc(label)}</span> <span${lang === 'ms-notes' ? '' : ELieb.langAttr(lang)}>${esc(text.length > 260 ? text.slice(0, 260).replace(/\s+\S*$/, '') + ' …' : text)}</span></span>`)(msText(c)) +
+                          (c.gloss ? `<span class="hit hit--gloss"><span class="hit__label">${esc(c.glossLabel || 'English')}</span> ${esc(c.gloss)}</span>` : '')
                     : S.dict && c.oe
                         // the Wörterbuch cites the clause for a word of its text: the text, then the crib
                         ? `<span class="hit"><span class="hit__label">${esc(c.oeLabel || 'Text')}</span> <span${ELieb.langAttr(c.oeLang)}>${esc(c.oe)}</span></span>` +
@@ -541,6 +588,12 @@ scripts:
             </ul>`;
         }).join('') +
             (list.length > shown.length ? `<p><button type="button" class="button" id="more">Show all ${list.length} clauses</button></p>` : '');
+    }
+
+    // the first of the chosen manuscripts' texts in a clause (in the language chosen), else their readings
+    function msText(c) {
+        const f = fields(c);
+        return f.find(x => x[2] !== 'ms-notes') || f[0] || null;
     }
 
     function snippet(c) {
@@ -596,8 +649,11 @@ scripts:
     Promise.all([
         fetch(root + 'data/laws.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
         fetch(root + 'oe-laws/codes.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }),
-        Wulfstan.load(root)
-    ]).then(([list, codeList]) => {
+        Wulfstan.load(root),
+        fetch(root + 'data/search-manuscripts.json').then(r => r.ok ? r.json() : { manuscripts: [] }).catch(() => ({ manuscripts: [] }))
+    ]).then(([list, codeList, , msList]) => {
+        MSS = msList.manuscripts || [];
+        list.forEach(c => (c.mss || []).forEach(m => { msCount[m] = (msCount[m] || 0) + 1; }));
         codes = codeList.filter(c => list.some(x => x.code === c.code));
         codes.forEach(c => { byCode[c.code] = c; });
         list.forEach(c => {

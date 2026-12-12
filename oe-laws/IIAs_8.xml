@@ -38,7 +38,7 @@
           <witness xml:id="wit-b"><abbr>B</abbr> <note type="manuscript">Cambridge, Corpus Christi College, MS 383</note></witness>
           <witness xml:id="wit-ot"><abbr>Ot</abbr> <note type="manuscript">London, British Library, Cotton Otho B.xi (damaged by fire, 1731)</note></witness>
           <witness xml:id="wit-ld"><abbr>Ld</abbr> <note type="manuscript">William Lambarde, Archaionomia (London, 1568), printed largely from Laurence Nowell’s 16th-century transcripts (Liebermann thought from manuscripts now lost)</note></witness>
-          <witness xml:id="wit-so"><abbr>So</abbr> <note type="manuscript">William Somner's transcript of Cotton Otho B.xi (made before the fire)</note></witness>
+          <witness xml:id="wit-so"><abbr>So</abbr> <note type="manuscript">Canterbury, Cathedral Library, Lit. MS B.2: a transcript in Laurence Nowell’s hand (16th century), later owned by William Somner; Liebermann thought it Somner’s</note></witness>
           <witness xml:id="wit-q"><abbr>Q</abbr> <note type="manuscript">Quadripartitus (Latin translation, c. 1114), as edited by Liebermann</note> <note type="sigla">Lond; K; Co; Or; Dm; T; R; M; Hk; Br</note></witness>
         </listWit>
       </sourceDesc>
@@ -66,6 +66,7 @@
       <change when="2026-10" type="checked">Liebermann’s German translation corrected against Gesetze I, p. 154: “Von Leuten ohne Grundbesitz (die in anderer Grafschaft dienen. So) Und wir bestimmten: wenn jemand ohne Grundbesitz in eine fremde Grafschaft sich commendirt hat und nachher seine Verwandten wieder aufsucht, dass er [der Wirth] ihn [nur] unter dem Beding beherberge, dass er ihn, falls dieser [Besucher] dort eine Schuld verwirkt, zum öffentlichen Gerichte stelle oder für ihn Busse zahle.” → “Von Leuten ohne Grundbesitz (die in anderer Grafschaft dienen. So) Und wir bestimmten: wenn jemand ohne Grundbesitz in eine fremde Grafschaft sich commendirt hat und nachher seine Verwandten wieder aufsucht, dass er [der Wirth] ihn [nur] unter dem Beding beherberge, dass er ihn, falls dieser [Besucher] dort eine Schuld verwirkt, zum öffentlichen Gerichte stelle oder für ihn Busse zahle. (expanded letters in italics: So)”.</change>
       <change when="2026-10" type="checked">The modern editor’s text corrected against Attenborough, p. 132: “gewryce,” → “gewyrce,”.</change>
       <change when="2026-10" type="checked">The modern editor’s translation corrected against Attenborough, p. 133: “that” → “if”.</change>
+      <change when="2026-12-12">Witness So: Nowell’s transcript, later Somner’s (Wormald, MEL, p. 262 n. 380), not Somner’s transcript of Otho B.xi.</change>
     </revisionDesc>
   </teiHeader>
   <text>

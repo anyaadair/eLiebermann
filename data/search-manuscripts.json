@@ -1,0 +1,11 @@
+{
+  "_about": "The manuscripts the Laws page can search by (Anya, Dec 2026): Liebermann's Old English manuscripts with the most clauses printed in his columns. 'match' is part of the manuscript's description in a clause file's list of witnesses, so that a siglum used for another manuscript in another text is not taken for this one. Read by tools/build-laws-index.js and laws.html.",
+  "manuscripts": [
+    { "siglum": "H", "name": "Textus Roffensis", "shelfmark": "Strood, Medway Archive, MS DRc/R1", "match": "Textus Roffensis", "guide": "H" },
+    { "siglum": "B", "name": "CCCC 383", "shelfmark": "Cambridge, Corpus Christi College, MS 383", "match": "Corpus Christi College, MS 383", "guide": "B" },
+    { "siglum": "G", "name": "Cotton Nero A.i", "shelfmark": "London, British Library, Cotton MS Nero A.i", "match": "Cotton Nero A.i", "guide": "G" },
+    { "siglum": "E", "name": "CCCC 173 (the Parker manuscript)", "shelfmark": "Cambridge, Corpus Christi College, MS 173", "match": "Corpus Christi College, MS 173", "guide": "E" },
+    { "siglum": "D", "name": "CCCC 201", "shelfmark": "Cambridge, Corpus Christi College, MS 201", "match": "Corpus Christi College, MS 201", "guide": "D" },
+    { "siglum": "A", "name": "Harley 55", "shelfmark": "London, British Library, Harley MS 55", "match": "Harley 55", "guide": "MsA" }
+  ]
+}

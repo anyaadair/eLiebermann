@@ -39,6 +39,37 @@ const sigla = xml => {
     for (const m of xml.matchAll(/<witness xml:id="([^"]+)"[^>]*>\s*<abbr>([\s\S]*?)<\/abbr>/g)) out[m[1]] = decode(m[2]);
     return out;
 };
+// The manuscripts the Laws page searches by (data/search-manuscripts.json): for a clause, which of them
+// Liebermann prints in a column of their own (its witness id -> siglum), and their readings in his
+// textual notes. A siglum counts only where the clause file's list of witnesses gives it for that
+// manuscript (Liebermann's H is not always Textus Roffensis). A note is read part by part (";"):
+// a part naming the siglum is that manuscript's reading, except a part saying the passage is lacking
+// in it ("fehlt", "om.", "verloren"), a guess that another witness took a reading from it
+// ("Ld [aus B?]"), and an abbreviation or a reference that only looks like a siglum ("D. i.", "G 16",
+// "Otho B XI").
+const SEARCH_MSS = (() => {
+    try { return JSON.parse(fs.readFileSync(path.join(repo, 'data', 'search-manuscripts.json'), 'utf8')).manuscripts; }
+    catch (e) { return []; }
+})();
+const searchMss = xml => {
+    const wit = {};
+    for (const m of xml.matchAll(/<witness xml:id="([^"]+)"[^>]*>\s*<abbr>([\s\S]*?)<\/abbr>(?:\s*<note type="manuscript">([\s\S]*?)<\/note>)?/g)) {
+        const sig = decode(m[2]).replace(/\s*\(.*\)$/, '').trim();
+        const ms = SEARCH_MSS.find(x => x.siglum === sig && (m[3] || '').includes(x.match));
+        if (ms) wit[m[1]] = sig;
+    }
+    const readings = {};
+    const sigs = [...new Set(Object.values(wit))];
+    if (sigs.length) for (const m of xml.matchAll(/<note type="liebermannNote" subtype="textual"[^>]*>[\s\S]*?<seg type="original"[^>]*>([\s\S]*?)<\/seg>/g)) {
+        decode(m[1]).replace(/\[aus [^\]]*\?\]/g, ' ').split(/;\s*/).forEach(part => {
+            if (/\bfehl|\bom\.|\bverloren\b/.test(part)) return;
+            sigs.forEach(sig => {
+                if (new RegExp('(?<![\\p{L}\\p{N}.])' + sig + '\\d?(?![\\p{L}\\p{N}])(?!\\.\\S|\\.\\s+\\S| \\d| [IVXLC]+\\b)', 'u').test(part)) (readings[sig] = readings[sig] || []).push(part.trim());
+            });
+        });
+    }
+    return { wit, readings };
+};
 const editors = xml => {
     const out = {};
     for (const m of xml.matchAll(/<respStmt><resp>[^<]*<\/resp><name ref="#([^"]+)">([^<]*)<\/name><\/respStmt>/g)) out[m[1]] = decode(m[2]);
@@ -133,6 +164,9 @@ const clauses = catalogue.map(c => {
         oeLabel: sum.oeLabel,
         oeLang: sum.oeLang,
         oeLines: sum.oeLines,
+        // the manuscripts of data/search-manuscripts.json that have a column in this clause, or whose
+        // readings Liebermann's notes give (searchMss), for "Choose manuscript…" on the Laws page
+        mss: (() => { const { wit, readings } = searchMss(xml); const cols = new Set([...xml.matchAll(/<ab type="liebermannText"[^>]*corresp="#([^"]+)"/g)].map(m => wit[m[1]]).filter(Boolean)); return SEARCH_MSS.map(x => x.siglum).filter(sg => cols.has(sg) || readings[sg]); })(),
         // the languages of the clause's original texts (ang, la, xno), for the language filter
         langs: [...new Set([...xml.matchAll(/<ab type="(?:liebermannText|editionText|selectedText|supplementaryText)"([^>]*)>/g)].map(m => attr(m[1], 'xml:lang')).filter(Boolean))],
         text: ab(xml, 'liebermannText').concat(ab(xml, 'editionText'), ab(xml, 'selectedText'), ab(xml, 'supplementaryText')).join(' '),
@@ -174,7 +208,9 @@ console.log(`data/laws.json: ${clauses.length} clauses`);
 // data/laws-text.json: what the Laws page's word search looks in, clause by
 // clause, each text kept apart so the reader can choose where to look. Loaded
 // only when a word search is made. For each clause id:
-//   t: the original texts, [language, label ("Liebermann, MS H", "Robertson"), text]
+//   t: the original texts, [language, label ("Liebermann, MS H", "Robertson"), text, siglum if the text
+//      is from one of the manuscripts of data/search-manuscripts.json]
+//   r: those manuscripts' readings in Liebermann's textual notes, { siglum: "reading · reading" } (searchMss)
 //   e: the English translations, [translator id, text] ("claude" is the English of Liebermann's German)
 //   g: Liebermann's German translation
 //   n: the notes (Liebermann's textual notes, Erklärungen and footnotes, in German and
@@ -186,6 +222,7 @@ const textIndex = {};
 catalogue.forEach(c => {
     const xml = unGloss(fs.readFileSync(path.join(dir, c.file), 'utf8'));
     const wits = sigla(xml), eds = editors(xml);
+    const sm = searchMss(xml);
     const t = [], e = [], g = [], n = [];
     for (const m of xml.matchAll(/<ab type="(liebermannText|editionText|selectedText|supplementaryText|translation|secondTranslation|supplementaryTranslation)"([^>]*)>([\s\S]*?)<\/ab>/g)) {
         const text = decode(m[3]);
@@ -196,8 +233,11 @@ catalogue.forEach(c => {
             if (lang === 'de') g.push(text);
             else e.push([src === 'rabin-doml' ? 'rabin' : src, text]);
         } else {
-            const sig = wits[attr(m[2], 'corresp').replace(/^#/, '')];
-            t.push([lang, (eds[src] || src) + (sig ? (/^Q\b/.test(sig) ? ', ' : ', MS ') + sig : ''), text]);
+            const wid = attr(m[2], 'corresp').replace(/^#/, '');
+            const sig = wits[wid];
+            const row = [lang, (eds[src] || src) + (sig ? (/^Q\b/.test(sig) ? ', ' : ', MS ') + sig : ''), text];
+            if (sm.wit[wid]) row.push(sm.wit[wid]);   // the manuscript, if the Laws page can search by it
+            t.push(row);
         }
     }
     for (const m of xml.matchAll(/<note type="(\w+)"[^>]*>([\s\S]*?)<\/note>/g)) {
@@ -205,11 +245,13 @@ catalogue.forEach(c => {
         const text = decode(m[2].replace(/<bibl>[\s\S]*?<\/bibl>/g, ' ').replace(/<\/seg>/g, ' · </seg>'));
         if (text) n.push(text);
     }
-    textIndex[c.id] = { t, e, g: g.join(' '), n: n.join(' ¶ ') };
+    const entry = { t, e, g: g.join(' '), n: n.join(' ¶ ') };
+    if (Object.keys(sm.readings).length) entry.r = Object.fromEntries(Object.entries(sm.readings).map(([k, v]) => [k, v.join(' · ')]));
+    textIndex[c.id] = entry;
 });
 {
     const main = {}, notes = {};
-    Object.entries(textIndex).forEach(([id, { t, e, g, n }]) => { main[id] = { t, e, g }; if (n) notes[id] = n; });
+    Object.entries(textIndex).forEach(([id, { t, e, g, n, r }]) => { main[id] = r ? { t, e, g, r } : { t, e, g }; if (n) notes[id] = n; });
     fs.writeFileSync(path.join(repo, 'data', 'laws-text.json'), JSON.stringify(main));
     fs.writeFileSync(path.join(repo, 'data', 'laws-notes.json'), JSON.stringify(notes));
 }

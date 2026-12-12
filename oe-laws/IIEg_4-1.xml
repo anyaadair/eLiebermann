@@ -44,7 +44,7 @@
           <witness xml:id="wit-a"><abbr>A</abbr> <note type="manuscript">London, British Library, Harley 55</note></witness>
           <witness xml:id="wit-q"><abbr>Q</abbr> <note type="manuscript">Quadripartitus (Latin translation, c. 1114), as edited by Liebermann</note> <note type="sigla">Lond; K; Co; Or; Dm; T; R; M; Hk; Br</note></witness>
           <witness xml:id="wit-ld"><abbr>Ld</abbr> <note type="manuscript">William Lambarde, Archaionomia (London, 1568), printed largely from Laurence Nowell’s 16th-century transcripts (Liebermann thought from manuscripts now lost)</note></witness>
-          <witness xml:id="wit-so"><abbr>So</abbr> <note type="manuscript">William Somner's transcript of Cotton Otho B.xi (made before the fire)</note></witness>
+          <witness xml:id="wit-so"><abbr>So</abbr> <note type="manuscript">Canterbury, Cathedral Library, Lit. MS B.2: a transcript in Laurence Nowell’s hand (16th century), later owned by William Somner; Liebermann thought it Somner’s</note></witness>
           <witness xml:id="wit-inst-cn"><abbr>Inst. Cn.</abbr> <note type="manuscript">Instituta Cnuti (Latin translation of Anglo-Saxon laws, c. 1100), as printed by Liebermann</note> <note type="sigla">H; Rl; T; Cb; Di; Lb; S; Pl; Ct</note></witness>
         </listWit>
       </sourceDesc>
@@ -72,6 +72,7 @@
       <change when="2026-10" type="checked">Liebermann’s text of MS D added from Gesetze I, p. 198.</change>
       <change when="2026-10" type="checked">Liebermann’s German translation corrected against Gesetze I, p. 198: “Und wer (ihn A D) dann zu diesem Termin nicht entrichtet hat, trage ihn nach Rom und dazu 30 Pfennig mehr und bringe dann dorther eine Urkunde, dass er dort so viel abgeliefert habe; und wenn er heimkommt, zahle er dem König 120 Schill.” → “Und wer (ihn A D) dann zu diesem Termin nicht entrichtet hat, trage ihn nach Rom und dazu 30 Pfennig mehr und bringe dann dorther eine Urkunde, dass er dort so viel abgeliefert habe; und wenn er heimkommt, zahle er dem König 120 Schill. (expanded letters in italics: A D)”.</change>
       <change when="2026-11-01" type="incn">Liebermann’s Instituta Cnuti column (Gesetze I p. 199) added by Claude, with his notes and his kinds of type; read from the page images; to be checked against the print.</change>
+      <change when="2026-12-12">Witness So: Nowell’s transcript, later Somner’s (Wormald, MEL, p. 262 n. 380), not Somner’s transcript of Otho B.xi.</change>
     </revisionDesc>
   </teiHeader>
   <text>

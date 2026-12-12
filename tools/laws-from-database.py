@@ -227,7 +227,7 @@ MS_NAMES = {
     'Ca': 'Cambridge, Corpus Christi College, MS 422',
     'Cp': 'London, British Library, Cotton Cleopatra B.xiii',
     'Ot': 'London, British Library, Cotton Otho B.xi (damaged by fire, 1731)',
-    'So': "William Somner's transcript of Cotton Otho B.xi (made before the fire)",
+    'So': "Canterbury, Cathedral Library, Lit. MS B.2: a transcript in Laurence Nowell’s hand (16th century), later owned by William Somner; Liebermann thought it Somner’s",   # Wormald, MEL, p. 262 n. 380
     'Ld': 'William Lambarde, Archaionomia (London, 1568) – printed from manuscripts now lost',
     'Q': 'Quadripartitus (Latin translation, c. 1114), as edited by Liebermann',
     'Cons. Cn.': 'Consiliatio Cnuti (Latin translation, early 12th c.)',

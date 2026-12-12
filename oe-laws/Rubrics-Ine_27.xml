@@ -35,7 +35,7 @@
           <witness xml:id="wit-b"><abbr>B</abbr> <note type="manuscript">Cambridge, Corpus Christi College, MS 383</note></witness>
           <witness xml:id="wit-ot-frag"><abbr>Ot (frag.)</abbr> <note type="manuscript">London, British Library, Cotton Otho B.xi (damaged by fire, 1731)</note></witness>
           <witness xml:id="wit-ld"><abbr>Ld</abbr> <note type="manuscript">William Lambarde, Archaionomia (London, 1568), printed largely from Laurence Nowell’s 16th-century transcripts (Liebermann thought from manuscripts now lost)</note></witness>
-          <witness xml:id="wit-so"><abbr>So</abbr> <note type="manuscript">William Somner's transcript of Cotton Otho B.xi (made before the fire)</note></witness>
+          <witness xml:id="wit-so"><abbr>So</abbr> <note type="manuscript">Canterbury, Cathedral Library, Lit. MS B.2: a transcript in Laurence Nowell’s hand (16th century), later owned by William Somner; Liebermann thought it Somner’s</note></witness>
         </listWit>
       </sourceDesc>
     </fileDesc>
@@ -57,6 +57,7 @@
       <change when="2026-10-19">Generated from row 266 of the spreadsheet OE_Laws_Database - Updated by Claude.xlsx.</change>
       <change when="2026-10" type="checked">Liebermann’s text checked against <title>Die Gesetze der Angelsachsen</title> I, p. 22.</change>
       <change when="2026-10" type="checked">Liebermann’s text of MS G added from Gesetze I, p. 22.</change>
+      <change when="2026-12-12">Witness So: Nowell’s transcript, later Somner’s (Wormald, MEL, p. 262 n. 380), not Somner’s transcript of Otho B.xi.</change>
     </revisionDesc>
   </teiHeader>
   <text>
