@@ -4,12 +4,14 @@
     <fileDesc>
       <titleStmt>
         <title>Cn 1018 11.1</title>
+        <respStmt><resp>Edition of the text</resp><name ref="#liebermann">Liebermann</name></respStmt>
         <respStmt><resp>Edition of the text</resp><name ref="#kennedy">Kennedy</name></respStmt>
         <respStmt><resp>Edition of the text</resp><name ref="#rabin-doml">Rabin</name></respStmt>
         <respStmt><resp>Translation</resp><name ref="#kennedy">Kennedy</name></respStmt>
         <respStmt><resp>Translation</resp><name ref="#rabin-doml">Rabin</name></respStmt>
         <respStmt><resp>Cross-references to other clauses</resp><name ref="#wormald-mel">Wormald, MEL</name></respStmt>
         <respStmt><resp>Date and place</resp><name ref="#whitelock">Whitelock</name></respStmt>
+        <respStmt><resp>Transcription and English translation of Liebermann’s notes</resp><name ref="#claude">Claude</name></respStmt>
       </titleStmt>
       <publicationStmt>
         <publisher>eLiebermann: An Online Dictionary of Pre-Conquest English Law</publisher>
@@ -22,11 +24,12 @@
       <sourceDesc>
         <bibl type="legalText"><title>Cnut’s Code of 1018 (Oxford)</title> <note type="reign">Cnut, r. 1016–1035</note></bibl>
         <listBibl type="sources">
-          <bibl xml:id="liebermann" type="edition"><author>Felix Liebermann</author>, <title>Die Gesetze der Angelsachsen</title>, vol. <biblScope unit="volume">1</biblScope> (Halle: Niemeyer, 1903)</bibl>
+          <bibl xml:id="liebermann" type="edition"><author>Felix Liebermann</author>, <title>Die Gesetze der Angelsachsen</title>, vol. <biblScope unit="volume">1</biblScope> (Halle: Niemeyer, 1903), p. <biblScope unit="page">289</biblScope></bibl>
           <bibl xml:id="kennedy" type="edition">A. G. Kennedy, ‘Cnut’s Law Code of 1018’, <title>Anglo-Saxon England</title> 11 (1983), 57–81, p. <biblScope unit="page">75</biblScope></bibl>
           <bibl xml:id="rabin-doml" type="edition">Andrew Rabin, ed. and trans., <title>Old English Legal Writings: Wulfstan</title>, Dumbarton Oaks Medieval Library (Cambridge, MA: Harvard University Press, 2020), p. <biblScope unit="page">214</biblScope></bibl>
           <bibl xml:id="wormald-mel" type="study">Patrick Wormald, <title>The Making of English Law: King Alfred to the Twelfth Century, I: Legislation and its Limits</title> (Oxford: Blackwell, 1999)</bibl>
           <bibl xml:id="whitelock" type="study">Dorothy Whitelock, ed., <title>English Historical Documents, I: c. 500–1042</title> (London: Eyre &amp; Spottiswoode, 1955; 2nd edn, London: Eyre Methuen, 1979); page numbers are those of the Taylor &amp; Francis e-Library edition (2007)</bibl>
+          <bibl xml:id="claude" type="translation">A semi-literal English rendering of Liebermann’s German, created for this database in 2026 with Claude, a large language model made by Anthropic. It is a crib to help the reader with Liebermann’s German, and should not be treated as a separate translation</bibl>
         </listBibl>
         <listWit>
           <witness xml:id="wit-d"><abbr>D</abbr> <note type="manuscript">Cambridge, Corpus Christi College, MS 201</note></witness>
@@ -56,10 +59,12 @@
     <body>
       <div type="clause" n="11.1">
         <head>Cn 1018 11.1</head>
+        <ab type="liebermannText" xml:lang="ang" source="#liebermann" n="11.1" corresp="#wit-d"><pb n="289" ed="#liebermann"/>And ealle Godes þeowas we biddað ⁊ lǽrað ⁊ huruþinga sacerdas, ⁊<ptr type="liebermannNote" n="†" target="#Cn-1018_part-022.lnote.oe.dagger"/> hi Gode hiran ⁊ clænnesse lufian ⁊ beorgan hi<hi rend="italic">m</hi> silfu<hi rend="italic">m</hi> wið Godes irre ⁊ wið ðone weallendan bryne, þe wealleð on helle.</ab>
         <ab type="editionText" xml:lang="ang" source="#kennedy" n="11.1" corresp="#wit-d"><pb n="75" ed="#kennedy"/>And ealle godes þeowas we biddað 7 lǽrað. 7 huruþinga sacerdas. <hi rend="italic">þæt</hi> hi gode hiran 7 clænnesse lufian. 7 beorgan him silfum wið godes irre. 7 wið ðone weallendan bryne þe wealleð on helle.</ab>
         <ab type="editionText" xml:lang="ang" source="#rabin-doml" corresp="#wit-d"><pb n="214" ed="#rabin-doml"/>And ealle Godes þeowas we biddað and lærað, and huruþinga sacerdas, þæt hi Gode hiran and clænnesse lufian and beorgan him silfum wið Godes irre and wið ðone weallendan bryne, þe wealleð on helle.</ab>
         <ab type="translation" xml:lang="en" source="#kennedy" corresp="#wit-d"><pb n="75" ed="#kennedy"/>And we bid and instruct all the servants of God, and especially priests, that they obey God and love celibacy, and protect themselves against the raging fire that blazes in hell.</ab>
         <ab type="translation" xml:lang="en" source="#rabin-doml" corresp="#wit-d"><pb n="215" ed="#rabin-doml"/>And we require and instruct that all servants of God, especially priests, obey God, embrace celibacy, and protect themselves against the burning fire that rages in hell.</ab>
+        <note type="liebermannNote" subtype="textual" xml:id="Cn-1018_part-022.lnote.oe.dagger" n="†" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">289</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">bessere</hi> þæt</seg><seg type="translation" xml:lang="en" source="#claude">read <hi rend="italic">þæt</hi></seg></note>
         <note type="comparedBy" source="#wormald-mel" n="334"><label>recurs in later code</label> <ref target="clause:VIAtr_41">VI Atr 41</ref> <quote>Almost all these additions recurred in codes later drafted by Wulfstan for Cnut (n. 332: VI Atr 41, Cn 1018 11.1, Cn 1018 11, I Cn 6.1, I Cn 6a)</quote></note>
         <note type="comparedBy" source="#wormald-mel" n="356"><label>quoted verbatim (bold in Wormald's table)</label> <ref target="clause:ICn_6-1">I Cn 6.1–2a</ref> <quote>Table 5.4, I Cn 6:1-2a: Cn 1018 11:1-2  VI Atr 5-5:1, 5:3</quote></note>
         <note type="editorial">Kennedy n. 74: þæt: MS 7.</note>

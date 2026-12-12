@@ -4,12 +4,14 @@
     <fileDesc>
       <titleStmt>
         <title>Cn 1018 12</title>
+        <respStmt><resp>Edition of the text</resp><name ref="#liebermann">Liebermann</name></respStmt>
         <respStmt><resp>Edition of the text</resp><name ref="#kennedy">Kennedy</name></respStmt>
         <respStmt><resp>Edition of the text</resp><name ref="#rabin-doml">Rabin</name></respStmt>
         <respStmt><resp>Translation</resp><name ref="#kennedy">Kennedy</name></respStmt>
         <respStmt><resp>Translation</resp><name ref="#rabin-doml">Rabin</name></respStmt>
         <respStmt><resp>Cross-references to other clauses</resp><name ref="#wormald-mel">Wormald, MEL</name></respStmt>
         <respStmt><resp>Date and place</resp><name ref="#whitelock">Whitelock</name></respStmt>
+        <respStmt><resp>Transcription and English translation of Liebermann’s notes</resp><name ref="#claude">Claude</name></respStmt>
       </titleStmt>
       <publicationStmt>
         <publisher>eLiebermann: An Online Dictionary of Pre-Conquest English Law</publisher>
@@ -22,11 +24,12 @@
       <sourceDesc>
         <bibl type="legalText"><title>Cnut’s Code of 1018 (Oxford)</title> <note type="reign">Cnut, r. 1016–1035</note></bibl>
         <listBibl type="sources">
-          <bibl xml:id="liebermann" type="edition"><author>Felix Liebermann</author>, <title>Die Gesetze der Angelsachsen</title>, vol. <biblScope unit="volume">1</biblScope> (Halle: Niemeyer, 1903)</bibl>
+          <bibl xml:id="liebermann" type="edition"><author>Felix Liebermann</author>, <title>Die Gesetze der Angelsachsen</title>, vol. <biblScope unit="volume">1</biblScope> (Halle: Niemeyer, 1903), p. <biblScope unit="page">290</biblScope></bibl>
           <bibl xml:id="kennedy" type="edition">A. G. Kennedy, ‘Cnut’s Law Code of 1018’, <title>Anglo-Saxon England</title> 11 (1983), 57–81, p. <biblScope unit="page">75</biblScope></bibl>
           <bibl xml:id="rabin-doml" type="edition">Andrew Rabin, ed. and trans., <title>Old English Legal Writings: Wulfstan</title>, Dumbarton Oaks Medieval Library (Cambridge, MA: Harvard University Press, 2020), p. <biblScope unit="page">216</biblScope></bibl>
           <bibl xml:id="wormald-mel" type="study">Patrick Wormald, <title>The Making of English Law: King Alfred to the Twelfth Century, I: Legislation and its Limits</title> (Oxford: Blackwell, 1999)</bibl>
           <bibl xml:id="whitelock" type="study">Dorothy Whitelock, ed., <title>English Historical Documents, I: c. 500–1042</title> (London: Eyre &amp; Spottiswoode, 1955; 2nd edn, London: Eyre Methuen, 1979); page numbers are those of the Taylor &amp; Francis e-Library edition (2007)</bibl>
+          <bibl xml:id="claude" type="translation">A semi-literal English rendering of Liebermann’s German, created for this database in 2026 with Claude, a large language model made by Anthropic. It is a crib to help the reader with Liebermann’s German, and should not be treated as a separate translation</bibl>
         </listBibl>
         <listWit>
           <witness xml:id="wit-d"><abbr>D</abbr> <note type="manuscript">Cambridge, Corpus Christi College, MS 201</note></witness>
@@ -55,10 +58,12 @@
     <body>
       <div type="clause" n="12">
         <head>Cn 1018 12</head>
+        <ab type="liebermannText" xml:lang="ang" source="#liebermann" n="12" corresp="#wit-d"><pb n="290" ed="#liebermann"/>⁊ we lærað ⁊ we biddað ⁊ on Godes naman beodað, þ<hi rend="italic">æt</hi> ænig Cristen man binnon six manna sibfæce on his agenu<hi rend="italic">m</hi> cynne æfre ne wifige, ne on his mæges leafe<ptr type="liebermannNote" n="1" target="#Cn-1018_part-025.lnote.oe.1-2"/>, þe swa neahsib wære,</ab>
         <ab type="editionText" xml:lang="ang" source="#kennedy" n="12" corresp="#wit-d"><pb n="75" ed="#kennedy"/>7 we lærað 7 we biddað. 7 on godes naman beodað. þæt ænig cristen man binnon six manna sibfæce on his agenum cynne æfre ne wifige. ne on his mæges lafe. þe swa neahsib wære.</ab>
         <ab type="editionText" xml:lang="ang" source="#rabin-doml" corresp="#wit-d"><pb n="216" ed="#rabin-doml"/>And we lærað and we biddað and on Godes naman beodað þæt ænig Cristen man binnon six manna sibfæce on his agenum cynne æfre ne wifige, ne on his mæges lafe þe swa neahsib wære,</ab>
         <ab type="translation" xml:lang="en" source="#kennedy" corresp="#wit-d"><pb n="75" ed="#kennedy"/>And we teach and we command and in the name of God enjoin that no Christian man ever take a wife from his own kindred within six degrees of relationship, nor the widow of his kinsman, who was as closely related to him.</ab>
         <ab type="translation" xml:lang="en" source="#rabin-doml" corresp="#wit-d"><pb n="217" ed="#rabin-doml"/>And we instruct, pray, and decree in God’s name that no Christian man shall ever take a wife within six degrees of kinship in his own family, nor the widow of one so closely related,</ab>
+        <note type="liebermannNote" subtype="textual" xml:id="Cn-1018_part-025.lnote.oe.1-2" n="1" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">290</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">so</hi></seg><seg type="translation" xml:lang="en" source="#claude">sic</seg></note>
         <note type="comparedBy" source="#wormald-mel" n="334"><label>recurs in later code</label> <ref target="clause:VIAtr_12">VI Atr 12–12.2</ref> <quote>Almost all these additions recurred in codes later drafted by Wulfstan for Cnut (n. 332: VI Atr 12–12.2, Cn 1018 12–12.4, I Cn 7–7.1, I Cn 7.3)</quote></note>
         <note type="comparedBy" source="#wormald-mel" n="356"><label>quoted verbatim (bold in Wormald's table)</label> <ref target="clause:ICn_7">I Cn 7–7.3</ref> <quote>Table 5.4, I Cn 7-7:3: (HomN LIX) Cn 1018 12-12:4  VI Atr 12-12:2</quote></note>
         <note type="editorial">Kennedy n. 76: lafe: Liebermann, Gesetze 1, 290: leafe.</note>

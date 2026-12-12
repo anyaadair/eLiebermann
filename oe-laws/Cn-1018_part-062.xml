@@ -4,12 +4,14 @@
     <fileDesc>
       <titleStmt>
         <title>Cn 1018 25</title>
+        <respStmt><resp>Edition of the text</resp><name ref="#liebermann">Liebermann</name></respStmt>
         <respStmt><resp>Edition of the text</resp><name ref="#kennedy">Kennedy</name></respStmt>
         <respStmt><resp>Edition of the text</resp><name ref="#rabin-doml">Rabin</name></respStmt>
         <respStmt><resp>Translation</resp><name ref="#kennedy">Kennedy</name></respStmt>
         <respStmt><resp>Translation</resp><name ref="#rabin-doml">Rabin</name></respStmt>
         <respStmt><resp>Cross-references to other clauses</resp><name ref="#wormald-mel">Wormald, MEL</name></respStmt>
         <respStmt><resp>Date and place</resp><name ref="#whitelock">Whitelock</name></respStmt>
+        <respStmt><resp>Transcription and English translation of Liebermann’s notes</resp><name ref="#claude">Claude</name></respStmt>
       </titleStmt>
       <publicationStmt>
         <publisher>eLiebermann: An Online Dictionary of Pre-Conquest English Law</publisher>
@@ -22,11 +24,12 @@
       <sourceDesc>
         <bibl type="legalText"><title>Cnut’s Code of 1018 (Oxford)</title> <note type="reign">Cnut, r. 1016–1035</note></bibl>
         <listBibl type="sources">
-          <bibl xml:id="liebermann" type="edition"><author>Felix Liebermann</author>, <title>Die Gesetze der Angelsachsen</title>, vol. <biblScope unit="volume">1</biblScope> (Halle: Niemeyer, 1903)</bibl>
+          <bibl xml:id="liebermann" type="edition"><author>Felix Liebermann</author>, <title>Die Gesetze der Angelsachsen</title>, vol. <biblScope unit="volume">1</biblScope> (Halle: Niemeyer, 1903), p. <biblScope unit="page">318</biblScope></bibl>
           <bibl xml:id="kennedy" type="edition">A. G. Kennedy, ‘Cnut’s Law Code of 1018’, <title>Anglo-Saxon England</title> 11 (1983), 57–81, p. <biblScope unit="page">79</biblScope></bibl>
           <bibl xml:id="rabin-doml" type="edition">Andrew Rabin, ed. and trans., <title>Old English Legal Writings: Wulfstan</title>, Dumbarton Oaks Medieval Library (Cambridge, MA: Harvard University Press, 2020), p. <biblScope unit="page">222</biblScope></bibl>
           <bibl xml:id="wormald-mel" type="study">Patrick Wormald, <title>The Making of English Law: King Alfred to the Twelfth Century, I: Legislation and its Limits</title> (Oxford: Blackwell, 1999)</bibl>
           <bibl xml:id="whitelock" type="study">Dorothy Whitelock, ed., <title>English Historical Documents, I: c. 500–1042</title> (London: Eyre &amp; Spottiswoode, 1955; 2nd edn, London: Eyre Methuen, 1979); page numbers are those of the Taylor &amp; Francis e-Library edition (2007)</bibl>
+          <bibl xml:id="claude" type="translation">A semi-literal English rendering of Liebermann’s German, created for this database in 2026 with Claude, a large language model made by Anthropic. It is a crib to help the reader with Liebermann’s German, and should not be treated as a separate translation</bibl>
         </listBibl>
         <listWit>
           <witness xml:id="wit-d"><abbr>D</abbr> <note type="manuscript">Cambridge, Corpus Christi College, MS 201</note></witness>
@@ -56,10 +59,12 @@
     <body>
       <div type="clause" n="25">
         <head>Cn 1018 25</head>
+        <ab type="liebermannText" xml:lang="ang" source="#liebermann" n="25" corresp="#wit-d"><pb n="318" ed="#liebermann"/>And se ðe unlaga arære óððe undo<hi rend="italic">m</hi> deme heonan forð, for læððe oððe feohfange, beo se wið þone cyngc CXX scill' scildig<ptr type="liebermannNote" n="1" target="#Cn-1018_part-062.lnote.oe.1"/>, <pb n="318" ed="#liebermann"/>buton he geladige, þ<hi rend="italic">æt</hi> he na bet ne cuðe.</ab>
         <ab type="editionText" xml:lang="ang" source="#kennedy" n="25" corresp="#wit-d"><pb n="79" ed="#kennedy"/>And se ðe unlaga arære. oððe undom deme heonan forð. for læððe. oððe feohfange. beo se wið þone cyngc. cxx. scillinga scildig. buton he geladige. þæt he na bet ne cuðe.</ab>
         <ab type="editionText" xml:lang="ang" source="#rabin-doml" corresp="#wit-d"><pb n="222" ed="#rabin-doml"/>And se ðe unlaga arære oððe undom deme heonan forð, for læððe oððe feohfange, beo se wið þone cyngc CXX scillinga scildig, buton he geladige þæt he na bet ne cuðe.</ab>
         <ab type="translation" xml:lang="en" source="#kennedy" corresp="#wit-d"><pb n="79" ed="#kennedy"/>And from now on he who promotes injustice or makes unjust judgments, either from hate or for profit, shall forfeit 120 shillings to the king, unless he provides an oath that he knew no better.</ab>
         <ab type="translation" xml:lang="en" source="#rabin-doml" corresp="#wit-d"><pb n="223" ed="#rabin-doml"/>And anyone henceforth who promotes injustice or hands down unjust judgments, either because of bias or bribery, shall be liable to the king for one hundred twenty shillings, unless he can declare under oath that he did not know how to deliver a more just sentence.</ab>
+        <note type="liebermannNote" subtype="textual" xml:id="Cn-1018_part-062.lnote.oe.1" n="1" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">318</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">fehlen sechs Zeilen</hi></seg><seg type="translation" xml:lang="en" source="#claude">six lines missing</seg></note>
         <note type="comparison" source="#wormald-mel" n="346"><label>from Edgar</label> <ref target="clause:IIIEg_3">III Eg 3</ref> <quote>They were replaced by a single contribution from Edgar, which concerned judicial integrity (n. 388: Cn 1018 25 – 27; III Eg 3)</quote></note>
         <note type="comparison" source="#wormald-mel" n="355"><label>quotes</label> <ref target="clause:IIEg_Inscr">II Eg</ref> <quote>the Oxford code went on to incur its only real debt to 'Edgar's law' by quoting Andover on injustice</quote></note>
         <note type="comparison" source="#kennedy" n="59"><label>source in V–VIII Æthelred</label> <ref target="clause:IIIEg_3">III Eg 3</ref> <quote>Kennedy’s table: III Edgar 3 | D 25 | II Cnut 15.1, II Cnut 15.1a</quote></note>
