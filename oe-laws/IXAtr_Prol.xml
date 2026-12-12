@@ -66,7 +66,7 @@
     <body>
       <div type="clause" n="Prol.">
         <head><ref type="lawCode" target="law:IXAtr">IX Atr</ref> Prol.</head>
-        <ab type="liebermannText" xml:lang="ang" source="#liebermann" n="Prol." corresp="#wit-otho-a-x"><pb n="269" ed="#liebermann"/>Ðis is sio gerædnes, þe Æþelred cyning and ealle his ƿitan æt Ƿudustoce geræddan.</ab>
+        <ab type="liebermannText" xml:lang="ang" source="#liebermann" n="Prol." corresp="#wit-otho-a-x"><ptr type="liebermannNote" n="*" target="#IXAtr_Prol.lnote.oe.star"/><pb n="269" ed="#liebermann"/>Ðis is sio gerædnes, þe Æþelred cyning and ealle his ƿitan æt Ƿudustoce geræddan.</ab>
         <ab type="editionText" xml:lang="ang" source="#robertson" corresp="#wit-otho-a-x"><pb n="130" ed="#robertson"/>(<hi rend="italic">Incip</hi>.)<ptr type="editorNote" n="1" target="#IXAtr_Prol.robnote.fn.1"/> Ðis is sio gerædnes þe Æþelred cyning and ealle his witan æt Wudustoce geræddan.</ab>
         <ab type="editionText" xml:lang="ang" source="#rabin-doml"><pb n="206" ed="#rabin-doml"/>Ðis is sio gerædnes þe Æþelred cyning and ealle his witan æt Wudustoce geræddan.</ab>
         <ab type="translation" xml:lang="de" source="#liebermann"><pb n="269" ed="#liebermann"/><hi rend="italic">IX Atr. Prol</hi>.<ptr type="liebermannNote" n="1" target="#IXAtr_Prol.lnote.de.1"/> Dies ist die Verordnung, die König Aethelred und alle seine Witan zu Woodstock<ptr type="liebermannNote" n="2" target="#IXAtr_Prol.lnote.de.2"/> beschlossen haben.</ab>

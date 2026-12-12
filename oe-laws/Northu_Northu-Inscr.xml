@@ -62,7 +62,7 @@
     <body>
       <div type="clause" n="Inscr.">
         <head><ref type="lawCode" target="law:Northu">Northu</ref> Inscr.</head>
-        <ab type="liebermannText" xml:lang="ang" source="#liebermann" n="Inscr." corresp="#wit-d"><pb n="380" ed="#liebermann"/>Norðhymbra<ptr type="liebermannNote" n="1" target="#Northu_Northu-Inscr.lnote.oe.1"/> preosta lagu.</ab>
+        <ab type="liebermannText" xml:lang="ang" source="#liebermann" n="Inscr." corresp="#wit-d"><ptr type="liebermannNote" n="*" target="#Northu_Northu-Inscr.lnote.oe.star"/><pb n="380" ed="#liebermann"/>Norðhymbra<ptr type="liebermannNote" n="1" target="#Northu_Northu-Inscr.lnote.oe.1"/> preosta lagu.</ab>
         <ab type="editionText" xml:lang="ang" source="#rabin-doml" corresp="#wit-d"><pb n="302" ed="#rabin-doml"/><hi rend="italic">Norðhymbra preosta lagu</hi></ab>
         <ab type="translation" xml:lang="de" source="#liebermann"><ptr type="liebermannNote" n="1" target="#Northu_Northu-Inscr.lnote.de.1"/><pb n="380" ed="#liebermann"/>Satzung der Northumbrer-Priester.<ptr type="liebermannNote" n="2" target="#Northu_Northu-Inscr.lnote.de.2"/></ab>
         <ab type="translation" xml:lang="en" source="#claude" ana="#fromGerman">Statute of the Northumbrian priests.</ab>

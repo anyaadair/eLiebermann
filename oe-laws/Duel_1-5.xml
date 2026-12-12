@@ -58,10 +58,11 @@
     <body>
       <div type="clause" n="1.5">
         <head><ref type="lawCode" target="law:Duel">Duel</ref> 1.5</head>
-        <ab type="liebermannText" xml:lang="la" source="#liebermann" n="Duel 1.5" corresp="#wit-lat"><pb n="430" ed="#liebermann"/>Ps. Quicumque uult saluus<ptr type="liebermannNote" n="11" target="#Duel_1-5.lnote.oe.11"/></ab>
+        <ab type="liebermannText" xml:lang="la" source="#liebermann" n="Duel 1.5" corresp="#wit-lat"><pb n="430" ed="#liebermann"/>Ps.<ptr type="liebermannNote" n="10" target="#Duel_1-5.lnote.oe.10"/> Quicumque uult saluus<ptr type="liebermannNote" n="11" target="#Duel_1-5.lnote.oe.11"/></ab>
         <note type="editorial">New row (October 2026): Liebermann’s text transcribed from Gesetze I p. 430 (two independent readings of the page images, differences settled against the page)</note>
         <note type="liebermannNote" subtype="textual" xml:id="Duel_1-5.lnote.oe.11" n="11" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">430</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">nur Hm</hi></seg><seg type="translation" xml:lang="en" source="#claude">only in <hi rend="bold">Hm</hi></seg></note>
         <ab type="translation" xml:lang="en" source="#claude-crib" ana="#fromLatin" corresp="#wit-lat">Ps. <hi rend="italic">Quicumque uult saluus</hi> ('Whoever wishes to be saved', the Athanasian Creed)</ab>
+        <note type="liebermannNote" subtype="textual" xml:id="Duel_1-5.lnote.oe.10" n="10" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">430</biblScope></bibl><seg type="original" xml:lang="de">Symbolum <hi rend="italic">Tr</hi></seg><seg type="translation" xml:lang="en" source="#claude">Tr has Symbolum</seg><note type="remark" resp="#claude">Liebermann prints no marker 10 in the text. The note evidently belongs to “Ps.” before Quicumque (the Athanasian Creed), which Tr calls Symbolum; the marker has been placed there.</note></note>
       </div>
     </body>
   </text>

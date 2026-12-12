@@ -68,7 +68,7 @@
     <body>
       <div type="clause" n="Inscr.">
         <head><ref type="lawCode" target="law:IIEg">II Eg</ref> Inscr.</head>
-        <ab type="liebermannText" xml:lang="ang" source="#liebermann" n="Inscr." corresp="#wit-d"><pb n="194" ed="#liebermann"/>Her<ptr type="liebermannNote" n="1" target="#IIEg_Inscr.lnote.oe.1"/> is Eadgares cynincges gerædnes.</ab>
+        <ab type="liebermannText" xml:lang="ang" source="#liebermann" n="Inscr." corresp="#wit-d"><ptr type="liebermannNote" n="*" target="#IIEg_Inscr.lnote.oe.star"/><pb n="194" ed="#liebermann"/>Her<ptr type="liebermannNote" n="1" target="#IIEg_Inscr.lnote.oe.1"/> is Eadgares cynincges gerædnes.</ab>
         <ab type="editionText" xml:lang="ang" source="#robertson" corresp="#wit-d"><pb n="20" ed="#robertson"/>Her is Eadgares cynincges gerædnes<ptr type="editorNote" n="1" target="#IIEg_Inscr.robnote.fn.1"/>.</ab>
         <ab type="translation" xml:lang="de" source="#liebermann"><ptr type="liebermannNote" n="1" target="#IIEg_Inscr.lnote.de.1"/><pb n="195" ed="#liebermann"/>(Hier<ptr type="liebermannNote" n="2" target="#IIEg_Inscr.lnote.de.2"/> ist König Eadgars Verordnung. <hi rend="italic">D</hi>)</ab>
         <ab type="translation" xml:lang="en" source="#claude" ana="#fromGerman">(Here is King Edgar's ordinance. D)</ab>
