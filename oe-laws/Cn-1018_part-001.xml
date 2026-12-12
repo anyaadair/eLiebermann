@@ -4,12 +4,14 @@
     <fileDesc>
       <titleStmt>
         <title>Cn 1018 Prol.</title>
+        <respStmt><resp>Edition of the text</resp><name ref="#liebermann">Liebermann</name></respStmt>
         <respStmt><resp>Edition of the text</resp><name ref="#kennedy">Kennedy</name></respStmt>
         <respStmt><resp>Edition of the text</resp><name ref="#rabin-doml">Rabin</name></respStmt>
         <respStmt><resp>Translation</resp><name ref="#kennedy">Kennedy</name></respStmt>
         <respStmt><resp>Translation</resp><name ref="#rabin-doml">Rabin</name></respStmt>
         <respStmt><resp>Date and place</resp><name ref="#whitelock">Whitelock</name></respStmt>
         <respStmt><resp>Date and place</resp><name ref="#wormald-mel">Wormald, MEL</name></respStmt>
+        <respStmt><resp>Transcription and English translation of Liebermann’s notes</resp><name ref="#claude">Claude</name></respStmt>
       </titleStmt>
       <publicationStmt>
         <publisher>eLiebermann: An Online Dictionary of Pre-Conquest English Law</publisher>
@@ -22,11 +24,12 @@
       <sourceDesc>
         <bibl type="legalText"><title>Cnut’s Code of 1018 (Oxford)</title> <note type="reign">Cnut, r. 1016–1035</note></bibl>
         <listBibl type="sources">
-          <bibl xml:id="liebermann" type="edition"><author>Felix Liebermann</author>, <title>Die Gesetze der Angelsachsen</title>, vol. <biblScope unit="volume">1</biblScope> (Halle: Niemeyer, 1903)</bibl>
+          <bibl xml:id="liebermann" type="edition"><author>Felix Liebermann</author>, <title>Die Gesetze der Angelsachsen</title>, vol. <biblScope unit="volume">1</biblScope> (Halle: Niemeyer, 1903), p. <biblScope unit="page">278</biblScope></bibl>
           <bibl xml:id="kennedy" type="edition">A. G. Kennedy, ‘Cnut’s Law Code of 1018’, <title>Anglo-Saxon England</title> 11 (1983), 57–81, p. <biblScope unit="page">72</biblScope></bibl>
           <bibl xml:id="rabin-doml" type="edition">Andrew Rabin, ed. and trans., <title>Old English Legal Writings: Wulfstan</title>, Dumbarton Oaks Medieval Library (Cambridge, MA: Harvard University Press, 2020), p. <biblScope unit="page">210</biblScope></bibl>
           <bibl xml:id="whitelock" type="study">Dorothy Whitelock, ed., <title>English Historical Documents, I: c. 500–1042</title> (London: Eyre &amp; Spottiswoode, 1955; 2nd edn, London: Eyre Methuen, 1979); page numbers are those of the Taylor &amp; Francis e-Library edition (2007)</bibl>
           <bibl xml:id="wormald-mel" type="study">Patrick Wormald, <title>The Making of English Law: King Alfred to the Twelfth Century, I: Legislation and its Limits</title> (Oxford: Blackwell, 1999)</bibl>
+          <bibl xml:id="claude" type="translation">A semi-literal English rendering of Liebermann’s German, created for this database in 2026 with Claude, a large language model made by Anthropic. It is a crib to help the reader with Liebermann’s German, and should not be treated as a separate translation</bibl>
         </listBibl>
         <listWit>
           <witness xml:id="wit-d"><abbr>D</abbr> <note type="manuscript">Cambridge, Corpus Christi College, MS 201</note></witness>
@@ -56,10 +59,12 @@
     <body>
       <div type="clause" n="Prol.">
         <head>Cn 1018 Prol.</head>
+        <ab type="liebermannText" xml:lang="ang" source="#liebermann" n="Prol." corresp="#wit-d"><pb n="278" ed="#liebermann"/>In<ptr type="liebermannNote" n="1" target="#Cn-1018_part-001.lnote.oe.1-2"/> nomine D<hi rend="italic">omi</hi>ni. Ðis is seo gerædnes, þe witan geræddon ⁊ be manegu<hi rend="italic">m</hi> godum bisnu<hi rend="italic">m</hi> asmeadon; and þ<hi rend="italic">æt</hi> wæs geworden sona swa Cnút cyngc mid his witena geþeahte frið ⁊ freondscipe betweox Denu<hi rend="italic">m</hi> ⁊ Englu<hi rend="italic">m</hi> fullice gefæstnode ⁊ heora ærran saca ealle getwæmde.</ab>
         <ab type="editionText" xml:lang="ang" source="#kennedy" n="Prologue" corresp="#wit-d"><pb n="72" ed="#kennedy"/>IN NOMINE DOMINI Ðis is seo gerædnes þe witan geræddon. 7 be manegum godum bisnum. asmeadon. And þæt wæs geworden sona swa cnút cyngc. mid his witena geþeahte. frið 7 freondscipe. betweox denum 7 englum. fullice gefæstnode. 7 heora ærran saca. ealle getwæmde.</ab>
         <ab type="editionText" xml:lang="ang" source="#rabin-doml" corresp="#wit-d"><pb n="210" ed="#rabin-doml"/>In nomine Domini. Ðis is seo gerædnes þe witan geræddon and be manegum godum bisnum asmeadon. And þæt wæs geworden sona swa Cnut cyngc, mid his witena geþeahte, frið and freondscipe betweox Denum and Englum fullice gefæstnode and heora ærran saca ealle getwæmde.</ab>
         <ab type="translation" xml:lang="en" source="#kennedy" corresp="#wit-d"><pb n="72" ed="#kennedy"/>In the name of God. This is the ordinance which the councillors determined and devised according to many good precedents. And that took place as soon as King Cnut, with the advice of his councillors, fully established peace and friendship between the Danes and the English, and put an end to all their former enmity.</ab>
         <ab type="translation" xml:lang="en" source="#rabin-doml" corresp="#wit-d"><pb n="211" ed="#rabin-doml"/>In the name of the Lord. This is the decree which the council decided upon and deemed to be in accordance with many good practices. And that came about just as soon as King Cnut, on the advice of his council, fully established peace and friendship between the Danes and the English and resolved all their former strife.</ab>
+        <note type="liebermannNote" subtype="textual" xml:id="Cn-1018_part-001.lnote.oe.1-2" n="1" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">278</biblScope></bibl><seg type="original" xml:lang="de">In n. D. <hi rend="italic">roth</hi></seg><seg type="translation" xml:lang="en" source="#claude"><hi rend="italic">In n. D.</hi> in red</seg></note>
         <note type="comparison" source="#kennedy" n="59"><label>reminiscence of (round brackets in the table)</label> <ref target="clause:EGu_Prol">EGu Prol.</ref> <quote>Kennedy’s table: III Edgar Prol. (EGu Prol.) | D Prol. | –</quote></note>
         <note type="comparison" source="#kennedy" n="59"><label>source in V–VIII Æthelred</label> <ref target="clause:IIEg_1">II Eg 1</ref> <quote>Kennedy’s table: III Edgar Prol. (EGu Prol.) | D Prol. | –</quote></note>
         <note type="editorial">F: corrected against Liebermann, Gesetze I (date at the head of the text); Wormald, Making of English Law I; Whitelock, English Historical Documents I, October 2026 (was “1018 (Whitelock, Kennedy, Wormald); Oxford”, now “1018 (Whitelock, EHD p. 458; Kennedy; Wormald, MEL p. 346); Oxford”)</note>

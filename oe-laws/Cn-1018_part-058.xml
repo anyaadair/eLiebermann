@@ -4,6 +4,7 @@
     <fileDesc>
       <titleStmt>
         <title>Cn 1018 21</title>
+        <respStmt><resp>Edition of the text</resp><name ref="#liebermann">Liebermann</name></respStmt>
         <respStmt><resp>Edition of the text</resp><name ref="#kennedy">Kennedy</name></respStmt>
         <respStmt><resp>Edition of the text</resp><name ref="#rabin-doml">Rabin</name></respStmt>
         <respStmt><resp>Translation</resp><name ref="#kennedy">Kennedy</name></respStmt>
@@ -22,7 +23,7 @@
       <sourceDesc>
         <bibl type="legalText"><title>Cnut’s Code of 1018 (Oxford)</title> <note type="reign">Cnut, r. 1016–1035</note></bibl>
         <listBibl type="sources">
-          <bibl xml:id="liebermann" type="edition"><author>Felix Liebermann</author>, <title>Die Gesetze der Angelsachsen</title>, vol. <biblScope unit="volume">1</biblScope> (Halle: Niemeyer, 1903)</bibl>
+          <bibl xml:id="liebermann" type="edition"><author>Felix Liebermann</author>, <title>Die Gesetze der Angelsachsen</title>, vol. <biblScope unit="volume">1</biblScope> (Halle: Niemeyer, 1903), p. <biblScope unit="page">254</biblScope></bibl>
           <bibl xml:id="kennedy" type="edition">A. G. Kennedy, ‘Cnut’s Law Code of 1018’, <title>Anglo-Saxon England</title> 11 (1983), 57–81, p. <biblScope unit="page">78</biblScope></bibl>
           <bibl xml:id="rabin-doml" type="edition">Andrew Rabin, ed. and trans., <title>Old English Legal Writings: Wulfstan</title>, Dumbarton Oaks Medieval Library (Cambridge, MA: Harvard University Press, 2020), p. <biblScope unit="page">220</biblScope></bibl>
           <bibl xml:id="wormald-mel" type="study">Patrick Wormald, <title>The Making of English Law: King Alfred to the Twelfth Century, I: Legislation and its Limits</title> (Oxford: Blackwell, 1999)</bibl>
@@ -54,6 +55,7 @@
     <body>
       <div type="clause" n="21">
         <head>Cn 1018 21</head>
+        <ab type="liebermannText" xml:lang="ang" source="#liebermann" n="21" corresp="#wit-d"><pb n="254" ed="#liebermann"/>And gemeta ⁊ gewihta rihte man georne, ⁊ ælces unrihtes heonan forð geswice.</ab>
         <ab type="editionText" xml:lang="ang" source="#kennedy" n="21" corresp="#wit-d"><pb n="78" ed="#kennedy"/>And gemeta 7 gewihta rihte man georne. 7 ælces unrihtes heonan forð geswice.</ab>
         <ab type="editionText" xml:lang="ang" source="#rabin-doml" corresp="#wit-d"><pb n="220" ed="#rabin-doml"/>And gemeta and gewihta rihte man georne, and ælces unrihtes heonan forð geswice.</ab>
         <ab type="translation" xml:lang="en" source="#kennedy" corresp="#wit-d"><pb n="78" ed="#kennedy"/>And measures and weights should be diligently corrected, and every misdeed cease at once.</ab>

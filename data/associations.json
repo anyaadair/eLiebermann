@@ -3,10 +3,12 @@
  "kinds": {
   "wulfhelm": "Associated with Wulfhelm",
   "notInLiebermann": "Not in Liebermann’s Gesetze",
-  "legesAnglorum1894": "From Liebermann’s Leges Anglorum (1894)"
+  "legesAnglorum1894": "From Liebermann’s Leges Anglorum (1894)",
+  "liebermannInPieces": "In Liebermann’s Gesetze only in pieces, as manuscript D beside I–II Cnut and VI Æthelred"
  },
  "sources": {
   "Wormald": "Patrick Wormald, The Making of English Law: King Alfred to the Twelfth Century, I: Legislation and its Limits (Oxford, 1999)",
+  "Liebermann": "Felix Liebermann, Die Gesetze der Angelsachsen, 3 vols (Halle, 1903–16)",
   "Liebermann 1894": "Felix Liebermann, Über die Leges Anglorum saeculo xiii. ineunte Londoniis collectae (Halle, 1894)"
  },
  "codes": {
@@ -64,6 +66,14 @@
     "by": "Wormald",
     "page": "298–300",
     "note": "Archbishop Wulfhelm of Canterbury (926–41). Wormald holds that whether Wulfhelm wrote Æthelstan’s laws cannot be known, but that he was probably behind the surviving form of some of them and was their chief keeper. VI Æthelstan “may thus be a compound of reports collected by Wulfhelm in fulfilment of royal orders”."
+   }
+  ],
+  "Cn 1018": [
+   {
+    "kind": "liebermannInPieces",
+    "by": "Liebermann",
+    "page": "xxii, 252–8, 278–91, 308–18",
+    "note": "Liebermann did not edit this text as a code of its own. He took the pages of Cambridge, Corpus Christi College, MS 201 (his D) that carry it for two things, “I–II Cnut in fragments, with additions” and “VI Atr 16–49” (Gesetze I, p. xxii), and printed it in pieces as a D column beside I Cnut (pp. 278–91), II Cnut (pp. 308–18) and VI Æthelred 16–49 (pp. 252–8). Together these columns give the whole text. In his commentary he took D for the work of a scribe who “works Atr and Cn into each other (because he recognised their relationship)”, writing about 1060 (Gesetze III, p. 198). Whitelock identified the text as Cnut’s code of 1018, and Kennedy edited it as such (1983). Liebermann’s text is given here first, cut at Kennedy’s clause divisions."
    }
   ],
   "BH": [

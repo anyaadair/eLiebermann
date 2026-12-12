@@ -1150,7 +1150,7 @@ scripts:
         const wrap = el('div', 'clause-texts');
         const div = tei(doc, 'div').find(d => d.getAttribute('type') === 'clause');
         if (!div) return wrap;
-        // Files built from the laws database (Liebermann's texts and the editors'); Cn 1018 has only editors' texts.
+        // Files built from the laws database (Liebermann's texts and the editors'); Cn 1018 has Liebermann's D text, cut from his columns beside I–II Cn and VI Atr.
         if (tei(div, 'ab').some(a => /^(liebermannText|editionText)$/.test(a.getAttribute('type')))) return newTexts(doc, div, heading);
         wrap.appendChild(heading);
         LABELS.forEach(([type, label]) => {
