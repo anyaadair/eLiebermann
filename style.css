@@ -1763,3 +1763,6 @@ html:has(.view-switch) { scroll-padding-top: 3.5rem; }
 :root[data-theme="dark"] .lcorr { background: #412402; color: #FAC775; border-color: #854F0B; }
 :root[data-theme="dark"] .lcorr-pop__head { color: #FAC775; }
 .lcorr--left .lcorr-pop { left: auto; right: 0; }
+
+/* Liebermann's own bracketed title above a text, shown with his notes */
+.clause-reading-text.lieb-title { color: var(--muted); margin-bottom: 0.4rem; }

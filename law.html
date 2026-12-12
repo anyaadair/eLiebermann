@@ -449,7 +449,9 @@ scripts:
         const first = ((ptr.getAttribute('target') || '').split(/\s+/)[0] || '').replace(/^#/, '');
         if (!first || first === 'missing' || !hasNote(ptr.ownerDocument, first)) {
             const s = el('span', 'lnote-ref--absent', rend === 'supplied' ? '[' + n + ']' : n);
-            s.title = 'Note ' + n + ': in the printed edition, not yet entered on this site';
+            s.title = first === 'no-note'
+                ? 'Mark ' + n + ': printed by Liebermann, but he gives no note for it (neither in vol. I nor in vol. III)'
+                : 'Note ' + n + ': in the printed edition, not yet entered on this site';
             sup.appendChild(s);
             return sup;
         }
@@ -605,7 +607,12 @@ scripts:
             btn.setAttribute('aria-pressed', on ? 'true' : 'false');
             btn.textContent = (on ? 'Hide ' : 'Show ') + who + ' notes';
             list.hidden = !on;
-            texts.forEach(([p, a]) => { p.textContent = ''; p.appendChild(inline(a, { notes: on })); placeNum(p); dropLead(p); });
+            texts.forEach(([p, a]) => {
+                p.textContent = ''; p.appendChild(inline(a, { notes: on }));
+                // Liebermann's own bracketed title ("[Iudicia Dei.]"): only with his notes (Anya, Dec 2026)
+                if (p.classList.contains('lieb-title')) { p.hidden = !on; return; }
+                placeNum(p); dropLead(p);
+            });
         };
         btn.addEventListener('click', () => {
             const on = btn.getAttribute('aria-pressed') !== 'true';
@@ -904,9 +911,24 @@ scripts:
         const targets = ab => [].concat(...tei(ab, 'ptr').map(x => (x.getAttribute('target') || '').split(/\s+/).map(t => t.replace(/^#/, ''))));
         const pointed = new Set([].concat(...liebTexts.map(t => targets(t[3]))));
         let introShown = false;      // the explanation once, over the first list
+        // Liebermann's own titles for a text, in square brackets above it in Gesetze I ("[Iudicia Dei.]",
+        // "[XI. aus Vu]"): not manuscript text, so shown in grey above his first text, and only while his
+        // notes are shown, with the notes that stand on them.
+        const titles = abs.filter(a => a.getAttribute('type') === 'liebermannTitle');
+        titles.forEach(t => targets(t).forEach(x => pointed.add(x)));
         liebTexts.forEach(([box, label, p, a], i) => {
             const mine = new Set(targets(a));
-            if (attachNotes(box, label, [[p, a]], div, 'textual', n => mine.has(xmlId(n)) || (i === 0 && !pointed.has(xmlId(n))), introShown ? { intro: '' } : null)) introShown = true;
+            const pairs = [[p, a]];
+            if (i === 0) titles.forEach(t => {
+                targets(t).forEach(x => mine.add(x));
+                const tp = el('p', 'clause-reading-text lieb-title');
+                ELieb.setLang(tp, t.getAttribute('xml:lang') || 'la');
+                tp.title = 'Liebermann’s own title (Gesetze I), not in the manuscripts';
+                tp.hidden = true;
+                box.insertBefore(tp, p);
+                pairs.push([tp, t]);
+            });
+            if (attachNotes(box, label, pairs, div, 'textual', n => mine.has(xmlId(n)) || (i === 0 && !pointed.has(xmlId(n))), introShown ? { intro: '' } : null)) introShown = true;
         });
         const trans = abs.filter(a => a.getAttribute('type') === 'translation');
         const isGerman = a => a.getAttribute('xml:lang') === 'de' || a.getAttribute('ana') === '#fromGerman';
