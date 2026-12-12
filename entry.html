@@ -559,7 +559,10 @@ scripts:
         const derivatives = e.xref ? '' : xrList(e, 'derivative');
         const links = e.xref ? '' : dictionaryCards(e);
         const citations = e.xref ? '' : citationList(e);
-        const page = e.page ? `Liebermann, <cite>Gesetze</cite> II.1, p. ${esc(e.page)}` : '';
+        // an entry Liebermann added in his Berichtigungen: its place in the Wörterbuch, and where he printed it (the scan shows that page)
+        const added = /^(I{1,3}) (\S+)$/.exec(e.addedBy || '');
+        const page = added ? `Liebermann, <cite>Gesetze</cite> ${added[1]}, p. ${esc(added[2])} (<i>Berichtigungen</i>): an entry he added, for II.1, p. ${esc(e.page)}`
+            : e.page ? `Liebermann, <cite>Gesetze</cite> II.1, p. ${esc(e.page)}` : '';
         // The history of changes (<revisionDesc>) stays in the entry file but is not shown on the page.
         const scan = scanEmbed(e.facsimile);
 

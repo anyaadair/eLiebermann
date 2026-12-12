@@ -64,6 +64,7 @@
     <revisionDesc>
       <change when="2026-10-19">Generated from row 168 of the spreadsheet OE_Laws_Database - Updated by Claude.xlsx.</change>
       <change when="2026-10" type="checked">Liebermann’s text checked and corrected against <title>Die Gesetze der Angelsachsen</title> I, p. 13.</change>
+      <change when="2026-12-12">Liebermann’s new margin reference “vgl. Ine 3—3, 2” beside c. 9 ff. added, from his Berichtigungen (Gesetze III, p. 352: “S. 13, Sp. 2, c. 9 ff. Rand setze: vgl. Ine 3—3, 2”), with the L. corr. tag.</change>
     </revisionDesc>
   </teiHeader>
   <text>
@@ -78,6 +79,8 @@
         <ab type="translation" xml:lang="en" source="#attenborough" corresp="#wit-h"><pb n="27" ed="#attenborough"/>If a servant, contrary to his lord’s command, does servile work between sunset on Saturday evening and sunset on Sunday evening, he shall pay 80 sceattas<ptr type="editorNote" n="1" target="#Wi_9.attnote.n.1"/> to his lord.</ab>
         <ab type="translation" xml:lang="en" source="#whitelock" corresp="#wit-h"><pb n="397" ed="#whitelock"/>If a servant,<ptr type="editorNote" n="4" target="#Wi_9.whinote.n.4"/> by his lord’s command, do servile work between sunset on Saturday evening and sunset on Sunday evening, his lord is to pay 80 shillings.<ptr type="editorNote" n="5" target="#Wi_9.whinote.n.5"/></ab>
         <ab type="translation" xml:lang="en" source="#oliver" corresp="#wit-h"><pb n="157" ed="#oliver"/>If a servant according to<ptr type="editorNote" n="b" target="#Wi_9.olinote.n.b"/> his lord’s order does slave-work after sunset on the eve of Sunday until sunset on the eve of Monday,<ptr type="editorNote" n="c" target="#Wi_9.olinote.n.c"/> let the lord pay 80 shillings [?sceattas].<ptr type="editorNote" n="d" target="#Wi_9.olinote.n.d"/></ab>
+        <note type="comparison" source="#liebermann" n="13"><add resp="#liebermann" source="III 352">vgl. <ref target="clause:Ine_3">Ine 3—3, 2</ref></add></note>
+        <note type="comparisonPrinted" source="#liebermann">vgl. Ine 3—3, 2</note>
         <note type="comparison" source="#wormald-mel" n="103"><label>cf.</label> <ref target="clause:Ine_3">Ine 3–3.2</ref> <quote>and cf. also (e.g.) Wi 9-11/Ine 3-3:2</quote></note>
         <note type="comparison" source="#jurasinski-and-oliver" n="49"><label>echoes (faint)</label> <ref target="clause:Ine_3">Ine 3–3.2</ref> <quote>the “echoed” clauses raised by Wormald (… Wihtred §§8–8.2 [L9–11]/Ine §§3–3.2 …) … the echoes seem faint indeed</quote></note>
         <note type="comparedBy" source="#jurasinski-and-oliver" n="299"><label>cf.</label> <ref target="clause:Af_5-5">Af 5.5</ref> <quote>the time period seems to be Sunday reckoned as the Sabbath in Jewish law [...] see McReavy 1935: 320, also Wihtred §8 [L9].</quote></note>

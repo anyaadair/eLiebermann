@@ -363,7 +363,7 @@ Then open http://localhost:4000/law/.
 11. **Liebermann's introductions to the codes** (vol. III, *Einleitung zu jedem Stück*; about 120 pages, some 100,000 words of German). Not transcribed: the Editorial Principles explain why they are left out.
     - [ ] Add a link to where each introduction begins in the scan of vol. III, say at the foot of the editor's introduction on each law code page, so readers can go to it without our transcribing or translating it.
 12. **Liebermann's Berichtigungen** (his lists of corrections to the *Gesetze*), applied to the site one by one. Each is marked in the text with a small amber “L. corr.” tag, whose note gives the words first printed and the page where Liebermann corrected them (TEI: `<choice><sic>…</sic><corr resp="#liebermann" source="III 354">…</corr></choice>`, `<add>` and `<del>` with the same attributes; Sachglossar articles: `⟨L III 354‖new‖old⟩`).
-    - [ ] Vol. III, pp. 352–356 (corrections to all three volumes)
+    - [ ] Vol. III, pp. 352–356 (corrections to all three volumes): mostly done; the editor is still deciding about some 30 items. New headwords he adds go in `docs/sachglossar/additions.txt` (Sachglossar) and as entries marked `<usg type="addedByLiebermann" n="III 353"/>` (Wörterbuch)
     - [ ] Vol. I, p. LXII
     - [ ] Vol. II, pp. VII–VIII (corrections to vol. I, and to the Wörterbuch)
     - [ ] Vol. II, pp. 757–758 (corrections to vols. I and II)

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>affuisse</title>
+      </titleStmt>
+      <publicationStmt>
+        <publisher>eLiebermann: An Online Dictionary of Pre-Conquest English Law</publisher>
+        <idno type="slug">affuisse</idno>
+      </publicationStmt>
+      <sourceDesc>
+        <bibl>
+          <author>Felix Liebermann</author>, <title>Die Gesetze der Angelsachsen</title>, <biblScope unit="volume">2.1</biblScope> (Wörterbuch), <biblScope unit="page">9</biblScope>: an entry he added in vol. 3 (Berichtigungen), p. 353
+            <ptr type="facsimile" target="https://archive.org/details/diegesetzederang03liebuoft/page/n362/mode/2up"/>
+        </bibl>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <listPrefixDef>
+        <prefixDef ident="law" matchPattern="(.+)" replacementPattern="lawAbb.html#$1"/>
+        <prefixDef ident="gram" matchPattern="(.+)" replacementPattern="gramAbb.html#$1"/>
+        <prefixDef ident="entry" matchPattern="(.+)" replacementPattern="entry.html?id=$1"/>
+      </listPrefixDef>
+    </encodingDesc>
+    <revisionDesc>
+      <change when="2026-12-12">Added from Liebermann’s Berichtigungen (Gesetze III, p. 353): “S. 9, Sp. 1 hinter Z. 22: affuisse statt af~ Hn 66, 6b”. He gives it no entry in the Wörterbuch itself; it belongs on vol. II.1, p. 9.</change>
+    </revisionDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <entry xml:lang="la">
+        <form type="lemma">
+          <orth>affuisse</orth>
+        </form>
+        <usg type="addedByLiebermann" n="III 353" source="II.1 9"/>
+        <dictScrap type="liebermann"><lbl type="language">L</lbl> <add resp="#liebermann" source="III 353"><hi rend="bold">affuisse</hi> <hi rend="italic">statt</hi> af~ <ref type="lawCode" target="law:Hn">Hn</ref> <ref type="clause" target="clause:Hn_66-6b" n="Hn 66,6b">66,6b</ref></add></dictScrap>
+        <xr type="lawCode"><ref target="clause:Hn_66-6b">Hn 66,6b</ref></xr>
+        <xr type="compare"><ref target="entry:afuisse">afuisse</ref></xr>
+      </entry>
+    </body>
+  </text>
+</TEI>

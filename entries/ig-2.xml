@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>ig-</title>
+      </titleStmt>
+      <publicationStmt>
+        <publisher>eLiebermann: An Online Dictionary of Pre-Conquest English Law</publisher>
+        <idno type="slug">ig-2</idno>
+      </publicationStmt>
+      <sourceDesc>
+        <bibl>
+          <author>Felix Liebermann</author>, <title>Die Gesetze der Angelsachsen</title>, <biblScope unit="volume">2.1</biblScope> (Wörterbuch), <biblScope unit="page">121</biblScope>: an entry he added in vol. 3 (Berichtigungen), p. 353
+            <ptr type="facsimile" target="https://archive.org/details/diegesetzederang03liebuoft/page/n362/mode/2up"/>
+        </bibl>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <listPrefixDef>
+        <prefixDef ident="law" matchPattern="(.+)" replacementPattern="lawAbb.html#$1"/>
+        <prefixDef ident="gram" matchPattern="(.+)" replacementPattern="gramAbb.html#$1"/>
+        <prefixDef ident="entry" matchPattern="(.+)" replacementPattern="entry.html?id=$1"/>
+      </listPrefixDef>
+    </encodingDesc>
+    <revisionDesc>
+      <change when="2026-12-12">Added from Liebermann’s Berichtigungen (Gesetze III, p. 353): “S. 121, Sp. 3 zu ig- s. ieg-”. He gives it no entry in the Wörterbuch itself; it belongs on vol. II.1, p. 121.</change>
+    </revisionDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <entry xml:lang="ang" type="xref">
+        <form type="lemma">
+          <orth>ig-</orth>
+        </form>
+        <usg type="addedByLiebermann" n="III 353" source="II.1 121"/>
+        <dictScrap type="liebermann"><add resp="#liebermann" source="III 353"><hi rend="bold">ig-</hi> <hi rend="italic"><ref type="abbreviation" target="gram:siehe"><abbr>s.</abbr></ref></hi> <ref type="entry" target="entry:i-e-gland">ieg-</ref></add></dictScrap>
+        <xr type="see"><ref target="entry:i-e-gland">i[e]gland</ref></xr>
+      </entry>
+    </body>
+  </text>
+</TEI>

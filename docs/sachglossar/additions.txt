@@ -1,0 +1,43 @@
+# Liebermann's own additions to the Sachglossar's headword list, from his Berichtigungen
+# (Gesetze III, 1916, pp. 353-356). Read by tools/build-sachglossar.py, which puts each new
+# headword into the list and adds the extra references, each with the "L. corr." tag.
+#
+# A new headword:
+#   new|headword|English|what it refers to, as printed after "s."|Berichtigungen page|page of II.2 where it goes|after this headword
+#   (_..._ marks italics; an empty "s." field means a short article of its own, in articles/)
+# An addition to an existing cross-reference:
+#   add|headword|the words added, with the punctuation that joins them|Berichtigungen page
+new|Altardiener|altar servant|Geistliche 3|III 353|276|Altarbusse
+new|Asyl für fremde Seefahrer|sanctuary for foreign seafarers|Schiff 8b|III 354|292|Asyl
+new|Bank|bench|Gericht 7|III 354|295|Bande
+new|Blut|blood||III 354|318|blinde Hiebe
+new|brennen|burn|Feuer|III 354|329|Braut(kauf)
+new|Dach|roof|Haus 1 f.|III 354|343|_Cyneferth_
+new|Eidesvertreter|substitute in an oath|Klageeid 5c. I Atr. 1, 2 = II Cn 30, 1|III 354|382|Eidestermin
+new|Einrede|plea, objection|Gegenklage|III 354|385|Einquartierung
+new|Erbantritt|entry on an inheritance|Besthaupt; Heergewäte|III 354|389|Erbarmen
+new|_færbena_|færbena (a peasant)|Bauer 1n|III 354|396|Export
+new|Falk|falcon|Jagd 5. 9a|III 354|397|Fahrlässigkeit
+new|_festermen_|festermen (sureties)|II 333 n. 4b. 471. 485|III 354|400|festhalten
+new|Frömmigkeit|piety|Kirche|III 354|418|Frist
+new|Fuder|cartload|Wb foðor|III 354|418|Fuchs
+new|_gedalland_|gedalland (land held in shares)|Gemeinheit 8|III 354|422|Geburt
+new|Indizien|circumstantial evidence|Beweismittel 4|III 355|523|Individualeigen
+new|mähen|mow|Heu|III 355|575|Magna charta
+new|_mantal_|mantal (number of men)|Zehnerschaft 6c|III 355|578|_manor_
+new|Mehrheit|majority|Majorität|III 355|580|Mehl
+new|Orakel|oracle|Los 1a; Ordal 2; Verstümmelung 4b|III 355|601|Ör
+new|Personifikation|personification|Todesursache; Tierstrafe; Baum 4; Sprichwort 2; Haftung 2a. 4g|III 355|608|Personenrecht
+new|Rune|rune|o. II 141, Z. 3|III 355|633|runde Zahl
+new|Schadenstiftung|causing damage|Haftung 2|III 355|634|Schadenersatz
+new|Statthalter|governor, deputy|Reichsverweser|III 356|666|Statius
+new|Steinwerfen gegen Tür und Fenster|throwing stones at door and window|Heimsuchung 5a|III 356|666|steinigen
+new|_tallagium_|tallage|Steuer 8a|III 356|677|Talionsprinzip
+new|_utware_|utware (outward service)|o. II 232|III 356|704|_utfangen þeof_
+new|Vielweiberei|polygamy|Konkubinat 6 ff.; Unzucht 6b; Ehebruch 2—5|III 356|717|Viena
+new|Volksfrieden|the people's peace|Frieden 1. 5|III 356|723|Volkland
+new|Zunft|guild|Genossenschaft 15|III 356|754|Zukost
+add|Freiheitsberaubung|, Ehrenkränkung|III 354
+add|Leugnung|, Geständnis|III 355
+add|schweigen|; beim Ordal s. I 387 c. 4, 3|III 355
+add|Untertanen(eid, -treue)|; (~eid) Mannschaft 2c|III 356

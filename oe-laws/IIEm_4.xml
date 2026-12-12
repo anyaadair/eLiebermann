@@ -70,6 +70,7 @@
       <change when="2026-11-01">Manuscript sigla that Liebermann prints run together in his notes (“MHkBr”, “HB”) spaced for reading (“M Hk Br”, “H B”).</change>
       <change when="2026-12-12">Liebermann’s correction (Gesetze III, p. 352) applied: footnote ††† “bessere[?] gebeden(e) bote oder gesem: Versöhnung” → “ergänze l’ [verlesen -e Ld]”.</change>
       <change when="2026-12-12">Liebermann’s correction (Gesetze III, p. 352) applied: German translation “[des Erschlagenen die von ihr] geforderte[?] Busse auf sich genommen” → “[des Erschlagenen] gebüsst [oder] auf Busse sich eingelassen”.</change>
+      <change when="2026-12-12">Editorial note: Liebermann’s withdrawal of his guess ‘gebeden(e) bote’ recorded.</change>
     </revisionDesc>
   </teiHeader>
   <text>
@@ -93,7 +94,7 @@
         <note type="comparedBy" source="#wormald-mel" n="344"><label>echoes</label> <ref target="clause:VAtr_29">V Atr 29</ref> <quote>echoes of Edmund's codes in the laws on those forbidden to come near the king (n. 376: V Atr 29 ...; I Em 3, II Em 4, III Em 6)</quote></note>
         <note type="comparedBy" source="#wormald-mel" n="344"><label>echoes</label> <ref target="clause:VAtr_31">V Atr 31–31.1</ref> <quote>distinct echoes of Edmund's codes ... on 'forsteal' (n. 376: ... V Atr 31 – 31:1 (VI 38); I Em 3, II Em 4, III Em 6)</quote></note>
         <note type="comparedBy" source="#wormald-mel" n="344"><label>echoes</label> <ref target="clause:VIAtr_36">VI Atr 36</ref> <quote>distinct echoes of Edmund's codes ... (n. 376: ... especially VI 36 ...; I Em 3, II Em 4, III Em 6)</quote></note>
-        <note type="editorial">H lacks the subject; Liebermann would supply from Ld ‘þone þe mannes blod geote’ (so Quadr.). H's ‘þa mægðer’ is corrected to ‘mægðe’ from Ld (B: ‘ðam ægðe’); ‘gebet’ perhaps for ‘gebeden(e) bote’. Liebermann compares I Em 3.</note>
+        <note type="editorial">H lacks the subject; Liebermann would supply from Ld ‘þone þe mannes blod geote’ (so Quadr.). H's ‘þa mægðer’ is corrected to ‘mægðe’ from Ld (B: ‘ðam ægðe’); ‘gebet’ perhaps for ‘gebeden(e) bote’; Liebermann later withdrew this suggestion (Gesetze III, p. 127; Berichtigungen, III p. 352). Liebermann compares I Em 3.</note>
         <note type="liebermannNote" subtype="textual" xml:id="IIEm_4.lnote.oe.16" n="16" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">188</biblScope></bibl><seg type="original" xml:lang="de">hæb. to m. hyr. <hi rend="italic">Ld</hi></seg><seg type="translation" xml:lang="en" source="#claude">hæb. to m. hyr. Ld</seg></note>
         <note type="liebermannNote" subtype="textual" xml:id="IIEm_4.lnote.oe.17" n="17" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">188</biblScope></bibl><seg type="original" xml:lang="de"><hi rend="italic">so Ld;</hi> gec. <hi rend="italic">B</hi></seg><seg type="translation" xml:lang="en" source="#claude">so Ld; gec. B</seg></note>
         <note type="liebermannNote" subtype="textual" xml:id="IIEm_4.lnote.oe.18" n="18" source="#liebermann"><bibl><biblScope unit="volume">1</biblScope><biblScope unit="page">188</biblScope></bibl><seg type="original" xml:lang="de">-gen <hi rend="italic">Ld</hi></seg><seg type="translation" xml:lang="en" source="#claude">-gen Ld</seg></note>
