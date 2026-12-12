@@ -136,7 +136,11 @@ scripts:
         data = d;
         transcribed = new Set(Object.keys(arts));
         const done = d.entries.filter(e => transcribed.has(e.hw));   // in Liebermann's order
-        document.getElementById('done-count').textContent = `${done.length} of ${d.entries.filter(e => !e.ref).length} articles so far.`;
+        // 'dreimalig' is listed in the index of headwords but has no article in the print
+        const total = d.entries.filter(e => !e.ref && e.hw !== 'dreimalig').length;
+        document.getElementById('done-count').textContent = done.length >= total
+            ? `All ${done.length} articles transcribed.`
+            : `${done.length} of ${total} articles so far.`;
         document.getElementById('done-list').innerHTML = done.map(e =>
             `<li><a href="${root}sachglossar-article.html?h=${encodeURIComponent(e.hw)}">${e.html}</a></li>`).join('');
         const params = new URLSearchParams(location.search);
