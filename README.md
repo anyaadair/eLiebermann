@@ -183,7 +183,7 @@ Then open http://localhost:4000/law/.
     - [x] **Headword list** (December 2026): `sachglossar.html`, from `data/sachglossar.json`, built by `tools/build-sachglossar.py` from two transcriptions made from the page images (the OCR is too poor): Liebermann's table of contents (`docs/sachglossar/contents.txt`, 2,541 headwords, † for those that only refer on) and the running head of every page (`docs/sachglossar/running-heads.txt`, pp. 263–756). Each headword links to the page of the scan where it begins.
     - [x] Link each subject in the Subject Index to Liebermann's headword(s), and back (`data/subject-sachglossar.json`, the "In Liebermann" line on subject pages).
     - [x] **Liebermann's cross-references** (December 2026): what each of the 1,246 † headwords refers to, read from the page images into `docs/sachglossar/crossrefs.txt` and shown after the headword on the list; names that are headwords are linked to them.
-    - [ ] Transcribe the articles (in German) from the page images, and link their citations to the clauses. Pilot (December 2026): *Eid*, *Eidbrüder*, *Eidesersatz*; then **all of A** (90 articles, pp. 263–294) **all of B** (97 articles, pp. 294–339), **all of C, D, E and F** (215 articles, pp. 339–420) **all of G, H, I and J** (212 articles, pp. 420–529) **all of K** (104 articles, pp. 529–563), **all of L, M and N** (147 articles, pp. 563–600), **all of O and P** (73 articles, pp. 600–622) and **all of Q and R** (58 articles, pp. 622–633), each transcribed twice independently, the differences settled from the page images, and the result proof-read against the print by a further reader in `docs/sachglossar/articles/` (format described in `tools/build-sachglossar-articles.py`), shown by `sachglossar-article.html?h=…`.
+    - [ ] Transcribe the articles (in German) from the page images, and link their citations to the clauses. Pilot (December 2026): *Eid*, *Eidbrüder*, *Eidesersatz*; then **all of A** (90 articles, pp. 263–294) **all of B** (97 articles, pp. 294–339), **all of C, D, E and F** (215 articles, pp. 339–420) **all of G, H, I and J** (212 articles, pp. 420–529) **all of K** (104 articles, pp. 529–563), **all of L, M and N** (147 articles, pp. 563–600), **all of O and P** (73 articles, pp. 600–622), **all of Q and R** (58 articles, pp. 622–633) and **all of S** (118 articles, pp. 633–677), each transcribed twice independently, the differences settled from the page images, and the result proof-read against the print by a further reader in `docs/sachglossar/articles/` (format described in `tools/build-sachglossar-articles.py`), shown by `sachglossar-article.html?h=…`.
       - [ ] **Check the citations Liebermann prints that are not in our clause list.** Each is transcribed as printed and shows as plain text, not a link. For each, decide whether it is Liebermann's slip (then add an editor's note ⟦…⟧ and point the link at the right clause) or a clause our edition divides differently:
         - [ ] *Bürgschaft* §3: Ine 22, 1 (the passage quoted is Ine 22)
         - [ ] *bescholten* §10a: Northu 7, 1 (we have only Northu 7)
@@ -221,6 +221,9 @@ Then open http://localhost:4000/law/.
         - [ ] *Petrus* §3: VI Atr 1, 3 (we have only VI Atr 1 and 1, 1)
         - [ ] *Prozessualpfand* §4: Hn 34, 14 (our Hn 34 stops at 34, 8); §9: Hn 52, 7 (our Hn 52 stops at 52, 3)
         - [ ] *Pferd* §2: Rect 2a, and *Partikularrecht* §3b: Rect 2b (our Rect 2 is not subdivided; both linked to Rect 2; the Wörterbuch also cites "Rect 2b")
+        - [ ] *Schilling* §7: II Cn 3, 2 (we have only II Cn 3)
+        - [ ] *Spurfolge* §5c: "4, 5. 5. 7", linked to VI As 4, 5 (our VI As 4 is not subdivided)
+        - [ ] *Stadt* §1f: As Alm 3 (we have only As Alm Prol, 1 and 2)
         - [ ] *Königspflicht* §4a: "Quadr II Præf 6 ff. 16, I 543": the "16" is left plain (our Quadr II Praef stops at 14)
       - [ ] **Probable misprints in Liebermann, linked to the clause he seems to mean but shown as printed** (each could have an editor's note):
         - [ ] *Canterbury* §4: "I Cn 32G" linked to I Cn 3, 2
@@ -247,6 +250,10 @@ Then open http://localhost:4000/law/.
         - [ ] *Psalmen* §4: "VIIa 6, 3. 6": the "6" linked to VIIa Atr 6 (there is no VIIa Atr 6, 6)
         - [ ] *Rückfall* §10b: "II Cn 55" linked to II Cn 35 (the friendless man kept in prison until the ordeal; II Cn 55 is about foreigners' unlawful unions)
         - [ ] *Rechtsweigerung*, opening: "_violenta recti destitutio vel detentio_; 7a" linked to Hn 7, 6, where the phrase is (read as written it would be Hn 83, 7a, which does not exist)
+        - [ ] *Sonntag* §5: "VI Atr 22, 11" linked to VI Atr 22, 1 (Sunday work; _servile opus_ in the Latin)
+        - [ ] *Stand* §15: "Ine 39, 1" linked to Ine 34, 1 (the scale of compensation; Ine 39 is about leaving one's lord)
+        - [ ] *Strafe* §11e: "I As 1, 1" linked to II As 1, 1 (the thief's penalty is not lessened)
+        - [ ] *Strafvollzug* §5a: "IV Atr 6, 7" linked to IV As 6, 7 (slaves stoning or burning a fellow slave; IV Atr 6 is about coins)
       - [ ] **Oddities in the print, kept as printed** (decide whether any deserve an editor's note ⟦…⟧):
         - [ ] *Fuss*: two sections numbered 8c (the second probably 8d)
         - [ ] *Eineid*: two sections numbered 2a
@@ -291,6 +298,14 @@ Then open http://localhost:4000/law/.
         - [ ] *Ordal* §1: "(n. 5a)" in roman type (perhaps "u. 5a")
         - [ ] *Rechtsgang* §1f: "_reponsum accipere_" (for _responsum_); §11: "Bewæð 3" (for Becwæð; linked to Becwæð 3); §14: "forspecen" (the Wörterbuch has _forsprecan_)
         - [ ] *Reading*: "_Rading_’" has a closing quotation mark but no opening one
+        - [ ] *Sachsen*: "_rex Saxsorum_"; *Sattel* ends "… sind einige gesattelt" with no full stop
+        - [ ] *sceatt* §4: "1 ~ etwa ⅗ Pfennig" (by its own sum, 20 sceattas = 12½ Pfg., it is ⅝)
+        - [ ] *Schiff* §3: "_Saints_ ed. Sweet I 468" (Ælfric's _Lives of Saints_ was edited by Skeat); §3g: "_u._ 7.a" for 7a
+        - [ ] *scot and hlot* §2a: "_devera as ecotz et lotz_" (for _escotz_?)
+        - [ ] *Sippe* §1b: "verwandschaftlichem" (no t)
+        - [ ] *Servitut* §1a: "Kowalewski _Ökonom. Entwi._" (for Entw.?)
+        - [ ] *Sonntag*: §6 is followed by §6b (there is no 6a); *Socman* §3: "43 | In _Broctune_" (meaning of "43 |" unclear)
+        - [ ] *Stadt* §5: "Grosstädten"; §10a: "in England, Vielmehr"
       - [ ] **Links to check** once the target articles exist:
         - [ ] *Raub* §4: "am lichten Tage (_s. d._ 3)" is linked to the headword *Tag*; *Tage* is also a headword. Check which one has the §3 meant once T is transcribed.
         - [ ] *Fisch* (C–F) links "Wal" to the headword _Wal_, where the whale (*Walfisch*) may be meant.
