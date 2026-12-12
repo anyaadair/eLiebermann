@@ -1528,8 +1528,7 @@ scripts:
         const drawLinks = () => {
             const dictSec = !full && document.querySelector('.clause-dictionary:not([hidden])');
             $('p-links').innerHTML = [
-                `<li><a href="${LawPanel.viewUrl(root, 'summary', row.code, row.id)}">Introduction and summary of ${esc(row.code)}</a> <span class="muted">(one text and translation for each clause)</span></li>`,
-                full || sameCode.length === 1 ? '' : `<li><a href="${LawPanel.viewUrl(root, 'full', row.code, row.id)}">Full text of ${esc(row.code)}</a> <span class="muted">(every text and translation)</span></li>`,
+                // (no links to the Introduction and summary or the Full text of code: the switch at the top of the page has them)
                 dictSec ? `<li><a href="#" id="to-dict">In the dictionary</a> <span class="muted">(entries citing this clause)</span></li>` : '',
                 `<li><a href="${root}laws.html?codes=${encodeURIComponent(row.code)}">Search all the laws</a> <span class="muted">(this code chosen)</span></li>`,
                 `<li><a href="${root}laws.html">All law codes</a></li>`
