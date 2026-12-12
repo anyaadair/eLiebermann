@@ -1318,6 +1318,15 @@ body.scan-open .entry-column > article { max-width: none; }
 .code-tree__group li { font-size: 0.82rem; line-height: 1.3; margin: 0.15rem 0; }
 .code-tree__group li .muted { font-size: 0.92em; }
 .code-tree__group .code-abbr { display: inline; width: auto; min-width: 0; font-weight: 600; }
+/* "Choose language…" and "Choose manuscript…" on the Laws page: tick boxes, as in "Choose law codes…" */
+.pick-list { list-style: none; margin: 0.3rem 0 0.4rem 0.2rem; padding: 0; }
+.pick-list li { font-size: 0.86rem; line-height: 1.3; margin: 0.2rem 0; }
+.pick-list label { font-weight: 400; cursor: pointer; }
+.pick-list .code-abbr { display: inline; width: auto; min-width: 0; font-weight: 600; }
+.pick-list .muted { font-size: 0.92em; }
+#ms-picker .panel-help { margin: 0.2rem 0 0.4rem; }
+/* "Where to look" while a manuscript settles it */
+.kind-pills.is-disabled { opacity: 0.45; pointer-events: none; }
 #tr-picker .kind-pills { margin-top: 0.35rem; }
 .link-button { font: inherit; background: none; border: 0; padding: 0; color: var(--link); text-decoration: underline; cursor: pointer; }
 .button--quiet { background: transparent; color: var(--link); border: 1px solid var(--link); }

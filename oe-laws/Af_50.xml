@@ -45,7 +45,7 @@
           <witness xml:id="wit-ld"><abbr>Ld</abbr> <note type="manuscript">William Lambarde, Archaionomia (London, 1568), printed largely from Laurence Nowell’s 16th-century transcripts (Liebermann thought from manuscripts now lost)</note></witness>
           <witness xml:id="wit-bu"><abbr>Bu</abbr> <note type="manuscript">London, British Library, Burney MS 277</note></witness>
           <witness xml:id="wit-ot-frags"><abbr>Ot (frags.)</abbr> <note type="manuscript">London, British Library, Cotton Otho B.xi (damaged by fire, 1731)</note></witness>
-          <witness xml:id="wit-so"><abbr>So</abbr> <note type="manuscript">William Somner's transcript of Cotton Otho B.xi (made before the fire)</note></witness>
+          <witness xml:id="wit-so"><abbr>So</abbr> <note type="manuscript">Canterbury, Cathedral Library, Lit. MS B.2: a transcript in Laurence Nowell’s hand (16th century), later owned by William Somner; Liebermann thought it Somner’s</note></witness>
           <witness xml:id="wit-inst-cn"><abbr>Inst. Cn.</abbr> <note type="manuscript">Instituta Cnuti (Latin translation of Anglo-Saxon laws, c. 1100), as printed by Liebermann</note> <note type="sigla">H; Rl; T; Cb; Di; Lb; S; Pl; Ct</note></witness>
         </listWit>
       </sourceDesc>
@@ -69,6 +69,7 @@
       <change when="2026-10" type="checked">Liebermann’s text of MS B added from Gesetze I, p. 80.</change>
       <change when="2026-10" type="checked">The second translation corrected against Attenborough, p. None: “anyones stikes another's; as” → “anyone strikes another’s; ∅”.</change>
       <change when="2026-11-01" type="incn">Liebermann’s Instituta Cnuti column (Gesetze I p. 81) added by Claude, with his notes and his kinds of type; read from the page images; to be checked against the print.</change>
+      <change when="2026-12-12">Witness So: Nowell’s transcript, later Somner’s (Wormald, MEL, p. 262 n. 380), not Somner’s transcript of Otho B.xi.</change>
     </revisionDesc>
   </teiHeader>
   <text>
