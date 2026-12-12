@@ -33,7 +33,10 @@
         <form type="lemma">
           <orth>[-windan]</orth>
         </form>
-        <dictScrap type="liebermann"><hi rend="bold">[-windan]</hi> <hi rend="italic"><ref type="abbreviation" target="gram:Derivativ"><abbr>Der.</abbr></ref>:</hi> ætw~, bew~, oðw~</dictScrap>
+        <dictScrap type="liebermann"><hi rend="bold">[-windan]</hi> <hi rend="italic"><ref type="abbreviation" target="gram:Derivativ"><abbr>Der.</abbr></ref>:</hi> <ref type="entry" target="entry:aetwinde">ætw~</ref>, <ref type="entry" target="entry:bewinde">bew~</ref>, <ref type="entry" target="entry:odwinde">oðw~</ref></dictScrap>
+        <xr type="derivative"><ref target="entry:aetwinde">ætwinde</ref></xr>
+        <xr type="derivative"><ref target="entry:bewinde">bewinde</ref></xr>
+        <xr type="derivative"><ref target="entry:odwinde">oðwinde</ref></xr>
       </entry>
     </body>
   </text>

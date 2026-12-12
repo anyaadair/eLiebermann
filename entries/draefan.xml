@@ -33,7 +33,9 @@
         <form type="lemma">
           <orth>[-dræfan]</orth>
         </form>
-        <dictScrap type="liebermann"><hi rend="bold">[-dræfan]</hi> <hi rend="italic"><ref type="abbreviation" target="gram:Derivativ"><abbr>Der.</abbr></ref>:</hi> ad~, ford~</dictScrap>
+        <dictScrap type="liebermann"><hi rend="bold">[-dræfan]</hi> <hi rend="italic"><ref type="abbreviation" target="gram:Derivativ"><abbr>Der.</abbr></ref>:</hi> <ref type="entry" target="entry:adraefe">ad~</ref>, <ref type="entry" target="entry:fordraefe">ford~</ref></dictScrap>
+        <xr type="derivative"><ref target="entry:adraefe">adræfe</ref></xr>
+        <xr type="derivative"><ref target="entry:fordraefe">fordræfe</ref></xr>
       </entry>
     </body>
   </text>

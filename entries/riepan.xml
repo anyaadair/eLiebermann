@@ -33,7 +33,8 @@
         <form type="lemma">
           <orth>[riepan]</orth>
         </form>
-        <dictScrap type="liebermann"><hi rend="bold">[riepan]</hi> <hi rend="italic"><ref type="abbreviation" target="gram:Derivativ"><abbr>Der.</abbr></ref>:</hi> ber~</dictScrap>
+        <dictScrap type="liebermann"><hi rend="bold">[riepan]</hi> <hi rend="italic"><ref type="abbreviation" target="gram:Derivativ"><abbr>Der.</abbr></ref>:</hi> <ref type="entry" target="entry:berype">ber~</ref></dictScrap>
+        <xr type="derivative"><ref target="entry:berype">berype</ref></xr>
       </entry>
     </body>
   </text>

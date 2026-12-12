@@ -33,7 +33,9 @@
         <form type="lemma">
           <orth>[-bitan]</orth>
         </form>
-        <dictScrap type="liebermann"><hi rend="bold">[-bitan]</hi> <hi rend="italic"><ref type="abbreviation" target="gram:Derivativ"><abbr>Der.</abbr></ref>:</hi> ab~, onb~</dictScrap>
+        <dictScrap type="liebermann"><hi rend="bold">[-bitan]</hi> <hi rend="italic"><ref type="abbreviation" target="gram:Derivativ"><abbr>Der.</abbr></ref>:</hi> <ref type="entry" target="entry:abite">ab~</ref>, <ref type="entry" target="entry:onbite">onb~</ref></dictScrap>
+        <xr type="derivative"><ref target="entry:abite">abite</ref></xr>
+        <xr type="derivative"><ref target="entry:onbite">onbite</ref></xr>
       </entry>
     </body>
   </text>

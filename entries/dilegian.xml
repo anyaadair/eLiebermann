@@ -33,7 +33,8 @@
         <form type="lemma">
           <orth>[dilegian]</orth>
         </form>
-        <dictScrap type="liebermann"><hi rend="bold">[dilegian]</hi> <hi rend="italic"><ref type="abbreviation" target="gram:Derivativ"><abbr>Der.</abbr></ref>:</hi> ged~</dictScrap>
+        <dictScrap type="liebermann"><hi rend="bold">[dilegian]</hi> <hi rend="italic"><ref type="abbreviation" target="gram:Derivativ"><abbr>Der.</abbr></ref>:</hi> <ref type="entry" target="entry:ged-i-legie">ged~</ref></dictScrap>
+        <xr type="derivative"><ref target="entry:ged-i-legie">ged[i]legie</ref></xr>
         <xr type="bosworthToller"><ref target="https://bosworthtoller.com/7703">dilegian</ref></xr>
       </entry>
     </body>

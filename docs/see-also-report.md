@@ -3,31 +3,31 @@
 Made by `tools/see-also.py`. It is replaced each time the tool runs.
 
 ```
-Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
-  siehe           found  5359, linked  4481
-  sieheDort       found   584, linked   441
+Entries: 9091; changed: 17; links added: 8; wrong links removed: 0
+  siehe           found  5287, linked  4497
+  sieheDort       found   584, linked   442
   sieheOben       found    62, linked     0
   sieheUnten      found    24, linked     0
   sieheNummer     found    12, linked     0
   sieheDN         found    31, linked     0
   sieheDortUnter  found     5, linked     0
-  not linked, no entry with this headword (yet)               613
-  linked, ~ filled in from the headword                       408
-  not linked, no word found                                   156
-  linked, linked to the word without the hyphen               143
-  not linked, only the start or end of a word                 141
+  not linked, no entry with this headword (yet)               573
+  linked, ~ filled in from the headword                       455
+  not linked, no word found                                   157
+  linked, linked to the word without the hyphen               144
   linked, the spelling entry for these letters, from a spelling entry   136
   linked, every word that begins so (a word ending in "-"), from an entry that only points   106
+  not linked, only the start or end of a word                  91
   not linked, part of a longer phrase, not a single headword    78
+  linked, linked by a near spelling                            67
   linked, several entries have this headword, all linked       66
-  linked, linked by a near spelling                            63
-  linked, the first word that begins so (a word ending in "-")    50
-  linked, checked by hand                                      29
-  linked, a grammatical entry, linked to the abbreviations list in the text    11
+  linked, checked by hand                                      61
+  linked, the first word that begins so (a word ending in "-")    49
+  linked, a grammatical entry, linked to the abbreviations list in the text    17
   not linked, no entry with this headword                       9
   not linked, linked by a near spelling                         8
-  linked, a grammatical headword, abbreviated                   7
   not linked, nothing follows                                   6
+  linked, a grammatical headword, abbreviated                   5
   not linked, this entry itself                                 3
   not linked, a number, not a headword                          3
   not linked, checked and found wrong                           2
@@ -35,15 +35,13 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
   linked, the prefix and this entry's word                      1
 ```
 
-## Not linked, no entry with this headword (yet) (613)
+## Not linked, no entry with this headword (yet) (573)
 
 - **Antithese**: s. unhæle
 - **Antithese**: s. godcund-woruldcund
 - **Antithese**: s. dæde
 - **Apposition**: s. Demonstrativ
-- **Cald**: s. Chald-
-- **Cantescyr**: s. Centescir
-- **Cicestria**: s. Cisseceaster
+- **Artikel**: s. jedoch
 - **Conjugation**: s. hadod
 - **Consonanten**: s. cc
 - **Consonanten**: s. pp
@@ -51,8 +49,6 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **Declination**: s. greihounds
 - **Declination**: s. burgesmot
 - **Declination**: s. sciresmot
-- **Declination**: s. Schwund
-- **Declination**: s. Schwund
 - **Demonstrativum**: s. Relativ
 - **Ellipse**: s. wehe
 - **Ellipse**: s. wohl
@@ -105,7 +101,6 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **Instrumentalis**: s. gebregdan
 - **Jaroslaw**: s. Malesclod
 - **Latein**: s. Wi
-- **Lewis**: s. Læwes
 - **Metathese**: s. gefer-
 - **Metathese**: s. geref-
 - **Modernisirung**: s. manige
@@ -128,7 +123,6 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **Pluralis**: s. gewritu
 - **Pluralis**: s. gitsungan
 - **Pluralis**: s. heregeatu
-- **Pluralis**: s. scearra
 - **Pluralis**: s. unfæhð
 - **Pluralis**: s. geþing
 - **Possessivprn**: s. Relativ
@@ -160,6 +154,7 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **Unpersonliche**: s. mistidan
 - **Unpersonliche**: s. geneodian
 - **Unpersonliche**: s. geþyncan
+- **Verbum**: s. lysige
 - **Vocalverdoppelung**: s. ii
 - **Wortbildung**: s. middesumor
 - **Wortbildung**: s. rifwund
@@ -179,12 +174,11 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **a-10**: s. utlædan
 - **a-10**: s. delfan
 - **a-10**: s. abidan
-- **a-10**: s. unaboht
 - **a-10**: s. ongiman
 - **a-10**: s. onwendan
-- **a-4**: s. aver
 - **ad-2**: s. aver
-- **ae-4**: s. tosendan
+- **ae-4**: s. dæð
+- **ae**: s. maeht
 - **aed**: s. āð-
 - **aeden**: s. hæ-
 - **aeht-2**: s. eaht
@@ -203,6 +197,7 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **be-2**: s. betogenes
 - **be-2**: s. gebycgan
 - **bebycgan**: s. gebycgan
+- **bed**: s. gebedræden
 - **beofad**: s. behofian
 - **berht**: s. beorht
 - **bir-i-g**: s. byrg
@@ -218,7 +213,6 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **cc**: s. unric
 - **cc**: s. ric
 - **ceas**: s. ceosan
-- **cenegild**: s. cynegield
 - **cg**: s. hengenwitnung
 - **cg**: s. cgcg
 - **cgg**: s. gebycgan
@@ -227,18 +221,15 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **conclamatio**: s. Q
 - **ct**: s. sehtan?
 - **cwearterne**: s. carcerne
-- **d-3**: s. deraisner
 - **d-6**: s. gehalre
+- **d-6**: s. hemold
 - **d-6**: s. onlan
 - **d-6**: s. gildscipa
 - **d-6**: s. underþeodde
 - **d-6**: s. strætbreche
 - **d-6**: s. þrinnes
-- **d-6**: s. amyrdrede
+- **d-6**: s. cwædað
 - **dd**: s. andetla
-- **deforc**: s. difforc-
-- **deoflic**: s. deofollic
-- **disf**: s. diff-
 - **dux**: s. Apuliæ
 - **e-3**: s. ast
 - **e-3**: s. widoban
@@ -256,7 +247,6 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **e-3**: s. æmtig
 - **e-3**: s. læssa
 - **e-3**: s. geeahtigan
-- **e-3**: s. hwearf
 - **e-3**: s. deafnes
 - **e-3**: s. leapful
 - **e-3**: s. teage
@@ -264,27 +254,23 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **e-3**: s. landfierd
 - **e**: s. sœinus
 - **e**: s. cascune
-- **e**: s. dreite
-- **e**: s. purgiste
-- **e**: s. releife
-- **e**: s. travaile
+- **e**: s. deite
 - **e**: s. arer
 - **e**: s. ceste
 - **e**: s. ew
 - **e**: s. fair
 - **e**: s. juis
-- **e**: s. plener
-- **e**: s. quanqu
-- **e**: s. quere
-- **e**: s. test
+- **e**: s. persivre
 - **ea**: s. æa
 - **eat**: s. aver
 - **ei**: s. leidgrevei
 - **emtig**: s. æmtig
 - **en-3**: s. granter
 - **eo**: s. forhealdan
+- **eo**: s. sceol
 - **eo**: s. leadgeotan
 - **eo**: s. leafnesse
+- **eo**: s. geweorhte
 - **eo**: s. tofeoht
 - **eord**: s. he-
 - **er-2**: s. ær-
@@ -347,7 +333,6 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **gu**: s. Norwigensis
 - **gyt-a**: s. gieta
 - **h-2**: s. habundare
-- **h-2**: s. Halleluia
 - **h-2**: s. ortari
 - **h**: s. geleafa
 - **h**: s. leafa
@@ -381,7 +366,6 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **hs**: s. þerscan
 - **hw**: s. h-
 - **hwa**: s. hwy
-- **hybride**: s. extoppare
 - **hybride**: s. forisfactoservus
 - **hybride**: s. landirectum
 - **hybride**: s. -evenire
@@ -419,25 +403,8 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **l-2**: s. cotsetl
 - **l-2**: s. motbell
 - **laege**: s. leah
-- **led**: s. læð
-- **lefed**: s. -liefed
-- **lestis**: s. læð
 - **libertas**: s. Thegnstand
-- **lic**: s. deofollic
-- **lic**: s. eorðlic
-- **lic**: s. fracodlic
 - **lic**: s. friðlic
-- **lic**: s. frymðelic
-- **lic**: s. gecyndelic
-- **lic**: s. gemænelic
-- **lic**: s. gemahlic
-- **lic**: s. hwilwendelic
-- **lic**: s. inweardlic
-- **lic**: s. lahlic
-- **lic**: s. laðlic
-- **lic**: s. mænelic
-- **lic**: s. untodælendlic
-- **licning**: s. ling
 - **m-3**: s. nb
 - **m-4**: s. wemming
 - **maca**: s. gemæcca
@@ -482,16 +449,11 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **pondium**: s. Q
 - **praedicatives**: s. neodful
 - **praedicatives**: s. ranc
-- **pur-2**: s. purpensed
-- **pur-2**: s. parsoldrad
-- **r-2**: s. quere
 - **r**: s. cierre
 - **r**: s. h-
 - **r**: s. -peca
 - **r**: s. behwo
 - **rode**: s. geþingod
-- **rr**: s. parrochia
-- **rr**: s. werlad
 - **ryce**: s. ri-
 - **s**: s. nyhstan
 - **s**: s. scyrmot
@@ -550,6 +512,7 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **th**: s. Norðmandisc
 - **th**: s. friðgild
 - **thaet-2**: s. ærþam
+- **the-o-f**: s. infangeneþeof
 - **thegn**: s. pares
 - **thegnscipes**: s. þegnlage
 - **thegnscipes**: s. þegnriht
@@ -563,8 +526,7 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **to**: s. tosendan
 - **to**: s. tosendan
 - **trimes**: s. þryms
-- **tt**: s. hit
-- **tt**: s. hlutor
+- **tt**: s. forhttundan
 - **tun**: s. -sman
 - **twelfhynde**: s. Note
 - **u**: s. fulwiht
@@ -612,8 +574,7 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **v**: s. gafol-land
 - **v**: s. wulfesheafod
 - **v**: s. rihtlif
-- **v**: s. -rhiernes
-- **v**: s. -rseunessa
+- **v**: s. liviend
 - **verbum**: s. ‘unzerlegt’
 - **vetus**: s. necessarium
 - **w**: s. landhæfen
@@ -645,15 +606,16 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **y**: s. idelnes
 - **y**: s. þingeman
 - **ydaeges**: s. id-
-- **yfera**: s. uferra
 - **yr**: s. frehte
 - **yr**: s. frehte?
 - **ytmesto**: s. uterra
 - **z-2**: s. amende
 
-## Linked, ~ filled in from the headword (408)
+## Linked, ~ filled in from the headword (455)
 
 - **Agust**: s. August
+- **Alleluia**: s. Halleluja
+- **Bernaba**: s. Bar~
 - **Brytannia**: s. Britannia
 - **Caenred**: s. Cenred
 - **Densete**: s. Wentsæte
@@ -677,13 +639,16 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **Wet-e-lingastraet**: s. Wætlingastræt
 - **Wilisc**: s. Wielisc
 - **Winceaster**: s. Wintanceaster
+- **Wudestoc**: s. Wudus~
 - **Ysaac**: s. Isaac
 - **abeie**: s. abbeie
 - **abicgan**: s. abycgan
+- **aboht**: s. unaboht
 - **acenned**: s. ancenned
 - **ae-faest**: s. æwfæst
 - **aebesne**: s. æfesne
 - **aebesne**: s. æwbreca
+- **aeded**: s. geæ~
 - **aedel**: s. æðelred
 - **aedel**: s. æðelstan
 - **aeltheodig**: s. elþeodig
@@ -693,6 +658,7 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **andfeald**: s. anfeald
 - **andfeng**: s. onfeng
 - **andfeng**: s. onfeng
+- **arung**: s. hada~
 - **assailir**: s. asailir
 - **assaltus**: s. assultus
 - **averian**: s. aferian
@@ -711,6 +677,8 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **bewyddod**: s. beweddod
 - **bicgan**: s. bycgan
 - **bindelle**: s. byndelle
+- **bora**: s. mundb~
+- **bora**: s. rædb~
 - **bredguma**: s. brydguma
 - **bringan**: s. gebringan
 - **bryngan**: s. bringan
@@ -722,6 +690,7 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **chyric**: s. cyric / cyric-
 - **ciping**: s. cieping
 - **clips**: s. geclips
+- **cneord**: s. gec~
 - **commander**: s. comander
 - **commitatus**: s. comitatus
 - **conciliatio**: s. consiliatio
@@ -736,6 +705,8 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **cweme**: s. gecweme
 - **cyme**: s. tocyme
 - **cyme**: s. ymbcyme
+- **cynd-elic**: s. gec~
+- **daeda**: s. rihthandd~
 - **daeda**: s. handdæda
 - **dal-land**: s. gedalland
 - **discolus**: s. dyscolus
@@ -745,8 +716,11 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **e-ncore**: s. uncore
 - **eawfaest**: s. æfæst
 - **edlean**: s. endlean
+- **edmodlice**: s. eað~
 - **elboga**: s. elnboga
+- **elmes**: s. æl~
 - **emcristen**: s. efencristen
+- **emnihte**: s. efenn~
 - **enplaider**: s. emplaider
 - **erere**: s. arere
 - **erfe**: s. ierfe
@@ -759,10 +733,12 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **fang**: s. feohfang
 - **fang**: s. forefang
 - **fang**: s. healsfang
+- **fara**: s. nigef~
 - **fasterman**: s. festerman
 - **feald-2**: s. anfeald
 - **feald-2**: s. manigfeald
 - **feald-2**: s. siexfeald
+- **feald-2**: s. twelff~
 - **feald-2**: s. twifeald
 - **feald-2**: s. þrifeald
 - **feng**: s. ætfeng
@@ -774,11 +750,13 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **feohtan**: s. gefeohtan
 - **fera**: s. gefera
 - **fierran**: s. afiersian
-- **filst-an**: s. fylstan / fylst
+- **filst-an**: s. fylst / fylstan
 - **foreceap**: s. forceap
 - **foreiurare**: s. forisiurare
 - **forfang**: s. forefang
+- **forgenga**: s. foreg~
 - **forspeca**: s. forspreca
+- **fyrst-2**: s. gef~
 - **g-i-lda**: s. gafolgilda
 - **gaedere**: s. ætgædere
 - **gaedere**: s. togædere
@@ -789,14 +767,18 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **gedylegie**: s. gedilegie
 - **gedyrnan**: s. gediernan
 - **geehtige**: s. geeahtige
+- **gehiwa**: s. rihtg~
+- **gehladige**: s. gel~
 - **gehwyrht**: s. gewyrht
 - **gemeleas**: s. giemeleas
 - **genga**: s. æftergenga
+- **genga**: s. foreg~
 - **genga**: s. huslgenga
 - **geowde**: s. geeowde
 - **gerimedlic**: s. ungerimedlic
 - **gesidu**: s. sulhgesidu
 - **gethaencean**: s. geþencan
+- **getheoded**: s. underg~
 - **getigu**: s. egeðgetigu
 - **gewyldan**: s. gewieldan
 - **gewyrdan-2**: s. geweorðan
@@ -816,6 +798,7 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **guma**: s. brydguma
 - **gywana**: s. gewana
 - **habbod**: s. abbod
+- **haefen**: s. landh~
 - **haentan**: s. hentan
 - **hage-n**: s. agen
 - **hama**: s. lichama
@@ -827,8 +810,10 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **heinfare**: s. hamfare
 - **hemfare**: s. hamfare
 - **hende**: s. gehende
+- **heort**: s. hath~
 - **heort**: s. mildheort
 - **heower**: s. eower
+- **heregafol**: s. bereg~
 - **hergripa**: s. hærgripa
 - **hlafordsyrwungum**: s. hlafordsearo
 - **hreafere**: s. reafere
@@ -839,6 +824,7 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **hwyrfe**: s. hwearfe
 - **hyde**: s. ælhyde
 - **hydig**: s. oferhydig
+- **hydnes**: s. ongeh~
 - **hygd**: s. ingehygd
 - **hynde**: s. siexhynde
 - **hynde**: s. twihynde
@@ -852,18 +838,23 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **inweard**: s. inneweard
 - **ippingiren**: s. yppingiren
 - **irefa**: s. gerefa
+- **laeca**: s. scinnl~
 - **laecan**: s. geþristlæcan
 - **laegen**: s. unlægen
 - **laemed**: s. gelæmed
 - **laford**: s. hlaford
 - **landod**: s. gelandod
 - **laslit**: s. lahslit
+- **last**: s. gel~
+- **laxlite**: s. lahsl~
+- **leafa**: s. gel~
 - **leapan**: s. hleapan
 - **lefnes**: s. leafnes
 - **legian**: s. gelegian
 - **legius**: s. ligius
 - **leierwita**: s. legerwita
 - **leod**: s. geleod
+- **leod**: s. Norðl~
 - **leodgeota**: s. leadgeota
 - **lestagium**: s. lastagium
 - **letan**: s. lætan
@@ -884,6 +875,7 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **mang**: s. ongemang
 - **mang**: s. gemang
 - **masten**: s. mæsten
+- **mearr**: s. gem~
 - **meibot**: s. mægbot
 - **meskenning**: s. miscenning
 - **messe**: s. mæsse
@@ -892,8 +884,10 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **metscipe**: s. metescipe
 - **middewinter**: s. middanwinter
 - **midwinter**: s. middanwinter
+- **minecen**: s. myn~
 - **mingian**: s. myndgian
 - **misterium**: s. mysterium
+- **monung**: s. man~
 - **mund**: s. Eadmund
 - **mund**: s. Guðmund
 - **mund**: s. Gybmund
@@ -901,6 +895,7 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **murdra**: s. murdrire
 - **murdra**: s. murdritor
 - **mysdaed**: s. misdæd
+- **nydera**: s. nið~
 - **obfirmatus**: s. offirmatus
 - **obtimates**: s. optimates
 - **ofad**: s. behofað
@@ -928,19 +923,23 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **repere**: s. riepere
 - **resp**: s. geresp
 - **rieflac**: s. reaflac
+- **risnu**: s. woroldger~
 - **risnu**: s. gerisnu
 - **rist**: s. ærist
 - **rypere**: s. riepere
 - **saca**: s. andsaca
 - **saca**: s. wiðersaca
 - **saec**: s. andsæc
+- **saec**: s. bis~
 - **saecerd**: s. sacerd
 - **saemend**: s. semend
 - **saencgan**: s. sendan
 - **scannum**: s. scamnum
 - **scawian**: s. sceawian
 - **sceaddan**: s. sceððan
+- **sceadele**: s. sca~
 - **sceale**: s. scamol / scanca
+- **scipaetere**: s. sceap~
 - **scolaris**: s. scholaris
 - **scyran**: s. scieran / scierpan
 - **seacean**: s. secan
@@ -962,6 +961,7 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **spirian**: s. spyrian
 - **spraengan**: s. sprengan
 - **spring**: s. ofspring
+- **staefn**: s. rads~
 - **stal-2**: s. onstal
 - **stala**: s. gestala
 - **steald**: s. hagosteald
@@ -969,6 +969,7 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **stondan**: s. standan
 - **styllan**: s. stiellan
 - **subauditio**: s. superauditio
+- **submon**: s. summ~
 - **sudfaest**: s. soðfæst
 - **superhabundare**: s. superabundare
 - **suster**: s. sester
@@ -986,6 +987,7 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **tendan**: s. ontendan
 - **teolung**: s. tilung
 - **thaencung**: s. þancung
+- **thanc**: s. geþ~
 - **thanon**: s. þonon
 - **theaht-endlic**: s. geþeahtendlic
 - **theof-e**: s. þeofgield
@@ -1005,6 +1007,7 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **tidum**: s. hwiltidum
 - **tiema**: s. getiema
 - **tigu**: s. egeðgetigu
+- **timpan**: s. tym~
 - **triwian**: s. treowian
 - **troveure**: s. truveure
 - **truwian**: s. getruwian
@@ -1012,11 +1015,13 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **twelftig**: s. hundtwelftig
 - **tweon**: s. beteon
 - **twihynde**: s. twelfhynde
+- **tygnes**: s. ont~
 - **tylung**: s. tilung
 - **tymbrian**: s. timbrian
 - **tyngnes**: s. getyngnes
 - **unsingian**: s. unsyngian
 - **unsodian**: s. geunsoðian
+- **veie**: s. tutev~
 - **waedu**: s. wægngewædu
 - **waeordan**: s. weorðan
 - **waernan**: s. wiernan
@@ -1030,6 +1035,7 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **weccan**: s. aweccan
 - **wemme**: s. unwemme
 - **wengtod**: s. wangtoð
+- **weodutreow**: s. wud~
 - **weorcan**: s. wyrcan
 - **werdan**: s. wierdan
 - **weruld**: s. woruld
@@ -1046,6 +1052,7 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **wituma**: s. weotuma
 - **wongtod**: s. wangtoð
 - **wordig**: s. weorðig
+- **wreca**: s. ærendw~
 - **wuduwe**: s. widuwe
 - **wulcamb**: s. wullcamb
 - **wyddian**: s. weddian
@@ -1062,13 +1069,14 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **yglise**: s. eglise
 - **ymcyme**: s. ymbcyme
 
-## Not linked, no word found (156)
+## Not linked, no word found (157)
 
 - **Accusativ**: s. 
 - **Antithese**: s. 
 - **Antithese**: s. 
-- **Artikel**: s. 
 - **Dativ**: s. 
+- **Declination**: s. 
+- **Declination**: s. 
 - **Declination**: s. 
 - **Declination**: s. 
 - **Declination**: s. 
@@ -1221,7 +1229,7 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **ymb**: s. 
 - **yr**: s. 
 
-## Linked, linked to the word without the hyphen (143)
+## Linked, linked to the word without the hyphen (144)
 
 - **Adel**: s. Æðel-
 - **Aegel**: s. Æðel-
@@ -1268,7 +1276,6 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **e-3**: s. sceap-
 - **e-3**: s. nied-
 - **e-3**: s. -bryce
-- **e**: s. pars-
 - **ea**: s. feorm-
 - **ea**: s. nied-
 - **ealf**: s. healf-
@@ -1287,6 +1294,7 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **gh**: s. woh-
 - **gild**: s. gield-
 - **gilt**: s. gylt-
+- **gyld**: s. gield-
 - **half**: s. healf-
 - **hed-d-er**: s. edor-
 - **heh**: s. heah-
@@ -1303,6 +1311,7 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **leche**: s. læce-
 - **leg**: s. lieg-
 - **leof**: s. leaf-
+- **liht**: s. leoht-
 - **liv**: s. lif-
 - **maegd**: s. mægeð-
 - **maei-g**: s. mæg-
@@ -1366,150 +1375,6 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **wyrc**: s. weorc-
 - **yfl**: s. yfel-
 - **ylc**: s. ilc-
-
-## Not linked, only the start or end of a word (141)
-
-- **Alleluia**: s. Hal~ (no entry for it)
-- **Bernaba**: s. Bar~ (no entry for it)
-- **Churingi**: s. Th~ (no entry for it)
-- **Deunsetan**: s. Duns~ (no entry for it)
-- **Ex-an-cester**: s. Eax~ (no entry for it)
-- **Hasting**: s. Hæs~ (no entry for it)
-- **Sceftesburi**: s. Sceaf~ (no entry for it)
-- **Syward**: s. Siw~ (no entry for it)
-- **Watling**: s. Wæt~ (no entry for it)
-- **Wudestoc**: s. Wudus~ (no entry for it)
-- **aboht**: s. una~ (no entry for it)
-- **aeded**: s. geæ~ (no entry for it)
-- **aewerdla**: s. æfwie~ (no entry for it)
-- **ahtrodad**: s. at~ (no entry for it)
-- **answerian**: s. andswar~ (no entry for it)
-- **arung**: s. hada~ (no entry for it)
-- **awor**: s. aweor~ (no entry for it)
-- **bora**: s. mundb~ (no entry for it)
-- **bora**: s. rædb~ (no entry for it)
-- **bord**: s. Wihtb~ (no entry for it)
-- **bore**: s. loccb~ (no entry for it)
-- **burgscipe**: s. geb~ (no entry for it)
-- **cneord**: s. gec~ (no entry for it)
-- **costian**: s. gec~ (no entry for it)
-- **cynd-elic**: s. gec~ (no entry for it)
-- **cynn-2**: s. cen~ (no entry for it)
-- **cyrige**: s. wælc~ (no entry for it)
-- **daeda**: s. rihthandd~ (no entry for it)
-- **deornunga**: s. dear~ (no entry for it)
-- **draedan**: s. ondr~ (no entry for it)
-- **dwimor**: s. ged~ (no entry for it)
-- **edmodlice**: s. eað~ (no entry for it)
-- **elmes**: s. æl~ (no entry for it)
-- **emb-e-an**: s. ymb~ (no entry for it)
-- **emnihte**: s. efenn~ (no entry for it)
-- **ercevesque**: s. arc~ (no entry for it)
-- **faelaecan**: s. fal~ (no entry for it)
-- **fara**: s. nigef~ (no entry for it)
-- **feald-2**: s. twelff~ (no entry for it)
-- **fengtod**: s. fæng~ (no entry for it)
-- **feran**: s. forðf~ (no entry for it)
-- **firdrung**: s. fyr~ (no entry for it)
-- **fisan**: s. fys~ (no entry for it)
-- **for-4**: s. ~neah (no entry for it)
-- **forefac**: s. forisf~ (no entry for it)
-- **forgenga**: s. foreg~ (no entry for it)
-- **forjuger**: s. forsj~ (no entry for it)
-- **fyrst-2**: s. gef~ (no entry for it)
-- **gehiwa**: s. rihtg~ (no entry for it)
-- **gehladige**: s. gel~ (no entry for it)
-- **genga**: s. foreg~ (no entry for it)
-- **getac**: s. wæpng~ (no entry for it)
-- **getheoded**: s. underg~ (no entry for it)
-- **gota**: s. leadg~ (no entry for it)
-- **grisan**: s. ag~ (no entry for it)
-- **gumian**: s. forg~ (no entry for it)
-- **gytsere**: s. git~ (no entry for it)
-- **haefen**: s. landh~ (no entry for it)
-- **hagian**: s. onh~ (no entry for it)
-- **haimel**: s. heim~ (no entry for it)
-- **halm**: s. heal~ (no entry for it)
-- **heavod**: s. heafod~ (no entry for it)
-- **heort**: s. hath~ (no entry for it)
-- **heregafol**: s. bereg~ (no entry for it)
-- **hofian**: s. beh~ (no entry for it)
-- **hwirfe**: s. hwier~ (no entry for it)
-- **hwyrfe**: s. hwier~ (no entry for it)
-- **hydnes**: s. ongeh~ (no entry for it)
-- **infongen**: s. infan~ (no entry for it)
-- **laeca**: s. scinnl~ (no entry for it)
-- **laecan**: s. fal~ (no entry for it)
-- **laecan**: s. geneal~ (no entry for it)
-- **laendebraede**: s. len~ (no entry for it)
-- **last**: s. gel~ (no entry for it)
-- **laxlite**: s. lahsl~ (no entry for it)
-- **leafa**: s. gel~ (no entry for it)
-- **leaus**: s. leal~ (no entry for it)
-- **leod**: s. Norðl~ (no entry for it)
-- **lithigescot**: s. leoht~ (no entry for it)
-- **lybb**: s. ciesl~ (no entry for it)
-- **maewect**: s. mædw~ (no entry for it)
-- **manswican**: s. manns~ (no entry for it)
-- **mearr**: s. gem~ (no entry for it)
-- **metto**: s. oferm~ (no entry for it)
-- **minecen**: s. myn~ (no entry for it)
-- **monung**: s. man~ (no entry for it)
-- **myndlunga**: s. unm~ (no entry for it)
-- **myxendincg**: s. mix~ (no entry for it)
-- **n**: s. ~nfulnes (no entry for it)
-- **n**: s. ~nlice (no entry for it)
-- **nydera**: s. nið~ (no entry for it)
-- **r-i-san**: s. ger~ (no entry for it)
-- **reda**: s. beddr~ (no entry for it)
-- **risnu**: s. woroldger~ (no entry for it)
-- **risnu**: s. unger~ (no entry for it)
-- **saec**: s. bis~ (no entry for it)
-- **saecg**: s. secg~ (no entry for it)
-- **sam**: s. ges~ (no entry for it)
-- **samne**: s. æts~ (no entry for it)
-- **scat**: s. sceað~ (no entry for it)
-- **sceadele**: s. sca~ (no entry for it)
-- **scewiad**: s. sceaw~ (no entry for it)
-- **scipaetere**: s. sceap~ (no entry for it)
-- **scot**: s. sawols~ (no entry for it)
-- **scyldgian**: s. ges~ (no entry for it)
-- **segel**: s. ins~ (no entry for it)
-- **seon-2**: s. ofers~ (no entry for it)
-- **siofo**: s. seo~ (no entry for it)
-- **staefn**: s. rads~ (no entry for it)
-- **stidian**: s. ges~ (no entry for it)
-- **strengan**: s. æts~ (no entry for it)
-- **stroden**: s. unges~ (no entry for it)
-- **stynge**: s. stin~ (no entry for it)
-- **submon**: s. summ~ (no entry for it)
-- **swarian**: s. ands~ (no entry for it)
-- **sworen**: s. mans~ (no entry for it)
-- **teon**: s. ~de (no entry for it)
-- **thanc**: s. geþ~ (no entry for it)
-- **thimele**: s. þym~ (no entry for it)
-- **thyld**: s. geþ~ (no entry for it)
-- **timpan**: s. tym~ (no entry for it)
-- **tinga**: s. int~ (no entry for it)
-- **toanhagian**: s. toon~ (no entry for it)
-- **tobyrge**: s. togeb~ (no entry for it)
-- **treddan**: s. at~ (no entry for it)
-- **tygnes**: s. ont~ (no entry for it)
-- **tyht**: s. tih~ (no entry for it)
-- **veie**: s. tutev~ (no entry for it)
-- **waeg**: s. weg~ (no entry for it)
-- **walian**: s. awyrtw~ (no entry for it)
-- **weal-d**: s. Brihtw~ (no entry for it)
-- **weard**: s. ufanw~ (no entry for it)
-- **weodutreow**: s. wud~ (no entry for it)
-- **wierdla**: s. æfw~ (no entry for it)
-- **winde**: s. gearnw~ (no entry for it)
-- **wine**: s. Aelfw~ (no entry for it)
-- **wine**: s. Godw~ (no entry for it)
-- **wiscan**: s. wys~ (no entry for it)
-- **witian**: s. bew~ (no entry for it)
-- **wreca**: s. ærendw~ (no entry for it)
-- **wyrhte**: s. ciesw~ (no entry for it)
 
 ## Linked, the spelling entry for these letters, from a spelling entry (136)
 
@@ -1759,6 +1624,100 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **wuna**: s. woruldgew-
 - **wyld**: s. wild-
 
+## Not linked, only the start or end of a word (91)
+
+- **Churingi**: s. Th~ (no entry for it)
+- **Deunsetan**: s. Duns~ (no entry for it)
+- **Ex-an-cester**: s. Eax~ (no entry for it)
+- **Hasting**: s. Hæs~ (no entry for it)
+- **Sceftesburi**: s. Sceaf~ (no entry for it)
+- **Syward**: s. Siw~ (no entry for it)
+- **Watling**: s. Wæt~ (no entry for it)
+- **aewerdla**: s. æfwie~ (no entry for it)
+- **ahtrodad**: s. at~ (no entry for it)
+- **answerian**: s. andswar~ (no entry for it)
+- **awor**: s. aweor~ (no entry for it)
+- **bord**: s. Wihtb~ (no entry for it)
+- **bore**: s. loccb~ (no entry for it)
+- **burgscipe**: s. geb~ (no entry for it)
+- **costian**: s. gec~ (no entry for it)
+- **cyrige**: s. wælc~ (no entry for it)
+- **draedan**: s. ondr~ (no entry for it)
+- **dwimor**: s. ged~ (no entry for it)
+- **emb-e-an**: s. ymb~ (no entry for it)
+- **ercevesque**: s. arc~ (no entry for it)
+- **faelaecan**: s. fal~ (no entry for it)
+- **fengtod**: s. fæng~ (no entry for it)
+- **feran**: s. forðf~ (no entry for it)
+- **firdrung**: s. fyr~ (no entry for it)
+- **fisan**: s. fys~ (no entry for it)
+- **for-4**: s. ~neah (no entry for it)
+- **forefac**: s. forisf~ (no entry for it)
+- **forjuger**: s. forsj~ (no entry for it)
+- **getac**: s. wæpng~ (no entry for it)
+- **gota**: s. leadg~ (no entry for it)
+- **grisan**: s. ag~ (no entry for it)
+- **gumian**: s. forg~ (no entry for it)
+- **gytsere**: s. git~ (no entry for it)
+- **hagian**: s. onh~ (no entry for it)
+- **haimel**: s. heim~ (no entry for it)
+- **halm**: s. heal~ (no entry for it)
+- **heavod**: s. heafod~ (no entry for it)
+- **hofian**: s. beh~ (no entry for it)
+- **hwirfe**: s. hwier~ (no entry for it)
+- **hwyrfe**: s. hwier~ (no entry for it)
+- **infongen**: s. infan~ (no entry for it)
+- **laecan**: s. fal~ (no entry for it)
+- **laecan**: s. geneal~ (no entry for it)
+- **laendebraede**: s. len~ (no entry for it)
+- **lithigescot**: s. leoht~ (no entry for it)
+- **lybb**: s. ciesl~ (no entry for it)
+- **maewect**: s. mædw~ (no entry for it)
+- **manswican**: s. manns~ (no entry for it)
+- **metto**: s. oferm~ (no entry for it)
+- **myndlunga**: s. unm~ (no entry for it)
+- **myxendincg**: s. mix~ (no entry for it)
+- **n**: s. ~nfulnes (no entry for it)
+- **n**: s. ~nlice (no entry for it)
+- **r-i-san**: s. ger~ (no entry for it)
+- **reda**: s. beddr~ (no entry for it)
+- **risnu**: s. unger~ (no entry for it)
+- **saecg**: s. secg~ (no entry for it)
+- **sam**: s. ges~ (no entry for it)
+- **samne**: s. æts~ (no entry for it)
+- **scat**: s. sceað~ (no entry for it)
+- **scewiad**: s. sceaw~ (no entry for it)
+- **scot**: s. sawols~ (no entry for it)
+- **scyldgian**: s. ges~ (no entry for it)
+- **segel**: s. ins~ (no entry for it)
+- **seon-2**: s. ofers~ (no entry for it)
+- **siofo**: s. seo~ (no entry for it)
+- **stidian**: s. ges~ (no entry for it)
+- **strengan**: s. æts~ (no entry for it)
+- **stroden**: s. unges~ (no entry for it)
+- **stynge**: s. stin~ (no entry for it)
+- **swarian**: s. ands~ (no entry for it)
+- **sworen**: s. mans~ (no entry for it)
+- **teon**: s. ~de (no entry for it)
+- **thimele**: s. þym~ (no entry for it)
+- **thyld**: s. geþ~ (no entry for it)
+- **tinga**: s. int~ (no entry for it)
+- **toanhagian**: s. toon~ (no entry for it)
+- **tobyrge**: s. togeb~ (no entry for it)
+- **treddan**: s. at~ (no entry for it)
+- **tyht**: s. tih~ (no entry for it)
+- **waeg**: s. weg~ (no entry for it)
+- **walian**: s. awyrtw~ (no entry for it)
+- **weal-d**: s. Brihtw~ (no entry for it)
+- **weard**: s. ufanw~ (no entry for it)
+- **wierdla**: s. æfw~ (no entry for it)
+- **winde**: s. gearnw~ (no entry for it)
+- **wine**: s. Aelfw~ (no entry for it)
+- **wine**: s. Godw~ (no entry for it)
+- **wiscan**: s. wys~ (no entry for it)
+- **witian**: s. bew~ (no entry for it)
+- **wyrhte**: s. ciesw~ (no entry for it)
+
 ## Not linked, part of a longer phrase, not a single headword (78)
 
 - **Activ**: s. Unpersönliche
@@ -1840,6 +1799,76 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **veneris**: s. viridis
 - **witan**: s. Fälle
 
+## Linked, linked by a near spelling (67)
+
+- **Alliteration**: s. twyhynde (twihynde)
+- **Antithese**: s. scipfyrd (scipf[ie]rd)
+- **Formelhafte**: s. Allitteration (Alliteration)
+- **Formelhafte**: s. getrywe (getriewe)
+- **Genetivus**: s. geswicean (geswican)
+- **Genetivus**: s. swicean (swican)
+- **Genetivus**: s. wyrcean (wyrcan)
+- **Pars**: s. flet (flett)
+- **Pluralis**: s. friðgegildum (friðgegyldum)
+- **Pluralis**: s. scearra (sceara)
+- **Umlaut**: s. geornesse (geornnesse)
+- **Umlaut**: s. weorod (werod)
+- **Zahlwort**: s. sceat (sceatt)
+- **abutan**: s. onbuton ([on]butan)
+- **ae-4**: s. ettan (etan)
+- **ae-4**: s. feccean (feccan)
+- **byrden**: s. byrðen (byrðenn)
+- **ceap**: s. ceapgild (ceapgield)
+- **ciepemon**: s. ceapman (ceapmon)
+- **cine**: s. cyn (cynn)
+- **d-6**: s. byrðen (byrðenn)
+- **e-3**: s. mansliht (mannsli[e]ht)
+- **e-3**: s. eart (ert)
+- **e-3**: s. heonan (heonon)
+- **e-3**: s. ciepeman (ciepemon)
+- **e**: s. persivr (persiur)
+- **ea**: s. wed (wæd)
+- **efen**: s. ealswa (eallswa)
+- **ei**: s. sceiðmann (sceiðman)
+- **eo**: s. weo (we)
+- **for-4**: s. forletan (forlætan)
+- **g**: s. heorðpening (heorðpæning)
+- **g**: s. þyncean (þyncan)
+- **gc**: s. þyncean (þyncan)
+- **gegod**: s. geoguð (geogoð)
+- **gewor-o-ht-e**: s. wy- (wie-)
+- **greve**: s. grefe (græfe)
+- **h-2**: s. Halleluia ([h]alleluja)
+- **hybride**: s. extoppare (extopare)
+- **i-rsebinn**: s. ryscbinn ([risc]binn)
+- **i**: s. drihtenbeag (dr[yhte]nbeag)
+- **ig**: s. heorðpening (heorðpæning)
+- **igilde**: s. ægielde (ægilde)
+- **io**: s. feoht (f[re]ht)
+- **io**: s. feoht (f[re]ht)
+- **lic**: s. woroldlic (woruldlic)
+- **maenio**: s. menigu (m[e]nigo)
+- **ng**: s. þyncean (þyncan)
+- **ngc**: s. þyncean (þyncan)
+- **ofer-2**: s. forhebbe (forhæbbe)
+- **r-2**: s. quere (querre)
+- **rr**: s. parrochia (parochia)
+- **s**: s. Wieliscmon (Wi[e]liscmonn)
+- **sch**: s. ciricsceat (ciricsceatt)
+- **scot**: s. ciricsceat (ciricsceatt)
+- **t**: s. sceat (sceatt)
+- **th-2**: s. jetter (jeter)
+- **tiende**: s. teoðingman (teoðingmann)
+- **un-3**: s. ontynan (untynan)
+- **un**: s. hum (hom(me))
+- **w**: s. weo (we)
+- **weal-d**: s. -t (-tt(-))
+- **woe**: s. unawoerdedu (unawoerdedo)
+- **y**: s. sliehtswin (sl[ie]htswyn)
+- **y**: s. æryst ([æ]rist)
+- **y**: s. twelfhinde (twelfhynde)
+- **yfera**: s. uferra (ufera)
+
 ## Linked, several entries have this headword, all linked (66)
 
 - **Artikel**: s. an (an-2, an)
@@ -1909,73 +1938,71 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **y**: s. isen (isen-2, isen)
 - **ysen**: s. isen (isen-2, isen)
 
-## Linked, linked by a near spelling (63)
+## Linked, checked by hand (61)
 
-- **Alliteration**: s. twyhynde (twihynde)
-- **Antithese**: s. scipfyrd (scipf[ie]rd)
-- **Formelhafte**: s. Allitteration (Alliteration)
-- **Formelhafte**: s. getrywe (getriewe)
-- **Genetivus**: s. geswicean (geswican)
-- **Genetivus**: s. swicean (swican)
-- **Genetivus**: s. wyrcean (wyrcan)
-- **Pars**: s. flet (flett)
-- **Pluralis**: s. friðgegildum (friðgegyldum)
-- **Umlaut**: s. geornesse (geornnesse)
-- **Umlaut**: s. weorod (werod)
-- **Zahlwort**: s. sceat (sceatt)
-- **abutan**: s. onbuton ([on]butan)
-- **ae-4**: s. ettan (etan)
-- **ae-4**: s. feccean (feccan)
-- **ae-4**: s. geþencean (geþencan)
-- **ae-4**: s. þencean (þencan)
-- **ae-4**: s. gesecean (gesecan)
-- **byrden**: s. byrðen (byrðenn)
-- **ceap**: s. ceapgild (ceapgield)
-- **ciepemon**: s. ceapman (ceapmon)
-- **cine**: s. cyn (cynn)
-- **d-6**: s. byrðen (byrðenn)
-- **e-3**: s. mansliht (mannsli[e]ht)
-- **e-3**: s. heonan (heonon)
-- **e-3**: s. ciepeman (ciepemon)
-- **ea**: s. wed (wæd)
-- **efen**: s. ealswa (eallswa)
-- **ei**: s. sceiðmann (sceiðman)
-- **eo**: s. wyrcean (wyrcan)
-- **eo**: s. weo (we)
-- **for-4**: s. forletan (forlætan)
-- **g**: s. heorðpening (heorðpæning)
-- **g**: s. þyncean (þyncan)
-- **gc**: s. þyncean (þyncan)
-- **gegod**: s. geoguð (geogoð)
-- **gewor-o-ht-e**: s. wy- (wie-)
-- **greve**: s. grefe (græfe)
-- **i-rsebinn**: s. ryscbinn ([risc]binn)
-- **i**: s. drihtenbeag (dr[yhte]nbeag)
-- **ig**: s. heorðpening (heorðpæning)
-- **igilde**: s. ægielde (ægilde)
-- **io**: s. feoht (f[re]ht)
-- **io**: s. feoht (f[re]ht)
-- **lic**: s. woroldlic (woruldlic)
-- **maenio**: s. menigu (m[e]nigo)
-- **ng**: s. þyncean (þyncan)
-- **ngc**: s. þyncean (þyncan)
-- **ofer-2**: s. forhebbe (forhæbbe)
-- **s**: s. Wieliscmon (Wi[e]liscmonn)
-- **sch**: s. ciricsceat (ciricsceatt)
-- **scot**: s. ciricsceat (ciricsceatt)
-- **t**: s. sceat (sceatt)
-- **th-2**: s. jetter (jeter)
-- **tiende**: s. teoðingman (teoðingmann)
-- **un-3**: s. ontynan (untynan)
-- **un**: s. hum (hom(me))
-- **w**: s. weo (we)
-- **weal-d**: s. -t (-tt(-))
-- **woe**: s. unawoerdedu (unawoerdedo)
-- **y**: s. sliehtswin (sl[ie]htswyn)
-- **y**: s. æryst ([æ]rist)
-- **y**: s. twelfhinde (twelfhynde)
+- **Abkurzungen**: s. m (m)
+- **Abkurzungen**: s. sanct (sancte)
+- **Accusativ**: s. Genetiv (Genetivus)
+- **Cald**: s. Chald- (Chald-a-eus)
+- **Cantescyr**: s. Centescir (Centescyre)
+- **Cicestria**: s. Cisseceaster (Cisseceastre)
+- **Lewis**: s. Læwes (Laewe)
+- **a-4**: s. aver (aveir)
+- **a-6**: s. ricsare (ricsares)
+- **a-6**: s. mæstan (maest)
+- **a-6**: s. tæcean (taecan)
+- **a-6**: s. healfmarc (healfmearc)
+- **a-6**: s. heall (healle)
+- **a-6**: s. healm (healme)
+- **a-6**: s. wealdes (gewealdes)
+- **a-6**: s. Westsaxones (Westseax-e)
+- **ae-4**: s. ablendan (ablendad)
+- **ae-4**: s. lenden (lendenbraede)
+- **ae-4**: s. lenden- (lendenbraede)
+- **ae-4**: s. utoðberstan (utodberste)
+- **ae-4**: s. healm (healme)
+- **ae-4**: s. geeahtian (geeahtige)
+- **ae-4**: s. freondleast (freondleaste)
+- **ae-4**: s. sceapætere (sc-ea-paetere)
+- **ae-4**: s. unliegne (unl-ie-gen)
+- **aedel**: s. Æðelnoth (Aethelnothus)
+- **ael-2**: s. el- (e-lcor)
+- **cenegild**: s. cynegield (cynegilde)
+- **cynn-2**: s. cen~ (cennan)
+- **d-3**: s. deraisner (derainer)
+- **daeda**: s. niedd~ (nieddaeda)
+- **deforc**: s. difforc- (diffortiare)
+- **deoflic**: s. deofollic (deofollice)
+- **deornunga**: s. dear~ (dearnenga)
+- **disf**: s. diff- (diffacere)
+- **ea**: s. lafe (laf)
+- **ea**: s. botettan (boteatan)
+- **haelm**: s. healm (healme)
+- **i**: s. æ (ae-4)
+- **leaus**: s. leal~ (leals)
+- **led**: s. læð (laedes)
+- **lefed**: s. -liefed (unaliefed)
+- **lestis**: s. læð (laedes)
+- **lic**: s. deofollic (deofollice)
+- **lic**: s. eorðlic (eordlicum)
+- **lic**: s. fracodlic (fracodlice)
+- **lic**: s. frymðelic (frymdelicum)
+- **lic**: s. gecyndelic (gekyndelice)
+- **lic**: s. gemænelic (gemaenelicre)
+- **lic**: s. gemahlic (gemahlice)
+- **lic**: s. hwilwendelic (hwilwendlicum)
+- **lic**: s. inweardlic (inweardlice)
+- **lic**: s. lahlic (lahlicne)
+- **lic**: s. laðlic (ladlice)
+- **lic**: s. mænelic (maenelicre)
+- **lic**: s. untodælendlic (untodaeledlican)
+- **licning**: s. ling (ling)
+- **pur-2**: s. purpensed (purpenser)
+- **pur-2**: s. parsoldrad (parsoudrad)
+- **thaet-2**: s. for (for)
+- **thaet-2**: s. for (for)
 
-## Linked, the first word that begins so (a word ending in "-") (50)
+## Linked, the first word that begins so (a word ending in "-") (49)
 
 - **Alv**: s. Ælf-
 - **London**: s. Lunden-
@@ -1989,7 +2016,6 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **cyp**: s. ciep-
 - **cyric**: s. ciric-
 - **cyrlisc**: s. cier-
-- **d-6**: s. heimel-
 - **dirationare**: s. disr-
 - **donc**: s. dun-
 - **dozime**: s. dudz-
@@ -2028,47 +2054,21 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **wuna**: s. gew-
 - **yrf**: s. ierf-
 
-## Linked, checked by hand (29)
-
-- **Abkurzungen**: s. m (m)
-- **Abkurzungen**: s. sanct (sancte)
-- **Accusativ**: s. Genetiv (Genetivus)
-- **a-6**: s. ricsare (ricsares)
-- **a-6**: s. mæstan (maest)
-- **a-6**: s. tæcean (taecan)
-- **a-6**: s. healfmarc (healfmearc)
-- **a-6**: s. heall (healle)
-- **a-6**: s. healm (healme)
-- **a-6**: s. wealdes (gewealdes)
-- **a-6**: s. Westsaxones (Westseax-e)
-- **ae-4**: s. ablendan (ablendad)
-- **ae-4**: s. lenden (lendenbraede)
-- **ae-4**: s. lenden- (lendenbraede)
-- **ae-4**: s. nemnan (nemne)
-- **ae-4**: s. utoðberstan (utodberste)
-- **ae-4**: s. healm (healme)
-- **ae-4**: s. geeahtian (geeahtige)
-- **ae-4**: s. freondleast (freondleaste)
-- **ae-4**: s. sceapætere (sc-ea-paetere)
-- **ae-4**: s. unliegne (unl-ie-gen)
-- **aedel**: s. Æðelnoth (Aethelnothus)
-- **ael-2**: s. el- (e-lcor)
-- **ea**: s. lafe (laf)
-- **ea**: s. botettan (boteatan)
-- **haelm**: s. healm (healme)
-- **i**: s. æ (ae-4)
-- **thaet-2**: s. for (for)
-- **thaet-2**: s. for (for)
-
-## Linked, a grammatical entry, linked to the abbreviations list in the text (11)
+## Linked, a grammatical entry, linked to the abbreviations list in the text (17)
 
 - **Declination**: s. Gleitlaut
 - **Demonstrativum**: s. Artikel
+- **Modernisirung**: s. Particip
+- **Nomen**: s. Plural
+- **Periphrastisch**: s. Particip
 - **Pronomen**: s. Artikel
+- **Singular**: s. Plural
 - **Wortstellung**: s. Artikel
 - **a-5**: s. Gleitlaut
+- **beon-2**: s. Particip
 - **ea**: s. Decl
 - **fn**: s. Gleitlaut
+- **habban**: s. Particip
 - **i**: s. Gleitlaut
 - **o**: s. Gleitlaut
 - **tn**: s. Gleitlaut
@@ -2097,16 +2097,6 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **fyht**: s. feoht (f[re]ht)
 - **maector**: s. mæte (mete)
 
-## Linked, a grammatical headword, abbreviated (7)
-
-- **N**: s. Abkürzung (Abkürzungen)
-- **Nomen**: s. Instrumental (Instrumentalis)
-- **Nomen**: s. Plural (Pluralis)
-- **Singular**: s. Plural (Pluralis)
-- **Substantiv**: s. Fremdwort (Fremdwort-Declination)
-- **Substantiv**: s. Instrumental (Instrumentalis)
-- **n**: s. Adj (Adjectiv)
-
 ## Not linked, nothing follows (6)
 
 - **middaneard**: s. 
@@ -2115,6 +2105,14 @@ Entries: 9090; changed: 4; links added: 1; wrong links removed: 0
 - **under-2**: s. 
 - **ungebeden**: s. 
 - **wac**: s. 
+
+## Linked, a grammatical headword, abbreviated (5)
+
+- **N**: s. Abkürzung (Abkürzungen)
+- **Nomen**: s. Instrumental (Instrumentalis)
+- **Substantiv**: s. Fremdwort (Fremdwort-Declination)
+- **Substantiv**: s. Instrumental (Instrumentalis)
+- **n**: s. Adj (Adjectiv)
 
 ## Not linked, a number, not a headword (3)
 
